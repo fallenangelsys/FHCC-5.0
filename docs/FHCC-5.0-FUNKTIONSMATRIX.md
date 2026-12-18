@@ -1270,7 +1270,7 @@ Siehe Abschnitt 4 (`advancedDiscord`). Ergänzend: `accountTaskRouter.js` ordnet
 | Klasse | Fachmodule | Nicht-Modul-Bereiche |
 | --- | --- | --- |
 | A (unverändert) | tickets, logging, forumCleaner, voiceChatCleaner, autoRole, roleSaver, botUpdates | – |
-| B (verbessern) | 16 Module (u. a. memberVerify, heavenEconomy, memberManagement, tempVoice, levels, moderation, imageModeration, inactiveReminder, boostRoles-Logik) | Serververwaltung, Halo, Halo-Testlabor, Halo-Wissensquellen, Embed Studio, Account-Verwaltung, Diagnose, Backups, Wiederherstellung, Ereignisverwaltung, Protokolle, Berechtigungen, Updates, Hintergrunddienste, Ticket-/Log-Bereiche |
+| B (verbessern) | 19 Module: accountGuard, activityRace, antiraid, birthdays, botProfile, counting, general, heavenEconomy, imageModeration, inactiveReminder, instantBanWords, levels, memberManagement, memberVerify, moderation, serverBackup, serverTagTracker, tempVoice, welcomeFarewell | Serververwaltung, Halo, Halo-Testlabor, Halo-Wissensquellen, Embed Studio, Account-Verwaltung, Diagnose, Backups, Wiederherstellung, Ereignisverwaltung, Protokolle, Berechtigungen, Updates, Hintergrunddienste, Ticket-/Log-Bereiche |
 | C (neu entwickeln) | boostRoles (Rollen-/Quellenlogik neu ordnen) | Dashboard, Hauptnavigation, Systemverwaltung, Einstellungen, Benachrichtigungen, Installer |
 | D (ersetzen) | advancedDiscord (Infrastruktur) | – |
 | E (veraltet) | – | Cinema (entfernt) |

@@ -24,10 +24,11 @@ FHCC-4.2-Repository wurde nicht verändert und nicht als Remote verwendet.
   dem Owner im Abschluss mitgeteilt und ist auf GitHub unter **Commits**
   (`main`, letzter Commit) sowie lokal über `git log -1` ablesbar. Der Stand
   enthält alle Quellen, Prototypen, Messskripte, Screenshots und Berichte.
-- **Branches:** `main`, `develop`, `research/project-phoenix`,
-  `feature/prototype-parity`, `release/phase-01-02` (weitere `fix/*` nach
-  Audit, falls Befunde korrigiert wurden). Branch-Übersicht und letzte Commits
-  wurden nach dem Push in GitHub geprüft (siehe Punkt 15).
+- **Branches:** `main` (finaler Stand), `develop`, `research/project-phoenix`,
+  `feature/prototype-parity`, `release/phase-01-02`,
+  `fix/ci-electron-data-sha256` (CI-Korrektur) und `fix/audit-findings`
+  (Korrekturen aus der unabhängigen Abschlussprüfung). Branch-Übersicht und
+  letzte Commits wurden nach dem Push in GitHub geprüft (siehe Punkt 15).
 
 ## 3. Ergebnis der Bestandsaufnahme
 
@@ -69,7 +70,7 @@ FHCC-4.2-Repository wurde nicht verändert und nicht als Remote verwendet.
   Verify V5, Cinema (entfernt), Systemverwaltung, Diagnose, Backups,
   Wiederherstellung, Einstellungen, Benachrichtigungen, Ereignisverwaltung,
   Protokolle, Berechtigungen, Installer, Updates, Hintergrunddienste u. a.
-- **Klassifizierung:** A = 7 Module, B = 16, C = 1 (`boostRoles`), D = 1
+- **Klassifizierung:** A = 7 Module, B = 19, C = 1 (`boostRoles`), D = 1
   Systemfeature (`advancedDiscord`), E = 1 Bereich (Cinema, entfernt),
   F = 6 (`customRichPresence`, `autoresponder`, `steamWorkshop`,
   `emojiManager`, `publicCallVote`, `roleSwap`). Keine Funktion wird ohne
@@ -102,9 +103,12 @@ Branding, Mitgliederverwaltung mit 500 virtuellen Zeilen), Suche, Filter,
 Dropdowns, Schalter, Buttons, Tooltips, Dialoge, Toasts, Lade-/Fehlerzustände,
 Dunkel/Hell, 5 Akzente, animierter Sternenhimmel, Tastaturnavigation
 (`Strg+1…5`, `Strg+K`, `Esc`), Fenstergrößenänderung, Skalierung 125 %/150 %,
-Minimieren/Maximieren/Schließen. Ergebnisse: 45 Screenshots in
-[reports/screenshots/](../reports/screenshots/) (Manifest mit SHA-256),
-Rohwerte in [benchmarks.json](../reports/benchmarks.json) und
+Fenstersteuerung (Minimieren/Maximieren/Schließen vorhanden; Klicks nicht
+automatisiert geprüft). Ergebnisse: 45 Screenshots in
+[reports/screenshots/](../reports/screenshots/) (Manifest mit Dateigrößen und
+Metadaten, ohne SHA-256-Feld), Sichtprüfung aller 45 Aufnahmen im
+[SCREENSHOT-PRUEFPROTOKOLL](SCREENSHOT-PRUEFPROTOKOLL.md), Rohwerte in
+[benchmarks.json](../reports/benchmarks.json) und
 [benchmarks.csv](../reports/benchmarks.csv).
 
 **Einschränkungen der Prototypen (ehrlich):** GPUI ohne Webview, ohne
@@ -270,24 +274,37 @@ Die kritischsten:
   Regeln in `.gitleaks.toml`), geprüft für Arbeitsbaum, Historie, gestagte
   Dateien, Artefakte und Screenshots. Allowlist nur für ausdrücklich
   synthetische Platzhalter und dokumentierte Icons/Screenshots.
-- **Ergebnis:** Arbeitsbaum sauber (127 Dateien, 0 Treffer), Gitleaks 8.30.1
-  ohne Treffer; nach den Commits wird die Historie erneut geprüft (Gitleaks
-  `git` + eigener Scanner) und das Ergebnis hier ergänzt.
+- **Ergebnis:** Arbeitsbaum sauber (157 Dateien, 0 Treffer), Historie sauber
+  (9 Commits, 157 jemals hinzugefügte Pfade, 0 Treffer); Gitleaks 8.30.1 mit
+  offiziellen und eigenen Regeln ohne Treffer (lokal und im CI-Job
+  „Secret-Scan“).
 - **Hooks:** `.githooks/pre-commit` und `.githooks/pre-push` blockieren bei
   Treffer; `scripts/install-hooks.mjs` aktiviert sie.
 - **CI:** `.github/workflows/ci.yml` (Gitleaks-Action + eigene Regeln + eigene
   Gitleaks-Arbeitsbaumprüfung, Syntax, JSON, Lint, Doku, Tests,
   Prototyp-Parität) mit `contents: read` (Secret-Job zusätzlich
   `pull-requests: read`), keine Secrets, keine Veröffentlichung; separates
-  `prototype-builds.yml` für Build-Prüfungen.
+  `prototype-builds.yml` für Build-Prüfungen (Electron, Tauri, GPUI auf
+  `windows-latest`, ohne Veröffentlichung).
+- **CI-Ergebnisse:** Der erste manuell ausgelöste CI-Lauf auf `556d913`
+  **schlug fehl**: `prototypes/electron/app/data.sha256` fehlte im Repository,
+  weil `.gitignore` die Regel `*.sha256` enthielt. Korrektur: Ausnahme
+  `!prototypes/electron/app/data.sha256` in `.gitignore`, Datei versioniert,
+  Commit `6406d26` (Branch `fix/ci-electron-data-sha256`), Merge nach `develop`
+  (`ba44b61`) und `main` (`085bb51`). Danach: CI auf `085bb51` **grün**
+  (Secret-Scan-Job und Checks-Job), Prototype Release Builds auf `085bb51`
+  **grün** für Electron, Tauri und GPUI. Die Runs wurden per
+  `workflow_dispatch` ausgelöst, weil Push-Ereignisse in diesem Repository
+  keine Läufe erzeugt haben (siehe Grenzen).
 - **Inhalte:** keine Tokens, `.env`, Datenbanken, Backups, Mitgliederdaten,
   Protokolle oder Systempfade im Repository; alle Protokolldaten synthetisch;
   kein Quellcode der Altversion kopiert; Screenshots nur mit synthetischen
   Daten und ohne private Pfade. Keine Zugangsdaten in Issues/Actions.
 - **Grenzen:** Gitleaks-Historie vor dem ersten Commit leer (kein Fehler);
   lokaler Gitleaks liegt nur temporär unter `%TEMP%` und wird nach Abschluss
-  entfernt; die CI-Workflows wurden vor dem Push geschrieben und nach dem Push
-  auf GitHub geprüft (siehe Punkt 15).
+  entfernt; die CI-Workflows sind auf GitHub aktiv, werden aber derzeit nur
+  per `workflow_dispatch` gestartet (Push-Ereignisse lösten keine Läufe aus;
+  Ursache nicht abschließend geklärt, siehe Punkt 15).
 
 ## 12. Offene Owner-Entscheidungen
 
@@ -368,11 +385,35 @@ Abschnitt 3.
   `%LOCALAPPDATA%/de.fallenheaven.fhcc5.prototype.tauri`,
   `%APPDATA%`-Testprofil falls vorhanden) werden nach der Abschlussprüfung
   entfernt; eigene Testprozesse wurden über die jeweilige Prozess-ID beendet.
+- **Unabhängige Abschlussprüfung:** Ein unabhängiger Audit-Agent prüfte den
+  Stand `085bb51` (Spec, Design, Korrektheit, Qualität) und änderte nichts.
+  Belegte Befunde wurden korrigiert: Statusangaben in der
+  Eignungstabelle (§4 Technologievergleich: Embed-/Website-Studio und
+  Ressourcen-Picker sind „technisch möglich, nicht im Prototyp umgesetzt“),
+  Klassifizierung B = 19 (statt 16) in Funktionsmatrix, Bestandsanalyse und
+  Bericht, GPU-/Frametime-/Manifest-Angaben, Tippfehler, fehlende
+  GPUI-Klickeinschränkung, veralteter Berichtsstatus. Die Matrix wurde vom
+  Audit exakt nachgerechnet (76,6 / 73,6 / 53,2; Gewichtung 100; S1–S3 und
+  Vorteilssummen korrekt). Alle Korrekturen stehen auf `fix/audit-findings`
+  und sind nach `develop` und `main` gemergt; danach `npm run verify` grün und
+  CI auf dem finalen `main`-Stand erneut grün.
 - **GitHub-Abschlussprüfung:** Repository öffentlich, Beschreibung korrekt,
-  12 Milestones, Branches `main`/`develop`/`research/*`/`feature/*`/
-  `release/*`, Commits mit Präfix-Regeln, Secret-Scan der Historie sauber,
-  CI-Läufe geprüft (Ergebnis siehe Commit-/Actions-Ansicht; Workflows werden
-  nach dem Push ausgelöst).
+  12 Milestones, 7 Branches (`main`, `develop`, `research/project-phoenix`,
+  `feature/prototype-parity`, `release/phase-01-02`,
+  `fix/ci-electron-data-sha256`, `fix/audit-findings`), Commits mit
+  Präfix-Regeln, Secret-Scan der Historie sauber, CI-Lauf auf dem finalen
+  `main`-Stand grün, Prototype Release Builds (Electron, Tauri, GPUI) grün.
+  **Einschränkung:** Push-Ereignisse erzeugten keine Workflow-Läufe; alle
+  Läufe wurden per `workflow_dispatch` gestartet (Workflows sind aktiv,
+  Ursache nicht abschließend geklärt). Der finale Commit-Hash ist der
+  `main`-HEAD auf GitHub (letzter Merge-Commit); er wird im Abschlussbericht
+  an den Owner genannt.
+- **Altprojekt:** Branch `main`; die drei vom Projekt berührten Pfade
+  (`.gitignore`, `scripts/generate-shared-data.mjs`, `prototypes`) sind
+  unverändert. Die vor Beginn vorhandenen Änderungen (123 geänderte Dateien
+  bei der Bestandsanalyse, 125 geänderte und 288 unversionierte Dateien bei
+  Abschluss durch den laufenden Produktivbetrieb) wurden nicht angefasst;
+  ein dateiweiser Vergleich gegen eine Start-Baseline war nicht möglich.
 
 **Abschlussgrenze:** Phase 01 und 02 sind damit beendet. Es wird gestoppt. Die
 Technologieentscheidung trifft ausschließlich der Owner. Phase 03 beginnt erst
