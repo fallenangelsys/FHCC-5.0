@@ -96,6 +96,7 @@ private/
 latest.yml
 app-update.yml
 *.sha256
+!prototypes/electron/app/data.sha256
 *.sha512
 *.sig
 
