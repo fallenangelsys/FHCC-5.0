@@ -1,0 +1,90 @@
+name: Prototype Release Builds
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'prototypes/**'
+      - 'scripts/generate-shared-data.mjs'
+      - '.github/workflows/prototype-builds.yml'
+  push:
+    branches: [main, develop]
+    paths:
+      - 'prototypes/**'
+      - 'scripts/generate-shared-data.mjs'
+      - '.github/workflows/prototype-builds.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proto-builds-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  electron:
+    name: Electron Release-Build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Abhängigkeiten installieren
+        working-directory: prototypes/electron
+        run: npm install --no-audit --no-fund
+      - name: Build (NSIS, kein Publish)
+        working-directory: prototypes/electron
+        run: npm run build
+      - name: Artefakte prüfen
+        shell: bash
+        run: |
+          test -f prototypes/electron/dist/win-unpacked/FHCC5-Electron.exe
+          ls -lh prototypes/electron/dist/win-unpacked/FHCC5-Electron.exe
+
+  tauri:
+    name: Tauri Release-Build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Rust Stable bereitstellen
+        shell: bash
+        run: rustup update stable && rustup default stable && rustc --version
+      - name: Abhängigkeiten installieren
+        working-directory: prototypes/tauri
+        run: npm install --no-audit --no-fund
+      - name: Build (Release, NSIS)
+        working-directory: prototypes/tauri
+        run: npm run build
+      - name: Artefakte prüfen
+        shell: bash
+        run: |
+          test -f prototypes/tauri/src-tauri/target/release/fhcc5-tauri.exe
+          ls -lh prototypes/tauri/src-tauri/target/release/fhcc5-tauri.exe
+          ls -lh prototypes/tauri/src-tauri/target/release/bundle/nsis/
+
+  gpui:
+    name: GPUI Release-Build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust Stable bereitstellen
+        shell: bash
+        run: rustup update stable && rustup default stable && rustc --version
+      - name: Build (Release)
+        working-directory: prototypes/gpui
+        run: cargo build --release --locked
+      - name: Artefakte prüfen
+        shell: bash
+        run: |
+          test -f prototypes/gpui/target/release/fhcc5-gpui.exe
+          ls -lh prototypes/gpui/target/release/fhcc5-gpui.exe

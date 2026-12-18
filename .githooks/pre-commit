@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# FHCC 5.0 – Pre-Commit-Hook: Secret-Scan der gestagten Änderungen.
+# Ein Treffer blockiert den Commit. Nicht abschalten.
+set -eu
+node scripts/secret-scan.mjs --staged

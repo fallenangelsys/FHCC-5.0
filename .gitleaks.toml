@@ -1,0 +1,62 @@
+# FHCC 5.0 – Gitleaks-Konfiguration
+# Erweitert die Standardregeln von Gitleaks um projektspezifische Regeln.
+# Die Allowlist ist absichtlich eng: nur ausdrücklich synthetische Muster.
+
+title = "FHCC 5.0 secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "fhcc-discord-bot-token"
+description = "Discord Bot-Token (drei durch Punkt getrennte Teile)"
+regex = '''\b[MNO][A-Za-z0-9_-]{23,25}\.[A-Za-z0-9_-]{5,8}\.[A-Za-z0-9_-]{25,40}\b'''
+tags = ["secret", "discord"]
+
+[[rules]]
+id = "fhcc-discord-client-secret"
+description = "Discord Client-Secret / OAuth-Secret Zuweisung"
+regex = '''(?i)\b(discord[_-]?(client[_-]?)?secret|client[_-]?secret)\b\s*[:=]\s*["']?[A-Za-z0-9_-]{24,}'''
+tags = ["secret", "discord"]
+
+[[rules]]
+id = "fhcc-generic-credential"
+description = "Generische Zugangsdaten-Zuweisung mit langem Wert"
+regex = '''(?i)\b(bot[_-]?token|discord[_-]?token|api[_-]?key|apikey|access[_-]?token|auth[_-]?token|password|passwd|secret[_-]?key|dashboard[_-]?secret)\b\s*[:=]\s*["']?[A-Za-z0-9_\-\.\+/=]{16,}'''
+tags = ["secret"]
+
+[[rules]]
+id = "fhcc-private-key"
+description = "Privater Schlüssel (PEM)"
+regex = '''-----BEGIN ([A-Z]+ )?PRIVATE KEY-----'''
+tags = ["secret", "key"]
+
+[[rules]]
+id = "fhcc-jwt"
+description = "JSON Web Token"
+regex = '''\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b'''
+tags = ["secret"]
+
+[[rules]]
+id = "fhcc-dpapi-blob"
+description = "Verdächtige DPAPI- oder Secrets-Ablage"
+regex = '''(?i)(secrets\.bin|dpapi|protecteddata|\.fhccbackup)\s*[:=]\s*["']?[A-Za-z0-9+/=]{40,}'''
+tags = ["secret"]
+
+[allowlist]
+description = "Nur ausdrücklich synthetische oder dokumentierte Platzhalter"
+paths = [
+  '''^\.gitleaks\.toml$''',
+  '''^scripts/secret-scan\.mjs$''',
+  '''^tests/secret-scanner\.test\.mjs$''',
+]
+regexes = [
+  '''(?i)SYNTHETIC[_-]?[A-Z0-9_-]{4,}''',
+  '''(?i)EXAMPLE[_-]?[A-Z0-9_-]{4,}''',
+  '''(?i)TEST[_-]?(TOKEN|SECRET|KEY)[_-]?[A-Z0-9_-]*''',
+  '''(?i)PLACEHOLDER''',
+  '''(?i)REDACTED''',
+  '''(?i)YOUR[_-][A-Z0-9_]+''',
+  '''(?i)CHANGEME''',
+  '''(?i)NOT[_-]?A[_-]?REAL[_-]?[A-Z0-9_-]*''',
+]

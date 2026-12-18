@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# FHCC 5.0 – Pre-Push-Hook: vollständiger Secret-Scan über Arbeitsbaum und Historie.
+# Ein Treffer blockiert den Push. Nicht abschalten.
+set -eu
+node scripts/secret-scan.mjs
