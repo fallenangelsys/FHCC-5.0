@@ -8,7 +8,8 @@ identischen synthetischen Daten, einheitlicher Benchmark-Harness,
   [reports/benchmarks.csv](../reports/benchmarks.csv) ·
   [reports/build-times.json](../reports/build-times.json)
 - Screenshots: [reports/screenshots/](../reports/screenshots/) (Manifest mit
-  SHA-256 und Metadaten in `manifest.json`); Sichtprüfung aller 45 Aufnahmen:
+  Dateigrößen und Metadaten in `manifest.json`, ohne SHA-256-Feld);
+  Sichtprüfung aller 45 Aufnahmen:
   [SCREENSHOT-PRUEFPROTOKOLL](../reports/SCREENSHOT-PRUEFPROTOKOLL.md)
 - Prototypen: [prototypes/README.md](../prototypes/README.md)
 - Gewichtung und Empfehlung:
@@ -176,32 +177,38 @@ Tauri `cargo clean && npm run build`; GPUI `cargo clean && cargo build --release
 
 ## 4. Eignung für die FHCC-Anforderungen
 
-Status: **umgesetzt** = im Prototyp vorhanden und praktisch geprüft;
-**teilweise** = vorhanden, mit Einschränkung; **nicht umgesetzt** = im Prototyp
-nicht vorhanden; **nicht geprüft** = keine praktische Prüfung.
+Status: **umgesetzt** = im Prototyp vorhanden und praktisch geprüft
+(Screenshots, Tastatur-/Mausbedienung oder Benchmark); **teilweise** = im
+Prototyp vorhanden, mit Einschränkung; **technisch möglich** = mit der
+Technologie machbar, aber im Prototyp **nicht umgesetzt**; **nicht umgesetzt**
+= im Prototyp nicht vorhanden; **nicht geprüft** = keine praktische Prüfung.
+Die Prototypen enthalten **keine** echten Editor-Ansichten (Embed Studio,
+Website Studio, Ressourcen-Picker, Discord-Embed-Darstellung); diese Punkte
+sind deshalb bei Electron und Tauri als „technisch möglich, nicht im Prototyp
+umgesetzt“ und bei GPUI als „nicht umgesetzt“ bewertet.
 
 | Anforderung | Electron | Tauri 2 | GPUI |
 | --- | --- | --- | --- |
-| Embed Studio mit Live-Vorschau | umgesetzt (Chromium rendert HTML/Embeds) | umgesetzt (WebView2 rendert HTML/Embeds) | **nicht umgesetzt** (kein Webview; nur Zusatzcrate) |
-| Website Studio mit echter Web-Vorschau | umgesetzt | umgesetzt (WebView2, echte Webvorschau) | **nicht umgesetzt** |
-| Komplexe Formulare | umgesetzt (DOM-Formulare) | umgesetzt (DOM-Formulare) | teilweise (eigene Textfelder, einzeilig; keine mehrzeiligen/rich-text-Editoren) |
-| Ressourcen-Picker (Emojis, Bilder, Rollen) | umgesetzt (DOM) | umgesetzt (DOM) | nicht umgesetzt (keine Bilddarstellung, keine Emoji-Auswahl) |
-| Umfangreiche Tabellen | umgesetzt (500 Zeilen, 143 ms) | umgesetzt (500 Zeilen, 35 ms) | umgesetzt (500 Zeilen, virtualisiert, 73 ms) |
-| Tastaturnavigation | umgesetzt (Fokusfalle, Shortcuts) | umgesetzt (Fokusfalle, Shortcuts) | teilweise (Shortcuts, Esc, Tab; Fokusfalle im Dialog fehlt; Enter/Leertaste auf Buttons generisch nicht verdrahtet) |
-| Zwischenablage | über Browser/Electron | über WebView2 | teilweise (Shortcuts im Textfeld implementiert, nicht praktisch geprüft) |
+| Embed Studio mit Live-Vorschau | technisch möglich (Chromium), im Prototyp nicht umgesetzt | technisch möglich (WebView2), im Prototyp nicht umgesetzt | **nicht umgesetzt** (kein Webview; nur Zusatzcrate) |
+| Website Studio mit echter Web-Vorschau | technisch möglich (Chromium), im Prototyp nicht umgesetzt | technisch möglich (WebView2), im Prototyp nicht umgesetzt | **nicht umgesetzt** |
+| Komplexe Formulare | teilweise (DOM-Formulare im Prototyp: Eingaben, Dropdowns, Schalter, Checkboxen; kein Rich-Text-Editor) | teilweise (DOM-Formulare im Prototyp; kein Rich-Text-Editor) | teilweise (eigene Textfelder, einzeilig; keine mehrzeiligen/rich-text-Editoren) |
+| Ressourcen-Picker (Emojis, Bilder, Rollen) | technisch möglich (DOM), im Prototyp nicht umgesetzt | technisch möglich (DOM), im Prototyp nicht umgesetzt | nicht umgesetzt (keine Bilddarstellung, keine Emoji-Auswahl) |
+| Umfangreiche Tabellen | umgesetzt (500 Zeilen virtualisiert, 143 ms Aufbau) | umgesetzt (500 Zeilen virtualisiert, 35 ms) | umgesetzt (500 Zeilen, virtualisiert, 73 ms) |
+| Tastaturnavigation | teilweise (Shortcuts Strg+1…5/Strg+K/Esc und Fokusfalle im Dialog implementiert; nicht jede Taste automatisiert getestet) | teilweise (Shortcuts und Fokusfalle implementiert; nicht jede Taste automatisiert getestet) | teilweise (Shortcuts, Esc, Tab; Fokusfalle im Dialog fehlt; Enter/Leertaste auf Buttons generisch nicht verdrahtet) |
+| Zwischenablage | nicht geprüft | nicht geprüft | teilweise (Shortcuts im Textfeld implementiert, nicht praktisch geprüft) |
 | Drag-and-drop | nicht geprüft | nicht geprüft | nicht umgesetzt |
 | Dateidialoge | nicht geprüft (Electron-Dialog-API vorhanden) | nicht geprüft (Tauri-Dialog-Plugin möglich) | nicht umgesetzt |
-| Fensterverwaltung (Min/Max/Close, Resize) | umgesetzt | umgesetzt | umgesetzt (eigene Hitboxen, nicht automatisiert geklickt) |
+| Fensterverwaltung (Min/Max/Close, Resize) | umgesetzt (eigene Titelleiste; Klicks nicht automatisiert geprüft) | umgesetzt (eigene Titelleiste; Klicks nicht automatisiert geprüft) | umgesetzt (eigene Hitboxen, nicht automatisiert geklickt) |
 | System-Tray | nicht im Prototyp | nicht im Prototyp | nicht umgesetzt |
 | Mehrmonitorbetrieb | nicht geprüft | nicht geprüft | nicht geprüft |
 | Windows-Snap | nicht geprüft | nicht geprüft | nicht geprüft |
-| Hohe DPI-Skalierung | App-Flag 125/150 % geprüft | App-Flag 125/150 % geprüft | App-Flag 125/150 % geprüft; kein native DPI-Prüfung |
-| Accessibility | ARIA/DOM, Focus-Management | ARIA/DOM in WebView2; Tauri-Issue #207 offen | **nicht umgesetzt** (keine AccessKit-Rollen/Namen; Screenreader nicht getestet) |
-| Texteingaben | umgesetzt | umgesetzt | teilweise (einzeilig, IME implementiert, nicht praktisch geprüft) |
-| Unicode und Emojis | umgesetzt | umgesetzt | Umlaute/Symbole sichtbar; Emojis nicht geprüft |
-| Bilddarstellung | umgesetzt | umgesetzt | **nicht umgesetzt** |
+| Hohe DPI-Skalierung | App-Flag 125/150 % geprüft | App-Flag 125/150 % geprüft | App-Flag 125/150 % geprüft; keine native DPI-Prüfung |
+| Accessibility | ARIA/DOM, Focus-Management (nicht mit Screenreader getestet) | ARIA/DOM in WebView2; Tauri-Issue #207 offen (nicht mit Screenreader getestet) | **nicht umgesetzt** (keine AccessKit-Rollen/Namen; Screenreader nicht getestet) |
+| Texteingaben | umgesetzt (Suchfelder, Formulare) | umgesetzt (Suchfelder, Formulare) | teilweise (einzeilig, IME implementiert, nicht praktisch geprüft) |
+| Unicode und Emojis | teilweise (Umlaute/Unicode sichtbar; Emojis nicht gezielt geprüft) | teilweise (Umlaute/Unicode sichtbar; Emojis nicht gezielt geprüft) | teilweise (Umlaute/Symbole sichtbar; Emojis nicht geprüft) |
+| Bilddarstellung | nicht geprüft (Web-Fähigkeit vorhanden; keine Bilder im Prototyp) | nicht geprüft (Web-Fähigkeit vorhanden; keine Bilder im Prototyp) | **nicht umgesetzt** |
 | Animierte Bilder | nicht geprüft | nicht geprüft | **nicht umgesetzt** |
-| Discord-Embed-Darstellung | umgesetzt (HTML/CSS) | umgesetzt (HTML/CSS) | **nicht umgesetzt** (nur eigene Karten) |
+| Discord-Embed-Darstellung | technisch möglich (HTML/CSS), im Prototyp nicht umgesetzt (nur eigene Karten) | technisch möglich (HTML/CSS), im Prototyp nicht umgesetzt (nur eigene Karten) | **nicht umgesetzt** (nur eigene Karten) |
 
 ## 5. Besondere Untersuchung Tauri 2
 
@@ -211,8 +218,9 @@ nicht vorhanden; **nicht geprüft** = keine praktische Prüfung.
   Installationen) muss sie mitgeliefert oder nachinstalliert werden.
 - **Ressourcen:** Die WebView2-Prozessgruppe erhöht den RAM deutlich: 7 Prozesse,
   390,7 MB im Leerlauf (mehr als Electron), 502,9 MB unter Last. Der Vorteil
-  liegt in Paketgröße, Build-Abhängigkeiten und GPU-Speicher unter Last, nicht
-  im Leerlauf-RAM.
+  liegt in Paketgröße, Build-Abhängigkeiten und Last-RAM, nicht im
+  Leerlauf-RAM oder GPU-Speicher (Leerlauf: Tauri 172,9 MB GPU, der höchste
+  Wert; GPU unter Last ist für alle drei nicht messbar).
 - **Getrennter Node.js-Dienst:** Im Prototyp gibt es kein Backend. Der Ansatz
   „Tauri-Client + bestehender Node-Bot-Dienst“ ist Architekturvorschlag; der
   Rust-Host kann später Teilfunktionen nativ übernehmen.
@@ -262,7 +270,7 @@ nicht vorhanden; **nicht geprüft** = keine praktische Prüfung.
 - **Stärken:** kürzester Build (25,8 s), wärmster Start (299,7 ms), größte
   Reife, volle Web-Fähigkeiten (Chromium), ARIA/Fokusfalle, beste
   Code-Kompatibilität zum Bestand (52 Preload-Kanäle, 57 IPC-Handler, 168
-  HTTP-Routen im Bot). Electron × 45.8.2 ist aktuell.
+  HTTP-Routen im Bot). Electron 45.8.2 ist aktuell.
 - **Schwächen:** größtes Paket (121,5 MB Installer, 375,3 MB entpackt),
   höchster Last-RAM (660,4 MB), 4 Prozesse, Chromium/Node-Angriffsfläche,
   hoher Leerlauf-CPU bei Animation (31,7 %). Im Bestand zusätzlich deaktivierte
@@ -331,7 +339,7 @@ Mini-PC (Release-Builds, ein Lauf je Build; Start n = 10 warm + 10 kalt).
 | **Warmstart** Wanduhr Median / Mittel / Min / Max / P95 | **299,7 / 337,4 / 297,2 / 646,9 / 646,9 ms** | 642,1 / 633,2 / 596,5 / 657,1 / 657,1 ms | 219,6 / 217,2 / 186,9 / 234,3 / 234,3 ms | n = 10; P95 bei n=10 = Maximum |
 | Warmstart intern (App-Uhr) Median | 246,25 ms | 617,0 ms | 199,1 ms | |
 | **FPS** Sternenhimmel 5 s (Ø) | 56,5 fps | **56,7 fps** | 36,3 fps | 60-Hz-Anzeige begrenzt Electron/Tauri |
-| **Frametimes** P95 | 18,2 ms | **18,2 ms** | 80,9 ms | 282 / 284 / 182 Samples |
+| **Frametimes** P95 | 18,2 ms | **18,2 ms** | 80,9 ms | 283 / 284 / 180 Samples |
 | **Reaktionszeiten** Modulwechsel Median / P95 | 35,5 / 180,3 ms | **35,3 / 36,3 ms** | 72,5 / 80,4 ms | n = 100; Electron-P95 ist ein Ausreißer |
 | Theme-Wechsel Median / P95 | 35,35 / 36,5 ms | **35,25 / 36,3 ms** | 73,36 / 85,92 ms | n = 50 |
 | Akzentwechsel Median | 35,1 ms | **35,1 ms** | 74,37 ms | n = 25 |
