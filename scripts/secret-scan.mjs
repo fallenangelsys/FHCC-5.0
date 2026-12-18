@@ -61,6 +61,7 @@ export const BINARY_ALLOWLIST = [
   /^prototypes\/tauri\/src-tauri\/icons\/[^/]+\.(png|ico|icns)$/i,
   /^prototypes\/tauri\/icon-source\.png$/i,
   /^prototypes\/tauri\/scripts\/icon-source\.png$/i,
+  /^apps\/desktop\/src-tauri\/icons\/[^/]+\.(png|ico|icns)$/i,
   /^\.githooks\/[^/]+$/i,
 ];
 

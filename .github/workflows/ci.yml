@@ -42,7 +42,7 @@ jobs:
           /tmp/gitleaks/gitleaks dir --no-banner --redact --config .gitleaks.toml --max-target-megabytes 6 .
 
   checks:
-    name: Syntax, JSON, Lint, Doku, Tests
+    name: Syntax, JSON, Lint, Doku, Phase-01/02-Tests, Phase-03-Node-Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,4 +58,30 @@ jobs:
       - run: npm run check:docs
       - run: npm test
       - run: npm run check:prototypes
-      - run: npm run check:secrets
+      - run: npm run check:secrets -- --no-gitleaks
+      - name: TypeScript-Typprüfung (Pakete, Engine, Frontend)
+        run: npm run typecheck
+      - name: React-/TypeScript-Komponententests (Vitest)
+        run: npm run test:unit
+      - name: Prozess- und IPC-Tests der Test-Engine
+        run: npm run test:process
+      - name: SQLite-Kompatibilität (isolierte Testdatenbank)
+        run: npm run phase03:sqlite
+
+  desktop-windows:
+    name: Tauri-Desktop (Rust-Tests, Release-Build)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - name: Node-Pakete, Engine und Frontend bauen
+        run: npm run build:node && npm run build -w @fhcc5/desktop
+      - name: Rust-Tests (IPC-Client, Fake-Server, echte Test-Engine, DPAPI, Navigation, Fensterzustand)
+        run: npm run test:rust
+      - name: Tauri-Release-Build (ohne Installer-Bundle)
+        run: cargo build --release --manifest-path apps/desktop/src-tauri/Cargo.toml
