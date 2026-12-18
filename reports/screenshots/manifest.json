@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:45:47.021Z",
+  "generatedAt": "2026-12-18T21:51:47.597Z",
   "note": "Aufnahmen der Release-Prototypen mit synthetischen Daten; keine produktiven Inhalte.",
   "screenshots": [
     {
@@ -158,7 +158,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1920x1080-dashboard-dark-aurora.png",
-      "bytes": 427753,
+      "bytes": 427424,
       "name": "1920x1080-dashboard-dark-aurora",
       "size": "1920x1080",
       "view": "dashboard",
@@ -168,7 +168,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1920x1080-modules-dark-aurora.png",
-      "bytes": 605949,
+      "bytes": 605969,
       "name": "1920x1080-modules-dark-aurora",
       "size": "1920x1080",
       "view": "modules",
@@ -178,7 +178,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-dashboard-dark-aurora.png",
-      "bytes": 278382,
+      "bytes": 278124,
       "name": "1365x768-dashboard-dark-aurora",
       "size": "1365x768",
       "view": "dashboard",
@@ -188,7 +188,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-modules-dark-aurora.png",
-      "bytes": 346765,
+      "bytes": 346635,
       "name": "1365x768-modules-dark-aurora",
       "size": "1365x768",
       "view": "modules",
@@ -198,7 +198,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-modules-light-ember.png",
-      "bytes": 363155,
+      "bytes": 363190,
       "name": "1365x768-modules-light-ember",
       "size": "1365x768",
       "view": "modules",
@@ -208,7 +208,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-boosters-dark-rose.png",
-      "bytes": 242969,
+      "bytes": 243019,
       "name": "1365x768-boosters-dark-rose",
       "size": "1365x768",
       "view": "boosters",
@@ -218,7 +218,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-branding-light-abyss.png",
-      "bytes": 297172,
+      "bytes": 302796,
       "name": "1365x768-branding-light-abyss",
       "size": "1365x768",
       "view": "branding",
@@ -228,7 +228,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-members-dark-gold.png",
-      "bytes": 262460,
+      "bytes": 267478,
       "name": "1365x768-members-dark-gold",
       "size": "1365x768",
       "view": "members",
@@ -238,7 +238,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/940x740-dashboard-dark-aurora.png",
-      "bytes": 183458,
+      "bytes": 183543,
       "name": "940x740-dashboard-dark-aurora",
       "size": "940x740",
       "view": "dashboard",
@@ -248,7 +248,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/940x740-members-light-aurora.png",
-      "bytes": 169053,
+      "bytes": 172664,
       "name": "940x740-members-light-aurora",
       "size": "940x740",
       "view": "members",
@@ -258,7 +258,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-modules-dark-abyss.png",
-      "bytes": 344944,
+      "bytes": 344860,
       "name": "1365x768-modules-dark-abyss",
       "size": "1365x768",
       "view": "modules",
@@ -268,7 +268,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-dashboard-dark-gold.png",
-      "bytes": 287708,
+      "bytes": 287987,
       "name": "1365x768-dashboard-dark-gold",
       "size": "1365x768",
       "view": "dashboard",
@@ -278,7 +278,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-modules-scale125.png",
-      "bytes": 323931,
+      "bytes": 324065,
       "name": "1365x768-modules-scale125",
       "size": "1365x768",
       "view": "modules",
@@ -289,7 +289,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-modules-scale150.png",
-      "bytes": 298502,
+      "bytes": 298706,
       "name": "1365x768-modules-scale150",
       "size": "1365x768",
       "view": "modules",
@@ -300,7 +300,7 @@
     {
       "prototype": "tauri",
       "file": "reports/screenshots/tauri/1365x768-modules-error-light-ember.png",
-      "bytes": 363673,
+      "bytes": 363547,
       "name": "1365x768-modules-error-light-ember",
       "size": "1365x768",
       "view": "modules",

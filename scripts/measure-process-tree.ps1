@@ -7,10 +7,14 @@
 .DESCRIPTION
   Nur lesende Messung über CIM/Win32_Process und Windows-Leistungsindikatoren.
   Es werden ausschließlich der angegebene Prozess und seine Nachfahren erfasst.
-  CPU wird als Prozent eines logischen Kerns ausgegeben (100 = ein Kern voll).
+  CPU wird als Prozent eines logischen Kerns ausgegeben (100 = ein Kern voll)
+  und zusaetzlich als normierte Auslastung der gesamten CPU-Kapazitaet
+  (cpuPercentTotal = cpuPercentOneCore / Anzahl logischer Prozessoren).
   Die GPU-Auslastung ist die Summe der Engine-Auslastungen aller Prozesse des
-  Baums (kann über 100 % liegen, wenn mehrere Engines arbeiten). GPU-Werte
-  werden als null ausgegeben, wenn die Indikatoren nicht verfügbar sind.
+  Baums (kann ueber 100 % liegen, wenn mehrere Engines arbeiten).
+  GPU-Status: not_measured (nicht angefordert), not_measurable (Indikatoren
+  technisch nicht verfuegbar), measurement_failed (Abfrage ohne verwertbares
+  Ergebnis) oder available (Wert vorhanden). Fehlende Werte bleiben null.
 #>
 param(
   [Parameter(Mandatory = $true)][int]$RootPid,
@@ -43,7 +47,9 @@ function Get-ProcessTree {
 
 function Get-GpuSample {
   param([int[]]$Pids)
-  $result = [ordered]@{ dedicatedBytes = $null; utilizationPercent = $null; note = '' }
+  $result = [ordered]@{ dedicatedBytes = $null; utilizationPercent = $null; status = 'measurement_failed'; note = '' }
+  $memOk = $false; $engOk = $false; $foundAny = $false
+  $memErr = ''; $engErr = ''
   try {
     $mem = (Get-Counter '\GPU Process Memory(*)\Dedicated Usage' -ErrorAction Stop).CounterSamples
     $sum = 0.0
@@ -51,12 +57,13 @@ function Get-GpuSample {
     foreach ($s in $mem) {
       if ($s.InstanceName -match '^pid_(\d+)_') {
         $procId = [int]$Matches[1]
-        if ($Pids -contains $procId) { $sum += [double]$s.CookedValue; $found = $true }
+        if ($Pids -contains $procId) { $sum += [double]$s.CookedValue; $found = $true; $foundAny = $true }
       }
     }
     if ($found) { $result.dedicatedBytes = [math]::Round($sum, 0) }
+    $memOk = $true
   } catch {
-    $result.note += 'GPU-Speicherindikator nicht verfuegbar: ' + $_.Exception.Message + ' '
+    $memErr = $_.Exception.Message
   }
   try {
     $eng = (Get-Counter '\GPU Engine(*)\Utilization Percentage' -ErrorAction Stop).CounterSamples
@@ -65,22 +72,38 @@ function Get-GpuSample {
     foreach ($s in $eng) {
       if ($s.InstanceName -match '^pid_(\d+)_') {
         $procId = [int]$Matches[1]
-        if ($Pids -contains $procId) { $sum += [double]$s.CookedValue; $found = $true }
+        if ($Pids -contains $procId) { $sum += [double]$s.CookedValue; $found = $true; $foundAny = $true }
       }
     }
     if ($found) { $result.utilizationPercent = [math]::Round($sum, 2) }
+    $engOk = $true
   } catch {
-    $result.note += 'GPU-Auslastungsindikator nicht verfuegbar: ' + $_.Exception.Message + ' '
+    $engErr = $_.Exception.Message
   }
-  if (-not $result.note) { $result.note = 'Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.' }
+  if ($memOk -or $engOk) {
+    if ($foundAny) {
+      $result.status = 'available'
+      $result.note = 'Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.'
+      if (-not $memOk) { $result.note += ' GPU-Speicherindikator nicht verfuegbar: ' + $memErr }
+      if (-not $engOk) { $result.note += ' GPU-Auslastungsindikator nicht verfuegbar: ' + $engErr }
+    } else {
+      $result.status = 'measurement_failed'
+      $result.note = 'GPU-Indikatoren abgefragt, aber keine passende Instanz fuer den Prozessbaum gefunden (kein Wert vorhanden).'
+    }
+  } else {
+    $result.status = 'not_measurable'
+    $result.note = 'GPU-Indikatoren technisch nicht verfuegbar: Speicher: ' + $memErr + ' Auslastung: ' + $engErr
+  }
   return $result
 }
 
+$logicalProcessors = [int][Environment]::ProcessorCount
+if ($logicalProcessors -lt 1) { $logicalProcessors = 1 }
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 $samples = New-Object System.Collections.ArrayList
 $processNames = @()
 $processCount = 0
-$gpu = [ordered]@{ dedicatedBytes = $null; utilizationPercent = $null; note = 'nicht angefordert' }
+$gpu = [ordered]@{ dedicatedBytes = $null; utilizationPercent = $null; status = 'not_measured'; note = 'nicht angefordert' }
 
 $prevTree = Get-ProcessTree -Root $RootPid
 if ($prevTree.Count -eq 0) {
@@ -123,6 +146,7 @@ while ($sw.ElapsedMilliseconds -lt $DurationMs) {
     workingSetMB = [math]::Round($ws / 1MB, 2)
     privateMB = [math]::Round($priv / 1MB, 2)
     cpuPercentOneCore = $cpuPercent
+    cpuPercentTotal = [math]::Round($cpuPercent / $logicalProcessors, 3)
   })
 }
 
@@ -135,6 +159,7 @@ if ($IncludeGpu) {
 $wsList = @($samples | ForEach-Object { $_.workingSetMB })
 $privList = @($samples | ForEach-Object { $_.privateMB })
 $cpuList = @($samples | ForEach-Object { $_.cpuPercentOneCore })
+$cpuTotalList = @($samples | ForEach-Object { $_.cpuPercentTotal })
 
 function Get-Stat {
   param($List, [string]$Kind)
@@ -153,9 +178,12 @@ $out = [ordered]@{
   samples = $samples.Count
   processCount = $processCount
   processNames = $processNames
+  logicalProcessors = $logicalProcessors
   workingSetMB = [ordered]@{ avg = (Get-Stat $wsList 'avg'); max = (Get-Stat $wsList 'max'); min = (Get-Stat $wsList 'min'); last = (Get-Stat $wsList 'last') }
   privateMB = [ordered]@{ avg = (Get-Stat $privList 'avg'); max = (Get-Stat $privList 'max') }
   cpuPercentOneCore = [ordered]@{ avg = (Get-Stat $cpuList 'avg'); max = (Get-Stat $cpuList 'max') }
+  cpuPercentTotal = [ordered]@{ avg = (Get-Stat $cpuTotalList 'avg'); max = (Get-Stat $cpuTotalList 'max') }
+  gpuStatus = $gpu.status
   gpuDedicatedMB = if ($gpu.dedicatedBytes -ne $null) { [math]::Round($gpu.dedicatedBytes / 1MB, 2) } else { $null }
   gpuUtilizationPercent = $gpu.utilizationPercent
   gpuNote = $gpu.note

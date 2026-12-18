@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-18T21:45:13.135Z",
+  "purpose": "Fokussierte Nachmessung P02-F02: GPU-Speicher und -Auslastung während der internen Benchmark-Last (nur Lastpfad, kein vollständiger Benchmark-Neulauf).",
+  "machine": "MINISFORUM UM890 Pro (EliteMini Series)",
+  "environment": {
+    "computer": "EliteMini Series",
+    "cpu": "AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics",
+    "cores": 8,
+    "threads": 16,
+    "ramTotalMB": 63267,
+    "ramFreeMB": 41892,
+    "os": "Microsoft Windows 11 Pro 10.0.26300 Build 26300",
+    "gpu": [
+      "USB Mobile Monitor Virtual Display (2.0.0.1)",
+      "AMD Radeon 780M Graphics (32.0.32031.5009)"
+    ],
+    "foregroundProcesses": [
+      {
+        "count": 1,
+        "name": "ollama app.exe"
+      },
+      {
+        "count": 1,
+        "name": "ollama.exe"
+      },
+      {
+        "count": 7,
+        "name": "DiscordBotClient.exe"
+      },
+      {
+        "count": 7,
+        "name": "FHCC.exe"
+      }
+    ],
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "node": "v24.22.1"
+  },
+  "note": "Läuft bei aktivem Produktivbetrieb (Störfaktor). Ein GPU-Sample am Ende des 15-s-Fensters je Lauf. Die historischen Werte in reports/benchmarks.json bleiben unverändert (gpuStatus=not_measured); diese Datei ergänzt den Nachweis getrennt.",
+  "logicalProcessors": 16,
+  "method": "Release-Prototyp mit --bench und --animations on; ab 3,5 s Prozessbaum-Messung über 15 s mit measure-process-tree.ps1 -IncludeGpu (GPU-Indikatoren GPU Process Memory + GPU Engine).",
+  "prototypes": {
+    "electron": {
+      "label": "Electron",
+      "measuredAt": "2026-12-18T21:45:58.524Z",
+      "wallMs": 45385,
+      "gpuStatus": "available",
+      "gpuDedicatedMB": 101.54,
+      "gpuUtilizationPercent": 7.54,
+      "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+      "loadSample": {
+        "rootPid": 16488,
+        "elapsedMs": 18160,
+        "samples": 14,
+        "processCount": 4,
+        "processNames": [
+          "FHCC5-Electron.exe"
+        ],
+        "logicalProcessors": 16,
+        "workingSetMB": {
+          "avg": 692.8,
+          "max": 775.48,
+          "min": 635.49,
+          "last": 774.17,
+          "median": 692.68,
+          "mean": 692.8,
+          "p95": 775.48,
+          "n": 14
+        },
+        "privateMB": {
+          "avg": 747.84,
+          "max": 798.2,
+          "median": 754.97,
+          "mean": 747.84,
+          "min": 709,
+          "p95": 798.2,
+          "n": 14
+        },
+        "cpuPercentOneCore": {
+          "avg": 78.834,
+          "max": 113.512,
+          "median": 76.262,
+          "mean": 78.834,
+          "min": 23.188,
+          "p95": 113.512,
+          "n": 14
+        },
+        "cpuPercentTotal": {
+          "avg": 4.927,
+          "max": 7.094,
+          "median": 4.766,
+          "mean": 4.927,
+          "min": 1.449,
+          "p95": 7.094,
+          "n": 14
+        },
+        "gpuStatus": "available",
+        "gpuDedicatedMB": 101.54,
+        "gpuUtilizationPercent": 7.54,
+        "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+        "series": [
+          {
+            "tMs": 1301,
+            "processes": 4,
+            "workingSetMB": 641.89,
+            "privateMB": 718.16,
+            "cpuPercentOneCore": 106.164,
+            "cpuPercentTotal": 6.635
+          },
+          {
+            "tMs": 2380,
+            "processes": 4,
+            "workingSetMB": 643.46,
+            "privateMB": 719.29,
+            "cpuPercentOneCore": 107.256,
+            "cpuPercentTotal": 6.704
+          },
+          {
+            "tMs": 3468,
+            "processes": 4,
+            "workingSetMB": 644.33,
+            "privateMB": 719.77,
+            "cpuPercentOneCore": 113.512,
+            "cpuPercentTotal": 7.094
+          },
+          {
+            "tMs": 4534,
+            "processes": 4,
+            "workingSetMB": 635.49,
+            "privateMB": 710.99,
+            "cpuPercentOneCore": 101.094,
+            "cpuPercentTotal": 6.318
+          },
+          {
+            "tMs": 5611,
+            "processes": 4,
+            "workingSetMB": 636.25,
+            "privateMB": 709,
+            "cpuPercentOneCore": 107.372,
+            "cpuPercentTotal": 6.711
+          },
+          {
+            "tMs": 6691,
+            "processes": 4,
+            "workingSetMB": 691.31,
+            "privateMB": 758.67,
+            "cpuPercentOneCore": 83.912,
+            "cpuPercentTotal": 5.244
+          },
+          {
+            "tMs": 7773,
+            "processes": 4,
+            "workingSetMB": 693.01,
+            "privateMB": 757.52,
+            "cpuPercentOneCore": 66.434,
+            "cpuPercentTotal": 4.152
+          },
+          {
+            "tMs": 8840,
+            "processes": 4,
+            "workingSetMB": 693.2,
+            "privateMB": 757.49,
+            "cpuPercentOneCore": 51.25,
+            "cpuPercentTotal": 3.203
+          },
+          {
+            "tMs": 9923,
+            "processes": 4,
+            "workingSetMB": 692.35,
+            "privateMB": 756.35,
+            "cpuPercentOneCore": 67.814,
+            "cpuPercentTotal": 4.238
+          },
+          {
+            "tMs": 10996,
+            "processes": 4,
+            "workingSetMB": 695.07,
+            "privateMB": 728.61,
+            "cpuPercentOneCore": 48.032,
+            "cpuPercentTotal": 3.002
+          },
+          {
+            "tMs": 12067,
+            "processes": 4,
+            "workingSetMB": 720.68,
+            "privateMB": 753.59,
+            "cpuPercentOneCore": 68.611,
+            "cpuPercentTotal": 4.288
+          },
+          {
+            "tMs": 13135,
+            "processes": 4,
+            "workingSetMB": 762.55,
+            "privateMB": 787.09,
+            "cpuPercentOneCore": 109.712,
+            "cpuPercentTotal": 6.857
+          },
+          {
+            "tMs": 14212,
+            "processes": 4,
+            "workingSetMB": 775.48,
+            "privateMB": 798.2,
+            "cpuPercentOneCore": 49.322,
+            "cpuPercentTotal": 3.083
+          },
+          {
+            "tMs": 15290,
+            "processes": 4,
+            "workingSetMB": 774.17,
+            "privateMB": 795.01,
+            "cpuPercentOneCore": 23.188,
+            "cpuPercentTotal": 1.449
+          }
+        ]
+      },
+      "loadSampleError": null
+    },
+    "tauri": {
+      "label": "Tauri 2",
+      "measuredAt": "2026-12-18T21:46:24.768Z",
+      "wallMs": 25726,
+      "gpuStatus": "available",
+      "gpuDedicatedMB": 409.34,
+      "gpuUtilizationPercent": 20.82,
+      "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+      "loadSample": {
+        "rootPid": 7040,
+        "elapsedMs": 18212,
+        "samples": 14,
+        "processCount": 7,
+        "processNames": [
+          "fhcc5-tauri.exe",
+          "msedgewebview2.exe"
+        ],
+        "logicalProcessors": 16,
+        "workingSetMB": {
+          "avg": 559.91,
+          "max": 574.07,
+          "min": 544.07,
+          "last": 554.48,
+          "median": 564.98,
+          "mean": 559.91,
+          "p95": 574.07,
+          "n": 14
+        },
+        "privateMB": {
+          "avg": 715.33,
+          "max": 869.88,
+          "median": 673.56,
+          "mean": 715.33,
+          "min": 636.71,
+          "p95": 869.88,
+          "n": 14
+        },
+        "cpuPercentOneCore": {
+          "avg": 70.735,
+          "max": 135.658,
+          "median": 67.541,
+          "mean": 70.735,
+          "min": 28.933,
+          "p95": 135.658,
+          "n": 14
+        },
+        "cpuPercentTotal": {
+          "avg": 4.421,
+          "max": 8.479,
+          "median": 4.222,
+          "mean": 4.421,
+          "min": 1.808,
+          "p95": 8.479,
+          "n": 14
+        },
+        "gpuStatus": "available",
+        "gpuDedicatedMB": 409.34,
+        "gpuUtilizationPercent": 20.82,
+        "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+        "series": [
+          {
+            "tMs": 1328,
+            "processes": 7,
+            "workingSetMB": 563.78,
+            "privateMB": 645.86,
+            "cpuPercentOneCore": 89.561,
+            "cpuPercentTotal": 5.598
+          },
+          {
+            "tMs": 2396,
+            "processes": 7,
+            "workingSetMB": 566.5,
+            "privateMB": 654.19,
+            "cpuPercentOneCore": 83.322,
+            "cpuPercentTotal": 5.208
+          },
+          {
+            "tMs": 3485,
+            "processes": 7,
+            "workingSetMB": 567.64,
+            "privateMB": 656.95,
+            "cpuPercentOneCore": 97.638,
+            "cpuPercentTotal": 6.102
+          },
+          {
+            "tMs": 4568,
+            "processes": 7,
+            "workingSetMB": 569,
+            "privateMB": 665.05,
+            "cpuPercentOneCore": 66.361,
+            "cpuPercentTotal": 4.148
+          },
+          {
+            "tMs": 5659,
+            "processes": 7,
+            "workingSetMB": 570.26,
+            "privateMB": 818.26,
+            "cpuPercentOneCore": 68.721,
+            "cpuPercentTotal": 4.295
+          },
+          {
+            "tMs": 6737,
+            "processes": 7,
+            "workingSetMB": 566.18,
+            "privateMB": 859.49,
+            "cpuPercentOneCore": 70.995,
+            "cpuPercentTotal": 4.437
+          },
+          {
+            "tMs": 7824,
+            "processes": 7,
+            "workingSetMB": 574.07,
+            "privateMB": 869.88,
+            "cpuPercentOneCore": 58.956,
+            "cpuPercentTotal": 3.685
+          },
+          {
+            "tMs": 8901,
+            "processes": 7,
+            "workingSetMB": 572.45,
+            "privateMB": 807.56,
+            "cpuPercentOneCore": 42.077,
+            "cpuPercentTotal": 2.63
+          },
+          {
+            "tMs": 9981,
+            "processes": 7,
+            "workingSetMB": 547.29,
+            "privateMB": 732.7,
+            "cpuPercentOneCore": 36.177,
+            "cpuPercentTotal": 2.261
+          },
+          {
+            "tMs": 11061,
+            "processes": 7,
+            "workingSetMB": 545.51,
+            "privateMB": 659.33,
+            "cpuPercentOneCore": 28.933,
+            "cpuPercentTotal": 1.808
+          },
+          {
+            "tMs": 12137,
+            "processes": 7,
+            "workingSetMB": 544.29,
+            "privateMB": 643.85,
+            "cpuPercentOneCore": 43.539,
+            "cpuPercentTotal": 2.721
+          },
+          {
+            "tMs": 13212,
+            "processes": 7,
+            "workingSetMB": 544.07,
+            "privateMB": 636.71,
+            "cpuPercentOneCore": 33.438,
+            "cpuPercentTotal": 2.09
+          },
+          {
+            "tMs": 14283,
+            "processes": 7,
+            "workingSetMB": 553.18,
+            "privateMB": 682.07,
+            "cpuPercentOneCore": 135.658,
+            "cpuPercentTotal": 8.479
+          },
+          {
+            "tMs": 15360,
+            "processes": 7,
+            "workingSetMB": 554.48,
+            "privateMB": 682.66,
+            "cpuPercentOneCore": 134.92,
+            "cpuPercentTotal": 8.432
+          }
+        ]
+      },
+      "loadSampleError": null
+    },
+    "gpui": {
+      "label": "Rust + GPUI",
+      "measuredAt": "2026-12-18T21:47:39.410Z",
+      "wallMs": 74108,
+      "gpuStatus": "available",
+      "gpuDedicatedMB": 33.98,
+      "gpuUtilizationPercent": 1.06,
+      "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+      "loadSample": {
+        "rootPid": 4900,
+        "elapsedMs": 18047,
+        "samples": 14,
+        "processCount": 1,
+        "processNames": [
+          "fhcc5-gpui.exe"
+        ],
+        "logicalProcessors": 16,
+        "workingSetMB": {
+          "avg": 59.56,
+          "max": 60.21,
+          "min": 59.04,
+          "last": 60.2,
+          "median": 59.45,
+          "mean": 59.56,
+          "p95": 60.21,
+          "n": 14
+        },
+        "privateMB": {
+          "avg": 52.92,
+          "max": 53.58,
+          "median": 52.82,
+          "mean": 52.92,
+          "min": 52.41,
+          "p95": 53.58,
+          "n": 14
+        },
+        "cpuPercentOneCore": {
+          "avg": 6.919,
+          "max": 15.823,
+          "median": 6.591,
+          "mean": 6.919,
+          "min": 0,
+          "p95": 15.823,
+          "n": 14
+        },
+        "cpuPercentTotal": {
+          "avg": 0.433,
+          "max": 0.989,
+          "median": 0.412,
+          "mean": 0.433,
+          "min": 0,
+          "p95": 0.989,
+          "n": 14
+        },
+        "gpuStatus": "available",
+        "gpuDedicatedMB": 33.98,
+        "gpuUtilizationPercent": 1.06,
+        "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+        "series": [
+          {
+            "tMs": 1288,
+            "processes": 1,
+            "workingSetMB": 59.98,
+            "privateMB": 53.33,
+            "cpuPercentOneCore": 15.823,
+            "cpuPercentTotal": 0.989
+          },
+          {
+            "tMs": 2369,
+            "processes": 1,
+            "workingSetMB": 60.21,
+            "privateMB": 53.58,
+            "cpuPercentOneCore": 12.786,
+            "cpuPercentTotal": 0.799
+          },
+          {
+            "tMs": 3449,
+            "processes": 1,
+            "workingSetMB": 60.15,
+            "privateMB": 53.52,
+            "cpuPercentOneCore": 5.787,
+            "cpuPercentTotal": 0.362
+          },
+          {
+            "tMs": 4533,
+            "processes": 1,
+            "workingSetMB": 59.38,
+            "privateMB": 52.77,
+            "cpuPercentOneCore": 10.093,
+            "cpuPercentTotal": 0.631
+          },
+          {
+            "tMs": 5602,
+            "processes": 1,
+            "workingSetMB": 59.33,
+            "privateMB": 52.71,
+            "cpuPercentOneCore": 0,
+            "cpuPercentTotal": 0
+          },
+          {
+            "tMs": 6675,
+            "processes": 1,
+            "workingSetMB": 59.21,
+            "privateMB": 52.59,
+            "cpuPercentOneCore": 0,
+            "cpuPercentTotal": 0
+          },
+          {
+            "tMs": 7738,
+            "processes": 1,
+            "workingSetMB": 59.21,
+            "privateMB": 52.58,
+            "cpuPercentOneCore": 5.88,
+            "cpuPercentTotal": 0.368
+          },
+          {
+            "tMs": 8819,
+            "processes": 1,
+            "workingSetMB": 59.2,
+            "privateMB": 52.58,
+            "cpuPercentOneCore": 8.671,
+            "cpuPercentTotal": 0.542
+          },
+          {
+            "tMs": 9887,
+            "processes": 1,
+            "workingSetMB": 59.05,
+            "privateMB": 52.43,
+            "cpuPercentOneCore": 7.316,
+            "cpuPercentTotal": 0.457
+          },
+          {
+            "tMs": 10957,
+            "processes": 1,
+            "workingSetMB": 59.04,
+            "privateMB": 52.41,
+            "cpuPercentOneCore": 7.301,
+            "cpuPercentTotal": 0.456
+          },
+          {
+            "tMs": 12038,
+            "processes": 1,
+            "workingSetMB": 59.78,
+            "privateMB": 53.13,
+            "cpuPercentOneCore": 13.005,
+            "cpuPercentTotal": 0.813
+          },
+          {
+            "tMs": 13114,
+            "processes": 1,
+            "workingSetMB": 59.51,
+            "privateMB": 52.87,
+            "cpuPercentOneCore": 2.905,
+            "cpuPercentTotal": 0.182
+          },
+          {
+            "tMs": 14190,
+            "processes": 1,
+            "workingSetMB": 59.62,
+            "privateMB": 52.94,
+            "cpuPercentOneCore": 2.903,
+            "cpuPercentTotal": 0.181
+          },
+          {
+            "tMs": 15256,
+            "processes": 1,
+            "workingSetMB": 60.2,
+            "privateMB": 53.5,
+            "cpuPercentOneCore": 4.399,
+            "cpuPercentTotal": 0.275
+          }
+        ]
+      },
+      "loadSampleError": null
+    }
+  }
+}

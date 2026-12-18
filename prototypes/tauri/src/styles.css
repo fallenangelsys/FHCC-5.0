@@ -380,7 +380,14 @@ html[data-theme="light"] .stat-delta.up { color: #047857; }
 .table-row .cell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .table-row .cell.wrap { white-space: normal; overflow: visible; }
 .booster-cols { grid-template-columns: minmax(190px, 1.6fr) 110px 60px 120px 70px 70px 70px 96px; }
-.member-cols { grid-template-columns: 34px minmax(190px, 1.7fr) 150px minmax(150px, 1.3fr) 56px 52px 84px 118px 112px 70px; }
+/* P02-F05: Mitgliedertabelle muss in 1365x768 und 940x740 vollständig sichtbar sein.
+   Die Spalten sind flexibel (fr) statt mit starren Mindestbreiten (Summe vorher ~1134 px)
+   und passen sich dem verfügbaren Platz an; Texte kürzen per Ellipsis, ohne Überlauf. */
+.member-cols { grid-template-columns: 32px minmax(100px, 1.8fr) minmax(92px, 1.25fr) minmax(86px, 1.5fr) 40px 40px 56px 70px 88px 46px; gap: 8px; padding: 0 12px; }
+#members-inner { min-width: 0; width: 100%; }
+/* Die allgemeine 860-px-Mindestbreite der Tabellenzeilen darf die Mitgliedertabelle
+   bei 940x740 nicht über den Container hinaus schieben. */
+.table-head-row.member-cols, #members-rows .table-row.member-cols { min-width: 0; }
 .head-check, .row-check { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
 .member-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset; }
