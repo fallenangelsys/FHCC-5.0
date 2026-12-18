@@ -204,7 +204,7 @@ Zweck, Schnittstellen, Speicherorten, Risiken und Klassifizierung in der
 ## 10. Klassifizierung und bekannte Probleme
 
 **Verteilung der 33 fachlichen Module:** A = 7 (tickets, logging, forumCleaner,
-voiceChatCleaner, autoRole, roleSaver, botUpdates); B = 16; C = 1 (boostRoles);
+voiceChatCleaner, autoRole, roleSaver, botUpdates); B = 19; C = 1 (boostRoles);
 F = 6 (customRichPresence, autoresponder, steamWorkshop, emojiManager,
 publicCallVote, roleSwap); D = 1 Systemfeature (advancedDiscord); E = 1 Bereich
 (Cinema, entfernt). Keine Funktion wird ohne Owner-Entscheidung entfernt.
