@@ -376,15 +376,21 @@ Abschnitt 3.
   aktualisiert (1.99.1 → 1.100.1, durch den GPUI-Prototyp-Agenten); Node- und
   npm-Pakete liegen nur im neuen Repository.
 - **Speicherbelegung vorher/nachher:** vor Beginn (BESTANDSANALYSE §3):
-  63.267 MB RAM gesamt, 42.899 MB frei, C: 755 GB frei. Nach Abschluss der
-  Messungen und vor der Temp-Bereinigung: 42.311 MB RAM frei, C: 202,4 GB
-  belegt / 750,4 GB frei. Die Differenz (~4,6 GB Datenträger) sind lokale
-  Build-Ausgaben der Prototypen (`target/` Tauri/GPUI, `node_modules/`,
-  Electron-`dist/`) und temporäre Werkzeuge; das Repository selbst enthält
-  keine Build-Ausgaben. Temporäre Ordner (`%TEMP%/fhcc5-*`,
-  `%LOCALAPPDATA%/de.fallenheaven.fhcc5.prototype.tauri`,
-  `%APPDATA%`-Testprofil falls vorhanden) werden nach der Abschlussprüfung
-  entfernt; eigene Testprozesse wurden über die jeweilige Prozess-ID beendet.
+  63.267 MB RAM gesamt, 42.899 MB frei, C: 755 GB frei. Nach den Messungen:
+  42.311 MB RAM frei, C: 202,4 GB belegt / 750,4 GB frei. Nach der
+  Temp-Bereinigung: 42.285 MB RAM frei (Schwankung durch den laufenden
+  Produktivbetrieb), C: 202,3 GB belegt / 750,4 GB frei. Die verbleibende
+  Differenz (~4,6 GB Datenträger) sind lokale Build-Ausgaben der Prototypen
+  (`target/` Tauri/GPUI, `node_modules/`, Electron-`dist/`) und temporäre
+  Werkzeuge; das Repository selbst enthält keine Build-Ausgaben. Entfernt
+  wurden `%TEMP%/fhcc5-electron-test`, `fhcc5-official-bench`,
+  `fhcc5-official-shots`, `%LOCALAPPDATA%/de.fallenheaven.fhcc5.prototype.tauri`
+  und die verkleinerten Vorschaubilder; die kleinen Hilfsordner
+  `%TEMP%/fhcc5-work` (GitHub-API-Hilfsskript, Protokolle) und
+  `%TEMP%/fhcc5-tools` (Gitleaks) werden direkt nach der letzten Prüfung
+  gelöscht. Fremde Temp-Ordner (`fhcc-advanced-discord-*`,
+  `fhcc-birthdays-*`, `FHCC-Updates`) wurden nicht angefasst; eigene
+  Testprozesse wurden über die jeweilige Prozess-ID beendet.
 - **Unabhängige Abschlussprüfung:** Ein unabhängiger Audit-Agent prüfte den
   Stand `085bb51` (Spec, Design, Korrektheit, Qualität) und änderte nichts.
   Belegte Befunde wurden korrigiert: Statusangaben in der
@@ -406,8 +412,8 @@ Abschnitt 3.
   **Einschränkung:** Push-Ereignisse erzeugten keine Workflow-Läufe; alle
   Läufe wurden per `workflow_dispatch` gestartet (Workflows sind aktiv,
   Ursache nicht abschließend geklärt). Der finale Commit-Hash ist der
-  `main`-HEAD auf GitHub (letzter Merge-Commit); er wird im Abschlussbericht
-  an den Owner genannt.
+  `main`-HEAD auf GitHub (letzter Merge-Commit); er wird in der
+  Abschlussnachricht an den Owner genannt.
 - **Altprojekt:** Branch `main`; die drei vom Projekt berührten Pfade
   (`.gitignore`, `scripts/generate-shared-data.mjs`, `prototypes`) sind
   unverändert. Die vor Beginn vorhandenen Änderungen (123 geänderte Dateien
