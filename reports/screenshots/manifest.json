@@ -1,0 +1,465 @@
+{
+  "generatedAt": "2026-12-18T18:45:47.021Z",
+  "note": "Aufnahmen der Release-Prototypen mit synthetischen Daten; keine produktiven Inhalte.",
+  "screenshots": [
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1920x1080-dashboard-dark-aurora.png",
+      "bytes": 827741,
+      "name": "1920x1080-dashboard-dark-aurora",
+      "size": "1920x1080",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1920x1080-modules-dark-aurora.png",
+      "bytes": 1051187,
+      "name": "1920x1080-modules-dark-aurora",
+      "size": "1920x1080",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-dashboard-dark-aurora.png",
+      "bytes": 514571,
+      "name": "1365x768-dashboard-dark-aurora",
+      "size": "1365x768",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-modules-dark-aurora.png",
+      "bytes": 591192,
+      "name": "1365x768-modules-dark-aurora",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-modules-light-ember.png",
+      "bytes": 555127,
+      "name": "1365x768-modules-light-ember",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "light",
+      "accent": "ember"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-boosters-dark-rose.png",
+      "bytes": 349069,
+      "name": "1365x768-boosters-dark-rose",
+      "size": "1365x768",
+      "view": "boosters",
+      "theme": "dark",
+      "accent": "rose"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-branding-light-abyss.png",
+      "bytes": 427167,
+      "name": "1365x768-branding-light-abyss",
+      "size": "1365x768",
+      "view": "branding",
+      "theme": "light",
+      "accent": "abyss"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-members-dark-gold.png",
+      "bytes": 365881,
+      "name": "1365x768-members-dark-gold",
+      "size": "1365x768",
+      "view": "members",
+      "theme": "dark",
+      "accent": "gold"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/940x740-dashboard-dark-aurora.png",
+      "bytes": 358969,
+      "name": "940x740-dashboard-dark-aurora",
+      "size": "940x740",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/940x740-members-light-aurora.png",
+      "bytes": 222054,
+      "name": "940x740-members-light-aurora",
+      "size": "940x740",
+      "view": "members",
+      "theme": "light",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-modules-dark-abyss.png",
+      "bytes": 595885,
+      "name": "1365x768-modules-dark-abyss",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "abyss"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-dashboard-dark-gold.png",
+      "bytes": 526953,
+      "name": "1365x768-dashboard-dark-gold",
+      "size": "1365x768",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "gold"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-modules-scale125.png",
+      "bytes": 534934,
+      "name": "1365x768-modules-scale125",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora",
+      "scale": "1.25"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-modules-scale150.png",
+      "bytes": 523554,
+      "name": "1365x768-modules-scale150",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora",
+      "scale": "1.5"
+    },
+    {
+      "prototype": "electron",
+      "file": "reports/screenshots/electron/1365x768-modules-error-light-ember.png",
+      "bytes": 518851,
+      "name": "1365x768-modules-error-light-ember",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "light",
+      "accent": "ember",
+      "error": "on"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1920x1080-dashboard-dark-aurora.png",
+      "bytes": 427753,
+      "name": "1920x1080-dashboard-dark-aurora",
+      "size": "1920x1080",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1920x1080-modules-dark-aurora.png",
+      "bytes": 605949,
+      "name": "1920x1080-modules-dark-aurora",
+      "size": "1920x1080",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-dashboard-dark-aurora.png",
+      "bytes": 278382,
+      "name": "1365x768-dashboard-dark-aurora",
+      "size": "1365x768",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-modules-dark-aurora.png",
+      "bytes": 346765,
+      "name": "1365x768-modules-dark-aurora",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-modules-light-ember.png",
+      "bytes": 363155,
+      "name": "1365x768-modules-light-ember",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "light",
+      "accent": "ember"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-boosters-dark-rose.png",
+      "bytes": 242969,
+      "name": "1365x768-boosters-dark-rose",
+      "size": "1365x768",
+      "view": "boosters",
+      "theme": "dark",
+      "accent": "rose"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-branding-light-abyss.png",
+      "bytes": 297172,
+      "name": "1365x768-branding-light-abyss",
+      "size": "1365x768",
+      "view": "branding",
+      "theme": "light",
+      "accent": "abyss"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-members-dark-gold.png",
+      "bytes": 262460,
+      "name": "1365x768-members-dark-gold",
+      "size": "1365x768",
+      "view": "members",
+      "theme": "dark",
+      "accent": "gold"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/940x740-dashboard-dark-aurora.png",
+      "bytes": 183458,
+      "name": "940x740-dashboard-dark-aurora",
+      "size": "940x740",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/940x740-members-light-aurora.png",
+      "bytes": 169053,
+      "name": "940x740-members-light-aurora",
+      "size": "940x740",
+      "view": "members",
+      "theme": "light",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-modules-dark-abyss.png",
+      "bytes": 344944,
+      "name": "1365x768-modules-dark-abyss",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "abyss"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-dashboard-dark-gold.png",
+      "bytes": 287708,
+      "name": "1365x768-dashboard-dark-gold",
+      "size": "1365x768",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "gold"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-modules-scale125.png",
+      "bytes": 323931,
+      "name": "1365x768-modules-scale125",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora",
+      "scale": "1.25"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-modules-scale150.png",
+      "bytes": 298502,
+      "name": "1365x768-modules-scale150",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora",
+      "scale": "1.5"
+    },
+    {
+      "prototype": "tauri",
+      "file": "reports/screenshots/tauri/1365x768-modules-error-light-ember.png",
+      "bytes": 363673,
+      "name": "1365x768-modules-error-light-ember",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "light",
+      "accent": "ember",
+      "error": "on"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1920x1080-dashboard-dark-aurora.png",
+      "bytes": 96796,
+      "name": "1920x1080-dashboard-dark-aurora",
+      "size": "1920x1080",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1920x1080-modules-dark-aurora.png",
+      "bytes": 162718,
+      "name": "1920x1080-modules-dark-aurora",
+      "size": "1920x1080",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-dashboard-dark-aurora.png",
+      "bytes": 74720,
+      "name": "1365x768-dashboard-dark-aurora",
+      "size": "1365x768",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-modules-dark-aurora.png",
+      "bytes": 112027,
+      "name": "1365x768-modules-dark-aurora",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-modules-light-ember.png",
+      "bytes": 111953,
+      "name": "1365x768-modules-light-ember",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "light",
+      "accent": "ember"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-boosters-dark-rose.png",
+      "bytes": 114719,
+      "name": "1365x768-boosters-dark-rose",
+      "size": "1365x768",
+      "view": "boosters",
+      "theme": "dark",
+      "accent": "rose"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-branding-light-abyss.png",
+      "bytes": 87189,
+      "name": "1365x768-branding-light-abyss",
+      "size": "1365x768",
+      "view": "branding",
+      "theme": "light",
+      "accent": "abyss"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-members-dark-gold.png",
+      "bytes": 146226,
+      "name": "1365x768-members-dark-gold",
+      "size": "1365x768",
+      "view": "members",
+      "theme": "dark",
+      "accent": "gold"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/940x740-dashboard-dark-aurora.png",
+      "bytes": 65084,
+      "name": "940x740-dashboard-dark-aurora",
+      "size": "940x740",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/940x740-members-light-aurora.png",
+      "bytes": 103096,
+      "name": "940x740-members-light-aurora",
+      "size": "940x740",
+      "view": "members",
+      "theme": "light",
+      "accent": "aurora"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-modules-dark-abyss.png",
+      "bytes": 111999,
+      "name": "1365x768-modules-dark-abyss",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "abyss"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-dashboard-dark-gold.png",
+      "bytes": 74647,
+      "name": "1365x768-dashboard-dark-gold",
+      "size": "1365x768",
+      "view": "dashboard",
+      "theme": "dark",
+      "accent": "gold"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-modules-scale125.png",
+      "bytes": 101420,
+      "name": "1365x768-modules-scale125",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora",
+      "scale": "1.25"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-modules-scale150.png",
+      "bytes": 85899,
+      "name": "1365x768-modules-scale150",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "dark",
+      "accent": "aurora",
+      "scale": "1.5"
+    },
+    {
+      "prototype": "gpui",
+      "file": "reports/screenshots/gpui/1365x768-modules-error-light-ember.png",
+      "bytes": 49579,
+      "name": "1365x768-modules-error-light-ember",
+      "size": "1365x768",
+      "view": "modules",
+      "theme": "light",
+      "accent": "ember",
+      "error": "on"
+    }
+  ]
+}

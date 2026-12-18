@@ -1,0 +1,27 @@
+{
+  "measuredAt": "2026-12-18T19:04:12.854Z",
+  "machine": "MINISFORUM UM890 Pro, Ryzen 9 PRO 8945HS, 64 GB, Windows 11 Pro 26300; produktive FHCC/Ollama liefen weiter (Stoerfaktor)",
+  "prototypes": {
+    "electron": {
+      "cleanBuildSeconds": 25.8,
+      "method": "rm -rf prototypes/electron/dist && npm run build (electron-builder --win nsis, inkl. sync-data und ensure-electron)",
+      "exeBytes": 250922496,
+      "exePath": "./prototypes/electron/dist/win-unpacked/FHCC5-Electron.exe",
+      "measuredAt": "2026-12-18T19:04:38.758Z"
+    },
+    "tauri": {
+      "cleanBuildSeconds": 113.8,
+      "method": "cargo clean (in src-tauri) && npm run build (tauri build, Release, NSIS; nutzt vorhandene Cargo-Registry und WebView2)",
+      "exeBytes": 3289088,
+      "exePath": "./prototypes/tauri/src-tauri/target/release/fhcc5-tauri.exe",
+      "measuredAt": "2026-12-18T19:06:33.793Z"
+    },
+    "gpui": {
+      "cleanBuildSeconds": 103,
+      "method": "cargo clean && cargo build --release --locked (GPUI 0.3.0, Rust stable; Cargo-Registry vorhanden)",
+      "exeBytes": 15704576,
+      "exePath": "./prototypes/gpui/target/release/fhcc5-gpui.exe",
+      "measuredAt": "2026-12-18T19:08:17.902Z"
+    }
+  }
+}

@@ -1,0 +1,3098 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-18T19:08:34.596Z",
+  "machine": "MINISFORUM UM890 Pro (EliteMini Series)",
+  "environment": {
+    "computer": "EliteMini Series",
+    "cpu": "AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics",
+    "cores": 8,
+    "threads": 16,
+    "ramTotalMB": 63267,
+    "ramFreeMB": 42232,
+    "os": "Microsoft Windows 11 Pro 10.0.26300 Build 26300",
+    "gpu": [
+      "USB Mobile Monitor Virtual Display (2.0.0.1)",
+      "AMD Radeon 780M Graphics (32.0.32031.5009)"
+    ],
+    "foregroundProcesses": [
+      {
+        "count": 1,
+        "name": "ollama app.exe"
+      },
+      {
+        "count": 1,
+        "name": "ollama.exe"
+      },
+      {
+        "count": 7,
+        "name": "DiscordBotClient.exe"
+      },
+      {
+        "count": 7,
+        "name": "FHCC.exe"
+      }
+    ],
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "node": "v24.22.1"
+  },
+  "note": "Release-Builds der Prototypen. Die produktive FHCC 4.2.1-test.7, Ollama und weitere Dienste liefen während der Messung weiter (Störfaktor). Keine Systemeinstellung geändert.",
+  "sharedData": {
+    "path": "prototypes/shared/data.json",
+    "sha256": "ac826c638f9bf9731f51dab37eeebaff8917d510b3952df434a6ef2c18cfeac8",
+    "modules": 33,
+    "members": 72,
+    "boosterRoles": 16
+  },
+  "methodology": {
+    "start": "10 Warmstarts und 10 Kaltstarts je Prototyp, 1365x768, Dashboard, Dunkel, Aurora. wallMs extern ab spawn bis ready-file; windowMs/readyMs aus der App.",
+    "resources": "Prozessbaum (Elternprozess + alle Nachfahren, inkl. WebView2-Kindprozesse) über Win32_Process; Working Set und Private Bytes summiert; CPU als Prozent eines logischen Kerns; GPU über Windows-GPU-Indikatoren (dediziert + Engine-Auslastung, Summe). Idle = 6 s Messfenster nach 6,5 s Aufwärmzeit.",
+    "interaction": "Interne Benchmark-Suite (--bench) der Prototypen: Module/TTC Hebel, Theme, Akzent, Suche, Dialog, Toast, 500-Zeilen-Tabelle, 5 s Sternenhimmel, Soak 200/100/100. Median/P95 aus n Messungen; 60-Hz-Bildtakt begrenzt rAF-Messungen auf ~2 Frames.",
+    "limitations": [
+      "Windows-Dateisystemcache ließ sich ohne Systemeingriff nicht leeren; Kaltstarts sind daher Näherungen (anwendungseigener Cache wird geleert).",
+      "GPU-Speicher/Auslastung stammen aus Windows-Indikatoren und sind nur so zuverlässig wie die Herstellertreiber; fehlende Werte sind null.",
+      "Die Messung lief bei laufender produktiver FHCC-App und weiterer Hintergrunddienste; absolute Werte sind dadurch beeinflusst, die Vergleichsbedingungen sind für alle drei Prototypen gleich.",
+      "UI und Backend sind in den Prototypen nicht getrennt: alle drei haben kein separates Backend. Der UI-Anteil ist jeweils die gesamte App."
+    ]
+  },
+  "prototypes": {
+    "electron": {
+      "label": "Electron",
+      "versions": {
+        "framework": "Electron 45.8.2",
+        "runtime": "Chromium 156 / Node 24.24",
+        "builder": "electron-builder 26.18.0"
+      },
+      "artifact": {
+        "exe": {
+          "path": "./prototypes/electron/dist/win-unpacked/FHCC5-Electron.exe",
+          "bytes": 250922496
+        },
+        "installer": {
+          "name": "FHCC5-Electron-Setup-0.1.0-x64.exe",
+          "bytes": 121545028,
+          "path": "./prototypes/electron/dist/FHCC5-Electron-Setup-0.1.0-x64.exe"
+        },
+        "unpackedBytes": 375289519,
+        "runtimeSizes": {
+          "FHCC5-Electron.exe": 250922496,
+          "resources/app.asar": 196148,
+          "icudtl.dat": 10824576,
+          "ffmpeg.dll": 3098112,
+          "v8_context_snapshot.bin": 753600
+        }
+      },
+      "start": {
+        "warm": {
+          "runs": 10,
+          "wallMs": {
+            "n": 10,
+            "median": 299.7,
+            "mean": 337.44,
+            "min": 297.2,
+            "max": 646.9,
+            "p95": 646.9
+          },
+          "windowMsInternal": {
+            "n": 10,
+            "median": 167.7,
+            "mean": 169.76,
+            "min": 164.3,
+            "max": 176.6,
+            "p95": 176.6
+          },
+          "readyMsInternal": {
+            "n": 10,
+            "median": 246.25,
+            "mean": 276.15,
+            "min": 238.7,
+            "max": 548.5,
+            "p95": 548.5
+          },
+          "raw": [
+            {
+              "wallMs": 646.9,
+              "windowMs": 168.2,
+              "readyMs": 548.5,
+              "pid": 18800
+            },
+            {
+              "wallMs": 312,
+              "windowMs": 176.6,
+              "readyMs": 252.7,
+              "pid": 15896
+            },
+            {
+              "wallMs": 298.9,
+              "windowMs": 166.5,
+              "readyMs": 245.5,
+              "pid": 18464
+            },
+            {
+              "wallMs": 297.2,
+              "windowMs": 167.2,
+              "readyMs": 247,
+              "pid": 10768
+            },
+            {
+              "wallMs": 299.3,
+              "windowMs": 175.8,
+              "readyMs": 250,
+              "pid": 15032
+            },
+            {
+              "wallMs": 312.8,
+              "windowMs": 176.3,
+              "readyMs": 248.5,
+              "pid": 10124
+            },
+            {
+              "wallMs": 297.4,
+              "windowMs": 164.3,
+              "readyMs": 238.7,
+              "pid": 12356
+            },
+            {
+              "wallMs": 312.1,
+              "windowMs": 167.1,
+              "readyMs": 244.3,
+              "pid": 11784
+            },
+            {
+              "wallMs": 300.1,
+              "windowMs": 169.4,
+              "readyMs": 244.6,
+              "pid": 18172
+            },
+            {
+              "wallMs": 297.7,
+              "windowMs": 166.2,
+              "readyMs": 241.7,
+              "pid": 14840
+            }
+          ]
+        },
+        "cold": {
+          "runs": 10,
+          "wallMs": {
+            "n": 10,
+            "median": 579.05,
+            "mean": 543.69,
+            "min": 453.8,
+            "max": 627.9,
+            "p95": 627.9
+          },
+          "windowMsInternal": {
+            "n": 10,
+            "median": 173.85,
+            "mean": 178.79,
+            "min": 161.7,
+            "max": 213,
+            "p95": 213
+          },
+          "readyMsInternal": {
+            "n": 10,
+            "median": 530.9,
+            "mean": 488.5,
+            "min": 395.3,
+            "max": 570.1,
+            "p95": 570.1
+          },
+          "raw": [
+            {
+              "wallMs": 454.2,
+              "windowMs": 161.7,
+              "readyMs": 396.9,
+              "pid": 16884
+            },
+            {
+              "wallMs": 578.9,
+              "windowMs": 163.4,
+              "readyMs": 531,
+              "pid": 4160
+            },
+            {
+              "wallMs": 596.9,
+              "windowMs": 167.5,
+              "readyMs": 543.4,
+              "pid": 5888
+            },
+            {
+              "wallMs": 455,
+              "windowMs": 178.7,
+              "readyMs": 395.3,
+              "pid": 17536
+            },
+            {
+              "wallMs": 627.9,
+              "windowMs": 213,
+              "readyMs": 570.1,
+              "pid": 14664
+            },
+            {
+              "wallMs": 612,
+              "windowMs": 179,
+              "readyMs": 549.6,
+              "pid": 6076
+            },
+            {
+              "wallMs": 453.8,
+              "windowMs": 182.7,
+              "readyMs": 400,
+              "pid": 5264
+            },
+            {
+              "wallMs": 594.8,
+              "windowMs": 169,
+              "readyMs": 545.3,
+              "pid": 3588
+            },
+            {
+              "wallMs": 484.2,
+              "windowMs": 206.1,
+              "readyMs": 422.6,
+              "pid": 11800
+            },
+            {
+              "wallMs": 579.2,
+              "windowMs": 166.8,
+              "readyMs": 530.8,
+              "pid": 3516
+            }
+          ]
+        },
+        "method": "wallMs = Zeit von spawn() bis zum Erscheinen der ready-file (externe Uhr, 5-ms-Abfrage). windowMs/readyMs = In-App-Uhr ab Prozessstart. Kaltstart siehe coldNote.",
+        "coldNote": "Anwendungsprofil (Chromium-Cache, Local Storage, GPU-Cache) vor jedem Lauf entfernt"
+      },
+      "resources": {
+        "idle": {
+          "label": "idle-dashboard-animation-on",
+          "rootPid": 8144,
+          "elapsedMs": 8954,
+          "samples": 6,
+          "processCount": 4,
+          "processNames": [
+            "FHCC5-Electron.exe"
+          ],
+          "workingSetMB": {
+            "avg": 336.45,
+            "max": 340.69,
+            "min": 334.95,
+            "last": 340.69
+          },
+          "privateMB": {
+            "avg": 226.84,
+            "max": 229.25
+          },
+          "cpuPercentOneCore": {
+            "avg": 31.68,
+            "max": 38.21
+          },
+          "gpuDedicatedMB": 80.87,
+          "gpuUtilizationPercent": 7.35,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1204,
+              "processes": 4,
+              "workingSetMB": 334.95,
+              "privateMB": 225.79,
+              "cpuPercentOneCore": 26.747
+            },
+            {
+              "tMs": 2177,
+              "processes": 4,
+              "workingSetMB": 335.75,
+              "privateMB": 226.57,
+              "cpuPercentOneCore": 26.769
+            },
+            {
+              "tMs": 3168,
+              "processes": 4,
+              "workingSetMB": 336.35,
+              "privateMB": 227.09,
+              "cpuPercentOneCore": 31.529
+            },
+            {
+              "tMs": 4151,
+              "processes": 4,
+              "workingSetMB": 335.14,
+              "privateMB": 225.83,
+              "cpuPercentOneCore": 34.995
+            },
+            {
+              "tMs": 5133,
+              "processes": 4,
+              "workingSetMB": 335.81,
+              "privateMB": 226.49,
+              "cpuPercentOneCore": 31.82
+            },
+            {
+              "tMs": 6114,
+              "processes": 4,
+              "workingSetMB": 340.69,
+              "privateMB": 229.25,
+              "cpuPercentOneCore": 38.214
+            }
+          ]
+        },
+        "idleNoAnim": {
+          "label": "idle-dashboard-animation-off",
+          "rootPid": 10812,
+          "elapsedMs": 8946,
+          "samples": 6,
+          "processCount": 4,
+          "processNames": [
+            "FHCC5-Electron.exe"
+          ],
+          "workingSetMB": {
+            "avg": 323.15,
+            "max": 323.8,
+            "min": 322.55,
+            "last": 322.58
+          },
+          "privateMB": {
+            "avg": 201.95,
+            "max": 202.57
+          },
+          "cpuPercentOneCore": {
+            "avg": 0.26,
+            "max": 1.58
+          },
+          "gpuDedicatedMB": 75.34,
+          "gpuUtilizationPercent": 0,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1207,
+              "processes": 4,
+              "workingSetMB": 323.61,
+              "privateMB": 202.44,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 2182,
+              "processes": 4,
+              "workingSetMB": 323.8,
+              "privateMB": 202.57,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 3165,
+              "processes": 4,
+              "workingSetMB": 323.8,
+              "privateMB": 202.57,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 4153,
+              "processes": 4,
+              "workingSetMB": 322.55,
+              "privateMB": 201.37,
+              "cpuPercentOneCore": 1.582
+            },
+            {
+              "tMs": 5151,
+              "processes": 4,
+              "workingSetMB": 322.55,
+              "privateMB": 201.37,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 6132,
+              "processes": 4,
+              "workingSetMB": 322.58,
+              "privateMB": 201.38,
+              "cpuPercentOneCore": 0
+            }
+          ]
+        },
+        "table": {
+          "label": "members-500-table-animation-off",
+          "rootPid": 12576,
+          "elapsedMs": 8946,
+          "samples": 6,
+          "processCount": 4,
+          "processNames": [
+            "FHCC5-Electron.exe"
+          ],
+          "workingSetMB": {
+            "avg": 396.56,
+            "max": 397.91,
+            "min": 395.23,
+            "last": 395.25
+          },
+          "privateMB": {
+            "avg": 266.57,
+            "max": 267.96
+          },
+          "cpuPercentOneCore": {
+            "avg": 0,
+            "max": 0
+          },
+          "gpuDedicatedMB": 65.05,
+          "gpuUtilizationPercent": 0,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1195,
+              "processes": 4,
+              "workingSetMB": 397.8,
+              "privateMB": 267.81,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 2180,
+              "processes": 4,
+              "workingSetMB": 397.91,
+              "privateMB": 267.96,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 3172,
+              "processes": 4,
+              "workingSetMB": 397.91,
+              "privateMB": 267.96,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 4152,
+              "processes": 4,
+              "workingSetMB": 395.23,
+              "privateMB": 265.23,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 5150,
+              "processes": 4,
+              "workingSetMB": 395.23,
+              "privateMB": 265.23,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 6140,
+              "processes": 4,
+              "workingSetMB": 395.25,
+              "privateMB": 265.23,
+              "cpuPercentOneCore": 0
+            }
+          ]
+        },
+        "benchLoad": {
+          "rootPid": 14432,
+          "elapsedMs": 15249,
+          "samples": 14,
+          "processCount": 4,
+          "processNames": [
+            "FHCC5-Electron.exe"
+          ],
+          "workingSetMB": {
+            "avg": 660.35,
+            "max": 691.46,
+            "min": 641.79,
+            "last": 691.46
+          },
+          "privateMB": {
+            "avg": 809.75,
+            "max": 847.88
+          },
+          "cpuPercentOneCore": {
+            "avg": 86.86,
+            "max": 124.74
+          },
+          "gpuDedicatedMB": null,
+          "gpuUtilizationPercent": null,
+          "gpuNote": "nicht angefordert",
+          "series": [
+            {
+              "tMs": 1297,
+              "processes": 4,
+              "workingSetMB": 659.34,
+              "privateMB": 789.9,
+              "cpuPercentOneCore": 124.736
+            },
+            {
+              "tMs": 2375,
+              "processes": 4,
+              "workingSetMB": 661.03,
+              "privateMB": 791.19,
+              "cpuPercentOneCore": 121.582
+            },
+            {
+              "tMs": 3445,
+              "processes": 4,
+              "workingSetMB": 653.55,
+              "privateMB": 783.16,
+              "cpuPercentOneCore": 124.037
+            },
+            {
+              "tMs": 4533,
+              "processes": 4,
+              "workingSetMB": 657.19,
+              "privateMB": 786.87,
+              "cpuPercentOneCore": 120.67
+            },
+            {
+              "tMs": 5599,
+              "processes": 4,
+              "workingSetMB": 649.44,
+              "privateMB": 773.19,
+              "cpuPercentOneCore": 109.945
+            },
+            {
+              "tMs": 6666,
+              "processes": 4,
+              "workingSetMB": 641.79,
+              "privateMB": 825.78,
+              "cpuPercentOneCore": 80.563
+            },
+            {
+              "tMs": 7743,
+              "processes": 4,
+              "workingSetMB": 646.07,
+              "privateMB": 829.68,
+              "cpuPercentOneCore": 72.521
+            },
+            {
+              "tMs": 8819,
+              "processes": 4,
+              "workingSetMB": 644.34,
+              "privateMB": 826.7,
+              "cpuPercentOneCore": 71.128
+            },
+            {
+              "tMs": 9905,
+              "processes": 4,
+              "workingSetMB": 643.55,
+              "privateMB": 803.03,
+              "cpuPercentOneCore": 74.871
+            },
+            {
+              "tMs": 10972,
+              "processes": 4,
+              "workingSetMB": 646.39,
+              "privateMB": 804.5,
+              "cpuPercentOneCore": 61.467
+            },
+            {
+              "tMs": 12040,
+              "processes": 4,
+              "workingSetMB": 668.84,
+              "privateMB": 825.58,
+              "cpuPercentOneCore": 86.348
+            },
+            {
+              "tMs": 13110,
+              "processes": 4,
+              "workingSetMB": 690.84,
+              "privateMB": 847.88,
+              "cpuPercentOneCore": 100.763
+            },
+            {
+              "tMs": 14173,
+              "processes": 4,
+              "workingSetMB": 691.1,
+              "privateMB": 844.47,
+              "cpuPercentOneCore": 30.857
+            },
+            {
+              "tMs": 15242,
+              "processes": 4,
+              "workingSetMB": 691.46,
+              "privateMB": 804.64,
+              "cpuPercentOneCore": 36.541
+            }
+          ]
+        },
+        "benchLoadError": null
+      },
+      "interaction": {
+        "prototype": "electron",
+        "version": "0.1.0",
+        "electron": "45.8.2",
+        "chrome": "156.0.8078.159",
+        "release": true,
+        "windowSize": "1365x768",
+        "scale": 1,
+        "moduleSwitchMs": {
+          "median": 35.5,
+          "p95": 180.3,
+          "n": 100
+        },
+        "themeSwitchMs": {
+          "median": 35.35,
+          "p95": 36.5,
+          "n": 50
+        },
+        "accentSwitchMs": {
+          "median": 35.1,
+          "p95": 36.2,
+          "n": 25
+        },
+        "searchMs": {
+          "median": 34.3,
+          "p95": 36,
+          "n": 25
+        },
+        "dialogOpenMs": {
+          "median": 35.4,
+          "p95": 37.1,
+          "n": 50
+        },
+        "toastMs": {
+          "median": 35.3,
+          "p95": 36.6,
+          "n": 25
+        },
+        "tableRenderMs": {
+          "median": 142.8,
+          "p95": 175.6,
+          "n": 10
+        },
+        "animation": {
+          "fpsAvg": 56.5,
+          "frameMsP95": 18.2,
+          "samples": 283
+        },
+        "soak": {
+          "moduleSwitches": 200,
+          "themeSwitches": 100,
+          "dialogs": 100,
+          "errors": 0
+        },
+        "errors": []
+      },
+      "benchRuns": [
+        {
+          "wallMs": 45240,
+          "bench": {
+            "prototype": "electron",
+            "version": "0.1.0",
+            "electron": "45.8.2",
+            "chrome": "156.0.8078.159",
+            "release": true,
+            "windowSize": "1365x768",
+            "scale": 1,
+            "moduleSwitchMs": {
+              "median": 35.2,
+              "p95": 176.6,
+              "n": 100
+            },
+            "themeSwitchMs": {
+              "median": 35.3,
+              "p95": 36.3,
+              "n": 50
+            },
+            "accentSwitchMs": {
+              "median": 35.4,
+              "p95": 36.7,
+              "n": 25
+            },
+            "searchMs": {
+              "median": 34.2,
+              "p95": 35.3,
+              "n": 25
+            },
+            "dialogOpenMs": {
+              "median": 35.3,
+              "p95": 36.5,
+              "n": 50
+            },
+            "toastMs": {
+              "median": 35.1,
+              "p95": 36.4,
+              "n": 25
+            },
+            "tableRenderMs": {
+              "median": 156.65,
+              "p95": 173.3,
+              "n": 10
+            },
+            "animation": {
+              "fpsAvg": 56.2,
+              "frameMsP95": 18.5,
+              "samples": 281
+            },
+            "soak": {
+              "moduleSwitches": 200,
+              "themeSwitches": 100,
+              "dialogs": 100,
+              "errors": 0
+            },
+            "errors": []
+          },
+          "loadSample": {
+            "rootPid": 12260,
+            "elapsedMs": 15310,
+            "samples": 14,
+            "processCount": 4,
+            "processNames": [
+              "FHCC5-Electron.exe"
+            ],
+            "workingSetMB": {
+              "avg": 601.02,
+              "max": 701.76,
+              "min": 562.02,
+              "last": 700.79
+            },
+            "privateMB": {
+              "avg": 765.26,
+              "max": 875.24
+            },
+            "cpuPercentOneCore": {
+              "avg": 93.11,
+              "max": 141.38
+            },
+            "gpuDedicatedMB": null,
+            "gpuUtilizationPercent": null,
+            "gpuNote": "nicht angefordert",
+            "series": [
+              {
+                "tMs": 1290,
+                "processes": 4,
+                "workingSetMB": 576.61,
+                "privateMB": 719.26,
+                "cpuPercentOneCore": 125.802
+              },
+              {
+                "tMs": 2366,
+                "processes": 4,
+                "workingSetMB": 578.24,
+                "privateMB": 721,
+                "cpuPercentOneCore": 120.327
+              },
+              {
+                "tMs": 3442,
+                "processes": 4,
+                "workingSetMB": 576.27,
+                "privateMB": 720.48,
+                "cpuPercentOneCore": 129.172
+              },
+              {
+                "tMs": 4518,
+                "processes": 4,
+                "workingSetMB": 570.39,
+                "privateMB": 714.23,
+                "cpuPercentOneCore": 114.756
+              },
+              {
+                "tMs": 5590,
+                "processes": 4,
+                "workingSetMB": 572.61,
+                "privateMB": 709.97,
+                "cpuPercentOneCore": 121.012
+              },
+              {
+                "tMs": 6663,
+                "processes": 4,
+                "workingSetMB": 562.02,
+                "privateMB": 757.18,
+                "cpuPercentOneCore": 77.11
+              },
+              {
+                "tMs": 7747,
+                "processes": 4,
+                "workingSetMB": 566.25,
+                "privateMB": 758.76,
+                "cpuPercentOneCore": 74.957
+              },
+              {
+                "tMs": 8826,
+                "processes": 4,
+                "workingSetMB": 564.99,
+                "privateMB": 756.83,
+                "cpuPercentOneCore": 88.325
+              },
+              {
+                "tMs": 9913,
+                "processes": 4,
+                "workingSetMB": 565.18,
+                "privateMB": 746.87,
+                "cpuPercentOneCore": 61.873
+              },
+              {
+                "tMs": 11001,
+                "processes": 4,
+                "workingSetMB": 567.18,
+                "privateMB": 747.1,
+                "cpuPercentOneCore": 60.269
+              },
+              {
+                "tMs": 12084,
+                "processes": 4,
+                "workingSetMB": 611.16,
+                "privateMB": 786,
+                "cpuPercentOneCore": 141.383
+              },
+              {
+                "tMs": 13151,
+                "processes": 4,
+                "workingSetMB": 701.76,
+                "privateMB": 875.24,
+                "cpuPercentOneCore": 124.476
+              },
+              {
+                "tMs": 14234,
+                "processes": 4,
+                "workingSetMB": 700.77,
+                "privateMB": 874.9,
+                "cpuPercentOneCore": 30.314
+              },
+              {
+                "tMs": 15300,
+                "processes": 4,
+                "workingSetMB": 700.79,
+                "privateMB": 825.83,
+                "cpuPercentOneCore": 33.708
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 45358,
+          "bench": {
+            "prototype": "electron",
+            "version": "0.1.0",
+            "electron": "45.8.2",
+            "chrome": "156.0.8078.159",
+            "release": true,
+            "windowSize": "1365x768",
+            "scale": 1,
+            "moduleSwitchMs": {
+              "median": 35.5,
+              "p95": 180.3,
+              "n": 100
+            },
+            "themeSwitchMs": {
+              "median": 35.35,
+              "p95": 36.5,
+              "n": 50
+            },
+            "accentSwitchMs": {
+              "median": 35.1,
+              "p95": 36.2,
+              "n": 25
+            },
+            "searchMs": {
+              "median": 34.3,
+              "p95": 36,
+              "n": 25
+            },
+            "dialogOpenMs": {
+              "median": 35.4,
+              "p95": 37.1,
+              "n": 50
+            },
+            "toastMs": {
+              "median": 35.3,
+              "p95": 36.6,
+              "n": 25
+            },
+            "tableRenderMs": {
+              "median": 142.8,
+              "p95": 175.6,
+              "n": 10
+            },
+            "animation": {
+              "fpsAvg": 56.5,
+              "frameMsP95": 18.2,
+              "samples": 283
+            },
+            "soak": {
+              "moduleSwitches": 200,
+              "themeSwitches": 100,
+              "dialogs": 100,
+              "errors": 0
+            },
+            "errors": []
+          },
+          "loadSample": {
+            "rootPid": 14432,
+            "elapsedMs": 15249,
+            "samples": 14,
+            "processCount": 4,
+            "processNames": [
+              "FHCC5-Electron.exe"
+            ],
+            "workingSetMB": {
+              "avg": 660.35,
+              "max": 691.46,
+              "min": 641.79,
+              "last": 691.46
+            },
+            "privateMB": {
+              "avg": 809.75,
+              "max": 847.88
+            },
+            "cpuPercentOneCore": {
+              "avg": 86.86,
+              "max": 124.74
+            },
+            "gpuDedicatedMB": null,
+            "gpuUtilizationPercent": null,
+            "gpuNote": "nicht angefordert",
+            "series": [
+              {
+                "tMs": 1297,
+                "processes": 4,
+                "workingSetMB": 659.34,
+                "privateMB": 789.9,
+                "cpuPercentOneCore": 124.736
+              },
+              {
+                "tMs": 2375,
+                "processes": 4,
+                "workingSetMB": 661.03,
+                "privateMB": 791.19,
+                "cpuPercentOneCore": 121.582
+              },
+              {
+                "tMs": 3445,
+                "processes": 4,
+                "workingSetMB": 653.55,
+                "privateMB": 783.16,
+                "cpuPercentOneCore": 124.037
+              },
+              {
+                "tMs": 4533,
+                "processes": 4,
+                "workingSetMB": 657.19,
+                "privateMB": 786.87,
+                "cpuPercentOneCore": 120.67
+              },
+              {
+                "tMs": 5599,
+                "processes": 4,
+                "workingSetMB": 649.44,
+                "privateMB": 773.19,
+                "cpuPercentOneCore": 109.945
+              },
+              {
+                "tMs": 6666,
+                "processes": 4,
+                "workingSetMB": 641.79,
+                "privateMB": 825.78,
+                "cpuPercentOneCore": 80.563
+              },
+              {
+                "tMs": 7743,
+                "processes": 4,
+                "workingSetMB": 646.07,
+                "privateMB": 829.68,
+                "cpuPercentOneCore": 72.521
+              },
+              {
+                "tMs": 8819,
+                "processes": 4,
+                "workingSetMB": 644.34,
+                "privateMB": 826.7,
+                "cpuPercentOneCore": 71.128
+              },
+              {
+                "tMs": 9905,
+                "processes": 4,
+                "workingSetMB": 643.55,
+                "privateMB": 803.03,
+                "cpuPercentOneCore": 74.871
+              },
+              {
+                "tMs": 10972,
+                "processes": 4,
+                "workingSetMB": 646.39,
+                "privateMB": 804.5,
+                "cpuPercentOneCore": 61.467
+              },
+              {
+                "tMs": 12040,
+                "processes": 4,
+                "workingSetMB": 668.84,
+                "privateMB": 825.58,
+                "cpuPercentOneCore": 86.348
+              },
+              {
+                "tMs": 13110,
+                "processes": 4,
+                "workingSetMB": 690.84,
+                "privateMB": 847.88,
+                "cpuPercentOneCore": 100.763
+              },
+              {
+                "tMs": 14173,
+                "processes": 4,
+                "workingSetMB": 691.1,
+                "privateMB": 844.47,
+                "cpuPercentOneCore": 30.857
+              },
+              {
+                "tMs": 15242,
+                "processes": 4,
+                "workingSetMB": 691.46,
+                "privateMB": 804.64,
+                "cpuPercentOneCore": 36.541
+              }
+            ]
+          }
+        }
+      ],
+      "processCount": {
+        "idle": 4,
+        "idleNoAnim": 4,
+        "table": 4,
+        "idleProcessNames": [
+          "FHCC5-Electron.exe"
+        ]
+      }
+    },
+    "tauri": {
+      "label": "Tauri 2",
+      "versions": {
+        "framework": "Tauri 2.13.1 (tauri crate 2.13.1, wry 0.58.2, tao 0.38.0)",
+        "runtime": "WebView2 159.0.4402.55 (System)",
+        "builder": "@tauri-apps/cli 2.13.1"
+      },
+      "artifact": {
+        "exe": {
+          "path": "./prototypes/tauri/src-tauri/target/release/fhcc5-tauri.exe",
+          "bytes": 3289088
+        },
+        "installer": {
+          "name": "FHCC5 Tauri Prototype_0.1.0_x64-setup.exe",
+          "bytes": 1206660,
+          "path": "./prototypes/tauri/src-tauri/target/release/bundle/nsis/FHCC5 Tauri Prototype_0.1.0_x64-setup.exe"
+        },
+        "unpackedBytes": 3289088,
+        "runtimeSizes": {
+          "fhcc5-tauri.exe": 3289088,
+          "WebView2 Runtime (System, nicht gebündelt)": null
+        }
+      },
+      "start": {
+        "warm": {
+          "runs": 10,
+          "wallMs": {
+            "n": 10,
+            "median": 642.05,
+            "mean": 633.17,
+            "min": 596.5,
+            "max": 657.1,
+            "p95": 657.1
+          },
+          "windowMsInternal": {
+            "n": 10,
+            "median": 297,
+            "mean": 288.7,
+            "min": 253,
+            "max": 310,
+            "p95": 310
+          },
+          "readyMsInternal": {
+            "n": 10,
+            "median": 617,
+            "mean": 612.5,
+            "min": 578,
+            "max": 639,
+            "p95": 639
+          },
+          "raw": [
+            {
+              "wallMs": 610.8,
+              "windowMs": 268,
+              "readyMs": 578,
+              "pid": 7908
+            },
+            {
+              "wallMs": 644.2,
+              "windowMs": 297,
+              "readyMs": 628,
+              "pid": 5004
+            },
+            {
+              "wallMs": 640.1,
+              "windowMs": 297,
+              "readyMs": 614,
+              "pid": 4864
+            },
+            {
+              "wallMs": 609.1,
+              "windowMs": 274,
+              "readyMs": 596,
+              "pid": 3380
+            },
+            {
+              "wallMs": 644,
+              "windowMs": 297,
+              "readyMs": 620,
+              "pid": 14160
+            },
+            {
+              "wallMs": 596.5,
+              "windowMs": 253,
+              "readyMs": 583,
+              "pid": 13856
+            },
+            {
+              "wallMs": 628.7,
+              "windowMs": 295,
+              "readyMs": 609,
+              "pid": 9740
+            },
+            {
+              "wallMs": 656.8,
+              "windowMs": 299,
+              "readyMs": 633,
+              "pid": 8928
+            },
+            {
+              "wallMs": 644.4,
+              "windowMs": 310,
+              "readyMs": 625,
+              "pid": 2664
+            },
+            {
+              "wallMs": 657.1,
+              "windowMs": 297,
+              "readyMs": 639,
+              "pid": 14156
+            }
+          ]
+        },
+        "cold": {
+          "runs": 10,
+          "wallMs": {
+            "n": 10,
+            "median": 648.8,
+            "mean": 654.06,
+            "min": 638.6,
+            "max": 676.1,
+            "p95": 676.1
+          },
+          "windowMsInternal": {
+            "n": 10,
+            "median": 317,
+            "mean": 316.8,
+            "min": 301,
+            "max": 329,
+            "p95": 329
+          },
+          "readyMsInternal": {
+            "n": 10,
+            "median": 632,
+            "mean": 635.2,
+            "min": 619,
+            "max": 661,
+            "p95": 661
+          },
+          "raw": [
+            {
+              "wallMs": 646.1,
+              "windowMs": 301,
+              "readyMs": 628,
+              "pid": 16464
+            },
+            {
+              "wallMs": 667.6,
+              "windowMs": 323,
+              "readyMs": 640,
+              "pid": 10880
+            },
+            {
+              "wallMs": 676.1,
+              "windowMs": 329,
+              "readyMs": 651,
+              "pid": 1356
+            },
+            {
+              "wallMs": 655.7,
+              "windowMs": 325,
+              "readyMs": 635,
+              "pid": 9124
+            },
+            {
+              "wallMs": 651.5,
+              "windowMs": 326,
+              "readyMs": 632,
+              "pid": 14424
+            },
+            {
+              "wallMs": 643.7,
+              "windowMs": 311,
+              "readyMs": 626,
+              "pid": 15732
+            },
+            {
+              "wallMs": 645.7,
+              "windowMs": 307,
+              "readyMs": 628,
+              "pid": 4312
+            },
+            {
+              "wallMs": 673.1,
+              "windowMs": 328,
+              "readyMs": 661,
+              "pid": 12056
+            },
+            {
+              "wallMs": 642.5,
+              "windowMs": 311,
+              "readyMs": 632,
+              "pid": 8228
+            },
+            {
+              "wallMs": 638.6,
+              "windowMs": 307,
+              "readyMs": 619,
+              "pid": 18196
+            }
+          ]
+        },
+        "method": "wallMs = Zeit von spawn() bis zum Erscheinen der ready-file (externe Uhr, 5-ms-Abfrage). windowMs/readyMs = In-App-Uhr ab Prozessstart. Kaltstart siehe coldNote.",
+        "coldNote": "WebView2-Profilordner (EBWebView: Cache, Local Storage) vor jedem Lauf entfernt"
+      },
+      "resources": {
+        "idle": {
+          "label": "idle-dashboard-animation-on",
+          "rootPid": 12688,
+          "elapsedMs": 8977,
+          "samples": 6,
+          "processCount": 7,
+          "processNames": [
+            "fhcc5-tauri.exe",
+            "msedgewebview2.exe"
+          ],
+          "workingSetMB": {
+            "avg": 390.74,
+            "max": 392.03,
+            "min": 389.56,
+            "last": 392.03
+          },
+          "privateMB": {
+            "avg": 354.7,
+            "max": 408.76
+          },
+          "cpuPercentOneCore": {
+            "avg": 34.6,
+            "max": 41.22
+          },
+          "gpuDedicatedMB": 172.89,
+          "gpuUtilizationPercent": 27.74,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1227,
+              "processes": 7,
+              "workingSetMB": 389.76,
+              "privateMB": 407.62,
+              "cpuPercentOneCore": 35.857
+            },
+            {
+              "tMs": 2206,
+              "processes": 7,
+              "workingSetMB": 390.92,
+              "privateMB": 408.76,
+              "cpuPercentOneCore": 26.65
+            },
+            {
+              "tMs": 3192,
+              "processes": 7,
+              "workingSetMB": 391.05,
+              "privateMB": 328.54,
+              "cpuPercentOneCore": 41.222
+            },
+            {
+              "tMs": 4168,
+              "processes": 7,
+              "workingSetMB": 389.56,
+              "privateMB": 326.33,
+              "cpuPercentOneCore": 32.004
+            },
+            {
+              "tMs": 5151,
+              "processes": 7,
+              "workingSetMB": 391.14,
+              "privateMB": 328.03,
+              "cpuPercentOneCore": 36.585
+            },
+            {
+              "tMs": 6125,
+              "processes": 7,
+              "workingSetMB": 392.03,
+              "privateMB": 328.89,
+              "cpuPercentOneCore": 35.288
+            }
+          ]
+        },
+        "idleNoAnim": {
+          "label": "idle-dashboard-animation-off",
+          "rootPid": 13704,
+          "elapsedMs": 8877,
+          "samples": 6,
+          "processCount": 7,
+          "processNames": [
+            "fhcc5-tauri.exe",
+            "msedgewebview2.exe"
+          ],
+          "workingSetMB": {
+            "avg": 368.3,
+            "max": 369.54,
+            "min": 367.2,
+            "last": 367.2
+          },
+          "privateMB": {
+            "avg": 187.9,
+            "max": 189.29
+          },
+          "cpuPercentOneCore": {
+            "avg": 1.85,
+            "max": 6.39
+          },
+          "gpuDedicatedMB": 66.23,
+          "gpuUtilizationPercent": 0,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1217,
+              "processes": 7,
+              "workingSetMB": 369.29,
+              "privateMB": 189.05,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 2195,
+              "processes": 7,
+              "workingSetMB": 369.54,
+              "privateMB": 189.29,
+              "cpuPercentOneCore": 3.141
+            },
+            {
+              "tMs": 3185,
+              "processes": 7,
+              "workingSetMB": 369.31,
+              "privateMB": 189.06,
+              "cpuPercentOneCore": 1.58
+            },
+            {
+              "tMs": 4162,
+              "processes": 7,
+              "workingSetMB": 367.24,
+              "privateMB": 186.69,
+              "cpuPercentOneCore": 6.392
+            },
+            {
+              "tMs": 5142,
+              "processes": 7,
+              "workingSetMB": 367.2,
+              "privateMB": 186.65,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 6132,
+              "processes": 7,
+              "workingSetMB": 367.2,
+              "privateMB": 186.65,
+              "cpuPercentOneCore": 0
+            }
+          ]
+        },
+        "table": {
+          "label": "members-500-table-animation-off",
+          "rootPid": 9360,
+          "elapsedMs": 8899,
+          "samples": 6,
+          "processCount": 7,
+          "processNames": [
+            "fhcc5-tauri.exe",
+            "msedgewebview2.exe"
+          ],
+          "workingSetMB": {
+            "avg": 381.74,
+            "max": 382.96,
+            "min": 380.66,
+            "last": 380.66
+          },
+          "privateMB": {
+            "avg": 193.35,
+            "max": 194.74
+          },
+          "cpuPercentOneCore": {
+            "avg": 0.27,
+            "max": 1.59
+          },
+          "gpuDedicatedMB": 68.73,
+          "gpuUtilizationPercent": 0,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1209,
+              "processes": 7,
+              "workingSetMB": 382.73,
+              "privateMB": 194.52,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 2184,
+              "processes": 7,
+              "workingSetMB": 382.96,
+              "privateMB": 194.74,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 3159,
+              "processes": 7,
+              "workingSetMB": 382.73,
+              "privateMB": 194.52,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 4141,
+              "processes": 7,
+              "workingSetMB": 380.68,
+              "privateMB": 192.12,
+              "cpuPercentOneCore": 1.591
+            },
+            {
+              "tMs": 5126,
+              "processes": 7,
+              "workingSetMB": 380.66,
+              "privateMB": 192.11,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 6114,
+              "processes": 7,
+              "workingSetMB": 380.66,
+              "privateMB": 192.11,
+              "cpuPercentOneCore": 0
+            }
+          ]
+        },
+        "benchLoad": {
+          "rootPid": 15612,
+          "elapsedMs": 15361,
+          "samples": 14,
+          "processCount": 7,
+          "processNames": [
+            "fhcc5-tauri.exe",
+            "msedgewebview2.exe"
+          ],
+          "workingSetMB": {
+            "avg": 502.93,
+            "max": 516.88,
+            "min": 485.29,
+            "last": 516.88
+          },
+          "privateMB": {
+            "avg": 685.67,
+            "max": 714.76
+          },
+          "cpuPercentOneCore": {
+            "avg": 75.86,
+            "max": 131.62
+          },
+          "gpuDedicatedMB": null,
+          "gpuUtilizationPercent": null,
+          "gpuNote": "nicht angefordert",
+          "series": [
+            {
+              "tMs": 1303,
+              "processes": 7,
+              "workingSetMB": 485.29,
+              "privateMB": 683.59,
+              "cpuPercentOneCore": 100.778
+            },
+            {
+              "tMs": 2380,
+              "processes": 7,
+              "workingSetMB": 486.36,
+              "privateMB": 686.2,
+              "cpuPercentOneCore": 105.636
+            },
+            {
+              "tMs": 3483,
+              "processes": 7,
+              "workingSetMB": 486.82,
+              "privateMB": 685.8,
+              "cpuPercentOneCore": 65.185
+            },
+            {
+              "tMs": 4570,
+              "processes": 7,
+              "workingSetMB": 495.02,
+              "privateMB": 712.86,
+              "cpuPercentOneCore": 73.277
+            },
+            {
+              "tMs": 5657,
+              "processes": 7,
+              "workingSetMB": 508.06,
+              "privateMB": 714.76,
+              "cpuPercentOneCore": 77.606
+            },
+            {
+              "tMs": 6724,
+              "processes": 7,
+              "workingSetMB": 502.67,
+              "privateMB": 708.18,
+              "cpuPercentOneCore": 51.24
+            },
+            {
+              "tMs": 7812,
+              "processes": 7,
+              "workingSetMB": 507.71,
+              "privateMB": 713.07,
+              "cpuPercentOneCore": 67.513
+            },
+            {
+              "tMs": 8889,
+              "processes": 7,
+              "workingSetMB": 505.38,
+              "privateMB": 690.3,
+              "cpuPercentOneCore": 46.44
+            },
+            {
+              "tMs": 9962,
+              "processes": 7,
+              "workingSetMB": 505.31,
+              "privateMB": 674.61,
+              "cpuPercentOneCore": 39.327
+            },
+            {
+              "tMs": 11047,
+              "processes": 7,
+              "workingSetMB": 505.52,
+              "privateMB": 646.45,
+              "cpuPercentOneCore": 35.977
+            },
+            {
+              "tMs": 12120,
+              "processes": 7,
+              "workingSetMB": 505.1,
+              "privateMB": 628.22,
+              "cpuPercentOneCore": 37.851
+            },
+            {
+              "tMs": 13200,
+              "processes": 7,
+              "workingSetMB": 515.01,
+              "privateMB": 687.23,
+              "cpuPercentOneCore": 111.428
+            },
+            {
+              "tMs": 14280,
+              "processes": 7,
+              "workingSetMB": 515.94,
+              "privateMB": 687.55,
+              "cpuPercentOneCore": 131.621
+            },
+            {
+              "tMs": 15352,
+              "processes": 7,
+              "workingSetMB": 516.88,
+              "privateMB": 680.58,
+              "cpuPercentOneCore": 118.165
+            }
+          ]
+        },
+        "benchLoadError": null
+      },
+      "interaction": {
+        "prototype": "tauri",
+        "version": "0.1.0",
+        "release": true,
+        "windowSize": "1365x768",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "startedAt": "2026-12-18T19:13:56.960Z",
+        "moduleSwitchMs": {
+          "median": 35.3,
+          "p95": 36.3,
+          "mean": 35.27,
+          "min": 33.9,
+          "max": 36.7,
+          "n": 100
+        },
+        "themeSwitchMs": {
+          "median": 35.25,
+          "p95": 36.3,
+          "mean": 35.15,
+          "min": 32.6,
+          "max": 37.4,
+          "n": 50
+        },
+        "accentSwitchMs": {
+          "median": 35.1,
+          "p95": 36.6,
+          "mean": 35.3,
+          "min": 34.1,
+          "max": 36.7,
+          "n": 25
+        },
+        "searchMs": {
+          "median": 35.4,
+          "p95": 36.5,
+          "mean": 35.5,
+          "min": 34.6,
+          "max": 36.6,
+          "n": 25
+        },
+        "dialogOpenMs": {
+          "median": 34.7,
+          "p95": 36,
+          "mean": 34.73,
+          "min": 33.2,
+          "max": 36.4,
+          "n": 50
+        },
+        "toastMs": {
+          "median": 35.2,
+          "p95": 36.4,
+          "mean": 35.31,
+          "min": 34.1,
+          "max": 37.5,
+          "n": 25
+        },
+        "tableRenderMs": {
+          "median": 35.45,
+          "p95": 36.4,
+          "mean": 35.46,
+          "min": 34.5,
+          "max": 36.4,
+          "n": 10
+        },
+        "animation": {
+          "fpsAvg": 56.7,
+          "frameMsMedian": 17.6,
+          "frameMsP95": 18.2,
+          "samples": 284
+        },
+        "keyboard": {
+          "ctrlDigits": 5,
+          "ctrlK": true,
+          "escape": true
+        },
+        "soak": {
+          "moduleSwitches": 200,
+          "themeSwitches": 100,
+          "dialogs": 100,
+          "errors": 0
+        },
+        "errors": [],
+        "finishedAt": "2026-12-18T19:14:20.963Z"
+      },
+      "benchRuns": [
+        {
+          "wallMs": 24892,
+          "bench": {
+            "prototype": "tauri",
+            "version": "0.1.0",
+            "release": true,
+            "windowSize": "1365x768",
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+            "startedAt": "2026-12-18T19:13:32.047Z",
+            "moduleSwitchMs": {
+              "median": 35.1,
+              "p95": 36.1,
+              "mean": 35.19,
+              "min": 34,
+              "max": 36.9,
+              "n": 100
+            },
+            "themeSwitchMs": {
+              "median": 35.25,
+              "p95": 36.7,
+              "mean": 35.29,
+              "min": 32.6,
+              "max": 38.3,
+              "n": 50
+            },
+            "accentSwitchMs": {
+              "median": 35.2,
+              "p95": 36.7,
+              "mean": 35.23,
+              "min": 33.9,
+              "max": 36.8,
+              "n": 25
+            },
+            "searchMs": {
+              "median": 35.1,
+              "p95": 36,
+              "mean": 35.17,
+              "min": 34.2,
+              "max": 36.1,
+              "n": 25
+            },
+            "dialogOpenMs": {
+              "median": 34.7,
+              "p95": 35.8,
+              "mean": 34.69,
+              "min": 32.3,
+              "max": 36.4,
+              "n": 50
+            },
+            "toastMs": {
+              "median": 35.4,
+              "p95": 36.4,
+              "mean": 35.24,
+              "min": 32.8,
+              "max": 36.9,
+              "n": 25
+            },
+            "tableRenderMs": {
+              "median": 35.35,
+              "p95": 36.6,
+              "mean": 35.39,
+              "min": 33.9,
+              "max": 36.6,
+              "n": 10
+            },
+            "animation": {
+              "fpsAvg": 56.8,
+              "frameMsMedian": 17.6,
+              "frameMsP95": 18.2,
+              "samples": 285
+            },
+            "keyboard": {
+              "ctrlDigits": 5,
+              "ctrlK": true,
+              "escape": true
+            },
+            "soak": {
+              "moduleSwitches": 200,
+              "themeSwitches": 100,
+              "dialogs": 100,
+              "errors": 0
+            },
+            "errors": [],
+            "finishedAt": "2026-12-18T19:13:56.123Z"
+          },
+          "loadSample": {
+            "rootPid": 16060,
+            "elapsedMs": 15311,
+            "samples": 14,
+            "processCount": 7,
+            "processNames": [
+              "fhcc5-tauri.exe",
+              "msedgewebview2.exe"
+            ],
+            "workingSetMB": {
+              "avg": 539.17,
+              "max": 559.09,
+              "min": 483.73,
+              "last": 559.09
+            },
+            "privateMB": {
+              "avg": 726.83,
+              "max": 763.31
+            },
+            "cpuPercentOneCore": {
+              "avg": 77.45,
+              "max": 136.34
+            },
+            "gpuDedicatedMB": null,
+            "gpuUtilizationPercent": null,
+            "gpuNote": "nicht angefordert",
+            "series": [
+              {
+                "tMs": 1295,
+                "processes": 7,
+                "workingSetMB": 483.73,
+                "privateMB": 682.67,
+                "cpuPercentOneCore": 98.231
+              },
+              {
+                "tMs": 2369,
+                "processes": 7,
+                "workingSetMB": 503.2,
+                "privateMB": 702.46,
+                "cpuPercentOneCore": 127.566
+              },
+              {
+                "tMs": 3451,
+                "processes": 7,
+                "workingSetMB": 517.6,
+                "privateMB": 716.74,
+                "cpuPercentOneCore": 82.28
+              },
+              {
+                "tMs": 4533,
+                "processes": 7,
+                "workingSetMB": 540.02,
+                "privateMB": 763.31,
+                "cpuPercentOneCore": 73.644
+              },
+              {
+                "tMs": 5612,
+                "processes": 7,
+                "workingSetMB": 538.85,
+                "privateMB": 758.21,
+                "cpuPercentOneCore": 63.748
+              },
+              {
+                "tMs": 6681,
+                "processes": 7,
+                "workingSetMB": 547.02,
+                "privateMB": 756.29,
+                "cpuPercentOneCore": 55.533
+              },
+              {
+                "tMs": 7746,
+                "processes": 7,
+                "workingSetMB": 550.95,
+                "privateMB": 761.58,
+                "cpuPercentOneCore": 70.407
+              },
+              {
+                "tMs": 8829,
+                "processes": 7,
+                "workingSetMB": 548.19,
+                "privateMB": 734.61,
+                "cpuPercentOneCore": 36.077
+              },
+              {
+                "tMs": 9909,
+                "processes": 7,
+                "workingSetMB": 548.12,
+                "privateMB": 724.57,
+                "cpuPercentOneCore": 40.484
+              },
+              {
+                "tMs": 10981,
+                "processes": 7,
+                "workingSetMB": 548.31,
+                "privateMB": 708.44,
+                "cpuPercentOneCore": 36.448
+              },
+              {
+                "tMs": 12070,
+                "processes": 7,
+                "workingSetMB": 547.68,
+                "privateMB": 680.66,
+                "cpuPercentOneCore": 41.608
+              },
+              {
+                "tMs": 13161,
+                "processes": 7,
+                "workingSetMB": 557.3,
+                "privateMB": 728.22,
+                "cpuPercentOneCore": 100.306
+              },
+              {
+                "tMs": 14227,
+                "processes": 7,
+                "workingSetMB": 558.31,
+                "privateMB": 728.66,
+                "cpuPercentOneCore": 121.693
+              },
+              {
+                "tMs": 15303,
+                "processes": 7,
+                "workingSetMB": 559.09,
+                "privateMB": 729.15,
+                "cpuPercentOneCore": 136.344
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 24922,
+          "bench": {
+            "prototype": "tauri",
+            "version": "0.1.0",
+            "release": true,
+            "windowSize": "1365x768",
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+            "startedAt": "2026-12-18T19:13:56.960Z",
+            "moduleSwitchMs": {
+              "median": 35.3,
+              "p95": 36.3,
+              "mean": 35.27,
+              "min": 33.9,
+              "max": 36.7,
+              "n": 100
+            },
+            "themeSwitchMs": {
+              "median": 35.25,
+              "p95": 36.3,
+              "mean": 35.15,
+              "min": 32.6,
+              "max": 37.4,
+              "n": 50
+            },
+            "accentSwitchMs": {
+              "median": 35.1,
+              "p95": 36.6,
+              "mean": 35.3,
+              "min": 34.1,
+              "max": 36.7,
+              "n": 25
+            },
+            "searchMs": {
+              "median": 35.4,
+              "p95": 36.5,
+              "mean": 35.5,
+              "min": 34.6,
+              "max": 36.6,
+              "n": 25
+            },
+            "dialogOpenMs": {
+              "median": 34.7,
+              "p95": 36,
+              "mean": 34.73,
+              "min": 33.2,
+              "max": 36.4,
+              "n": 50
+            },
+            "toastMs": {
+              "median": 35.2,
+              "p95": 36.4,
+              "mean": 35.31,
+              "min": 34.1,
+              "max": 37.5,
+              "n": 25
+            },
+            "tableRenderMs": {
+              "median": 35.45,
+              "p95": 36.4,
+              "mean": 35.46,
+              "min": 34.5,
+              "max": 36.4,
+              "n": 10
+            },
+            "animation": {
+              "fpsAvg": 56.7,
+              "frameMsMedian": 17.6,
+              "frameMsP95": 18.2,
+              "samples": 284
+            },
+            "keyboard": {
+              "ctrlDigits": 5,
+              "ctrlK": true,
+              "escape": true
+            },
+            "soak": {
+              "moduleSwitches": 200,
+              "themeSwitches": 100,
+              "dialogs": 100,
+              "errors": 0
+            },
+            "errors": [],
+            "finishedAt": "2026-12-18T19:14:20.963Z"
+          },
+          "loadSample": {
+            "rootPid": 15612,
+            "elapsedMs": 15361,
+            "samples": 14,
+            "processCount": 7,
+            "processNames": [
+              "fhcc5-tauri.exe",
+              "msedgewebview2.exe"
+            ],
+            "workingSetMB": {
+              "avg": 502.93,
+              "max": 516.88,
+              "min": 485.29,
+              "last": 516.88
+            },
+            "privateMB": {
+              "avg": 685.67,
+              "max": 714.76
+            },
+            "cpuPercentOneCore": {
+              "avg": 75.86,
+              "max": 131.62
+            },
+            "gpuDedicatedMB": null,
+            "gpuUtilizationPercent": null,
+            "gpuNote": "nicht angefordert",
+            "series": [
+              {
+                "tMs": 1303,
+                "processes": 7,
+                "workingSetMB": 485.29,
+                "privateMB": 683.59,
+                "cpuPercentOneCore": 100.778
+              },
+              {
+                "tMs": 2380,
+                "processes": 7,
+                "workingSetMB": 486.36,
+                "privateMB": 686.2,
+                "cpuPercentOneCore": 105.636
+              },
+              {
+                "tMs": 3483,
+                "processes": 7,
+                "workingSetMB": 486.82,
+                "privateMB": 685.8,
+                "cpuPercentOneCore": 65.185
+              },
+              {
+                "tMs": 4570,
+                "processes": 7,
+                "workingSetMB": 495.02,
+                "privateMB": 712.86,
+                "cpuPercentOneCore": 73.277
+              },
+              {
+                "tMs": 5657,
+                "processes": 7,
+                "workingSetMB": 508.06,
+                "privateMB": 714.76,
+                "cpuPercentOneCore": 77.606
+              },
+              {
+                "tMs": 6724,
+                "processes": 7,
+                "workingSetMB": 502.67,
+                "privateMB": 708.18,
+                "cpuPercentOneCore": 51.24
+              },
+              {
+                "tMs": 7812,
+                "processes": 7,
+                "workingSetMB": 507.71,
+                "privateMB": 713.07,
+                "cpuPercentOneCore": 67.513
+              },
+              {
+                "tMs": 8889,
+                "processes": 7,
+                "workingSetMB": 505.38,
+                "privateMB": 690.3,
+                "cpuPercentOneCore": 46.44
+              },
+              {
+                "tMs": 9962,
+                "processes": 7,
+                "workingSetMB": 505.31,
+                "privateMB": 674.61,
+                "cpuPercentOneCore": 39.327
+              },
+              {
+                "tMs": 11047,
+                "processes": 7,
+                "workingSetMB": 505.52,
+                "privateMB": 646.45,
+                "cpuPercentOneCore": 35.977
+              },
+              {
+                "tMs": 12120,
+                "processes": 7,
+                "workingSetMB": 505.1,
+                "privateMB": 628.22,
+                "cpuPercentOneCore": 37.851
+              },
+              {
+                "tMs": 13200,
+                "processes": 7,
+                "workingSetMB": 515.01,
+                "privateMB": 687.23,
+                "cpuPercentOneCore": 111.428
+              },
+              {
+                "tMs": 14280,
+                "processes": 7,
+                "workingSetMB": 515.94,
+                "privateMB": 687.55,
+                "cpuPercentOneCore": 131.621
+              },
+              {
+                "tMs": 15352,
+                "processes": 7,
+                "workingSetMB": 516.88,
+                "privateMB": 680.58,
+                "cpuPercentOneCore": 118.165
+              }
+            ]
+          }
+        }
+      ],
+      "processCount": {
+        "idle": 7,
+        "idleNoAnim": 7,
+        "table": 7,
+        "idleProcessNames": [
+          "fhcc5-tauri.exe",
+          "msedgewebview2.exe"
+        ]
+      }
+    },
+    "gpui": {
+      "label": "Rust + GPUI",
+      "versions": {
+        "framework": "gpui 0.3.0 + gpui_platform 0.3.0",
+        "runtime": "Rust 1.100.1 (MSVC), DirectX 11",
+        "builder": "cargo 1.100.1, Release-Profil"
+      },
+      "artifact": {
+        "exe": {
+          "path": "./prototypes/gpui/target/release/fhcc5-gpui.exe",
+          "bytes": 15704576
+        },
+        "installer": null,
+        "unpackedBytes": 15704576,
+        "runtimeSizes": {
+          "fhcc5-gpui.exe": 15704576
+        }
+      },
+      "start": {
+        "warm": {
+          "runs": 10,
+          "wallMs": {
+            "n": 10,
+            "median": 219.6,
+            "mean": 217.22,
+            "min": 186.9,
+            "max": 234.3,
+            "p95": 234.3
+          },
+          "windowMsInternal": {
+            "n": 10,
+            "median": 104.65,
+            "mean": 105.04,
+            "min": 99,
+            "max": 110.8,
+            "p95": 110.8
+          },
+          "readyMsInternal": {
+            "n": 10,
+            "median": 199.1,
+            "mean": 194.94,
+            "min": 165.6,
+            "max": 209.7,
+            "p95": 209.7
+          },
+          "raw": [
+            {
+              "wallMs": 231.6,
+              "windowMs": 104.9,
+              "readyMs": 206.4,
+              "pid": 15852
+            },
+            {
+              "wallMs": 186.9,
+              "windowMs": 104.4,
+              "readyMs": 165.6,
+              "pid": 15856
+            },
+            {
+              "wallMs": 189.8,
+              "windowMs": 110.8,
+              "readyMs": 166.9,
+              "pid": 11016
+            },
+            {
+              "wallMs": 220.4,
+              "windowMs": 109.3,
+              "readyMs": 199.9,
+              "pid": 6196
+            },
+            {
+              "wallMs": 218.8,
+              "windowMs": 109.2,
+              "readyMs": 196.1,
+              "pid": 1992
+            },
+            {
+              "wallMs": 220.4,
+              "windowMs": 105.5,
+              "readyMs": 200.9,
+              "pid": 14064
+            },
+            {
+              "wallMs": 232.8,
+              "windowMs": 102.1,
+              "readyMs": 209.7,
+              "pid": 11604
+            },
+            {
+              "wallMs": 218.6,
+              "windowMs": 103.9,
+              "readyMs": 198.3,
+              "pid": 8240
+            },
+            {
+              "wallMs": 218.6,
+              "windowMs": 101.3,
+              "readyMs": 196.7,
+              "pid": 15832
+            },
+            {
+              "wallMs": 234.3,
+              "windowMs": 99,
+              "readyMs": 208.9,
+              "pid": 12108
+            }
+          ]
+        },
+        "cold": {
+          "runs": 10,
+          "wallMs": {
+            "n": 10,
+            "median": 232.35,
+            "mean": 220.26,
+            "min": 173.4,
+            "max": 264.2,
+            "p95": 264.2
+          },
+          "windowMsInternal": {
+            "n": 10,
+            "median": 105.1,
+            "mean": 106.23,
+            "min": 101.3,
+            "max": 115.5,
+            "p95": 115.5
+          },
+          "readyMsInternal": {
+            "n": 10,
+            "median": 210.55,
+            "mean": 198.37,
+            "min": 153.5,
+            "max": 237.8,
+            "p95": 237.8
+          },
+          "raw": [
+            {
+              "wallMs": 189.1,
+              "windowMs": 106.2,
+              "readyMs": 166.6,
+              "pid": 2664
+            },
+            {
+              "wallMs": 188.7,
+              "windowMs": 104.2,
+              "readyMs": 166,
+              "pid": 10920
+            },
+            {
+              "wallMs": 231.9,
+              "windowMs": 107,
+              "readyMs": 207.9,
+              "pid": 10732
+            },
+            {
+              "wallMs": 235.1,
+              "windowMs": 104.9,
+              "readyMs": 214.1,
+              "pid": 968
+            },
+            {
+              "wallMs": 232.8,
+              "windowMs": 105.1,
+              "readyMs": 213.2,
+              "pid": 19388
+            },
+            {
+              "wallMs": 235.1,
+              "windowMs": 109.3,
+              "readyMs": 215.1,
+              "pid": 15692
+            },
+            {
+              "wallMs": 204.3,
+              "windowMs": 115.5,
+              "readyMs": 182.3,
+              "pid": 5676
+            },
+            {
+              "wallMs": 264.2,
+              "windowMs": 105.1,
+              "readyMs": 237.8,
+              "pid": 11176
+            },
+            {
+              "wallMs": 173.4,
+              "windowMs": 101.3,
+              "readyMs": 153.5,
+              "pid": 18396
+            },
+            {
+              "wallMs": 248,
+              "windowMs": 103.7,
+              "readyMs": 227.2,
+              "pid": 11848
+            }
+          ]
+        },
+        "method": "wallMs = Zeit von spawn() bis zum Erscheinen der ready-file (externe Uhr, 5-ms-Abfrage). windowMs/readyMs = In-App-Uhr ab Prozessstart. Kaltstart siehe coldNote.",
+        "coldNote": "Kein anwendungseigener Cache vorhanden; Kaltstart = erster Start nach Wartezeit, Windows-Dateicache nicht geleert"
+      },
+      "resources": {
+        "idle": {
+          "label": "idle-dashboard-animation-on",
+          "rootPid": 6868,
+          "elapsedMs": 8923,
+          "samples": 6,
+          "processCount": 1,
+          "processNames": [
+            "fhcc5-gpui.exe"
+          ],
+          "workingSetMB": {
+            "avg": 54.17,
+            "max": 54.17,
+            "min": 54.17,
+            "last": 54.17
+          },
+          "privateMB": {
+            "avg": 46.46,
+            "max": 46.46
+          },
+          "cpuPercentOneCore": {
+            "avg": 1.85,
+            "max": 4.74
+          },
+          "gpuDedicatedMB": 33.1,
+          "gpuUtilizationPercent": 1.19,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1215,
+              "processes": 1,
+              "workingSetMB": 54.17,
+              "privateMB": 46.46,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 2177,
+              "processes": 1,
+              "workingSetMB": 54.17,
+              "privateMB": 46.46,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 3161,
+              "processes": 1,
+              "workingSetMB": 54.17,
+              "privateMB": 46.46,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 4151,
+              "processes": 1,
+              "workingSetMB": 54.17,
+              "privateMB": 46.46,
+              "cpuPercentOneCore": 4.736
+            },
+            {
+              "tMs": 5145,
+              "processes": 1,
+              "workingSetMB": 54.17,
+              "privateMB": 46.46,
+              "cpuPercentOneCore": 3.144
+            },
+            {
+              "tMs": 6114,
+              "processes": 1,
+              "workingSetMB": 54.17,
+              "privateMB": 46.46,
+              "cpuPercentOneCore": 3.224
+            }
+          ]
+        },
+        "idleNoAnim": {
+          "label": "idle-dashboard-animation-off",
+          "rootPid": 12996,
+          "elapsedMs": 8886,
+          "samples": 6,
+          "processCount": 1,
+          "processNames": [
+            "fhcc5-gpui.exe"
+          ],
+          "workingSetMB": {
+            "avg": 54.08,
+            "max": 54.08,
+            "min": 54.08,
+            "last": 54.08
+          },
+          "privateMB": {
+            "avg": 57.53,
+            "max": 57.53
+          },
+          "cpuPercentOneCore": {
+            "avg": 1.05,
+            "max": 4.74
+          },
+          "gpuDedicatedMB": 20.9,
+          "gpuUtilizationPercent": 0,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1207,
+              "processes": 1,
+              "workingSetMB": 54.08,
+              "privateMB": 57.53,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 2188,
+              "processes": 1,
+              "workingSetMB": 54.08,
+              "privateMB": 57.53,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 3177,
+              "processes": 1,
+              "workingSetMB": 54.08,
+              "privateMB": 57.53,
+              "cpuPercentOneCore": 4.738
+            },
+            {
+              "tMs": 4147,
+              "processes": 1,
+              "workingSetMB": 54.08,
+              "privateMB": 57.53,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 5139,
+              "processes": 1,
+              "workingSetMB": 54.08,
+              "privateMB": 57.53,
+              "cpuPercentOneCore": 1.574
+            },
+            {
+              "tMs": 6113,
+              "processes": 1,
+              "workingSetMB": 54.08,
+              "privateMB": 57.53,
+              "cpuPercentOneCore": 0
+            }
+          ]
+        },
+        "table": {
+          "label": "members-500-table-animation-off",
+          "rootPid": 16980,
+          "elapsedMs": 8874,
+          "samples": 6,
+          "processCount": 1,
+          "processNames": [
+            "fhcc5-gpui.exe"
+          ],
+          "workingSetMB": {
+            "avg": 57.09,
+            "max": 57.09,
+            "min": 57.09,
+            "last": 57.09
+          },
+          "privateMB": {
+            "avg": 60.79,
+            "max": 60.79
+          },
+          "cpuPercentOneCore": {
+            "avg": 0,
+            "max": 0
+          },
+          "gpuDedicatedMB": 20.84,
+          "gpuUtilizationPercent": 0,
+          "gpuNote": "Summe ueber alle Engines/Prozesse des Baums; ein Sample am Ende des Fensters.",
+          "series": [
+            {
+              "tMs": 1181,
+              "processes": 1,
+              "workingSetMB": 57.09,
+              "privateMB": 60.79,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 2150,
+              "processes": 1,
+              "workingSetMB": 57.09,
+              "privateMB": 60.79,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 3129,
+              "processes": 1,
+              "workingSetMB": 57.09,
+              "privateMB": 60.79,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 4111,
+              "processes": 1,
+              "workingSetMB": 57.09,
+              "privateMB": 60.79,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 5102,
+              "processes": 1,
+              "workingSetMB": 57.09,
+              "privateMB": 60.79,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 6087,
+              "processes": 1,
+              "workingSetMB": 57.09,
+              "privateMB": 60.79,
+              "cpuPercentOneCore": 0
+            }
+          ]
+        },
+        "benchLoad": {
+          "rootPid": 4956,
+          "elapsedMs": 15251,
+          "samples": 14,
+          "processCount": 1,
+          "processNames": [
+            "fhcc5-gpui.exe"
+          ],
+          "workingSetMB": {
+            "avg": 59.42,
+            "max": 60.06,
+            "min": 58.91,
+            "last": 59.8
+          },
+          "privateMB": {
+            "avg": 52.78,
+            "max": 53.43
+          },
+          "cpuPercentOneCore": {
+            "avg": 6.54,
+            "max": 17.46
+          },
+          "gpuDedicatedMB": null,
+          "gpuUtilizationPercent": null,
+          "gpuNote": "nicht angefordert",
+          "series": [
+            {
+              "tMs": 1316,
+              "processes": 1,
+              "workingSetMB": 59.84,
+              "privateMB": 53.19,
+              "cpuPercentOneCore": 7.084
+            },
+            {
+              "tMs": 2378,
+              "processes": 1,
+              "workingSetMB": 60.01,
+              "privateMB": 53.38,
+              "cpuPercentOneCore": 7.236
+            },
+            {
+              "tMs": 3466,
+              "processes": 1,
+              "workingSetMB": 60.06,
+              "privateMB": 53.43,
+              "cpuPercentOneCore": 10.052
+            },
+            {
+              "tMs": 4540,
+              "processes": 1,
+              "workingSetMB": 59.29,
+              "privateMB": 52.67,
+              "cpuPercentOneCore": 17.462
+            },
+            {
+              "tMs": 5609,
+              "processes": 1,
+              "workingSetMB": 59.15,
+              "privateMB": 52.53,
+              "cpuPercentOneCore": 8.765
+            },
+            {
+              "tMs": 6691,
+              "processes": 1,
+              "workingSetMB": 59.06,
+              "privateMB": 52.44,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 7761,
+              "processes": 1,
+              "workingSetMB": 59.09,
+              "privateMB": 52.47,
+              "cpuPercentOneCore": 1.46
+            },
+            {
+              "tMs": 8830,
+              "processes": 1,
+              "workingSetMB": 59.14,
+              "privateMB": 52.52,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 9894,
+              "processes": 1,
+              "workingSetMB": 58.93,
+              "privateMB": 52.3,
+              "cpuPercentOneCore": 0
+            },
+            {
+              "tMs": 10965,
+              "processes": 1,
+              "workingSetMB": 58.91,
+              "privateMB": 52.29,
+              "cpuPercentOneCore": 2.919
+            },
+            {
+              "tMs": 12042,
+              "processes": 1,
+              "workingSetMB": 59.61,
+              "privateMB": 52.96,
+              "cpuPercentOneCore": 17.401
+            },
+            {
+              "tMs": 13102,
+              "processes": 1,
+              "workingSetMB": 59.42,
+              "privateMB": 52.78,
+              "cpuPercentOneCore": 10.318
+            },
+            {
+              "tMs": 14167,
+              "processes": 1,
+              "workingSetMB": 59.56,
+              "privateMB": 52.86,
+              "cpuPercentOneCore": 8.803
+            },
+            {
+              "tMs": 15242,
+              "processes": 1,
+              "workingSetMB": 59.8,
+              "privateMB": 53.1,
+              "cpuPercentOneCore": 0
+            }
+          ]
+        },
+        "benchLoadError": null
+      },
+      "interaction": {
+        "prototype": "gpui",
+        "version": "0.1.0",
+        "framework": "gpui 0.3.0 + gpui_platform 0.3.0",
+        "release": true,
+        "windowSize": "1365x768",
+        "measurement": "action -> GPUI Window::on_next_frame callback after render; lists are virtualized with uniform_list; timings in ms",
+        "moduleSwitchMs": {
+          "median": 72.515,
+          "p95": 80.416,
+          "n": 100
+        },
+        "themeSwitchMs": {
+          "median": 73.358,
+          "p95": 85.923,
+          "n": 50
+        },
+        "accentSwitchMs": {
+          "median": 74.374,
+          "p95": 87.441,
+          "n": 25
+        },
+        "searchMs": {
+          "median": 72.723,
+          "p95": 75.408,
+          "n": 25
+        },
+        "dialogOpenMs": {
+          "median": 73.57,
+          "p95": 89.937,
+          "n": 50
+        },
+        "toastMs": {
+          "median": 73.531,
+          "p95": 85.485,
+          "n": 25
+        },
+        "tableRenderMs": {
+          "median": 72.794,
+          "p95": 76.993,
+          "n": 10
+        },
+        "animation": {
+          "fpsAvg": 36.291,
+          "frameMsP95": 80.905,
+          "samples": 180,
+          "durationMs": 5000
+        },
+        "soak": {
+          "moduleSwitches": 200,
+          "themeSwitches": 100,
+          "dialogs": 100,
+          "errors": 0
+        },
+        "errors": []
+      },
+      "benchRuns": [
+        {
+          "wallMs": 74400,
+          "bench": {
+            "prototype": "gpui",
+            "version": "0.1.0",
+            "framework": "gpui 0.3.0 + gpui_platform 0.3.0",
+            "release": true,
+            "windowSize": "1365x768",
+            "measurement": "action -> GPUI Window::on_next_frame callback after render; lists are virtualized with uniform_list; timings in ms",
+            "moduleSwitchMs": {
+              "median": 72.671,
+              "p95": 81.649,
+              "n": 100
+            },
+            "themeSwitchMs": {
+              "median": 73.355,
+              "p95": 87.717,
+              "n": 50
+            },
+            "accentSwitchMs": {
+              "median": 73.472,
+              "p95": 88.33,
+              "n": 25
+            },
+            "searchMs": {
+              "median": 72.844,
+              "p95": 86.229,
+              "n": 25
+            },
+            "dialogOpenMs": {
+              "median": 73.354,
+              "p95": 85.871,
+              "n": 50
+            },
+            "toastMs": {
+              "median": 73.078,
+              "p95": 84.579,
+              "n": 25
+            },
+            "tableRenderMs": {
+              "median": 74.164,
+              "p95": 86.291,
+              "n": 10
+            },
+            "animation": {
+              "fpsAvg": 35.149,
+              "frameMsP95": 88.158,
+              "samples": 174,
+              "durationMs": 5000
+            },
+            "soak": {
+              "moduleSwitches": 200,
+              "themeSwitches": 100,
+              "dialogs": 100,
+              "errors": 0
+            },
+            "errors": []
+          },
+          "loadSample": {
+            "rootPid": 18596,
+            "elapsedMs": 15348,
+            "samples": 14,
+            "processCount": 1,
+            "processNames": [
+              "fhcc5-gpui.exe"
+            ],
+            "workingSetMB": {
+              "avg": 59.59,
+              "max": 60.21,
+              "min": 59.01,
+              "last": 60.18
+            },
+            "privateMB": {
+              "avg": 52.95,
+              "max": 53.58
+            },
+            "cpuPercentOneCore": {
+              "avg": 6.27,
+              "max": 18.41
+            },
+            "gpuDedicatedMB": null,
+            "gpuUtilizationPercent": null,
+            "gpuNote": "nicht angefordert",
+            "series": [
+              {
+                "tMs": 1304,
+                "processes": 1,
+                "workingSetMB": 60.12,
+                "privateMB": 53.48,
+                "cpuPercentOneCore": 8.654
+              },
+              {
+                "tMs": 2390,
+                "processes": 1,
+                "workingSetMB": 60.21,
+                "privateMB": 53.58,
+                "cpuPercentOneCore": 18.411
+              },
+              {
+                "tMs": 3480,
+                "processes": 1,
+                "workingSetMB": 60.17,
+                "privateMB": 53.54,
+                "cpuPercentOneCore": 17.199
+              },
+              {
+                "tMs": 4568,
+                "processes": 1,
+                "workingSetMB": 59.56,
+                "privateMB": 52.94,
+                "cpuPercentOneCore": 4.311
+              },
+              {
+                "tMs": 5644,
+                "processes": 1,
+                "workingSetMB": 59.35,
+                "privateMB": 52.72,
+                "cpuPercentOneCore": 0
+              },
+              {
+                "tMs": 6720,
+                "processes": 1,
+                "workingSetMB": 59.2,
+                "privateMB": 52.57,
+                "cpuPercentOneCore": 0
+              },
+              {
+                "tMs": 7791,
+                "processes": 1,
+                "workingSetMB": 59.25,
+                "privateMB": 52.62,
+                "cpuPercentOneCore": 7.294
+              },
+              {
+                "tMs": 8870,
+                "processes": 1,
+                "workingSetMB": 59.23,
+                "privateMB": 52.6,
+                "cpuPercentOneCore": 14.491
+              },
+              {
+                "tMs": 9947,
+                "processes": 1,
+                "workingSetMB": 59.03,
+                "privateMB": 52.4,
+                "cpuPercentOneCore": 5.8
+              },
+              {
+                "tMs": 11021,
+                "processes": 1,
+                "workingSetMB": 59.01,
+                "privateMB": 52.38,
+                "cpuPercentOneCore": 0
+              },
+              {
+                "tMs": 12090,
+                "processes": 1,
+                "workingSetMB": 59.69,
+                "privateMB": 53.05,
+                "cpuPercentOneCore": 4.385
+              },
+              {
+                "tMs": 13187,
+                "processes": 1,
+                "workingSetMB": 59.62,
+                "privateMB": 52.99,
+                "cpuPercentOneCore": 2.849
+              },
+              {
+                "tMs": 14257,
+                "processes": 1,
+                "workingSetMB": 59.63,
+                "privateMB": 52.95,
+                "cpuPercentOneCore": 1.46
+              },
+              {
+                "tMs": 15339,
+                "processes": 1,
+                "workingSetMB": 60.18,
+                "privateMB": 53.48,
+                "cpuPercentOneCore": 2.891
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 74359,
+          "bench": {
+            "prototype": "gpui",
+            "version": "0.1.0",
+            "framework": "gpui 0.3.0 + gpui_platform 0.3.0",
+            "release": true,
+            "windowSize": "1365x768",
+            "measurement": "action -> GPUI Window::on_next_frame callback after render; lists are virtualized with uniform_list; timings in ms",
+            "moduleSwitchMs": {
+              "median": 72.515,
+              "p95": 80.416,
+              "n": 100
+            },
+            "themeSwitchMs": {
+              "median": 73.358,
+              "p95": 85.923,
+              "n": 50
+            },
+            "accentSwitchMs": {
+              "median": 74.374,
+              "p95": 87.441,
+              "n": 25
+            },
+            "searchMs": {
+              "median": 72.723,
+              "p95": 75.408,
+              "n": 25
+            },
+            "dialogOpenMs": {
+              "median": 73.57,
+              "p95": 89.937,
+              "n": 50
+            },
+            "toastMs": {
+              "median": 73.531,
+              "p95": 85.485,
+              "n": 25
+            },
+            "tableRenderMs": {
+              "median": 72.794,
+              "p95": 76.993,
+              "n": 10
+            },
+            "animation": {
+              "fpsAvg": 36.291,
+              "frameMsP95": 80.905,
+              "samples": 180,
+              "durationMs": 5000
+            },
+            "soak": {
+              "moduleSwitches": 200,
+              "themeSwitches": 100,
+              "dialogs": 100,
+              "errors": 0
+            },
+            "errors": []
+          },
+          "loadSample": {
+            "rootPid": 4956,
+            "elapsedMs": 15251,
+            "samples": 14,
+            "processCount": 1,
+            "processNames": [
+              "fhcc5-gpui.exe"
+            ],
+            "workingSetMB": {
+              "avg": 59.42,
+              "max": 60.06,
+              "min": 58.91,
+              "last": 59.8
+            },
+            "privateMB": {
+              "avg": 52.78,
+              "max": 53.43
+            },
+            "cpuPercentOneCore": {
+              "avg": 6.54,
+              "max": 17.46
+            },
+            "gpuDedicatedMB": null,
+            "gpuUtilizationPercent": null,
+            "gpuNote": "nicht angefordert",
+            "series": [
+              {
+                "tMs": 1316,
+                "processes": 1,
+                "workingSetMB": 59.84,
+                "privateMB": 53.19,
+                "cpuPercentOneCore": 7.084
+              },
+              {
+                "tMs": 2378,
+                "processes": 1,
+                "workingSetMB": 60.01,
+                "privateMB": 53.38,
+                "cpuPercentOneCore": 7.236
+              },
+              {
+                "tMs": 3466,
+                "processes": 1,
+                "workingSetMB": 60.06,
+                "privateMB": 53.43,
+                "cpuPercentOneCore": 10.052
+              },
+              {
+                "tMs": 4540,
+                "processes": 1,
+                "workingSetMB": 59.29,
+                "privateMB": 52.67,
+                "cpuPercentOneCore": 17.462
+              },
+              {
+                "tMs": 5609,
+                "processes": 1,
+                "workingSetMB": 59.15,
+                "privateMB": 52.53,
+                "cpuPercentOneCore": 8.765
+              },
+              {
+                "tMs": 6691,
+                "processes": 1,
+                "workingSetMB": 59.06,
+                "privateMB": 52.44,
+                "cpuPercentOneCore": 0
+              },
+              {
+                "tMs": 7761,
+                "processes": 1,
+                "workingSetMB": 59.09,
+                "privateMB": 52.47,
+                "cpuPercentOneCore": 1.46
+              },
+              {
+                "tMs": 8830,
+                "processes": 1,
+                "workingSetMB": 59.14,
+                "privateMB": 52.52,
+                "cpuPercentOneCore": 0
+              },
+              {
+                "tMs": 9894,
+                "processes": 1,
+                "workingSetMB": 58.93,
+                "privateMB": 52.3,
+                "cpuPercentOneCore": 0
+              },
+              {
+                "tMs": 10965,
+                "processes": 1,
+                "workingSetMB": 58.91,
+                "privateMB": 52.29,
+                "cpuPercentOneCore": 2.919
+              },
+              {
+                "tMs": 12042,
+                "processes": 1,
+                "workingSetMB": 59.61,
+                "privateMB": 52.96,
+                "cpuPercentOneCore": 17.401
+              },
+              {
+                "tMs": 13102,
+                "processes": 1,
+                "workingSetMB": 59.42,
+                "privateMB": 52.78,
+                "cpuPercentOneCore": 10.318
+              },
+              {
+                "tMs": 14167,
+                "processes": 1,
+                "workingSetMB": 59.56,
+                "privateMB": 52.86,
+                "cpuPercentOneCore": 8.803
+              },
+              {
+                "tMs": 15242,
+                "processes": 1,
+                "workingSetMB": 59.8,
+                "privateMB": 53.1,
+                "cpuPercentOneCore": 0
+              }
+            ]
+          }
+        }
+      ],
+      "processCount": {
+        "idle": 1,
+        "idleNoAnim": 1,
+        "table": 1,
+        "idleProcessNames": [
+          "fhcc5-gpui.exe"
+        ]
+      }
+    }
+  }
+}
