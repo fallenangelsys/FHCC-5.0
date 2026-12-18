@@ -1,0 +1,2627 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18",
+  "sourceVersion": "4.2.1-test.7",
+  "sourceName": "fhcc",
+  "note": "Lesende Aufnahme vom 2026-12-18. Keine absoluten lokalen Pfade. Klassifizierung A–F ist ein Vorschlag; der Owner entscheidet.",
+  "stats": {
+    "srcFiles": 177,
+    "srcLines": 110098,
+    "desktopFiles": 125,
+    "desktopLines": 101780,
+    "testFiles": 98,
+    "testLines": 17840,
+    "scriptFiles": 379,
+    "routes": 168,
+    "ipcHandlers": 57,
+    "preloadChannels": 52,
+    "fachlicheModule": 33,
+    "systemFeatures": 1,
+    "testFilesUnit": 96
+  },
+  "runtimeVersions": {
+    "packageVersion": "4.2.1-test.7",
+    "electron": "43.8.1",
+    "electronBuilder": "26.15.7",
+    "nodeEngine": ">=24.16.0 <27",
+    "discordJs": "14.27.0",
+    "betterSqlite3": "13.0.2",
+    "express": "5.2.1",
+    "helmet": "8.3.0",
+    "jsonwebtoken": "9.0.3",
+    "vitest": "^5.0.0",
+    "eslint": "^10.10.0"
+  },
+  "modules": [
+    {
+      "id": "accountGuard",
+      "title": "Kontoschutz · Auto-Bann",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 10,
+      "fieldKeys": [
+        "accountGuard.enabled",
+        "accountGuard.mode",
+        "accountGuard.minAccountAgeDays",
+        "accountGuard.nameReviewEnabled",
+        "accountGuard.reviewAccountAgeDays",
+        "accountGuard.exemptUserIds",
+        "accountGuard.exemptRoleIds",
+        "accountGuard.logChannelId",
+        "accountGuard.earlyLeaveBanEnabled",
+        "accountGuard.earlyLeaveBanMinutes"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/accountGuard.js",
+        "src/runtime/accountGuardConfig.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/account-guard-early-leave.test.js",
+        "tests/account-guard.test.js"
+      ],
+      "description": "Autobann für junge Konten, Namensverdacht mit mehreren Merkmalen prüfen."
+    },
+    {
+      "id": "botProfile",
+      "title": "Bot Profil & Branding",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 11,
+      "fieldKeys": [
+        "botProfile.applyProfileOnStartup",
+        "botProfile.forceApplyImages",
+        "botProfile.username",
+        "botProfile.guildNickname",
+        "botProfile.avatarImage",
+        "botProfile.bannerImage",
+        "botProfile.appIconImage",
+        "botProfile.appCoverImage",
+        "botProfile.applicationDescription",
+        "botProfile.applicationTags",
+        "botProfile.serverTagNote"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/index.js",
+        "src/defaultConfig.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/halo-module-facts.test.js",
+        "tests/module-background-cancellation.test.js",
+        "tests/module-category-coverage.test.js",
+        "tests/module-embed-studio.test.js",
+        "tests/module-logic-boundaries.test.js",
+        "tests/module-structure.test.js"
+      ],
+      "description": "Name, Avatar, Banner, App-Tags und Presence"
+    },
+    {
+      "id": "customRichPresence",
+      "title": "Custom Rich Presence",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 14,
+      "fieldKeys": [
+        "customRichPresence.enabled",
+        "customRichPresence.applicationId",
+        "customRichPresence.details",
+        "customRichPresence.state",
+        "customRichPresence.countMode",
+        "customRichPresence.largeImageKey",
+        "customRichPresence.largeImageText",
+        "customRichPresence.smallImageKey",
+        "customRichPresence.smallImageText",
+        "customRichPresence.button1Label",
+        "customRichPresence.button1Url",
+        "customRichPresence.button2Label",
+        "customRichPresence.button2Url",
+        "customRichPresence.updateIntervalSeconds"
+      ],
+      "classification": "F",
+      "sourceFiles": [
+        "src/features/customRichPresence.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Eigener Live-RPC wie CustomRP"
+    },
+    {
+      "id": "instantBanWords",
+      "title": "Instant Wort-Ban",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 11,
+      "fieldKeys": [
+        "instantBanWords.enabled",
+        "instantBanWords.words",
+        "instantBanWords.caseInsensitive",
+        "instantBanWords.logChannelId",
+        "instantBanWords.autoModLogChannelId",
+        "instantBanWords.deleteMessage",
+        "instantBanWords.banReason",
+        "instantBanWords.logEmbed.title",
+        "instantBanWords.logEmbed.description",
+        "instantBanWords.logEmbed.color",
+        "instantBanWords.logEmbed.footer"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/instantBanWords.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Sofort-Bann bei verbotenen Begriffen"
+    },
+    {
+      "id": "general",
+      "title": "Allgemein",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 11,
+      "fieldKeys": [
+        "general.prefix",
+        "general.locale",
+        "general.timezone",
+        "general.statusMessage",
+        "general.statusType",
+        "general.onlineStatus",
+        "general.ownerUserIds",
+        "general.staffRoleIds",
+        "general.commandLogChannelId",
+        "general.enableTypingIndicator",
+        "general.autoBackupMinutes"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/index.js",
+        "src/defaultConfig.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/halo-module-facts.test.js",
+        "tests/module-background-cancellation.test.js",
+        "tests/module-category-coverage.test.js",
+        "tests/module-embed-studio.test.js",
+        "tests/module-logic-boundaries.test.js",
+        "tests/module-structure.test.js"
+      ],
+      "description": "Basiseinstellungen und Verhalten"
+    },
+    {
+      "id": "moderation",
+      "title": "Moderationsassistent",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 24,
+      "fieldKeys": [
+        "moderation.enabled",
+        "moderation.mode",
+        "moderation.logChannelId",
+        "moderation.autoDelete",
+        "moderation.badWords",
+        "moderation.highRiskTerms",
+        "moderation.criticalTerms",
+        "moderation.antiSpamEnabled",
+        "moderation.antiSpamThreshold",
+        "moderation.antiSpamWindowSeconds",
+        "moderation.mentionSpamThreshold",
+        "moderation.incidentWindowSeconds",
+        "moderation.warningWindowDays",
+        "moderation.maxWarnings",
+        "moderation.lightTimeoutMinutes",
+        "moderation.mediumTimeoutMinutes",
+        "moderation.highTimeoutMinutes",
+        "moderation.criticalTimeoutMinutes",
+        "moderation.criticalImmediateTimeout",
+        "moderation.muteRoleId",
+        "moderation.exemptRoleIds",
+        "moderation.ignoredChannelIds",
+        "moderation.warningDeleteSeconds",
+        "moderation.retentionDays"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/moderation.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Beobachten, verwarnen und sicher eingreifen"
+    },
+    {
+      "id": "imageModeration",
+      "title": "KI-Bildmoderation",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 33,
+      "fieldKeys": [
+        "imageModeration.enabled",
+        "imageModeration.provider",
+        "imageModeration.channelRules",
+        "imageModeration.excludedChannelIds",
+        "imageModeration.excludedRoleIds",
+        "imageModeration.categories",
+        "imageModeration.sensitivity",
+        "imageModeration.reviewThreshold",
+        "imageModeration.criticalThreshold",
+        "imageModeration.autoCleanMinConfidence",
+        "imageModeration.forwardUnclear",
+        "imageModeration.actions",
+        "imageModeration.autoActionsEnabled",
+        "imageModeration.allowMessageRemoval",
+        "imageModeration.autoDeleteOnConfirmedViolation",
+        "imageModeration.reviewChannelId",
+        "imageModeration.notifyChannelId",
+        "imageModeration.logChannelId",
+        "imageModeration.notifyRoleId",
+        "imageModeration.reviewRoleIds",
+        "imageModeration.finalRoleIds",
+        "imageModeration.ownerUserIds",
+        "imageModeration.minVotes",
+        "imageModeration.minTeamSharePercent",
+        "imageModeration.decisionMajorityPercent",
+        "imageModeration.voteDurationMinutes",
+        "imageModeration.reminderMinutes",
+        "imageModeration.createReviewThread",
+        "imageModeration.retentionDays",
+        "imageModeration.allowExternalAnalysis",
+        "imageModeration.baseUrl",
+        "imageModeration.model",
+        "imageModeration.apiKeyEnv"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/imageModeration/"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/image-moderation-panel.js",
+        "desktop/renderer/image-moderation.css"
+      ],
+      "tests": [],
+      "description": "Bilder automatisch prüfen und vom Team bewerten lassen"
+    },
+    {
+      "id": "welcomeFarewell",
+      "title": "Welcome / Farewell",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 14,
+      "fieldKeys": [
+        "welcomeFarewell.enabled",
+        "welcomeFarewell.welcomeEnabled",
+        "welcomeFarewell.reinRausBanEnabled",
+        "welcomeFarewell.welcomeAfterVerification",
+        "welcomeFarewell.verificationRoleId",
+        "welcomeFarewell.postVerificationRolesEnabled",
+        "welcomeFarewell.postVerificationRoleIds",
+        "welcomeFarewell.welcomeChannelId",
+        "welcomeFarewell.welcomeMessage",
+        "welcomeFarewell.farewellEnabled",
+        "welcomeFarewell.farewellChannelId",
+        "welcomeFarewell.farewellMessage",
+        "welcomeFarewell.autoRoleEnabled",
+        "welcomeFarewell.autoRoleName"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/welcomeFarewell.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Begrüßung und Verabschiedung"
+    },
+    {
+      "id": "birthdays",
+      "title": "Geburtstage",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 11,
+      "fieldKeys": [
+        "birthdays.enabled",
+        "birthdays.channelId",
+        "birthdays.announceHour",
+        "birthdays.timezone",
+        "birthdays.roleId",
+        "birthdays.roleMode",
+        "birthdays.roleDurationHours",
+        "birthdays.mentionMembers",
+        "birthdays.leapDayPolicy",
+        "birthdays.excludeRoleIds",
+        "birthdays.logChannelId"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/birthdays.js",
+        "src/features/birthdaysDate.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Tägliche Glückwünsche, Rolle und 29. Februar"
+    },
+    {
+      "id": "autoresponder",
+      "title": "Auto Responder",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 9,
+      "fieldKeys": [
+        "autoresponder.enabled",
+        "autoresponder.cooldownSeconds",
+        "autoresponder.caseInsensitive",
+        "autoresponder.mentionOnly",
+        "autoresponder.channelIds",
+        "autoresponder.ignoredChannelIds",
+        "autoresponder.allowUserMention",
+        "autoresponder.deleteCommand",
+        "autoresponder.rules"
+      ],
+      "classification": "F",
+      "sourceFiles": [
+        "src/features/autoResponder.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Kontrollierte Antworten ohne Doppelposts"
+    },
+    {
+      "id": "levels",
+      "title": "Leveling",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 15,
+      "fieldKeys": [
+        "levels.enabled",
+        "levels.xpPerMessage",
+        "levels.minMessageLength",
+        "levels.ignoredChannelIds",
+        "levels.excludedRoleIds",
+        "levels.levelRoleMappings",
+        "levels.cumulativeRoleRewards",
+        "levels.announce",
+        "levels.announceChannelId",
+        "levels.levelUpMessage",
+        "levels.voiceXpPerMinute",
+        "levels.voiceMinimumParticipants",
+        "levels.levelRolesPanelChannelId",
+        "levels.rulesButtonLabel",
+        "levels.noXpButtonLabel"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/levels.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/levels-panel.js"
+      ],
+      "tests": [
+        "tests/halo-module-facts.test.js",
+        "tests/module-background-cancellation.test.js",
+        "tests/module-category-coverage.test.js",
+        "tests/module-embed-studio.test.js",
+        "tests/module-logic-boundaries.test.js",
+        "tests/module-structure.test.js"
+      ],
+      "description": "Feste XP und Rollen für echte Chat- und Voice-Aktivität"
+    },
+    {
+      "id": "activityRace",
+      "title": "Aktivitäts-Liga",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 60,
+      "fieldKeys": [
+        "activityRace.enabled",
+        "activityRace.panelChannelId",
+        "activityRace.ignoredChannelIds",
+        "activityRace.excludedRoleIds",
+        "activityRace.messageCooldownSeconds",
+        "activityRace.duplicateWindowMinutes",
+        "activityRace.minimumMessageLength",
+        "activityRace.voiceMinimumParticipants",
+        "activityRace.excludeDeafened",
+        "activityRace.placementPings",
+        "activityRace.placementPingChannelId",
+        "activityRace.placementPingLifetimeMinutes",
+        "activityRace.announceCompletedPeriods",
+        "activityRace.announcementChannelId",
+        "activityRace.completionDaily",
+        "activityRace.completionWeekly",
+        "activityRace.completionMonthly",
+        "activityRace.rankingLineTemplate",
+        "activityRace.rankingEmptyText",
+        "activityRace.rulesButtonLabel",
+        "activityRace.personalButtonLabel",
+        "activityRace.pingToggleButtonLabel",
+        "activityRace.separatorRoleName",
+        "activityRace.dailyChatRoleName",
+        "activityRace.dailyChatTop2RoleName",
+        "activityRace.dailyChatTop3RoleName",
+        "activityRace.dailyVoiceRoleName",
+        "activityRace.dailyVoiceTop2RoleName",
+        "activityRace.dailyVoiceTop3RoleName",
+        "activityRace.weeklyChatRoleName",
+        "activityRace.weeklyChatTop2RoleName",
+        "activityRace.weeklyChatTop3RoleName",
+        "activityRace.weeklyVoiceRoleName",
+        "activityRace.weeklyVoiceTop2RoleName",
+        "activityRace.weeklyVoiceTop3RoleName",
+        "activityRace.monthlyChatRoleName",
+        "activityRace.monthlyChatTop2RoleName",
+        "activityRace.monthlyChatTop3RoleName",
+        "activityRace.monthlyVoiceRoleName",
+        "activityRace.monthlyVoiceTop2RoleName",
+        "activityRace.monthlyVoiceTop3RoleName",
+        "activityRace.separatorRoleId",
+        "activityRace.dailyChatRoleId",
+        "activityRace.dailyChatTop2RoleId",
+        "activityRace.dailyChatTop3RoleId",
+        "activityRace.dailyVoiceRoleId",
+        "activityRace.dailyVoiceTop2RoleId",
+        "activityRace.dailyVoiceTop3RoleId",
+        "activityRace.weeklyChatRoleId",
+        "activityRace.weeklyChatTop2RoleId",
+        "activityRace.weeklyChatTop3RoleId",
+        "activityRace.weeklyVoiceRoleId",
+        "activityRace.weeklyVoiceTop2RoleId",
+        "activityRace.weeklyVoiceTop3RoleId",
+        "activityRace.monthlyChatRoleId",
+        "activityRace.monthlyChatTop2RoleId",
+        "activityRace.monthlyChatTop3RoleId",
+        "activityRace.monthlyVoiceRoleId",
+        "activityRace.monthlyVoiceTop2RoleId",
+        "activityRace.monthlyVoiceTop3RoleId"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/activityRace.js",
+        "src/features/activityCompletionThreads.js",
+        "src/features/activityBus.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/activity-race-studio.js"
+      ],
+      "tests": [
+        "tests/activity-bus.test.js",
+        "tests/activity-completion-threads.test.js"
+      ],
+      "description": "Tägliche, wöchentliche und monatliche Live-Ranglisten"
+    },
+    {
+      "id": "tickets",
+      "title": "Support-Tickets",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 15,
+      "fieldKeys": [
+        "tickets.enabled",
+        "tickets.panelChannelId",
+        "tickets.panelTitle",
+        "tickets.panelDescription",
+        "tickets.panelButtonLabel",
+        "tickets.panelButtonEmoji",
+        "tickets.closeButtonLabel",
+        "tickets.supportRoleId",
+        "tickets.categoryId",
+        "tickets.useThreadMode",
+        "tickets.threadParentChannelId",
+        "tickets.oneOpenPerUser",
+        "tickets.closeArchive",
+        "tickets.closeMessage",
+        "tickets.logChannelId"
+      ],
+      "classification": "A",
+      "sourceFiles": [
+        "src/features/tickets.js",
+        "src/features/ticketLifecycle.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Professionelles Button-Panel ohne Commands"
+    },
+    {
+      "id": "logging",
+      "title": "Serverprotokoll",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 10,
+      "fieldKeys": [
+        "logging.enabled",
+        "logging.channelId",
+        "logging.logMessages",
+        "logging.includeMessageContent",
+        "logging.logMembers",
+        "logging.logRoles",
+        "logging.logChannels",
+        "logging.logVoice",
+        "logging.logModeration",
+        "logging.ignoredChannelIds"
+      ],
+      "classification": "A",
+      "sourceFiles": [
+        "src/features/logging.js",
+        "src/runtime/managedLogChannels.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/managed-log-channels.test.js"
+      ],
+      "description": "Nachvollziehbare Änderungen ohne Log-Spam"
+    },
+    {
+      "id": "forumCleaner",
+      "title": "Forum-Cleaner",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 17,
+      "fieldKeys": [
+        "forumCleaner.enabled",
+        "forumCleaner.channelIds",
+        "forumCleaner.graceMinutes",
+        "forumCleaner.scanIntervalMinutes",
+        "forumCleaner.scanOnStartup",
+        "forumCleaner.includeArchived",
+        "forumCleaner.ignorePinned",
+        "forumCleaner.ignoreLocked",
+        "forumCleaner.requireNoReplies",
+        "forumCleaner.titleOnlyIsEmpty",
+        "forumCleaner.deleteMissingStarter",
+        "forumCleaner.deleteLeftAuthorPosts",
+        "forumCleaner.protectPinnedFromDepartedAuthors",
+        "forumCleaner.protectLockedFromDepartedAuthors",
+        "forumCleaner.leftAuthorGraceDays",
+        "forumCleaner.dryRun",
+        "forumCleaner.logChannelId"
+      ],
+      "classification": "A",
+      "sourceFiles": [
+        "src/features/forumCleaner.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Ausgewählte Foren vollständig und sicher bereinigen"
+    },
+    {
+      "id": "steamWorkshop",
+      "title": "Steam Workshop",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 14,
+      "fieldKeys": [
+        "steamWorkshop.enabled",
+        "steamWorkshop.forumChannelId",
+        "steamWorkshop.workshopIds",
+        "steamWorkshop.appliedTagNames",
+        "steamWorkshop.syncIntervalMinutes",
+        "steamWorkshop.syncOnStartup",
+        "steamWorkshop.pinPosts",
+        "steamWorkshop.notifyOnUpdate",
+        "steamWorkshop.updateChannelId",
+        "steamWorkshop.mentionRoleId",
+        "steamWorkshop.buttonLabel",
+        "steamWorkshop.preferSteamPreviewImage",
+        "steamWorkshop.showRating",
+        "steamWorkshop.maxDescriptionLength"
+      ],
+      "classification": "F",
+      "sourceFiles": [
+        "src/features/steamWorkshop.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Workshop-Mods als gepflegten Discord-Katalog veröffentlichen"
+    },
+    {
+      "id": "advancedDiscord",
+      "title": "Discord-Infrastruktur (System)",
+      "system": true,
+      "kind": "infrastruktur",
+      "fieldCount": 10,
+      "fieldKeys": [
+        "advancedDiscord.guildId",
+        "advancedDiscord.boostsSyncMinutes",
+        "advancedDiscord.analyticsSyncMinutes",
+        "advancedDiscord.inviteSyncMinutes",
+        "advancedDiscord.analyticsDays",
+        "advancedDiscord.analyticsInterval",
+        "advancedDiscord.cacheSeconds",
+        "advancedDiscord.retentionDays",
+        "advancedDiscord.inviteAttributionEnabled",
+        "advancedDiscord.grantMissingBoostRewards"
+      ],
+      "classification": "D",
+      "sourceFiles": [
+        "src/features/advancedDiscord/",
+        "src/features/accounts/"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/advanced-discord-panel.js",
+        "desktop/renderer/advanced-module-data.js",
+        "desktop/renderer/account-management.js"
+      ],
+      "tests": [
+        "tests/account-guard-early-leave.test.js",
+        "tests/account-guard.test.js",
+        "tests/account-security.test.js",
+        "tests/account-tasks.test.js",
+        "tests/accounts.test.js",
+        "tests/analytics-insights.test.js",
+        "tests/boost-rest-member-adapter.test.js"
+      ],
+      "description": "Technischer Kern für zusätzliche Discord-Daten. Kein Modul, kein eigener Schalter."
+    },
+    {
+      "id": "emojiManager",
+      "title": "Emoji-Verwaltung",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 5,
+      "fieldKeys": [
+        "emojiManager.enabled",
+        "emojiManager.oldPrefix",
+        "emojiManager.newPrefix",
+        "emojiManager.includeStatic",
+        "emojiManager.includeAnimated"
+      ],
+      "classification": "F",
+      "sourceFiles": [
+        "src/features/emojiManager.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Statische und animierte Server-Emojis professionell verwalten"
+    },
+    {
+      "id": "voiceChatCleaner",
+      "title": "Voice-Chat-Cleaner",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 7,
+      "fieldKeys": [
+        "voiceChatCleaner.enabled",
+        "voiceChatCleaner.channelIds",
+        "voiceChatCleaner.emptyGraceSeconds",
+        "voiceChatCleaner.cleanupOnStartup",
+        "voiceChatCleaner.deletePinned",
+        "voiceChatCleaner.dryRun",
+        "voiceChatCleaner.logChannelId"
+      ],
+      "classification": "A",
+      "sourceFiles": [
+        "src/features/voiceChatCleaner.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Voice-Chats leeren, sobald der Call verlassen wurde"
+    },
+    {
+      "id": "tempVoice",
+      "title": "TempVoice",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 18,
+      "fieldKeys": [
+        "tempVoice.enabled",
+        "tempVoice.creatorChannelIds",
+        "tempVoice.categoryId",
+        "tempVoice.channelNameTemplate",
+        "tempVoice.rememberUserProfiles",
+        "tempVoice.defaultUserLimit",
+        "tempVoice.defaultBitrate",
+        "tempVoice.defaultRegion",
+        "tempVoice.emptyGraceSeconds",
+        "tempVoice.interfaceChannelId",
+        "tempVoice.blacklistRoleIds",
+        "tempVoice.requiredRoleIds",
+        "tempVoice.allowRename",
+        "tempVoice.allowLimit",
+        "tempVoice.allowLock",
+        "tempVoice.allowRegion",
+        "tempVoice.allowTransfer",
+        "tempVoice.interfaceStyle"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/tempVoice.js",
+        "src/features/tempVoiceRegions.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/temp-voice-ui.js"
+      ],
+      "tests": [
+        "tests/temp-voice-regions.test.js"
+      ],
+      "description": "Temporäre Sprachkanäle – eigener Kanal beim Joinen"
+    },
+    {
+      "id": "publicCallVote",
+      "title": "Public-Call-Moderation",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 17,
+      "fieldKeys": [
+        "publicCallVote.enabled",
+        "publicCallVote.callChannelIds2",
+        "publicCallVote.callChannelIds3",
+        "publicCallVote.callChannelIds4",
+        "publicCallVote.callChannelIds",
+        "publicCallVote.minVotes",
+        "publicCallVote.passPercent",
+        "publicCallVote.timeoutSeconds",
+        "publicCallVote.resultAutoDeleteSeconds",
+        "publicCallVote.requestButtonLabel",
+        "publicCallVote.yesButtonLabel",
+        "publicCallVote.noButtonLabel",
+        "publicCallVote.passedOutcomeText",
+        "publicCallVote.failedOutcomeText",
+        "publicCallVote.voteReasons",
+        "publicCallVote.teamChannelId",
+        "publicCallVote.teamRoleIds"
+      ],
+      "classification": "F",
+      "sourceFiles": [
+        "src/features/publicCallVote.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Rauswurf-Abstimmungen in ausgewählten öffentlichen Calls"
+    },
+    {
+      "id": "serverBackup",
+      "title": "Server-Backup",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 14,
+      "fieldKeys": [
+        "serverBackup.enabled",
+        "serverBackup.dailyHour",
+        "serverBackup.keepBackups",
+        "serverBackup.startupSafetyBackup",
+        "serverBackup.includeGuildAssets",
+        "serverBackup.includeEmojis",
+        "serverBackup.includeStickers",
+        "serverBackup.includeScheduledEvents",
+        "serverBackup.restoreServerSettings",
+        "serverBackup.restoreRoles",
+        "serverBackup.restoreChannels",
+        "serverBackup.restoreEmojis",
+        "serverBackup.restoreStickers",
+        "serverBackup.logChannelId"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/serverBackup.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/testbuild-backup-086.test.js"
+      ],
+      "description": "Tägliche Server-Struktur sichern und wiederherstellen"
+    },
+    {
+      "id": "memberManagement",
+      "title": "Member Management",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 9,
+      "fieldKeys": [
+        "memberManagement.enabled",
+        "memberManagement.pageSize",
+        "memberManagement.hideBots",
+        "memberManagement.activityBackfillEnabled",
+        "memberManagement.activityBackfillDays",
+        "memberManagement.indexRefreshMinutes",
+        "memberManagement.adminRoleIds",
+        "memberManagement.moderatorRoleIds",
+        "memberManagement.logChannelId"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/memberManagement.js",
+        "src/features/memberIntelligenceEngine.js",
+        "src/features/serverContext.js",
+        "src/features/voiceCoverage.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/server-management.js",
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/managed-role-cancellation.test.js",
+        "tests/member-verify-reminder-delivery.test.js",
+        "tests/overview-data.test.js"
+      ],
+      "description": "Professionelle Admin-Member-Liste"
+    },
+    {
+      "id": "autoRole",
+      "title": "Automatische Beitrittsrollen",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 8,
+      "fieldKeys": [
+        "autoRole.enabled",
+        "autoRole.excludeBots",
+        "autoRole.roleIds",
+        "autoRole.assignmentDelaySeconds",
+        "autoRole.retryCount",
+        "autoRole.reconcileOnStartup",
+        "autoRole.maxStartupAssignments",
+        "autoRole.logChannelId"
+      ],
+      "classification": "A",
+      "sourceFiles": [
+        "src/features/autoRole.js",
+        "src/runtime/managedRoleService.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/managed-role-cancellation.test.js"
+      ],
+      "description": "Mehrere Rollen zuverlässig und geprüft vergeben"
+    },
+    {
+      "id": "roleSwap",
+      "title": "Rollen-Tausch",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 3,
+      "fieldKeys": [
+        "roleSwap.enabled",
+        "roleSwap.pairs",
+        "roleSwap.logChannelId"
+      ],
+      "classification": "F",
+      "sourceFiles": [
+        "src/features/roleSwap.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Rolle automatisch tauschen (z. B. Mute)"
+    },
+    {
+      "id": "counting",
+      "title": "Zähl-Kanal",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 26,
+      "fieldKeys": [
+        "counting.enabled",
+        "counting.channelId",
+        "counting.resetValue",
+        "counting.deleteWrongMessages",
+        "counting.preventSelfCount",
+        "counting.selfCountIsFail",
+        "counting.excludedRoleIds",
+        "counting.maxCount",
+        "counting.milestones",
+        "counting.milestoneMessage",
+        "counting.successReaction",
+        "counting.failReaction",
+        "counting.statusChannelId",
+        "counting.statusPanelEnabled",
+        "counting.rulesButtonLabel",
+        "counting.rankButtonLabel",
+        "counting.lossMessagesEnabled",
+        "counting.lossMessages",
+        "counting.clearChannelOnFail",
+        "counting.clearChannelDelaySeconds",
+        "counting.clearChannelKeepMessages",
+        "counting.strikesEnabled",
+        "counting.strikesToLock",
+        "counting.strikeLockHours",
+        "counting.strikeLockMessage",
+        "counting.strikeTolerance"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/counting.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/counting-panel.js"
+      ],
+      "tests": [],
+      "description": "Professionelles Zählspiel mit Anti-Cheat und Best-Serien"
+    },
+    {
+      "id": "serverTagTracker",
+      "title": "Server-Tag-Tracker",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 9,
+      "fieldKeys": [
+        "serverTagTracker.enabled",
+        "serverTagTracker.monitorOnly",
+        "serverTagTracker.roleIds",
+        "serverTagTracker.scanIntervalMinutes",
+        "serverTagTracker.maxAssignmentsPerScan",
+        "serverTagTracker.startupScan",
+        "serverTagTracker.excludeBots",
+        "serverTagTracker.excludedRoleIds",
+        "serverTagTracker.logChannelId"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/serverTagTracker.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Server-Tag erkennen und Rollen automatisch synchronisieren"
+    },
+    {
+      "id": "boostRoles",
+      "title": "Booster-Rollen",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 25,
+      "fieldKeys": [
+        "boostRoles.enabled",
+        "boostRoles.automaticRoleIds",
+        "boostRoles.separatorRoleIds",
+        "boostRoles.tierRoleMappings",
+        "boostRoles.cumulativeRoles",
+        "boostRoles.removableColorRoleIds",
+        "boostRoles.boostInfoChannelId",
+        "boostRoles.boostEndLogChannelId",
+        "boostRoles.logChannelId",
+        "boostRoles.boostAnnounceEnabled",
+        "boostRoles.boostAnnounceChannelId",
+        "boostRoles.boostTopEnabled",
+        "boostRoles.boostTopChannelId",
+        "boostRoles.boostTopPingsEnabled",
+        "boostRoles.boostTopPingChannelId",
+        "boostRoles.boostTopPingLifetimeMinutes",
+        "boostRoles.boostTopPlaceFieldName",
+        "boostRoles.boostTopPlaceLineTemplate",
+        "boostRoles.boostTopStatusFieldName",
+        "boostRoles.boostTopNextEvaluationFieldName",
+        "boostRoles.boostTopEmptyFieldName",
+        "boostRoles.boostTopEmptyText",
+        "boostRoles.boostTopPlaceName1",
+        "boostRoles.boostTopPlaceName2",
+        "boostRoles.boostTopPlaceName3"
+      ],
+      "classification": "C",
+      "sourceFiles": [
+        "src/features/boostRoles.js",
+        "src/features/boostSystemIndex.js",
+        "src/features/boostSource.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/aaa-boost-regression.test.js",
+        "tests/boost-consumers.test.js",
+        "tests/boost-data-source.test.js",
+        "tests/boost-rest-member-adapter.test.js",
+        "tests/boost-role-separator-086.test.js",
+        "tests/boost-safety-b01-b04.test.js",
+        "tests/boost-source.test.js"
+      ],
+      "description": "Automatische Rollen für aktive Server-Booster"
+    },
+    {
+      "id": "heavenEconomy",
+      "title": "Heaven Coins & VIP",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 23,
+      "fieldKeys": [
+        "heavenEconomy.enabled",
+        "heavenEconomy.panelChannelId",
+        "heavenEconomy.coinEmoji",
+        "heavenEconomy.coinGiftsEnabled",
+        "heavenEconomy.coinGiftMinAmount",
+        "heavenEconomy.coinGiftMaxAmount",
+        "heavenEconomy.boostMilestoneReward",
+        "heavenEconomy.vipRoleMappings",
+        "heavenEconomy.vipPanelEnabled",
+        "heavenEconomy.vipPanelChannelId",
+        "heavenEconomy.separatorRoleName",
+        "heavenEconomy.separatorRoleId",
+        "heavenEconomy.paypalUrl",
+        "heavenEconomy.paysafecardUrl",
+        "heavenEconomy.supportChannelId",
+        "heavenEconomy.logChannelId",
+        "heavenEconomy.accountButtonLabel",
+        "heavenEconomy.shopButtonLabel",
+        "heavenEconomy.giftButtonLabel",
+        "heavenEconomy.coinGiftButtonLabel",
+        "heavenEconomy.buyButtonLabel",
+        "heavenEconomy.progressButtonLabel",
+        "heavenEconomy.adminButtonLabel"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/heavenEconomy.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/economy-panel-studio.js",
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Interaktiver VIP-Shop ohne Commands"
+    },
+    {
+      "id": "antiraid",
+      "title": "Raid-Schutz",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 12,
+      "fieldKeys": [
+        "antiraid.enabled",
+        "antiraid.joinThreshold",
+        "antiraid.joinWindowSeconds",
+        "antiraid.shieldMinutes",
+        "antiraid.action",
+        "antiraid.actionDurationMinutes",
+        "antiraid.quarantineRoleId",
+        "antiraid.onlyRecentAccounts",
+        "antiraid.recentAccountDays",
+        "antiraid.whitelistRoleIds",
+        "antiraid.trustedUserIds",
+        "antiraid.logChannelId"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/antiraid.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Beitrittswellen erkennen und sicher eindämmen"
+    },
+    {
+      "id": "memberVerify",
+      "title": "Mitglieder-Verifizierung",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 39,
+      "fieldKeys": [
+        "memberVerify.enabled",
+        "memberVerify.panelChannelId",
+        "memberVerify.verifiedRoleId",
+        "memberVerify.unverifiedRoleId",
+        "memberVerify.welcomeChannelId",
+        "memberVerify.logChannelId",
+        "memberVerify.teamReviewChannelId",
+        "memberVerify.ownerPingRoleId",
+        "memberVerify.startNoticeEnabled",
+        "memberVerify.profileReviewEnabled",
+        "memberVerify.profileReviewMinSignals",
+        "memberVerify.profileReviewReminderEnabled",
+        "memberVerify.profileReviewReminderMinutes",
+        "memberVerify.banDeleteMessageDays",
+        "memberVerify.requireTeamApproval",
+        "memberVerify.questionCount",
+        "memberVerify.inactivityMinutes",
+        "memberVerify.inactivityWarningMinutes",
+        "memberVerify.fallbackEnabled",
+        "memberVerify.customQuestions",
+        "memberVerify.digitRatioPercent",
+        "memberVerify.maxDigitRun",
+        "memberVerify.autoBanFlaggedNames",
+        "memberVerify.minAccountAgeDays",
+        "memberVerify.autoBanYoungAccounts",
+        "memberVerify.flaggedTerms",
+        "memberVerify.unverifiedKickEnabled",
+        "memberVerify.unverifiedKickHours",
+        "memberVerify.unverifiedKickReason",
+        "memberVerify.reminderDelayMinutes",
+        "memberVerify.maxReminders",
+        "memberVerify.reminderChannelId",
+        "memberVerify.reminderPhrases",
+        "memberVerify.panelStartButton",
+        "memberVerify.decisionApprovePending",
+        "memberVerify.decisionApproveDone",
+        "memberVerify.decisionApproveResolved",
+        "memberVerify.decisionBan",
+        "memberVerify.decisionBanResolved"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/memberVerify.js",
+        "src/features/verify/"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/verify-panel.js",
+        "desktop/renderer/verify-v5-studio.js"
+      ],
+      "tests": [
+        "tests/member-verify-deadline-config.test.js",
+        "tests/member-verify-reminder-delivery.test.js",
+        "tests/verify-completion-decisions.test.js",
+        "tests/verify-completion-journal.test.js",
+        "tests/verify-i18n.test.js",
+        "tests/verify-interaction-safety.test.js",
+        "tests/verify-panel-warning.test.js",
+        "tests/verify-role-grant-cycle.test.js",
+        "tests/verify-role-policy.test.js",
+        "tests/verify-state.test.js",
+        "tests/verify-transcript-store.test.js",
+        "tests/verify-transcript.test.js",
+        "tests/verify-v5-catalog.test.js",
+        "tests/verify-v5-closing.test.js",
+        "tests/verify-v5-config.test.js",
+        "tests/verify-v5-design-store.test.js",
+        "tests/verify-v5-flow.test.js",
+        "tests/verify-v5-handlers.test.js",
+        "tests/verify-v5-leave-guard.test.js",
+        "tests/verify-v5-owner-q-evaluator.test.js",
+        "tests/verify-v5-payloads.test.js",
+        "tests/verify-v5-recovery.test.js",
+        "tests/verify-v5-route-auth.test.js",
+        "tests/verify-v5-state.test.js",
+        "tests/verify-v5-turn-guard.test.js"
+      ],
+      "description": "Privater Halo-Dialog, Konto-Prüfung und nachvollziehbare Team-Übernahme"
+    },
+    {
+      "id": "botUpdates",
+      "title": "Bot-Updates",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 4,
+      "fieldKeys": [
+        "botUpdates.enabled",
+        "botUpdates.channelId",
+        "botUpdates.prevButtonLabel",
+        "botUpdates.nextButtonLabel"
+      ],
+      "classification": "A",
+      "sourceFiles": [
+        "src/features/botUpdates.js",
+        "src/features/bot-changelog.json"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [],
+      "description": "Automatisches Update-Embed für den Server"
+    },
+    {
+      "id": "roleSaver",
+      "title": "Rollen-Saver",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 8,
+      "fieldKeys": [
+        "roleSaver.enabled",
+        "roleSaver.blacklistedRoleIds",
+        "roleSaver.excludeBots",
+        "roleSaver.skipManagedRoles",
+        "roleSaver.restoreDelaySeconds",
+        "roleSaver.retryCount",
+        "roleSaver.maxStoredRoles",
+        "roleSaver.logChannelId"
+      ],
+      "classification": "A",
+      "sourceFiles": [
+        "src/features/roleSaver.js"
+      ],
+      "sourceFilesPresent": [
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/app.js"
+      ],
+      "tests": [
+        "tests/role-recovery-logic.test.js"
+      ],
+      "description": "Rollen speichern und bei Rückkehr wiederherstellen"
+    },
+    {
+      "id": "inactiveReminder",
+      "title": "Inaktivitäts-Erinnerung",
+      "system": false,
+      "kind": "fachlich",
+      "fieldCount": 15,
+      "fieldKeys": [
+        "inactiveReminder.enabled",
+        "inactiveReminder.thresholdDays",
+        "inactiveReminder.excludedRoleIds",
+        "inactiveReminder.notifyChannelId",
+        "inactiveReminder.inviteUrl",
+        "inactiveReminder.joinButtonLabel",
+        "inactiveReminder.leaveButtonLabel",
+        "inactiveReminder.joinInviteButtonLabel",
+        "inactiveReminder.stayConfirmTitle",
+        "inactiveReminder.stayConfirmDescription",
+        "inactiveReminder.leaveConfirmTitle",
+        "inactiveReminder.leaveConfirmDescription",
+        "inactiveReminder.joinReplyText",
+        "inactiveReminder.stayReplyText",
+        "inactiveReminder.leaveReplyText"
+      ],
+      "classification": "B",
+      "sourceFiles": [
+        "src/features/inactiveReminder.js",
+        "src/features/voiceCoverage.js",
+        "src/features/voiceLogImport.js"
+      ],
+      "sourceFilesPresent": [
+        true,
+        true,
+        true
+      ],
+      "rendererFiles": [
+        "desktop/renderer/inactive-reminder-panel.js"
+      ],
+      "tests": [],
+      "description": "Inaktive Mitglieder freundlich anfragen und Server sauber halten"
+    }
+  ],
+  "areas": [
+    {
+      "id": "dashboard",
+      "title": "Dashboard / Übersicht",
+      "implementation": [
+        "desktop/renderer/app.js",
+        "desktop/renderer/overview-data.js",
+        "desktop/renderer/index.html"
+      ],
+      "dataSource": "GET /api/guilds, /api/live/status, /api/guild/:guildId/stats",
+      "electronDependency": "hoch (Renderer + Preload)",
+      "classification": "C"
+    },
+    {
+      "id": "navigation",
+      "title": "Hauptnavigation",
+      "implementation": [
+        "desktop/renderer/index.html",
+        "desktop/renderer/app.js",
+        "desktop/renderer/nav-drawer.js"
+      ],
+      "dataSource": "Renderer-Zustand data-view",
+      "electronDependency": "hoch",
+      "classification": "C"
+    },
+    {
+      "id": "serverManagement",
+      "title": "Serververwaltung",
+      "implementation": [
+        "desktop/renderer/server-management.js",
+        "src/features/serverContext.js",
+        "src/dashboard.js"
+      ],
+      "dataSource": "Bot-Cache + Advanced Discord (Server-Account) + lokale DB",
+      "electronDependency": "hoch",
+      "classification": "B"
+    },
+    {
+      "id": "memberManagement",
+      "title": "Mitgliederverwaltung / Mitgliederakte",
+      "implementation": [
+        "desktop/renderer/server-management.js",
+        "src/features/memberManagement.js",
+        "src/features/memberIntelligenceEngine.js"
+      ],
+      "dataSource": "Bot + Server-Account + SQLite-Index",
+      "electronDependency": "hoch",
+      "classification": "B"
+    },
+    {
+      "id": "boosters",
+      "title": "Booster-Verwaltung",
+      "implementation": [
+        "src/features/boostRoles.js",
+        "src/features/boostSystemIndex.js",
+        "src/features/boostSource.js",
+        "src/features/advancedDiscord/"
+      ],
+      "dataSource": "Abo-Liste (inoffiziell), premiumSince, Boost-Nachrichtenindex, Baseline",
+      "electronDependency": "niedrig",
+      "classification": "C"
+    },
+    {
+      "id": "economy",
+      "title": "Economy (Heaven Coins)",
+      "implementation": [
+        "src/features/heavenEconomy.js",
+        "desktop/renderer/economy-panel-studio.js"
+      ],
+      "dataSource": "heaven-economy.json, Bot-Interaktionen, Advanced-Boost-Baseline",
+      "electronDependency": "niedrig",
+      "classification": "B"
+    },
+    {
+      "id": "vip",
+      "title": "VIP-System",
+      "implementation": [
+        "src/features/heavenEconomy.js",
+        "desktop/renderer/economy-panel-studio.js"
+      ],
+      "dataSource": "heaven-economy.json (vipRoleMappings), VIP-Panels",
+      "electronDependency": "niedrig",
+      "classification": "B"
+    },
+    {
+      "id": "roles",
+      "title": "Rollenverwaltung",
+      "implementation": [
+        "src/features/autoRole.js",
+        "src/features/roleSaver.js",
+        "src/features/roleSwap.js",
+        "src/runtime/managedRoleService.js",
+        "src/features/serverContext.js"
+      ],
+      "dataSource": "Discord-Rollen (Bot), lokale Stores",
+      "electronDependency": "niedrig",
+      "classification": "B"
+    },
+    {
+      "id": "roleSeparators",
+      "title": "Rollentrenner",
+      "implementation": [
+        "src/features/boostRoles.js",
+        "src/features/heavenEconomy.js"
+      ],
+      "dataSource": "Discord-Rollen, boost-role-ledger.json, guild-configs.json",
+      "electronDependency": "niedrig",
+      "classification": "B"
+    },
+    {
+      "id": "verifyV5",
+      "title": "Verify V5",
+      "implementation": [
+        "src/features/memberVerify.js",
+        "src/features/verify/* (20 Dateien)",
+        "desktop/renderer/verify-panel.js",
+        "desktop/renderer/verify-v5-studio.js"
+      ],
+      "dataSource": "Discord-Interaktionen/Threads, Halo (Ollama), member-verify.json, verify-transcripts.json, verify-v5-designs.json",
+      "electronDependency": "mittel (Studio im Renderer)",
+      "classification": "B"
+    },
+    {
+      "id": "halo",
+      "title": "Halo AI",
+      "implementation": [
+        "src/features/halo/* (31 Dateien)",
+        "desktop/renderer/halo-panel.js",
+        "desktop/renderer/halo.css"
+      ],
+      "dataSource": "Ollama 127.0.0.1:11434, halo.sqlite3, Guild-Konfiguration, Serverwissen",
+      "electronDependency": "mittel (Panel)",
+      "classification": "B"
+    },
+    {
+      "id": "haloTestLab",
+      "title": "Halo-Testlabor",
+      "implementation": [
+        "src/features/halo/haloTestLab.js",
+        "desktop/renderer/halo-panel.js"
+      ],
+      "dataSource": "Szenarien + Halo-Service, halo-test-lab.json (Export)",
+      "electronDependency": "mittel",
+      "classification": "B"
+    },
+    {
+      "id": "haloKnowledge",
+      "title": "Halo-Wissensquellen",
+      "implementation": [
+        "src/features/halo/haloKnowledge.js",
+        "haloFhccKnowledge.js",
+        "haloKnowledgeGuard.js",
+        "haloEvidence.js",
+        "haloModuleFacts.js",
+        "haloNativeFacts.js"
+      ],
+      "dataSource": "Discord-Kanäle (Regeln, öffentliche Infos), Guild-Konfiguration, featureCards, Serverindex",
+      "electronDependency": "niedrig",
+      "classification": "B"
+    },
+    {
+      "id": "embedStudio",
+      "title": "Embed Studio",
+      "implementation": [
+        "desktop/renderer/app.js",
+        "desktop/renderer/module-embed-studio.js",
+        "desktop/renderer/studio-components.js",
+        "desktop/renderer/studio-json-import.js",
+        "src/runtime/moduleEmbed*.js",
+        "src/runtime/persistentEmbedService.js"
+      ],
+      "dataSource": "module-embeds (Guild-Konfiguration), lokale Bilder, Discord-Embeds",
+      "electronDependency": "hoch",
+      "classification": "B"
+    },
+    {
+      "id": "websiteStudio",
+      "title": "Website Studio (Web-Editor / öffentliche Web-Oberfläche)",
+      "implementation": [
+        "desktop/renderer/web-editor.js",
+        "web-editor.html",
+        "web-editor.css",
+        "src/webEditorStore.js",
+        "src/webEditorImages.js",
+        "src/webEditorImagesRouter.js",
+        "desktop/renderer/web-view.js"
+      ],
+      "dataSource": "web-editor.json (Positionen), lokale Bilder",
+      "electronDependency": "hoch (WebView/Editor-Fenster)",
+      "classification": "F"
+    },
+    {
+      "id": "accountManagement",
+      "title": "Account-Verwaltung",
+      "implementation": [
+        "src/features/accounts/* (8 Dateien)",
+        "desktop/renderer/account-management.js"
+      ],
+      "dataSource": "accounts.sqlite3, DPAPI-Token je Account, account_usage",
+      "electronDependency": "hoch (IPC accounts:*)",
+      "classification": "B"
+    },
+    {
+      "id": "advancedDiscord",
+      "title": "Erweiterte Discord-Integration",
+      "implementation": [
+        "src/features/advancedDiscord/* (8 Dateien)",
+        "src/features/accounts/accountTaskRouter.js",
+        "src/features/accounts/presenceRuntime.js"
+      ],
+      "dataSource": "Benutzeraccount-Token (inoffiziell), advanced-discord.sqlite3",
+      "electronDependency": "mittel (über Accounts-IPC)",
+      "classification": "D"
+    },
+    {
+      "id": "cinema",
+      "title": "Cinema (entfernt)",
+      "implementation": [
+        "entfernt; src/features/cinema nicht vorhanden",
+        "Konto-Zweck cinema bleibt als leerer Altbestand"
+      ],
+      "dataSource": "keine",
+      "electronDependency": "keine",
+      "classification": "E"
+    },
+    {
+      "id": "system",
+      "title": "Systemverwaltung",
+      "implementation": [
+        "desktop/main.cjs",
+        "desktop/renderer/system-center.js",
+        "desktop/renderer/app.js"
+      ],
+      "dataSource": "IPC app:*, Update-Einstellungen, Laufzeitstatus",
+      "electronDependency": "sehr hoch",
+      "classification": "C"
+    },
+    {
+      "id": "diagnostics",
+      "title": "Diagnose / Live-Diagnose",
+      "implementation": [
+        "src/runtime/liveDiagnostics.js",
+        "desktop/renderer/live-diagnostics.js",
+        "desktop/main.cjs (app:diagnostics, app:export-diagnostics)"
+      ],
+      "dataSource": "Prozessmetriken, /api/live/status, /api/guild/:id/system-events",
+      "electronDependency": "hoch",
+      "classification": "B"
+    },
+    {
+      "id": "backups",
+      "title": "Backups",
+      "implementation": [
+        "src/features/serverBackup.js",
+        "desktop/main.cjs (portable-backup)",
+        "desktop/portable-backup.cjs",
+        "desktop/renderer/app.js"
+      ],
+      "dataSource": "Discord-Serverstruktur, runtime/data, runtime/backups",
+      "electronDependency": "hoch (portable Backup) / niedrig (Server-Backup)",
+      "classification": "B"
+    },
+    {
+      "id": "restore",
+      "title": "Wiederherstellung",
+      "implementation": [
+        "src/features/serverBackup.js (preview/restore)",
+        "desktop/portable-backup.cjs (Import transaktional)"
+      ],
+      "dataSource": "server-backups/, .fhccbackup",
+      "electronDependency": "mittel",
+      "classification": "B"
+    },
+    {
+      "id": "settings",
+      "title": "Einstellungen",
+      "implementation": [
+        "src/defaultConfig.js",
+        "src/storage.js",
+        "desktop/renderer/app.js",
+        "desktop/main.cjs (app:update-settings u. a.)"
+      ],
+      "dataSource": "guild-configs.json, startup-settings.json, update-settings.json, window-state.json",
+      "electronDependency": "hoch",
+      "classification": "C"
+    },
+    {
+      "id": "notifications",
+      "title": "Benachrichtigungen",
+      "implementation": [
+        "desktop/renderer/app.js (toast)",
+        "desktop/renderer/dialog-manager.js"
+      ],
+      "dataSource": "Renderer-Ereignisse; kein zentraler Benachrichtigungsdienst",
+      "electronDependency": "hoch",
+      "classification": "C"
+    },
+    {
+      "id": "events",
+      "title": "Ereignisverwaltung",
+      "implementation": [
+        "src/features/activityBus.js",
+        "src/features/activityRace.js",
+        "src/features/logging.js",
+        "src/runtime/guildLifecycleHooks.js",
+        "src/runtime/discord-event-bridge.cjs"
+      ],
+      "dataSource": "Gateway-Ereignisse, activity-bus.sqlite3, system-events",
+      "electronDependency": "niedrig",
+      "classification": "B"
+    },
+    {
+      "id": "logs",
+      "title": "Protokolle",
+      "implementation": [
+        "desktop/main.cjs (app:logs, app:export-diagnostics)",
+        "src/features/logging.js",
+        "src/runtime/quietLog.js",
+        "src/runtime/slowOperationLog.js"
+      ],
+      "dataSource": "runtime/logs (main-process.log, bot-crash.log, launcher), Discord-Logkanäle",
+      "electronDependency": "hoch (Desktop-Logs)",
+      "classification": "B"
+    },
+    {
+      "id": "permissions",
+      "title": "Berechtigungen",
+      "implementation": [
+        "src/dashboard.js (requireAuth, requireGuildAccess)",
+        "src/features/halo/haloPermissions.js",
+        "src/features/memberManagement.js",
+        "desktop/main.cjs (Control-Token)"
+      ],
+      "dataSource": "Discord-OAuth-Sitzung (JWT-Cookie), Guild-Bindung, Control-Token, konfigurierte Admin-/Moderator-Rollen",
+      "electronDependency": "mittel",
+      "classification": "B"
+    },
+    {
+      "id": "installer",
+      "title": "Installer",
+      "implementation": [
+        "package.json build (electron-builder 26.15.7, NSIS)",
+        "scripts/*release*",
+        "scripts/generate-update-manifest.cjs"
+      ],
+      "dataSource": "dist/FHCC-Setup-<version>-x64.exe, app.asar",
+      "electronDependency": "sehr hoch",
+      "classification": "C"
+    },
+    {
+      "id": "updates",
+      "title": "Updates",
+      "implementation": [
+        "desktop/update-check.cjs",
+        "desktop/update-source.cjs",
+        "src/features/botUpdates.js",
+        "desktop/main.cjs (app:check-update, app:install-update)"
+      ],
+      "dataSource": "GitHub Releases / latest.yml (Version, Größe, SHA-512)",
+      "electronDependency": "hoch (App-Update) / niedrig (Bot-Hinweise)",
+      "classification": "B"
+    },
+    {
+      "id": "backgroundServices",
+      "title": "Hintergrunddienste",
+      "implementation": [
+        "desktop/process-supervisor.cjs",
+        "src/runtime/launcher.cjs",
+        "src/index.js",
+        "setInterval in 20+ Modulen",
+        "Watchdog (scripts/windows-server, FHCC-Server)"
+      ],
+      "dataSource": "Health-Heartbeat, bot.lock, Windows-Aufgabenplanung/Watchdog",
+      "electronDependency": "mittel (Supervisor im Main-Prozess)",
+      "classification": "B"
+    }
+  ],
+  "tests": {
+    "unitFiles": [
+      "tests/aaa-boost-regression.test.js",
+      "tests/account-guard-early-leave.test.js",
+      "tests/account-guard.test.js",
+      "tests/account-security.test.js",
+      "tests/account-tasks.test.js",
+      "tests/accounts.test.js",
+      "tests/activity-bus.test.js",
+      "tests/activity-completion-threads.test.js",
+      "tests/analytics-insights.test.js",
+      "tests/app-window.test.js",
+      "tests/boost-consumers.test.js",
+      "tests/boost-data-source.test.js",
+      "tests/boost-rest-member-adapter.test.js",
+      "tests/boost-role-separator-086.test.js",
+      "tests/boost-safety-b01-b04.test.js",
+      "tests/boost-source.test.js",
+      "tests/config-boundary-audit.test.js",
+      "tests/css-architecture-guard.test.js",
+      "tests/dashboard/serialization.test.js",
+      "tests/dashboard/sorting.test.js",
+      "tests/design-system.test.js",
+      "tests/desktop/credential-status.test.js",
+      "tests/desktop/first-start-gate.test.js",
+      "tests/desktop/service-state.test.js",
+      "tests/desktop/supervisor-policy.test.js",
+      "tests/desktop/supervisor-restart.test.js",
+      "tests/desktop/tray-mode.test.js",
+      "tests/desktop/window-bounds.test.js",
+      "tests/discord-embed-validation.test.js",
+      "tests/halo-answer-regressions.test.js",
+      "tests/halo-community.test.js",
+      "tests/halo-conversation.test.js",
+      "tests/halo-data-access.test.js",
+      "tests/halo-dialogue-policy.test.js",
+      "tests/halo-internal-knowledge.test.js",
+      "tests/halo-knowledge-guard.test.js",
+      "tests/halo-message-evidence.test.js",
+      "tests/halo-module-facts.test.js",
+      "tests/halo-native-facts.test.js",
+      "tests/halo-published-embeds.test.js",
+      "tests/halo-routing-reliability.test.js",
+      "tests/halo-rule-knowledge.test.js",
+      "tests/halo-source-context.test.js",
+      "tests/halo-source-format.test.js",
+      "tests/halo-stream-reliability.test.js",
+      "tests/halo-test-lab.test.js",
+      "tests/halo-typing-heartbeat.test.js",
+      "tests/managed-log-channels.test.js",
+      "tests/managed-role-cancellation.test.js",
+      "tests/member-verify-deadline-config.test.js",
+      "tests/member-verify-reminder-delivery.test.js",
+      "tests/message-archive-purge.test.js",
+      "tests/module-background-cancellation.test.js",
+      "tests/module-category-coverage.test.js",
+      "tests/module-embed-studio.test.js",
+      "tests/module-logic-boundaries.test.js",
+      "tests/module-structure.test.js",
+      "tests/overview-data.test.js",
+      "tests/presence-config.test.js",
+      "tests/repair-regressions.test.js",
+      "tests/request-guard.test.js",
+      "tests/role-recovery-logic.test.js",
+      "tests/runtime/slow-operation-log.test.js",
+      "tests/runtime/utils.test.js",
+      "tests/system-diagnostics.test.js",
+      "tests/temp-voice-regions.test.js",
+      "tests/test-isolation.test.js",
+      "tests/testbuild-backup-086.test.js",
+      "tests/testbuild-final-421.test.js",
+      "tests/verify-completion-decisions.test.js",
+      "tests/verify-completion-journal.test.js",
+      "tests/verify-i18n.test.js",
+      "tests/verify-interaction-safety.test.js",
+      "tests/verify-panel-warning.test.js",
+      "tests/verify-role-grant-cycle.test.js",
+      "tests/verify-role-policy.test.js",
+      "tests/verify-state.test.js",
+      "tests/verify-transcript-store.test.js",
+      "tests/verify-transcript.test.js",
+      "tests/verify-v5-catalog.test.js",
+      "tests/verify-v5-closing.test.js",
+      "tests/verify-v5-config.test.js",
+      "tests/verify-v5-design-store.test.js",
+      "tests/verify-v5-flow.test.js",
+      "tests/verify-v5-handlers.test.js",
+      "tests/verify-v5-leave-guard.test.js",
+      "tests/verify-v5-owner-q-evaluator.test.js",
+      "tests/verify-v5-payloads.test.js",
+      "tests/verify-v5-recovery.test.js",
+      "tests/verify-v5-route-auth.test.js",
+      "tests/verify-v5-state.test.js",
+      "tests/verify-v5-turn-guard.test.js",
+      "tests/web-editor-images-route.test.js",
+      "tests/web-editor-images.test.js",
+      "tests/web-editor-preview-parity.test.js",
+      "tests/web-editor-store.test.js"
+    ],
+    "groups": {
+      "verify": [
+        "tests/member-verify-deadline-config.test.js",
+        "tests/member-verify-reminder-delivery.test.js",
+        "tests/verify-completion-decisions.test.js",
+        "tests/verify-completion-journal.test.js",
+        "tests/verify-i18n.test.js",
+        "tests/verify-interaction-safety.test.js",
+        "tests/verify-panel-warning.test.js",
+        "tests/verify-role-grant-cycle.test.js",
+        "tests/verify-role-policy.test.js",
+        "tests/verify-state.test.js",
+        "tests/verify-transcript-store.test.js",
+        "tests/verify-transcript.test.js",
+        "tests/verify-v5-catalog.test.js",
+        "tests/verify-v5-closing.test.js",
+        "tests/verify-v5-config.test.js",
+        "tests/verify-v5-design-store.test.js",
+        "tests/verify-v5-flow.test.js",
+        "tests/verify-v5-handlers.test.js",
+        "tests/verify-v5-leave-guard.test.js",
+        "tests/verify-v5-owner-q-evaluator.test.js",
+        "tests/verify-v5-payloads.test.js",
+        "tests/verify-v5-recovery.test.js",
+        "tests/verify-v5-route-auth.test.js",
+        "tests/verify-v5-state.test.js",
+        "tests/verify-v5-turn-guard.test.js"
+      ],
+      "halo": [
+        "tests/halo-answer-regressions.test.js",
+        "tests/halo-community.test.js",
+        "tests/halo-conversation.test.js",
+        "tests/halo-data-access.test.js",
+        "tests/halo-dialogue-policy.test.js",
+        "tests/halo-internal-knowledge.test.js",
+        "tests/halo-knowledge-guard.test.js",
+        "tests/halo-message-evidence.test.js",
+        "tests/halo-module-facts.test.js",
+        "tests/halo-native-facts.test.js",
+        "tests/halo-published-embeds.test.js",
+        "tests/halo-routing-reliability.test.js",
+        "tests/halo-rule-knowledge.test.js",
+        "tests/halo-source-context.test.js",
+        "tests/halo-source-format.test.js",
+        "tests/halo-stream-reliability.test.js",
+        "tests/halo-test-lab.test.js",
+        "tests/halo-typing-heartbeat.test.js"
+      ],
+      "boosts": [
+        "tests/aaa-boost-regression.test.js",
+        "tests/boost-consumers.test.js",
+        "tests/boost-data-source.test.js",
+        "tests/boost-rest-member-adapter.test.js",
+        "tests/boost-role-separator-086.test.js",
+        "tests/boost-safety-b01-b04.test.js",
+        "tests/boost-source.test.js"
+      ],
+      "accounts": [
+        "tests/account-guard-early-leave.test.js",
+        "tests/account-guard.test.js",
+        "tests/account-security.test.js",
+        "tests/account-tasks.test.js",
+        "tests/accounts.test.js",
+        "tests/presence-config.test.js"
+      ],
+      "moduleStudio": [
+        "tests/halo-module-facts.test.js",
+        "tests/module-background-cancellation.test.js",
+        "tests/module-category-coverage.test.js",
+        "tests/module-embed-studio.test.js",
+        "tests/module-logic-boundaries.test.js",
+        "tests/module-structure.test.js"
+      ],
+      "dashboardDesktop": [
+        "tests/app-window.test.js",
+        "tests/dashboard/serialization.test.js",
+        "tests/dashboard/sorting.test.js",
+        "tests/desktop/credential-status.test.js",
+        "tests/desktop/first-start-gate.test.js",
+        "tests/desktop/service-state.test.js",
+        "tests/desktop/supervisor-policy.test.js",
+        "tests/desktop/supervisor-restart.test.js",
+        "tests/desktop/tray-mode.test.js",
+        "tests/desktop/window-bounds.test.js",
+        "tests/system-diagnostics.test.js"
+      ],
+      "other": [
+        "tests/activity-bus.test.js",
+        "tests/activity-completion-threads.test.js",
+        "tests/analytics-insights.test.js",
+        "tests/config-boundary-audit.test.js",
+        "tests/css-architecture-guard.test.js",
+        "tests/design-system.test.js",
+        "tests/discord-embed-validation.test.js",
+        "tests/managed-log-channels.test.js",
+        "tests/managed-role-cancellation.test.js",
+        "tests/message-archive-purge.test.js",
+        "tests/overview-data.test.js",
+        "tests/repair-regressions.test.js",
+        "tests/request-guard.test.js",
+        "tests/role-recovery-logic.test.js",
+        "tests/runtime/slow-operation-log.test.js",
+        "tests/runtime/utils.test.js",
+        "tests/temp-voice-regions.test.js",
+        "tests/test-isolation.test.js",
+        "tests/testbuild-backup-086.test.js",
+        "tests/testbuild-final-421.test.js",
+        "tests/web-editor-images-route.test.js",
+        "tests/web-editor-images.test.js",
+        "tests/web-editor-preview-parity.test.js",
+        "tests/web-editor-store.test.js"
+      ]
+    },
+    "mandatoryChecks": {
+      "release": [
+        "architecture-guard",
+        "test-isolation",
+        "unit-tests",
+        "module-boundaries",
+        "module-logic",
+        "ui-contract",
+        "stage2-acceptance",
+        "headless-bot",
+        "advanced-discord",
+        "bot-imports",
+        "auth",
+        "economy",
+        "security",
+        "backup",
+        "roles",
+        "community",
+        "intelligence",
+        "design-pipeline",
+        "visual-ui",
+        "quality",
+        "release-readiness",
+        "cleanup-dist",
+        "release-gate-negative"
+      ],
+      "acceptance": [
+        "halo-model-real"
+      ],
+      "manual": [
+        "screenshot-review"
+      ],
+      "additional": [
+        "design-system",
+        "contrast",
+        "dialog"
+      ]
+    },
+    "note": "Unit-Tests: Vitest. Zusätzlich viele Smoke-Skripte unter scripts/ (nicht alle hier einzeln aufgeführt). In dieser Phase wurden keine Tests ausgeführt (nur Inventar)."
+  },
+  "techDebt": [
+    {
+      "id": "TD-01",
+      "title": "Monolithischer Bot-Prozess",
+      "evidence": "src/index.js",
+      "detail": "Gateway, Express-Dashboard (168 Routen), Module und SQLite-Zugriffe laufen in einem Node-Prozess; ein blockierender Aufruf bremst alles.",
+      "severity": "hoch"
+    },
+    {
+      "id": "TD-02",
+      "title": "Übergroße Einzeldateien",
+      "evidence": "desktop/renderer/app.js, ui-desktop.css, ui-base.css, src/features/memberVerify.js, src/features/boostRoles.js, src/index.js",
+      "detail": "app.js 9764 Zeilen, ui-desktop.css 16741, ui-base.css 8012, memberVerify.js 7359, src/index.js 6099.",
+      "severity": "hoch"
+    },
+    {
+      "id": "TD-03",
+      "title": "Drei konkurrierende Boost-Wahrheiten",
+      "evidence": "src/features/boostRoles.js, boostSystemIndex.js, advancedDiscordService.js",
+      "detail": "premiumSince/Systemrolle, Boost-Nachrichtenindex und Abo-Baseline werden getrennt interpretiert; eine Quelle pro Kennzahl ist nicht durchgesetzt.",
+      "severity": "hoch"
+    },
+    {
+      "id": "TD-04",
+      "title": "Advanced Discord ist als Modul verpackt",
+      "evidence": "src/defaultConfig.js system:true advancedDiscord",
+      "detail": "Infrastruktur (REST, Cache, Capabilities, Account-Router) hängt an einer Modulkonfiguration und einem eigenen Panel.",
+      "severity": "hoch"
+    },
+    {
+      "id": "TD-05",
+      "title": "Electron-Kopplung des Renderers",
+      "evidence": "desktop/preload.cjs (52 Kanäle), desktop/main.cjs (57 IPC-Handler)",
+      "detail": "Update, Setup, Accounts, Fenster und API-Weiterleitung laufen über Electron-IPC; ein Wechsel braucht eine neue Brücke.",
+      "severity": "mittel"
+    },
+    {
+      "id": "TD-06",
+      "title": "Native SQLite-Abhängigkeit (better-sqlite3)",
+      "evidence": "package.json dependencies better-sqlite3 13.0.2, asarUnpack",
+      "detail": "Natives Modul ist an Node-ABI und Electron-Version gebunden; npmRebuild ist deaktiviert, Prebuilds müssen zur Runtime passen.",
+      "severity": "mittel"
+    },
+    {
+      "id": "TD-07",
+      "title": "Daten- und Credential-Pfade an Windows-Benutzer gebunden",
+      "evidence": "src/shared/paths.js, %APPDATA%",
+      "detail": "Daten unter %APPDATA%\\FALLEN HEAVEN Control Center; Credentials über DPAPI CurrentUser. Ein Benutzer- oder Rechnerwechsel braucht Export/Import.",
+      "severity": "mittel"
+    },
+    {
+      "id": "TD-08",
+      "title": "CSS-Altbestand und mehrere Stylesheets",
+      "evidence": "desktop/renderer/ui-*.css, ui-base.css mit festen Farbwerten",
+      "detail": "ui-desktop.css und ui-base.css sind zusammen über 24.000 Zeilen; Architekturwächter erlaubt nur schrittweises Schrumpfen.",
+      "severity": "mittel"
+    },
+    {
+      "id": "TD-09",
+      "title": "Renderer-Zustand nach Fehlern veraltet",
+      "evidence": "desktop/renderer/account-management.js",
+      "detail": "Fehlgeschlagene Aufrufe lassen alte Daten ohne Veraltet-Kennzeichnung stehen (Dokumentenangabe, nicht in dieser Runde neu getestet).",
+      "severity": "mittel"
+    },
+    {
+      "id": "TD-10",
+      "title": "Uneinheitliches Fehlerformat",
+      "evidence": "desktop/main.cjs {ok,error}, HTTP-Status, Exceptions",
+      "detail": "Renderer muss drei Fehlerformen kennen.",
+      "severity": "mittel"
+    },
+    {
+      "id": "TD-11",
+      "title": "Viele Hintergrund-Timer ohne zentrale Registry",
+      "evidence": "setInterval in 20+ Dateien",
+      "detail": "Intervalle und Lebenszyklen sind über Module verteilt; vollständige Übersicht nur per Suche.",
+      "severity": "mittel"
+    },
+    {
+      "id": "TD-12",
+      "title": "Testkatalog und Smoke-Suiten doppelt gepflegt",
+      "evidence": "tests/ (98 Dateien), scripts/mandatory-checks.json (23 Release-Checks)",
+      "detail": "Unit- und Smoke-Ebene überlappen; Pflegeaufwand und Laufzeit steigen.",
+      "severity": "niedrig"
+    },
+    {
+      "id": "TD-13",
+      "title": "Ungenutzte/redundante Renderer- und Root-Dateien",
+      "evidence": "Root-Debugreste, ältere CSS-Dateien",
+      "detail": "Debug-Reste und überholte Stylesheets erschweren Orientierung (Dokumentenangabe; nicht vollständig neu geprüft).",
+      "severity": "niedrig"
+    },
+    {
+      "id": "TD-14",
+      "title": "Inoffizielle Discord-Benutzeraccount-Nutzung",
+      "evidence": "src/features/advancedDiscord/, src/features/accounts/",
+      "detail": "Zusatzdaten (Boosts, Insights, Invites, Mitglieder) über Benutzeraccount-Tokens; nicht offiziell für Bots unterstützt und mit ToS-/Sperrrisiko.",
+      "severity": "hoch"
+    }
+  ],
+  "discordInterfaces": {
+    "official": [
+      {
+        "name": "Discord Gateway (discord.js 14.27.0)",
+        "usage": "Bot-Client mit Intents Guilds, GuildMembers, GuildMessages, MessageContent, GuildMessageReactions, GuildVoiceStates, GuildPresences, GuildModeration, DirectMessages, AutoModeration*"
+      },
+      {
+        "name": "Discord REST API (Bot-Token)",
+        "usage": "Kanäle, Rollen, Mitglieder, Nachrichten, Embeds, Threads, Emojis, Audit-Log, Moderation; über discord.js"
+      },
+      {
+        "name": "Discord OAuth2 (Authorization Code)",
+        "usage": "Dashboard-Login im Systembrowser, Redirect http://127.0.0.1:3000/api/auth/discord/callback"
+      },
+      {
+        "name": "Discord RPC (discord-rpc 4.0.1)",
+        "usage": "Custom Rich Presence (optional)"
+      },
+      {
+        "name": "Lokales Ollama (127.0.0.1:11434)",
+        "usage": "Halo AI und Bildmoderation; kein Discord-Dienst"
+      }
+    ],
+    "unofficialOrRestricted": [
+      {
+        "name": "Discord REST mit Benutzeraccount-Token",
+        "usage": "src/features/advancedDiscord/advancedDiscordApi.js und src/features/accounts/*: /guilds/:id/premium/subscriptions, /powerups, /analytics/*, /invites, /members/supplemental, /users/@me; ausdrücklich KEINE offizielle Bot-Schnittstelle. Nutzung durch Discord für Bots/Benutzerkonten nicht vorgesehen; Risiko für Account-Sperre und ToS-Verstoß."
+      }
+    ],
+    "removed": [
+      {
+        "name": "Cinema / Go-Live-Streaming (Sidecar, Benutzeraccount)",
+        "usage": "Entfernt; src/features/cinema existiert nicht mehr, Konto-Zweck cinema bleibt nur als leerer Altbestand sichtbar."
+      }
+    ]
+  },
+  "ipcChannels": [
+    {
+      "kind": "handle",
+      "channel": "app:update-settings"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:update-settings-set"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:check-update"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:install-update"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:startup-mode"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:startup-mode-set"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:windows-autostart"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:windows-autostart-set"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:update-source"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:update-source-set"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:update-token-set"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:update-token-clear"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:update-channel-test"
+    },
+    {
+      "kind": "handle",
+      "channel": "bot:control"
+    },
+    {
+      "kind": "handle",
+      "channel": "bot:ensure-dashboard"
+    },
+    {
+      "kind": "handle",
+      "channel": "bot:state"
+    },
+    {
+      "kind": "handle",
+      "channel": "security:secret-status"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:status"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:save-bot-token"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:save-credentials"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:save-halo-token"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:delete-halo-token"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:delete-bot-token"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:open-main"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:open-setup"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:info"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:logs"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:diagnostics"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:get-live-diagnostics"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:portable-backup-export"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:portable-backup-import"
+    },
+    {
+      "kind": "handle",
+      "channel": "setup:portable-backup-import"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:export-diagnostics"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:open-data-folder"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:open-log-folder"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:open-update-folder"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:open-external"
+    },
+    {
+      "kind": "handle",
+      "channel": "app:base-url"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:list"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:create"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:update"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:set-token"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:clear-token"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:test"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:probe"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:toggle"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:reconnect"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:assign-tasks"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:prepare-removal"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:cancel-removal"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:remove"
+    },
+    {
+      "kind": "handle",
+      "channel": "accounts:diagnostics"
+    },
+    {
+      "kind": "handle",
+      "channel": "api:request"
+    },
+    {
+      "kind": "handle",
+      "channel": "auth:discord-login"
+    },
+    {
+      "kind": "handle",
+      "channel": "auth:logout"
+    },
+    {
+      "kind": "handle",
+      "channel": "window:set-fullscreen"
+    },
+    {
+      "kind": "on",
+      "channel": "window:close-response"
+    }
+  ],
+  "preloadChannels": [
+    {
+      "kind": "invoke",
+      "channel": "bot:control"
+    },
+    {
+      "kind": "invoke",
+      "channel": "bot:state"
+    },
+    {
+      "kind": "invoke",
+      "channel": "security:secret-status"
+    },
+    {
+      "kind": "invoke",
+      "channel": "setup:save-halo-token"
+    },
+    {
+      "kind": "invoke",
+      "channel": "setup:delete-halo-token"
+    },
+    {
+      "kind": "invoke",
+      "channel": "bot:ensure-dashboard"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:info"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:logs"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:diagnostics"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:get-live-diagnostics"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:export-diagnostics"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:portable-backup-export"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:portable-backup-import"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:open-data-folder"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:open-log-folder"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:update-settings"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:update-settings-set"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:check-update"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:install-update"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:update-source"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:update-source-set"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:update-token-set"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:update-token-clear"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:update-channel-test"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:startup-mode"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:startup-mode-set"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:windows-autostart"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:windows-autostart-set"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:open-update-folder"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:base-url"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:list"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:create"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:update"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:set-token"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:clear-token"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:test"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:probe"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:toggle"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:reconnect"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:assign-tasks"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:prepare-removal"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:cancel-removal"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:remove"
+    },
+    {
+      "kind": "invoke",
+      "channel": "accounts:diagnostics"
+    },
+    {
+      "kind": "invoke",
+      "channel": "api:request"
+    },
+    {
+      "kind": "invoke",
+      "channel": "auth:discord-login"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:open-setup"
+    },
+    {
+      "kind": "invoke",
+      "channel": "auth:logout"
+    },
+    {
+      "kind": "invoke",
+      "channel": "app:open-external"
+    },
+    {
+      "kind": "send",
+      "channel": "window:close-response"
+    },
+    {
+      "kind": "invoke",
+      "channel": "window:control"
+    },
+    {
+      "kind": "invoke",
+      "channel": "window:set-fullscreen"
+    }
+  ],
+  "routePrefixes": {
+    "/api/auth": 8,
+    "/api/dashboard": 1,
+    "/api/guilds": 1,
+    "/api/configs": 2,
+    "/api/guild": 147,
+    "/api/config": 3,
+    "/api/ping": 1,
+    "/api/live": 1,
+    "/api/system": 4
+  }
+}
