@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de" data-theme="dark" data-accent="aurora">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>FHCC 5.0 · Tauri Prototyp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="app">
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div class="brand-text" data-tauri-drag-region>
+          <strong data-tauri-drag-region>FALLEN HEAVEN</strong>
+          <span data-tauri-drag-region>CONTROL CENTER 5.0 · TAURI</span>
+        </div>
+      </div>
+      <div class="titlebar-center" data-tauri-drag-region>
+        <span class="synthetic-pill" data-tauri-drag-region>SYNTHETISCHE VORSCHAU</span>
+      </div>
+      <div class="titlebar-actions">
+        <div class="segmented" role="group" aria-label="Theme wählen">
+          <button type="button" class="seg-btn" data-theme-btn="dark" data-tooltip="Dunkles Theme">Dunkel</button>
+          <button type="button" class="seg-btn" data-theme-btn="light" data-tooltip="Helles Theme">Hell</button>
+        </div>
+        <div class="accent-row" id="accent-row" role="group" aria-label="Akzentfarbe wählen"></div>
+        <span class="titlebar-sep" aria-hidden="true"></span>
+        <button type="button" class="win-btn" id="win-min" data-tooltip="Minimieren" aria-label="Fenster minimieren">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="win-btn" id="win-max" data-tooltip="Maximieren" aria-label="Fenster maximieren">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <button type="button" class="win-btn win-close" id="win-close" data-tooltip="Schließen" aria-label="Fenster schließen">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <nav id="nav" aria-label="Hauptnavigation"></nav>
+        <div class="sidebar-foot">
+          <div class="demo-switches">
+            <label class="switch-row" data-tooltip="Animierten Sternenhimmel und Übergänge ein-/ausschalten">
+              <span>Animationen</span>
+              <span class="switch">
+                <input id="anim-toggle" type="checkbox" role="switch" aria-label="Animationen">
+                <span class="switch-ui" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="switch-row" data-tooltip="Zeigt den Fehlerzustand des Modulkatalogs">
+              <span>Fehler simulieren</span>
+              <span class="switch">
+                <input id="error-toggle" type="checkbox" role="switch" aria-label="Fehlerzustand simulieren">
+                <span class="switch-ui" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+          <div class="sidebar-meta">
+            <span>v0.1.0 · Tauri 2 · Release</span>
+            <span>Keine produktiven Daten</span>
+          </div>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <div id="view" class="view"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="dialog-root"></div>
+  <div id="tooltip" role="tooltip"></div>
+  <script src="app.js"></script>
+</body>
+</html>

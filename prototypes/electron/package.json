@@ -1,0 +1,60 @@
+{
+  "name": "fhcc5-electron-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FHCC 5.0 Technologie-Prototyp (Electron) – synthetische Vergleichsdaten, keine produktive App.",
+  "author": "FALLEN HEAVEN",
+  "type": "commonjs",
+  "main": "main.cjs",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "ensure-electron": "node scripts/ensure-electron.mjs",
+    "prestart": "npm run ensure-electron && npm run sync-data",
+    "start": "electron .",
+    "prebuild": "npm run ensure-electron && npm run sync-data",
+    "build": "electron-builder --win nsis --publish never",
+    "build:dir": "electron-builder --win --dir --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "de.fallenheaven.fhcc5.prototype.electron",
+    "productName": "FHCC5 Electron Prototype",
+    "copyright": "Prototyp – synthetische Daten – keine produktive FHCC-App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "app/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "FHCC5-Electron",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "shortcutName": "FHCC5 Electron Prototype",
+      "deleteAppDataOnUninstall": true,
+      "artifactName": "FHCC5-Electron-Setup-${version}-${arch}.${ext}"
+    }
+  }
+}

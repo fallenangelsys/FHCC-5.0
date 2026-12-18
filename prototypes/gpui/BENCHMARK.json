@@ -1,0 +1,57 @@
+{
+  "prototype": "gpui",
+  "version": "0.1.0",
+  "framework": "gpui 0.3.0 + gpui_platform 0.3.0",
+  "release": true,
+  "windowSize": "1365x768",
+  "measurement": "action -> GPUI Window::on_next_frame callback after render; lists are virtualized with uniform_list; timings in ms",
+  "moduleSwitchMs": {
+    "median": 72.215,
+    "p95": 82.429,
+    "n": 100
+  },
+  "themeSwitchMs": {
+    "median": 73.033,
+    "p95": 80.409,
+    "n": 50
+  },
+  "accentSwitchMs": {
+    "median": 73.949,
+    "p95": 87.77,
+    "n": 25
+  },
+  "searchMs": {
+    "median": 72.732,
+    "p95": 87.599,
+    "n": 25
+  },
+  "dialogOpenMs": {
+    "median": 73.395,
+    "p95": 87.385,
+    "n": 50
+  },
+  "toastMs": {
+    "median": 73.582,
+    "p95": 86.015,
+    "n": 25
+  },
+  "tableRenderMs": {
+    "median": 73.2,
+    "p95": 87.056,
+    "n": 10
+  },
+  "animation": {
+    "fpsAvg": 36.35,
+    "frameMsP95": 89.432,
+    "samples": 179,
+    "durationMs": 5000
+  },
+  "soak": {
+    "moduleSwitches": 200,
+    "themeSwitches": 100,
+    "dialogs": 100,
+    "errors": 0
+  },
+  "errors": [],
+  "note": "Vorläufige Referenzmessung des Prototyp-Agenten (Einzellauf). Maßgeblich ist reports/benchmarks.json aus dem einheitlichen Benchmark-Harness."
+}

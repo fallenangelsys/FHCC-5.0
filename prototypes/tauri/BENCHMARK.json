@@ -1,0 +1,83 @@
+{
+  "prototype": "tauri",
+  "version": "0.1.0",
+  "release": true,
+  "windowSize": "1365x768",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "startedAt": "2026-12-18T18:11:21.055Z",
+  "moduleSwitchMs": {
+    "median": 35.3,
+    "p95": 36.5,
+    "mean": 35.24,
+    "min": 33.8,
+    "max": 37.1,
+    "n": 100
+  },
+  "themeSwitchMs": {
+    "median": 35.3,
+    "p95": 37.5,
+    "mean": 35.25,
+    "min": 32,
+    "max": 38.3,
+    "n": 50
+  },
+  "accentSwitchMs": {
+    "median": 35,
+    "p95": 36.2,
+    "mean": 35.13,
+    "min": 33.7,
+    "max": 36.4,
+    "n": 25
+  },
+  "searchMs": {
+    "median": 35,
+    "p95": 36.2,
+    "mean": 35.11,
+    "min": 34.3,
+    "max": 36.8,
+    "n": 25
+  },
+  "dialogOpenMs": {
+    "median": 34.65,
+    "p95": 36,
+    "mean": 34.63,
+    "min": 32.8,
+    "max": 36.5,
+    "n": 50
+  },
+  "toastMs": {
+    "median": 35,
+    "p95": 36,
+    "mean": 34.96,
+    "min": 33.5,
+    "max": 36.4,
+    "n": 25
+  },
+  "tableRenderMs": {
+    "median": 35.2,
+    "p95": 36.4,
+    "mean": 35.29,
+    "min": 34.6,
+    "max": 36.4,
+    "n": 10
+  },
+  "animation": {
+    "fpsAvg": 56.7,
+    "frameMsMedian": 17.6,
+    "frameMsP95": 18.3,
+    "samples": 284
+  },
+  "keyboard": {
+    "ctrlDigits": 5,
+    "ctrlK": true,
+    "escape": true
+  },
+  "soak": {
+    "moduleSwitches": 200,
+    "themeSwitches": 100,
+    "dialogs": 100,
+    "errors": 0
+  },
+  "errors": [],
+  "finishedAt": "2026-12-18T18:11:45.116Z"
+}

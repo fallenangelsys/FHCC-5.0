@@ -1,0 +1,21 @@
+[package]
+name = "fhcc5-gpui"
+version = "0.1.0"
+edition = "2024"
+description = "FHCC 5.0 GPUI technology comparison prototype (synthetic data only)"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+unicode-segmentation = "1.12"
+
+[profile.release]
+opt-level = 3
+debug = false
+strip = true
+panic = "unwind"

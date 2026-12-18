@@ -1,0 +1,2166 @@
+{
+  "meta": {
+    "name": "FHCC 5.0 Synthetic Comparison Dataset",
+    "synthetic": true,
+    "version": "1.0.0",
+    "generated": "2026-12-18",
+    "notice": "Alle Personen, IDs, Rollen, Beträge und Ereignisse sind erfunden. Keine produktiven Daten.",
+    "tableRows": 500
+  },
+  "navigation": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "icon": "◈"
+    },
+    {
+      "id": "modules",
+      "label": "Module",
+      "icon": "⬡"
+    },
+    {
+      "id": "boosters",
+      "label": "Booster-Rollen",
+      "icon": "✦"
+    },
+    {
+      "id": "branding",
+      "label": "Bot & Branding",
+      "icon": "☾"
+    },
+    {
+      "id": "members",
+      "label": "Mitglieder",
+      "icon": "◎"
+    }
+  ],
+  "themes": [
+    {
+      "id": "dark",
+      "label": "Dunkel"
+    },
+    {
+      "id": "light",
+      "label": "Hell"
+    }
+  ],
+  "accents": [
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "color": "#7C5CFF",
+      "glow": "#A78BFA"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "color": "#FF7A45",
+      "glow": "#FDBA74"
+    },
+    {
+      "id": "abyss",
+      "name": "Abyss",
+      "color": "#2DD4BF",
+      "glow": "#5EEAD4"
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "color": "#F472B6",
+      "glow": "#F9A8D4"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "color": "#F5B942",
+      "glow": "#FDE68A"
+    }
+  ],
+  "dashboard": {
+    "greeting": "Guten Abend, Owner",
+    "subtitle": "Synthetische Vorschau · 18. Dezember 2026",
+    "stats": [
+      {
+        "id": "members",
+        "label": "Mitglieder",
+        "value": "1.284",
+        "delta": "+12 diese Woche",
+        "tone": "up"
+      },
+      {
+        "id": "boosts",
+        "label": "Aktive Boosts",
+        "value": "42",
+        "delta": "8 Stufen aktiv",
+        "tone": "up"
+      },
+      {
+        "id": "coins",
+        "label": "Coins im Umlauf",
+        "value": "1.284.500",
+        "delta": "24 Transaktionen heute",
+        "tone": "neutral"
+      },
+      {
+        "id": "vip",
+        "label": "VIP-Mitglieder",
+        "value": "87",
+        "delta": "+4 im Monat",
+        "tone": "up"
+      },
+      {
+        "id": "verify",
+        "label": "Verify offen",
+        "value": "6",
+        "delta": "2 in Prüfung",
+        "tone": "warning"
+      },
+      {
+        "id": "tickets",
+        "label": "Offene Tickets",
+        "value": "3",
+        "delta": "Ältestes: 4 h",
+        "tone": "warning"
+      }
+    ],
+    "health": [
+      {
+        "id": "bot",
+        "label": "Bot-Engine",
+        "value": "Verbunden",
+        "tone": "success"
+      },
+      {
+        "id": "server",
+        "label": "Server-Account",
+        "value": "Nicht verfügbar (Testdaten)",
+        "tone": "warning"
+      },
+      {
+        "id": "halo",
+        "label": "Halo AI",
+        "value": "Bereit · lokales Modell",
+        "tone": "success"
+      },
+      {
+        "id": "backup",
+        "label": "Letzte Sicherung",
+        "value": "Heute, 03:10",
+        "tone": "success"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "accountGuard",
+      "title": "Kontoschutz · Auto-Bann",
+      "category": "Moderation",
+      "description": "Prüft neue Beitritte auf junge Konten und mehrere Verdachtsmerkmale.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 3,
+      "icon": "◆",
+      "version": "1.0.0"
+    },
+    {
+      "id": "botProfile",
+      "title": "Bot-Profil & Branding",
+      "category": "Server",
+      "description": "Name, Avatar, Banner, App-Tags und Präsenz des Bots.",
+      "enabled": true,
+      "status": "running",
+      "fields": 10,
+      "icon": "✦",
+      "version": "1.1.1"
+    },
+    {
+      "id": "customRichPresence",
+      "title": "Custom Rich Presence",
+      "category": "Server",
+      "description": "Eigene Live-Präsenz mit Vorlagen und Mindestabstand.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 17,
+      "icon": "✧",
+      "version": "1.2.2"
+    },
+    {
+      "id": "instantBanWords",
+      "title": "Instant Wort-Ban",
+      "category": "Moderation",
+      "description": "Entfernt Mitglieder bei verbotenen Begriffen mit Team-Ausnahmen.",
+      "enabled": true,
+      "status": "blocked",
+      "fields": 24,
+      "icon": "❖",
+      "version": "1.3.0"
+    },
+    {
+      "id": "general",
+      "title": "Allgemein",
+      "category": "Server",
+      "description": "Basiseinstellungen, Sprache, Präfix und Standardkanäle.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 31,
+      "icon": "▲",
+      "version": "1.4.1"
+    },
+    {
+      "id": "moderation",
+      "title": "Moderationsassistent",
+      "category": "Moderation",
+      "description": "Verwarnungen, Timeouts und Incidents mit Rollenprüfung.",
+      "enabled": false,
+      "status": "disabled",
+      "fields": 38,
+      "icon": "●",
+      "version": "1.0.2"
+    },
+    {
+      "id": "imageModeration",
+      "title": "KI-Bildmoderation",
+      "category": "Moderation",
+      "description": "Lokale Bildprüfung mit Prüfliste und Teamentscheidung.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 8,
+      "icon": "◇",
+      "version": "1.1.0"
+    },
+    {
+      "id": "welcomeFarewell",
+      "title": "Welcome / Farewell",
+      "category": "Server",
+      "description": "Begrüßung und Verabschiedung mit Rollen und Embeds.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 15,
+      "icon": "⬢",
+      "version": "1.2.1"
+    },
+    {
+      "id": "birthdays",
+      "title": "Geburtstage",
+      "category": "Server",
+      "description": "Tägliche Glückwünsche, Geburtstagsrolle und Schaltjahr-Regel.",
+      "enabled": true,
+      "status": "running",
+      "fields": 22,
+      "icon": "☾",
+      "version": "1.3.2"
+    },
+    {
+      "id": "autoresponder",
+      "title": "Auto Responder",
+      "category": "Server",
+      "description": "Regelbasierte Antworten mit Cooldown und Doppelpost-Schutz.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 29,
+      "icon": "★",
+      "version": "1.4.0"
+    },
+    {
+      "id": "levels",
+      "title": "Leveling",
+      "category": "Community",
+      "description": "Erfahrung für Chat und Sprache mit Levelrollen und Panels.",
+      "enabled": true,
+      "status": "blocked",
+      "fields": 36,
+      "icon": "✶",
+      "version": "1.0.1"
+    },
+    {
+      "id": "activityRace",
+      "title": "Aktivitäts-Liga",
+      "category": "Community",
+      "description": "Tägliche, wöchentliche und monatliche Ranglisten mit Abschluss-Threads.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 6,
+      "icon": "⬣",
+      "version": "1.1.2"
+    },
+    {
+      "id": "tickets",
+      "title": "Support-Tickets",
+      "category": "Community",
+      "description": "Ticket-Panel, Modal, Kanal und gesperrter Lebenszyklus.",
+      "enabled": false,
+      "status": "disabled",
+      "fields": 13,
+      "icon": "◆",
+      "version": "1.2.0"
+    },
+    {
+      "id": "logging",
+      "title": "Serverprotokoll",
+      "category": "Server",
+      "description": "Spiegelt Änderungen als Embeds in Team-Logkanäle.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 20,
+      "icon": "✦",
+      "version": "1.3.1"
+    },
+    {
+      "id": "forumCleaner",
+      "title": "Forum-Cleaner",
+      "category": "Server",
+      "description": "Bereinigt ausgewählte Foren nach Regeln und Prüfung.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 27,
+      "icon": "✧",
+      "version": "1.4.2"
+    },
+    {
+      "id": "steamWorkshop",
+      "title": "Steam Workshop",
+      "category": "Community",
+      "description": "Veröffentlicht Workshop-Mods als geprüftes Katalog-Embed.",
+      "enabled": true,
+      "status": "running",
+      "fields": 34,
+      "icon": "❖",
+      "version": "1.0.0"
+    },
+    {
+      "id": "emojiManager",
+      "title": "Emoji-Verwaltung",
+      "category": "Server",
+      "description": "Importiert, benennt um und zeigt Emojis mit Historie.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 4,
+      "icon": "▲",
+      "version": "1.1.1"
+    },
+    {
+      "id": "voiceChatCleaner",
+      "title": "Voice-Chat-Cleaner",
+      "category": "Community",
+      "description": "Räumt leere oder verwaiste Sprachkanäle auf.",
+      "enabled": true,
+      "status": "blocked",
+      "fields": 11,
+      "icon": "●",
+      "version": "1.2.2"
+    },
+    {
+      "id": "tempVoice",
+      "title": "TempVoice",
+      "category": "Community",
+      "description": "Temporäre Sprachkanäle mit Panel, Rechten und Profilen.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 18,
+      "icon": "◇",
+      "version": "1.3.0"
+    },
+    {
+      "id": "publicCallVote",
+      "title": "Public-Call-Moderation",
+      "category": "Community",
+      "description": "Abstimmung über öffentliche Sprachrunden mit Sperren.",
+      "enabled": false,
+      "status": "disabled",
+      "fields": 25,
+      "icon": "⬢",
+      "version": "1.4.1"
+    },
+    {
+      "id": "serverBackup",
+      "title": "Server-Backup",
+      "category": "System",
+      "description": "Sichert und vergleicht die Serverstruktur mit Wiederherstellungsvorschau.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 32,
+      "icon": "☾",
+      "version": "1.0.2"
+    },
+    {
+      "id": "memberManagement",
+      "title": "Member Management",
+      "category": "Server",
+      "description": "Mitgliedersuche, Rollen, Voice-Aktivität und Mitgliederakte.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 39,
+      "icon": "★",
+      "version": "1.1.0"
+    },
+    {
+      "id": "autoRole",
+      "title": "Automatische Beitrittsrollen",
+      "category": "Server",
+      "description": "Vergibt Rollen nach Regeln bei Beitritt und über Scan-Jobs.",
+      "enabled": true,
+      "status": "running",
+      "fields": 9,
+      "icon": "✶",
+      "version": "1.2.1"
+    },
+    {
+      "id": "roleSwap",
+      "title": "Rollen-Tausch",
+      "category": "Server",
+      "description": "Tauscht Rollen zeitlich begrenzt nach Regelwerk.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 16,
+      "icon": "⬣",
+      "version": "1.3.2"
+    },
+    {
+      "id": "counting",
+      "title": "Zähl-Kanal",
+      "category": "Community",
+      "description": "Zählspiel mit Regeln, Sperren und Reset.",
+      "enabled": true,
+      "status": "blocked",
+      "fields": 23,
+      "icon": "◆",
+      "version": "1.4.0"
+    },
+    {
+      "id": "serverTagTracker",
+      "title": "Server-Tag-Tracker",
+      "category": "Server",
+      "description": "Koppelt eine Rolle an den Server-Tag und gleicht ab.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 30,
+      "icon": "✦",
+      "version": "1.0.1"
+    },
+    {
+      "id": "boostRoles",
+      "title": "Booster-Rollen",
+      "category": "Server",
+      "description": "Staffelrollen, Farbrollen, Rollentrenner und Boost-Abgleich.",
+      "enabled": false,
+      "status": "disabled",
+      "fields": 37,
+      "icon": "✧",
+      "version": "1.1.2"
+    },
+    {
+      "id": "heavenEconomy",
+      "title": "Heaven Coins & VIP",
+      "category": "Economy",
+      "description": "Coins, Konten, Transaktionen, VIP-Panels und Boost-Meilensteine.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 7,
+      "icon": "❖",
+      "version": "1.2.0"
+    },
+    {
+      "id": "antiraid",
+      "title": "Raid-Schutz",
+      "category": "Moderation",
+      "description": "Erkennt Massenbeitritte und Spam und greift schwellenbasiert ein.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 14,
+      "icon": "▲",
+      "version": "1.3.1"
+    },
+    {
+      "id": "memberVerify",
+      "title": "Mitglieder-Verifizierung",
+      "category": "Server",
+      "description": "Verify V5: Interaktion, Gespräch, Prüfung, Entscheidung, Journal.",
+      "enabled": true,
+      "status": "running",
+      "fields": 21,
+      "icon": "●",
+      "version": "1.4.2"
+    },
+    {
+      "id": "botUpdates",
+      "title": "Bot-Updates",
+      "category": "System",
+      "description": "Update-Hinweise und Changelog als Discord-Panel.",
+      "enabled": true,
+      "status": "attention",
+      "fields": 28,
+      "icon": "◇",
+      "version": "1.0.0"
+    },
+    {
+      "id": "roleSaver",
+      "title": "Rollen-Saver",
+      "category": "Server",
+      "description": "Sichert Rollen und stellt sie nach einem Rejoin wieder her.",
+      "enabled": true,
+      "status": "blocked",
+      "fields": 35,
+      "icon": "⬢",
+      "version": "1.1.1"
+    },
+    {
+      "id": "inactiveReminder",
+      "title": "Inaktivitäts-Erinnerung",
+      "category": "Community",
+      "description": "Ermittelt inaktive Mitglieder anhand belegter Voice-Abdeckung.",
+      "enabled": true,
+      "status": "ready",
+      "fields": 5,
+      "icon": "☾",
+      "version": "1.2.2"
+    }
+  ],
+  "boosterRoles": [
+    {
+      "id": "br-01",
+      "name": "Staubflügel",
+      "kind": "tier",
+      "tier": 1,
+      "requirement": 1,
+      "color": "#8B95A5",
+      "holders": 26,
+      "position": 97,
+      "active": true,
+      "separator": false,
+      "note": "1 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-02",
+      "name": "Silberflügel",
+      "kind": "tier",
+      "tier": 2,
+      "requirement": 2,
+      "color": "#C0C7D1",
+      "holders": 16,
+      "position": 94,
+      "active": true,
+      "separator": false,
+      "note": "2 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-03",
+      "name": "Goldflügel",
+      "kind": "tier",
+      "tier": 3,
+      "requirement": 4,
+      "color": "#F5B942",
+      "holders": 12,
+      "position": 91,
+      "active": true,
+      "separator": false,
+      "note": "4 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-04",
+      "name": "Platinflügel",
+      "kind": "tier",
+      "tier": 4,
+      "requirement": 7,
+      "color": "#7DD3FC",
+      "holders": 9,
+      "position": 88,
+      "active": true,
+      "separator": false,
+      "note": "7 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-05",
+      "name": "Obsidianflügel",
+      "kind": "tier",
+      "tier": 5,
+      "requirement": 10,
+      "color": "#6D5BD0",
+      "holders": 8,
+      "position": 85,
+      "active": true,
+      "separator": false,
+      "note": "10 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-06",
+      "name": "Seraphflügel",
+      "kind": "tier",
+      "tier": 6,
+      "requirement": 14,
+      "color": "#F472B6",
+      "holders": 6,
+      "position": 82,
+      "active": true,
+      "separator": false,
+      "note": "14 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-07",
+      "name": "Erzengel",
+      "kind": "tier",
+      "tier": 7,
+      "requirement": 20,
+      "color": "#FF7A45",
+      "holders": 6,
+      "position": 79,
+      "active": true,
+      "separator": false,
+      "note": "20 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-08",
+      "name": "Lichtbringer",
+      "kind": "tier",
+      "tier": 8,
+      "requirement": 30,
+      "color": "#FDE68A",
+      "holders": 5,
+      "position": 76,
+      "active": true,
+      "separator": false,
+      "note": "30 aktive Boosts benötigt"
+    },
+    {
+      "id": "br-09",
+      "name": "Farbe · Rubinrot",
+      "kind": "color",
+      "tier": 0,
+      "requirement": 1,
+      "color": "#E11D48",
+      "holders": 9,
+      "position": 32,
+      "active": true,
+      "separator": false,
+      "note": "Farbrolle für aktive Booster"
+    },
+    {
+      "id": "br-10",
+      "name": "Farbe · Amethyst",
+      "kind": "color",
+      "tier": 0,
+      "requirement": 1,
+      "color": "#8B5CF6",
+      "holders": 7,
+      "position": 31,
+      "active": true,
+      "separator": false,
+      "note": "Farbrolle für aktive Booster"
+    },
+    {
+      "id": "br-11",
+      "name": "Farbe · Smaragd",
+      "kind": "color",
+      "tier": 0,
+      "requirement": 1,
+      "color": "#10B981",
+      "holders": 5,
+      "position": 30,
+      "active": true,
+      "separator": false,
+      "note": "Farbrolle für aktive Booster"
+    },
+    {
+      "id": "br-12",
+      "name": "Farbe · Saphir",
+      "kind": "color",
+      "tier": 0,
+      "requirement": 1,
+      "color": "#3B82F6",
+      "holders": 6,
+      "position": 29,
+      "active": true,
+      "separator": false,
+      "note": "Farbrolle für aktive Booster"
+    },
+    {
+      "id": "br-13",
+      "name": "Farbe · Bernstein",
+      "kind": "color",
+      "tier": 0,
+      "requirement": 1,
+      "color": "#F59E0B",
+      "holders": 4,
+      "position": 28,
+      "active": false,
+      "separator": false,
+      "note": "Farbrolle für aktive Booster"
+    },
+    {
+      "id": "br-14",
+      "name": "Farbe · Mondlicht",
+      "kind": "color",
+      "tier": 0,
+      "requirement": 1,
+      "color": "#E5E7EB",
+      "holders": 3,
+      "position": 27,
+      "active": false,
+      "separator": false,
+      "note": "Farbrolle für aktive Booster"
+    },
+    {
+      "id": "br-15",
+      "name": "────── Booster ──────",
+      "kind": "separator",
+      "tier": 0,
+      "requirement": 0,
+      "color": "#64748B",
+      "holders": 0,
+      "position": 90,
+      "active": true,
+      "separator": true,
+      "note": "Rollentrenner (nicht vergebbar)"
+    },
+    {
+      "id": "br-16",
+      "name": "────── Farbrollen ──────",
+      "kind": "separator",
+      "tier": 0,
+      "requirement": 0,
+      "color": "#64748B",
+      "holders": 0,
+      "position": 39,
+      "active": true,
+      "separator": true,
+      "note": "Rollentrenner (nicht vergebbar)"
+    }
+  ],
+  "botProfile": {
+    "name": "Fallen Heaven",
+    "tagline": "Wo gefallene Engel landen.",
+    "description": "Synthetisches Bot-Profil für den Technologievergleich. Keine produktiven Daten.",
+    "accent": "aurora",
+    "presence": "online",
+    "activity": "Beobachtet den Sternenhimmel",
+    "tags": [
+      "Community",
+      "Support",
+      "Economy",
+      "Verify V5"
+    ],
+    "bannerTitle": "FALLEN HEAVEN",
+    "bannerSubtitle": "CONTROL CENTER · SYNTHETIC PREVIEW",
+    "fields": [
+      {
+        "key": "botProfile.displayName",
+        "label": "Anzeigename",
+        "value": "Fallen Heaven"
+      },
+      {
+        "key": "botProfile.status",
+        "label": "Status",
+        "value": "online"
+      },
+      {
+        "key": "botProfile.activityText",
+        "label": "Aktivitätstext",
+        "value": "Beobachtet den Sternenhimmel"
+      },
+      {
+        "key": "botProfile.accent",
+        "label": "Akzentfarbe",
+        "value": "aurora"
+      },
+      {
+        "key": "botProfile.banner",
+        "label": "Banner",
+        "value": "synthetic-gradient-01.png"
+      }
+    ]
+  },
+  "members": [
+    {
+      "id": "100000000000104729",
+      "username": "synth_001",
+      "displayName": "Aurelia Sternenfeld",
+      "joinedDaysAgo": 827,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Booster",
+        "Veteran",
+        "Moderation"
+      ],
+      "boosts": 1,
+      "coins": 5813,
+      "level": 7,
+      "verified": true,
+      "online": true,
+      "lastSeenHoursAgo": 0,
+      "avatarHue": 0
+    },
+    {
+      "id": "100000000000112648",
+      "username": "synth_002",
+      "displayName": "Balthasar Tautropfen",
+      "joinedDaysAgo": 643,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 33506,
+      "level": 56,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 286,
+      "avatarHue": 47
+    },
+    {
+      "id": "100000000000120567",
+      "username": "synth_003",
+      "displayName": "Cassia Morgenrot",
+      "joinedDaysAgo": 318,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 31371,
+      "level": 52,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 133,
+      "avatarHue": 94
+    },
+    {
+      "id": "100000000000128486",
+      "username": "synth_004",
+      "displayName": "Dorian Eisenklang",
+      "joinedDaysAgo": 709,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 8043,
+      "level": 49,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 287,
+      "avatarHue": 141
+    },
+    {
+      "id": "100000000000136405",
+      "username": "synth_005",
+      "displayName": "Elara Himmelsleiter",
+      "joinedDaysAgo": 271,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 29848,
+      "level": 40,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 401,
+      "avatarHue": 188
+    },
+    {
+      "id": "100000000000144324",
+      "username": "synth_006",
+      "displayName": "Fenrir Schattenhain",
+      "joinedDaysAgo": 199,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 2,
+      "coins": 33814,
+      "level": 84,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 169,
+      "avatarHue": 235
+    },
+    {
+      "id": "100000000000152243",
+      "username": "synth_007",
+      "displayName": "Gideon Kometenbahn",
+      "joinedDaysAgo": 896,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 23953,
+      "level": 87,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 302,
+      "avatarHue": 282
+    },
+    {
+      "id": "100000000000160162",
+      "username": "synth_008",
+      "displayName": "Hesperia Nebelsee",
+      "joinedDaysAgo": 586,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 34399,
+      "level": 90,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 162,
+      "avatarHue": 329
+    },
+    {
+      "id": "100000000000168081",
+      "username": "synth_009",
+      "displayName": "Ilias Sonnenwende",
+      "joinedDaysAgo": 579,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 24044,
+      "level": 86,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 501,
+      "avatarHue": 16
+    },
+    {
+      "id": "100000000000176000",
+      "username": "synth_010",
+      "displayName": "Juna Dämmerwald",
+      "joinedDaysAgo": 138,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Veteran"
+      ],
+      "boosts": 0,
+      "coins": 40249,
+      "level": 38,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 314,
+      "avatarHue": 63
+    },
+    {
+      "id": "100000000000183919",
+      "username": "synth_011",
+      "displayName": "Kael Mondwacht",
+      "joinedDaysAgo": 493,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 3,
+      "coins": 39921,
+      "level": 60,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 529,
+      "avatarHue": 110
+    },
+    {
+      "id": "100000000000191838",
+      "username": "synth_012",
+      "displayName": "Lyra Falkenau",
+      "joinedDaysAgo": 547,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 600,
+      "level": 35,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 48,
+      "avatarHue": 157
+    },
+    {
+      "id": "100000000000199757",
+      "username": "synth_013",
+      "displayName": "Marek Wolkenhöh",
+      "joinedDaysAgo": 119,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 15703,
+      "level": 39,
+      "verified": true,
+      "online": true,
+      "lastSeenHoursAgo": 207,
+      "avatarHue": 204
+    },
+    {
+      "id": "100000000000207676",
+      "username": "synth_014",
+      "displayName": "Nyx Erdenlied",
+      "joinedDaysAgo": 585,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 8534,
+      "level": 31,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 57,
+      "avatarHue": 251
+    },
+    {
+      "id": "100000000000215595",
+      "username": "synth_015",
+      "displayName": "Orion Lichtfurt",
+      "joinedDaysAgo": 105,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 913,
+      "level": 33,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 49,
+      "avatarHue": 298
+    },
+    {
+      "id": "100000000000223514",
+      "username": "synth_016",
+      "displayName": "Perla Nachtviole",
+      "joinedDaysAgo": 153,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Booster"
+      ],
+      "boosts": 2,
+      "coins": 47818,
+      "level": 58,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 270,
+      "avatarHue": 345
+    },
+    {
+      "id": "100000000000231433",
+      "username": "synth_017",
+      "displayName": "Quentin Sternenfeld",
+      "joinedDaysAgo": 817,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 13418,
+      "level": 39,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 543,
+      "avatarHue": 32
+    },
+    {
+      "id": "100000000000239352",
+      "username": "synth_018",
+      "displayName": "Rhea Tautropfen",
+      "joinedDaysAgo": 60,
+      "roles": [
+        "Mitglied",
+        "Moderation"
+      ],
+      "boosts": 0,
+      "coins": 45200,
+      "level": 74,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 76,
+      "avatarHue": 79
+    },
+    {
+      "id": "100000000000247271",
+      "username": "synth_019",
+      "displayName": "Sorin Morgenrot",
+      "joinedDaysAgo": 839,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Veteran"
+      ],
+      "boosts": 0,
+      "coins": 30769,
+      "level": 29,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 564,
+      "avatarHue": 126
+    },
+    {
+      "id": "100000000000255190",
+      "username": "synth_020",
+      "displayName": "Thalia Eisenklang",
+      "joinedDaysAgo": 237,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 16588,
+      "level": 79,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 389,
+      "avatarHue": 173
+    },
+    {
+      "id": "100000000000263109",
+      "username": "synth_021",
+      "displayName": "Ulric Himmelsleiter",
+      "joinedDaysAgo": 319,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 3,
+      "coins": 18839,
+      "level": 49,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 238,
+      "avatarHue": 220
+    },
+    {
+      "id": "100000000000271028",
+      "username": "synth_022",
+      "displayName": "Vesper Schattenhain",
+      "joinedDaysAgo": 415,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 15181,
+      "level": 41,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 98,
+      "avatarHue": 267
+    },
+    {
+      "id": "100000000000278947",
+      "username": "synth_023",
+      "displayName": "Wren Kometenbahn",
+      "joinedDaysAgo": 761,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 23405,
+      "level": 48,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 327,
+      "avatarHue": 314
+    },
+    {
+      "id": "100000000000286866",
+      "username": "synth_024",
+      "displayName": "Xenia Nebelsee",
+      "joinedDaysAgo": 827,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 28194,
+      "level": 72,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 190,
+      "avatarHue": 1
+    },
+    {
+      "id": "100000000000294785",
+      "username": "synth_025",
+      "displayName": "Yorick Sonnenwende",
+      "joinedDaysAgo": 667,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 34961,
+      "level": 4,
+      "verified": true,
+      "online": true,
+      "lastSeenHoursAgo": 389,
+      "avatarHue": 48
+    },
+    {
+      "id": "100000000000302704",
+      "username": "synth_026",
+      "displayName": "Zephyr Dämmerwald",
+      "joinedDaysAgo": 900,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 1,
+      "coins": 20869,
+      "level": 20,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 542,
+      "avatarHue": 95
+    },
+    {
+      "id": "100000000000310623",
+      "username": "synth_027",
+      "displayName": "Alba Mondwacht",
+      "joinedDaysAgo": 74,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 35961,
+      "level": 20,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 666,
+      "avatarHue": 142
+    },
+    {
+      "id": "100000000000318542",
+      "username": "synth_028",
+      "displayName": "Bram Falkenau",
+      "joinedDaysAgo": 704,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Veteran"
+      ],
+      "boosts": 0,
+      "coins": 29283,
+      "level": 19,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 406,
+      "avatarHue": 189
+    },
+    {
+      "id": "100000000000326461",
+      "username": "synth_029",
+      "displayName": "Corin Wolkenhöh",
+      "joinedDaysAgo": 704,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 14045,
+      "level": 53,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 511,
+      "avatarHue": 236
+    },
+    {
+      "id": "100000000000334380",
+      "username": "synth_030",
+      "displayName": "Dahlia Erdenlied",
+      "joinedDaysAgo": 548,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 36585,
+      "level": 59,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 606,
+      "avatarHue": 283
+    },
+    {
+      "id": "100000000000342299",
+      "username": "synth_031",
+      "displayName": "Aurelia Lichtfurt",
+      "joinedDaysAgo": 191,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Booster"
+      ],
+      "boosts": 1,
+      "coins": 23948,
+      "level": 39,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 603,
+      "avatarHue": 330
+    },
+    {
+      "id": "100000000000350218",
+      "username": "synth_032",
+      "displayName": "Balthasar Nachtviole",
+      "joinedDaysAgo": 331,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 2789,
+      "level": 71,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 399,
+      "avatarHue": 17
+    },
+    {
+      "id": "100000000000358137",
+      "username": "synth_033",
+      "displayName": "Cassia Sternenfeld",
+      "joinedDaysAgo": 102,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 41979,
+      "level": 21,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 82,
+      "avatarHue": 64
+    },
+    {
+      "id": "100000000000366056",
+      "username": "synth_034",
+      "displayName": "Dorian Tautropfen",
+      "joinedDaysAgo": 507,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 12412,
+      "level": 75,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 649,
+      "avatarHue": 111
+    },
+    {
+      "id": "100000000000373975",
+      "username": "synth_035",
+      "displayName": "Elara Morgenrot",
+      "joinedDaysAgo": 877,
+      "roles": [
+        "Mitglied",
+        "Moderation"
+      ],
+      "boosts": 0,
+      "coins": 41942,
+      "level": 60,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 535,
+      "avatarHue": 158
+    },
+    {
+      "id": "100000000000381894",
+      "username": "synth_036",
+      "displayName": "Fenrir Eisenklang",
+      "joinedDaysAgo": 643,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 1,
+      "coins": 9483,
+      "level": 12,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 595,
+      "avatarHue": 205
+    },
+    {
+      "id": "100000000000389813",
+      "username": "synth_037",
+      "displayName": "Gideon Himmelsleiter",
+      "joinedDaysAgo": 192,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Veteran"
+      ],
+      "boosts": 0,
+      "coins": 40703,
+      "level": 33,
+      "verified": true,
+      "online": true,
+      "lastSeenHoursAgo": 504,
+      "avatarHue": 252
+    },
+    {
+      "id": "100000000000397732",
+      "username": "synth_038",
+      "displayName": "Hesperia Schattenhain",
+      "joinedDaysAgo": 769,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 26740,
+      "level": 61,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 441,
+      "avatarHue": 299
+    },
+    {
+      "id": "100000000000405651",
+      "username": "synth_039",
+      "displayName": "Ilias Kometenbahn",
+      "joinedDaysAgo": 181,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 17582,
+      "level": 53,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 41,
+      "avatarHue": 346
+    },
+    {
+      "id": "100000000000413570",
+      "username": "synth_040",
+      "displayName": "Juna Nebelsee",
+      "joinedDaysAgo": 787,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 2279,
+      "level": 89,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 48,
+      "avatarHue": 33
+    },
+    {
+      "id": "100000000000421489",
+      "username": "synth_041",
+      "displayName": "Kael Sonnenwende",
+      "joinedDaysAgo": 71,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 3,
+      "coins": 20399,
+      "level": 62,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 8,
+      "avatarHue": 80
+    },
+    {
+      "id": "100000000000429408",
+      "username": "synth_042",
+      "displayName": "Lyra Dämmerwald",
+      "joinedDaysAgo": 225,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 33028,
+      "level": 63,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 126,
+      "avatarHue": 127
+    },
+    {
+      "id": "100000000000437327",
+      "username": "synth_043",
+      "displayName": "Marek Mondwacht",
+      "joinedDaysAgo": 372,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 32308,
+      "level": 61,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 643,
+      "avatarHue": 174
+    },
+    {
+      "id": "100000000000445246",
+      "username": "synth_044",
+      "displayName": "Nyx Falkenau",
+      "joinedDaysAgo": 441,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 15281,
+      "level": 54,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 93,
+      "avatarHue": 221
+    },
+    {
+      "id": "100000000000453165",
+      "username": "synth_045",
+      "displayName": "Orion Wolkenhöh",
+      "joinedDaysAgo": 875,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 38504,
+      "level": 1,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 470,
+      "avatarHue": 268
+    },
+    {
+      "id": "100000000000461084",
+      "username": "synth_046",
+      "displayName": "Perla Erdenlied",
+      "joinedDaysAgo": 364,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Booster",
+        "Veteran"
+      ],
+      "boosts": 2,
+      "coins": 4890,
+      "level": 66,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 681,
+      "avatarHue": 315
+    },
+    {
+      "id": "100000000000469003",
+      "username": "synth_047",
+      "displayName": "Quentin Lichtfurt",
+      "joinedDaysAgo": 45,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 39142,
+      "level": 28,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 213,
+      "avatarHue": 2
+    },
+    {
+      "id": "100000000000476922",
+      "username": "synth_048",
+      "displayName": "Rhea Nachtviole",
+      "joinedDaysAgo": 883,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 34617,
+      "level": 34,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 281,
+      "avatarHue": 49
+    },
+    {
+      "id": "100000000000484841",
+      "username": "synth_049",
+      "displayName": "Sorin Sternenfeld",
+      "joinedDaysAgo": 338,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 23335,
+      "level": 16,
+      "verified": true,
+      "online": true,
+      "lastSeenHoursAgo": 131,
+      "avatarHue": 96
+    },
+    {
+      "id": "100000000000492760",
+      "username": "synth_050",
+      "displayName": "Thalia Tautropfen",
+      "joinedDaysAgo": 255,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 47415,
+      "level": 4,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 23,
+      "avatarHue": 143
+    },
+    {
+      "id": "100000000000500679",
+      "username": "synth_051",
+      "displayName": "Ulric Morgenrot",
+      "joinedDaysAgo": 24,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 3,
+      "coins": 34944,
+      "level": 73,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 606,
+      "avatarHue": 190
+    },
+    {
+      "id": "100000000000508598",
+      "username": "synth_052",
+      "displayName": "Vesper Eisenklang",
+      "joinedDaysAgo": 851,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Moderation"
+      ],
+      "boosts": 0,
+      "coins": 38141,
+      "level": 2,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 25,
+      "avatarHue": 237
+    },
+    {
+      "id": "100000000000516517",
+      "username": "synth_053",
+      "displayName": "Wren Himmelsleiter",
+      "joinedDaysAgo": 208,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 37381,
+      "level": 6,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 106,
+      "avatarHue": 284
+    },
+    {
+      "id": "100000000000524436",
+      "username": "synth_054",
+      "displayName": "Xenia Schattenhain",
+      "joinedDaysAgo": 38,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 20888,
+      "level": 87,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 327,
+      "avatarHue": 331
+    },
+    {
+      "id": "100000000000532355",
+      "username": "synth_055",
+      "displayName": "Yorick Kometenbahn",
+      "joinedDaysAgo": 657,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Veteran"
+      ],
+      "boosts": 0,
+      "coins": 29815,
+      "level": 50,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 527,
+      "avatarHue": 18
+    },
+    {
+      "id": "100000000000540274",
+      "username": "synth_056",
+      "displayName": "Zephyr Nebelsee",
+      "joinedDaysAgo": 586,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 1,
+      "coins": 512,
+      "level": 76,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 659,
+      "avatarHue": 65
+    },
+    {
+      "id": "100000000000548193",
+      "username": "synth_057",
+      "displayName": "Alba Sonnenwende",
+      "joinedDaysAgo": 132,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 41962,
+      "level": 76,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 459,
+      "avatarHue": 112
+    },
+    {
+      "id": "100000000000556112",
+      "username": "synth_058",
+      "displayName": "Bram Dämmerwald",
+      "joinedDaysAgo": 674,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 11070,
+      "level": 14,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 549,
+      "avatarHue": 159
+    },
+    {
+      "id": "100000000000564031",
+      "username": "synth_059",
+      "displayName": "Corin Mondwacht",
+      "joinedDaysAgo": 523,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 22956,
+      "level": 23,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 584,
+      "avatarHue": 206
+    },
+    {
+      "id": "100000000000571950",
+      "username": "synth_060",
+      "displayName": "Dahlia Falkenau",
+      "joinedDaysAgo": 368,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 2627,
+      "level": 36,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 590,
+      "avatarHue": 253
+    },
+    {
+      "id": "100000000000579869",
+      "username": "synth_061",
+      "displayName": "Aurelia Wolkenhöh",
+      "joinedDaysAgo": 829,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Booster"
+      ],
+      "boosts": 4,
+      "coins": 2418,
+      "level": 60,
+      "verified": true,
+      "online": true,
+      "lastSeenHoursAgo": 63,
+      "avatarHue": 300
+    },
+    {
+      "id": "100000000000587788",
+      "username": "synth_062",
+      "displayName": "Balthasar Erdenlied",
+      "joinedDaysAgo": 153,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 38965,
+      "level": 3,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 437,
+      "avatarHue": 347
+    },
+    {
+      "id": "100000000000595707",
+      "username": "synth_063",
+      "displayName": "Cassia Lichtfurt",
+      "joinedDaysAgo": 204,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 31604,
+      "level": 89,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 133,
+      "avatarHue": 34
+    },
+    {
+      "id": "100000000000603626",
+      "username": "synth_064",
+      "displayName": "Dorian Nachtviole",
+      "joinedDaysAgo": 690,
+      "roles": [
+        "Mitglied",
+        "Verifiziert",
+        "Veteran"
+      ],
+      "boosts": 0,
+      "coins": 30405,
+      "level": 59,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 428,
+      "avatarHue": 81
+    },
+    {
+      "id": "100000000000611545",
+      "username": "synth_065",
+      "displayName": "Elara Sternenfeld",
+      "joinedDaysAgo": 539,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 9219,
+      "level": 80,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 67,
+      "avatarHue": 128
+    },
+    {
+      "id": "100000000000619464",
+      "username": "synth_066",
+      "displayName": "Fenrir Tautropfen",
+      "joinedDaysAgo": 561,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 3,
+      "coins": 22368,
+      "level": 54,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 177,
+      "avatarHue": 175
+    },
+    {
+      "id": "100000000000627383",
+      "username": "synth_067",
+      "displayName": "Gideon Morgenrot",
+      "joinedDaysAgo": 80,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 37981,
+      "level": 52,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 625,
+      "avatarHue": 222
+    },
+    {
+      "id": "100000000000635302",
+      "username": "synth_068",
+      "displayName": "Hesperia Eisenklang",
+      "joinedDaysAgo": 297,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 13014,
+      "level": 21,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 465,
+      "avatarHue": 269
+    },
+    {
+      "id": "100000000000643221",
+      "username": "synth_069",
+      "displayName": "Ilias Himmelsleiter",
+      "joinedDaysAgo": 141,
+      "roles": [
+        "Mitglied",
+        "Moderation"
+      ],
+      "boosts": 0,
+      "coins": 43694,
+      "level": 83,
+      "verified": false,
+      "online": true,
+      "lastSeenHoursAgo": 564,
+      "avatarHue": 316
+    },
+    {
+      "id": "100000000000651140",
+      "username": "synth_070",
+      "displayName": "Juna Schattenhain",
+      "joinedDaysAgo": 547,
+      "roles": [
+        "Mitglied",
+        "Verifiziert"
+      ],
+      "boosts": 0,
+      "coins": 5598,
+      "level": 32,
+      "verified": true,
+      "online": false,
+      "lastSeenHoursAgo": 442,
+      "avatarHue": 3
+    },
+    {
+      "id": "100000000000659059",
+      "username": "synth_071",
+      "displayName": "Kael Kometenbahn",
+      "joinedDaysAgo": 14,
+      "roles": [
+        "Mitglied",
+        "Booster"
+      ],
+      "boosts": 2,
+      "coins": 7921,
+      "level": 80,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 51,
+      "avatarHue": 50
+    },
+    {
+      "id": "100000000000666978",
+      "username": "synth_072",
+      "displayName": "Lyra Nebelsee",
+      "joinedDaysAgo": 661,
+      "roles": [
+        "Mitglied"
+      ],
+      "boosts": 0,
+      "coins": 25811,
+      "level": 36,
+      "verified": false,
+      "online": false,
+      "lastSeenHoursAgo": 705,
+      "avatarHue": 97
+    }
+  ],
+  "activity": [
+    {
+      "hour": 0,
+      "messages": 157,
+      "voiceMinutes": 99
+    },
+    {
+      "hour": 1,
+      "messages": 192,
+      "voiceMinutes": 88
+    },
+    {
+      "hour": 2,
+      "messages": 238,
+      "voiceMinutes": 72
+    },
+    {
+      "hour": 3,
+      "messages": 269,
+      "voiceMinutes": 17
+    },
+    {
+      "hour": 4,
+      "messages": 354,
+      "voiceMinutes": 25
+    },
+    {
+      "hour": 5,
+      "messages": 453,
+      "voiceMinutes": 30
+    },
+    {
+      "hour": 6,
+      "messages": 509,
+      "voiceMinutes": 58
+    },
+    {
+      "hour": 7,
+      "messages": 553,
+      "voiceMinutes": 135
+    },
+    {
+      "hour": 8,
+      "messages": 584,
+      "voiceMinutes": 167
+    },
+    {
+      "hour": 9,
+      "messages": 601,
+      "voiceMinutes": 136
+    },
+    {
+      "hour": 10,
+      "messages": 640,
+      "voiceMinutes": 223
+    },
+    {
+      "hour": 11,
+      "messages": 738,
+      "voiceMinutes": 262
+    },
+    {
+      "hour": 12,
+      "messages": 630,
+      "voiceMinutes": 272
+    },
+    {
+      "hour": 13,
+      "messages": 627,
+      "voiceMinutes": 309
+    },
+    {
+      "hour": 14,
+      "messages": 564,
+      "voiceMinutes": 322
+    },
+    {
+      "hour": 15,
+      "messages": 532,
+      "voiceMinutes": 354
+    },
+    {
+      "hour": 16,
+      "messages": 502,
+      "voiceMinutes": 348
+    },
+    {
+      "hour": 17,
+      "messages": 324,
+      "voiceMinutes": 327
+    },
+    {
+      "hour": 18,
+      "messages": 378,
+      "voiceMinutes": 312
+    },
+    {
+      "hour": 19,
+      "messages": 274,
+      "voiceMinutes": 293
+    },
+    {
+      "hour": 20,
+      "messages": 201,
+      "voiceMinutes": 232
+    },
+    {
+      "hour": 21,
+      "messages": 211,
+      "voiceMinutes": 150
+    },
+    {
+      "hour": 22,
+      "messages": 164,
+      "voiceMinutes": 180
+    },
+    {
+      "hour": 23,
+      "messages": 139,
+      "voiceMinutes": 121
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-01",
+      "time": "18:42",
+      "type": "moderation",
+      "text": "Verwarnung an synth_014 ausgesprochen",
+      "tone": "warning"
+    },
+    {
+      "id": "ev-02",
+      "time": "18:31",
+      "type": "booster",
+      "text": "Booster-Abo von synth_021 bestätigt",
+      "tone": "success"
+    },
+    {
+      "id": "ev-03",
+      "time": "18:20",
+      "type": "verify",
+      "text": "Verify V5 abgeschlossen für synth_033",
+      "tone": "success"
+    },
+    {
+      "id": "ev-04",
+      "time": "18:04",
+      "type": "economy",
+      "text": "VIP-Panel nach Zeitplan aktualisiert",
+      "tone": "info"
+    },
+    {
+      "id": "ev-05",
+      "time": "17:58",
+      "type": "system",
+      "text": "Kanalindex inkrementell nachgeführt",
+      "tone": "info"
+    },
+    {
+      "id": "ev-06",
+      "time": "17:45",
+      "type": "error",
+      "text": "Server-Account nicht verfügbar (Testdaten)",
+      "tone": "danger"
+    },
+    {
+      "id": "ev-07",
+      "time": "17:30",
+      "type": "backup",
+      "text": "Struktur-Sicherung mit Prüfsumme abgelegt",
+      "tone": "success"
+    },
+    {
+      "id": "ev-08",
+      "time": "17:12",
+      "type": "moderation",
+      "text": "Raid-Schutz-Schwelle im Beobachtungsmodus",
+      "tone": "warning"
+    }
+  ],
+  "categories": [
+    "Alle",
+    "Moderation",
+    "Server",
+    "Community",
+    "System",
+    "Economy"
+  ],
+  "tableRows": 500
+}
