@@ -37,6 +37,7 @@ export function ThemeControl() {
   }
 
   const unavailable = theme.configStatus === 'unavailable';
+  const loading = theme.configStatus === 'loading';
   const failed = theme.configStatus === 'error';
   const disabled = !canSave;
 
@@ -72,6 +73,12 @@ export function ThemeControl() {
       </span>
       {theme.reducedMotion ? <span className="theme-note">Systemeinstellung: reduzierte Bewegung</span> : null}
       {unavailable && !theme.configDoc ? <span className="theme-note" role="status">Standarddesign (Konfiguration nicht erreichbar)</span> : null}
+      {unavailable && theme.configDoc ? (
+        <span className="theme-note" role="status">Zuletzt bestätigtes Design – derzeit nicht überprüfbar (Konfiguration nicht erreichbar). Speichern gesperrt.</span>
+      ) : null}
+      {loading && theme.configDoc ? (
+        <span className="theme-note" role="status">Konfiguration wird überprüft – Speichern gesperrt.</span>
+      ) : null}
       {failed ? (
         <span className="theme-note theme-note-error" role="alert">
           Darstellung konnte nicht geladen werden.{' '}

@@ -2,10 +2,15 @@
  * FHCC 5.0 – atomare Konfigurationsspeicherung (Node.js).
  * Schreibt über temporäre Datei + fsync + Umbenennen, sichert den vorherigen
  * Stand als .bak und überschreibt beschädigte/neuere Dateien nie ungefragt.
+ *
+ * F3-AUD-01: Lesende Prüfung und schreibende Schritte sind strikt getrennt.
+ * Eine Datei wird immer erst vollständig gelesen und validiert; geschrieben
+ * wird nur auf Grundlage eines gültigen Dokuments. Eine gültige Sicherung wird
+ * nie durch eine beschädigte Hauptdatei ersetzt. Beim Wiederherstellen einer
+ * gültigen Schema-v1-Sicherung bleibt die Sicherung selbst unverändert.
  */
 import {
   closeSync,
-  copyFileSync,
   existsSync,
   fsyncSync,
   mkdirSync,
@@ -35,9 +40,9 @@ export interface ConfigStoreOptions {
   now?: () => Date;
 }
 
-/** Schreibt JSON atomar: temporäre Datei im selben Verzeichnis, fsync, rename. */
-export function atomicWriteJson(filePath: string, value: unknown): void {
-  const bytes = Buffer.from(`${JSON.stringify(value, null, 2)}\n`, 'utf8');
+/** Schreibt Text atomar: temporäre Datei im selben Verzeichnis, fsync, rename. */
+function atomicWriteRaw(filePath: string, text: string): void {
+  const bytes = Buffer.from(text, 'utf8');
   mkdirSync(join(filePath, '..'), { recursive: true });
   const tmpPath = `${filePath}.tmp-${process.pid}-${randomBytes(6).toString('hex')}`;
   let fd: number | null = null;
@@ -56,6 +61,22 @@ export function atomicWriteJson(filePath: string, value: unknown): void {
     throw error;
   }
 }
+
+/** Schreibt JSON atomar: temporäre Datei im selben Verzeichnis, fsync, rename. */
+export function atomicWriteJson(filePath: string, value: unknown): void {
+  atomicWriteRaw(filePath, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+/**
+ * Ergebnis der rein lesenden Prüfung einer Datei. `legacyV1` markiert eine
+ * gültige Schema-v1-Datei, die in `config` bereits auf Schema v2 übernommen,
+ * aber noch nicht geschrieben wurde.
+ */
+type InspectResult =
+  | { status: 'ok'; config: ConfigDocument; raw: string; legacyV1: boolean }
+  | { status: 'corrupt'; message: string }
+  | { status: 'unsupported_version'; foundVersion: string }
+  | { status: 'storage_error'; message: string };
 
 export class ConfigStore {
   readonly filePath: string;
@@ -80,7 +101,41 @@ export class ConfigStore {
         return { status: 'storage_error', message: `Standardkonfiguration konnte nicht angelegt werden: ${describeFsError(error)}` };
       }
     }
-    return this.readFile(this.filePath);
+    const inspected = this.inspectFile(this.filePath);
+    if (inspected.status !== 'ok') {
+      if (inspected.status === 'storage_error') {
+        return { status: 'storage_error', message: inspected.message };
+      }
+      return inspected;
+    }
+    if (inspected.legacyV1) {
+      return this.commitMigration(inspected.config, inspected.raw);
+    }
+    return { status: 'ok', config: inspected.config, source: 'file' };
+  }
+
+  /**
+   * Schreibt die übernommene v2-Konfiguration atomar und sichert vorher die
+   * gültige v1-Hauptdatei. Schlägt ein Schreibschritt fehl, bleibt die
+   * v1-Hauptdatei unverändert; eine gültige vorhandene Sicherung wird nicht
+   * mit einem beschädigten Inhalt überschrieben.
+   */
+  private commitMigration(migrated: ConfigDocument, legacyRaw: string): ConfigLoadResult {
+    try {
+      this.writeBackupIfSafe(legacyRaw);
+      atomicWriteJson(this.filePath, migrated);
+      return { status: 'ok', config: migrated, source: 'migrated_v1' };
+    } catch (error) {
+      return { status: 'storage_error', message: `Konfiguration (Schema 1) konnte nicht auf Schema 2 übernommen werden: ${describeFsError(error)}` };
+    }
+  }
+
+  /**
+   * Sichert den zuvor validierten Rohinhalt atomar als .bak. Der Aufrufer
+   * übergibt ausschließlich bereits als gültig geprüfte Inhalte.
+   */
+  private writeBackupIfSafe(validRaw: string): void {
+    atomicWriteRaw(this.backupPath, validRaw);
   }
 
   /** Speichert neue Werte mit Optimistic Concurrency (expectedRevision). */
@@ -100,7 +155,12 @@ export class ConfigStore {
     };
     try {
       mkdirSync(this.dataDir, { recursive: true });
-      if (existsSync(this.filePath)) copyFileSync(this.filePath, this.backupPath);
+      // Nur eine lesend als gültig bestätigte Hauptdatei wird zur Sicherung.
+      const main = this.inspectFile(this.filePath);
+      if (main.status !== 'ok' || main.legacyV1) {
+        return { status: 'storage_error', message: 'Konfiguration konnte nicht gespeichert werden: Hauptdatei nicht gültig lesbar.' };
+      }
+      this.writeBackupIfSafe(main.raw);
       atomicWriteJson(this.filePath, next);
       return { status: 'ok', config: next };
     } catch (error) {
@@ -108,12 +168,17 @@ export class ConfigStore {
     }
   }
 
-  /** Stellt die letzte Sicherung wieder her, ohne eine beschädigte Datei zu überschreiben, bevor sie gültig ist. */
+  /**
+   * Stellt die letzte Sicherung wieder her. Die Sicherung wird zuerst rein
+   * lesend geprüft und nie verändert. Eine gültige Schema-v1-Sicherung wird
+   * in den aktuellen Schemastand übernommen und atomar in die Hauptdatei
+   * geschrieben; die Sicherung selbst bleibt unverändert erhalten.
+   */
   recoverFromBackup(): ConfigSaveResult {
     if (!existsSync(this.backupPath)) {
       return { status: 'storage_error', message: 'Keine Sicherungskopie der Konfiguration vorhanden.' };
     }
-    const backup = this.readFile(this.backupPath);
+    const backup = this.inspectFile(this.backupPath);
     if (backup.status === 'ok') {
       try {
         atomicWriteJson(this.filePath, backup.config);
@@ -127,7 +192,12 @@ export class ConfigStore {
     return { status: 'storage_error', message: backup.message };
   }
 
-  private readFile(path: string): ConfigLoadResult {
+  /**
+   * Rein lesende Prüfung einer Konfigurationsdatei. Führt keine Schreib-,
+   * Kopier- oder Umbenennoperationen aus. Eine gültige Schema-v1-Datei wird
+   * im Speicher auf v2 übernommen und als `legacyV1` gekennzeichnet.
+   */
+  private inspectFile(path: string): InspectResult {
     let raw: string;
     try {
       raw = readFileSync(path, 'utf8');
@@ -146,13 +216,7 @@ export class ConfigStore {
     if (version === 1) {
       const migrated = migrateConfigDocumentV1(parsed);
       if (!migrated.ok) return { status: 'corrupt', message: 'Konfigurationsdatei (Schema 1) enthält ungültige Werte.' };
-      try {
-        copyFileSync(this.filePath, this.backupPath);
-        atomicWriteJson(this.filePath, migrated.value);
-        return { status: 'ok', config: migrated.value, source: 'migrated_v1' };
-      } catch (error) {
-        return { status: 'storage_error', message: `Konfiguration (Schema 1) konnte nicht auf Schema 2 übernommen werden: ${describeFsError(error)}` };
-      }
+      return { status: 'ok', config: migrated.value, raw, legacyV1: true };
     }
     if (version !== undefined && version !== CONFIG_SCHEMA_VERSION) {
       return { status: 'unsupported_version', foundVersion: String(version) };
@@ -163,7 +227,7 @@ export class ConfigStore {
     }
     const validated = validateConfigDocument(parsed);
     if (!validated.ok) return { status: 'corrupt', message: 'Konfigurationsdatei enthält ungültige Werte.' };
-    return { status: 'ok', config: validated.value, source: 'file' };
+    return { status: 'ok', config: validated.value, raw, legacyV1: false };
   }
 }
 

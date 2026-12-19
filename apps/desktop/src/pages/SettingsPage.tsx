@@ -1,11 +1,82 @@
 import { useEffect, useState } from 'react';
-import { MODULE_REGISTRY, type ConfigValues } from '@fhcc5/contracts';
+import { MODULE_REGISTRY, type ConfigDocument, type ConfigValues } from '@fhcc5/contracts';
 import { cloneConfigValues, validateConfigValues, type ConfigIssue } from '@fhcc5/configuration';
 import { formatDateTime } from '@fhcc5/shared';
 import { normalizeUnknownError, type StructuredError } from '@fhcc5/diagnostics';
 import { useEngine } from '../state/EngineProvider.js';
 import { SCHEME_LABELS, useTheme } from '../state/ThemeProvider.js';
 import { ErrorNotice, InfoNotice } from '../components/ui.js';
+
+/**
+ * F3-AUD-02: Ein Entwurf ist an die Revision gebunden, auf der er beruht
+ * (`baseRevision`/`baseValues`). Trifft eine neuere bestätigte Konfiguration
+ * ein, werden Felder einzeln abgeglichen:
+ *  - vom Nutzer unveränderte Felder übernehmen den neuen bestätigten Wert,
+ *  - vom Nutzer geänderte Felder bleiben erhalten, solange der Server sie
+ *    nicht ebenfalls geändert hat,
+ *  - haben beide Seiten dasselbe Feld geändert, wird ein Konflikt markiert und
+ *    das Speichern ausdrücklich gesperrt (kein stilles Überschreiben).
+ * Die Darstellung (Design/Animation) wird immer aus der zentralen Konfiguration
+ * gespiegelt und nie aus einem veralteten Entwurf gespeichert.
+ */
+interface DraftState {
+  baseRevision: number;
+  baseValues: ConfigValues;
+  values: ConfigValues;
+  conflict: boolean;
+}
+
+function sameIds(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((id, index) => id === b[index]);
+}
+
+function sameValues(a: ConfigValues, b: ConfigValues): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function rebaseDraft(
+  draft: DraftState,
+  confirmed: ConfigDocument,
+): DraftState {
+  if (confirmed.revision === draft.baseRevision) return draft;
+  const oldBase = draft.baseValues;
+  const server = confirmed.values;
+  const next = cloneConfigValues(draft.values);
+  // Darstellung wird immer aus dem bestätigten Stand gespiegelt.
+  next.appearance = { ...server.appearance };
+  let conflict = draft.conflict;
+
+  const userLang = draft.values.general.language !== oldBase.general.language;
+  const serverLang = server.general.language !== oldBase.general.language;
+  if (!userLang) {
+    next.general.language = server.general.language;
+  } else if (serverLang) {
+    conflict = true;
+  }
+
+  const userTray = draft.values.general.minimizeToTray !== oldBase.general.minimizeToTray;
+  const serverTray = server.general.minimizeToTray !== oldBase.general.minimizeToTray;
+  if (!userTray) {
+    next.general.minimizeToTray = server.general.minimizeToTray;
+  } else if (serverTray) {
+    conflict = true;
+  }
+
+  const userModules = !sameIds(draft.values.modules.enabledIds, oldBase.modules.enabledIds);
+  const serverModules = !sameIds(server.modules.enabledIds, oldBase.modules.enabledIds);
+  if (!userModules) {
+    next.modules = { enabledIds: [...server.modules.enabledIds] };
+  } else if (serverModules) {
+    conflict = true;
+  }
+
+  return {
+    baseRevision: confirmed.revision,
+    baseValues: cloneConfigValues(server),
+    values: next,
+    conflict,
+  };
+}
 
 export function SettingsPage() {
   const { reachable } = useEngine();
@@ -22,46 +93,59 @@ export function SettingsPage() {
     reducedMotion,
   } = theme;
 
-  const [draft, setDraft] = useState<ConfigValues | null>(null);
+  const [draft, setDraft] = useState<DraftState | null>(null);
   const [saveError, setSaveError] = useState<StructuredError | null>(null);
   const [issues, setIssues] = useState<ConfigIssue[]>([]);
   const [success, setSuccess] = useState<string | null>(null);
 
-  // Bestätigte Backend-Konfiguration übernehmen; ein vorhandener Entwurf wird nicht überschrieben,
-  // die Darstellung wird jedoch immer aus der zentralen Konfiguration gespiegelt (keine parallele Theme-Ablage).
+  // Bestätigte Backend-Konfiguration feldbezogen in den Entwurf übernehmen.
   useEffect(() => {
     if (!confirmed) return;
     setDraft((prev) => {
-      if (!prev) return cloneConfigValues(confirmed.values);
-      const next = cloneConfigValues(prev);
-      next.appearance = { ...confirmed.values.appearance };
-      return next;
+      if (!prev) {
+        return {
+          baseRevision: confirmed.revision,
+          baseValues: cloneConfigValues(confirmed.values),
+          values: cloneConfigValues(confirmed.values),
+          conflict: false,
+        };
+      }
+      return rebaseDraft(prev, confirmed);
     });
   }, [confirmed]);
 
-  const dirty = Boolean(draft && confirmed && JSON.stringify(draft) !== JSON.stringify(confirmed.values));
+  const values = draft?.values ?? null;
+  const conflict = Boolean(draft?.conflict);
+  const staleBase = Boolean(draft && confirmed && draft.baseRevision !== confirmed.revision);
+  const dirty = Boolean(values && confirmed && !sameValues(values, confirmed.values));
 
   function updateDraft(next: ConfigValues) {
-    setDraft(next);
+    setDraft((prev) => (prev ? { ...prev, values: next } : prev));
     setSuccess(null);
     setSaveError(null);
     setIssues([]);
   }
 
   async function save() {
-    if (!draft || !confirmed || saving) return;
+    if (!draft || !values || !confirmed || saving) return;
+    if (draft.conflict || draft.baseRevision !== confirmed.revision) return;
     setSaveError(null);
     setSuccess(null);
     setIssues([]);
-    const validation = validateConfigValues(draft);
+    const validation = validateConfigValues(values);
     if (!validation.ok) {
       setIssues(validation.issues);
       return;
     }
     try {
-      const saved = await saveValues(validation.value);
+      const saved = await saveValues(validation.value, draft.baseRevision);
       // Erfolg wird erst nach bestätigter Antwort der Engine angezeigt.
-      setDraft(cloneConfigValues(saved.values));
+      setDraft({
+        baseRevision: saved.revision,
+        baseValues: cloneConfigValues(saved.values),
+        values: cloneConfigValues(saved.values),
+        conflict: false,
+      });
       setSuccess(`Konfiguration bestätigt gespeichert (Revision ${saved.revision}).`);
     } catch (e) {
       setSaveError(normalizeUnknownError(e));
@@ -71,7 +155,12 @@ export function SettingsPage() {
 
   function discardDraft() {
     if (!confirmed) return;
-    setDraft(cloneConfigValues(confirmed.values));
+    setDraft({
+      baseRevision: confirmed.revision,
+      baseValues: cloneConfigValues(confirmed.values),
+      values: cloneConfigValues(confirmed.values),
+      conflict: false,
+    });
     setSaveError(null);
     setIssues([]);
     setSuccess(null);
@@ -114,6 +203,11 @@ export function SettingsPage() {
           ) : null}
         </div>
       ) : null}
+      {conflict ? (
+        <div className="notice notice-error" role="alert">
+          <strong>Änderungskonflikt im Entwurf:</strong> Die gespeicherte Konfiguration wurde inzwischen in denselben Feldern geändert. Der Entwurf wurde nicht automatisch zusammengeführt; Speichern ist gesperrt. Bitte den Entwurf verwerfen oder den aktuellen Stand neu laden.
+        </div>
+      ) : null}
       {success ? <p role="status" className="success-text">{success}</p> : null}
       {issues.length > 0 ? (
         <div className="notice notice-error" role="alert">
@@ -122,7 +216,7 @@ export function SettingsPage() {
         </div>
       ) : null}
 
-      {confirmed && draft && reachable && configStatus !== 'error' ? (
+      {confirmed && draft && values && reachable && configStatus !== 'error' ? (
         <>
           <section className="panel" aria-labelledby="saved-state-title">
             <h2 id="saved-state-title">Gespeicherter Stand</h2>
@@ -132,9 +226,9 @@ export function SettingsPage() {
               <dt>Zuletzt gespeichert</dt><dd>{formatDateTime(confirmed.updatedAt)}</dd>
               <dt>Design</dt><dd>{SCHEME_LABELS[scheme]}</dd>
               <dt>Animation</dt><dd>{motionPreference ? 'an' : 'aus'}{reducedMotion ? ' (Systemeinstellung: reduzierte Bewegung aktiv)' : ''}</dd>
-              <dt>Status</dt><dd>{dirty ? 'Ungespeicherte Änderungen im Entwurf' : 'Entwurf entspricht dem gespeicherten Stand'}</dd>
+              <dt>Status</dt><dd>{conflict ? 'Konflikt – Speichern gesperrt' : staleBase ? 'Entwurfsbasis veraltet – Speichern gesperrt' : dirty ? 'Ungespeicherte Änderungen im Entwurf' : 'Entwurf entspricht dem gespeicherten Stand'}</dd>
             </dl>
-            <p className="hint">Design und Animation werden über die Kopfleiste geändert und dauerhaft in dieser zentralen Konfiguration gespeichert (Schema v2). Dieser Entwurf ändert Sprache, Tray-Verhalten und Modul-Metadaten.</p>
+            <p className="hint">Design und Animation werden über die Kopfleiste geändert und dauerhaft in dieser zentralen Konfiguration gespeichert (Schema v2). Dieser Entwurf ändert Sprache, Tray-Verhalten und Modul-Metadaten und ist an Revision {draft.baseRevision} gebunden.</p>
           </section>
 
           <form
@@ -146,9 +240,9 @@ export function SettingsPage() {
             <label htmlFor="cfg-language">Sprache der Oberfläche (Metadaten)</label>
             <select
               id="cfg-language"
-              value={draft.general.language}
+              value={values.general.language}
               disabled={saving}
-              onChange={(e) => updateDraft({ ...draft, general: { ...draft.general, language: e.target.value === 'en' ? 'en' : 'de' } })}
+              onChange={(e) => updateDraft({ ...values, general: { ...values.general, language: e.target.value === 'en' ? 'en' : 'de' } })}
             >
               <option value="de">Deutsch</option>
               <option value="en">Englisch</option>
@@ -158,9 +252,9 @@ export function SettingsPage() {
               <input
                 id="cfg-tray"
                 type="checkbox"
-                checked={draft.general.minimizeToTray}
+                checked={values.general.minimizeToTray}
                 disabled={saving}
-                onChange={(e) => updateDraft({ ...draft, general: { ...draft.general, minimizeToTray: e.target.checked } })}
+                onChange={(e) => updateDraft({ ...values, general: { ...values.general, minimizeToTray: e.target.checked } })}
               />
               Fenster schließen blendet in den System-Tray aus (Engine läuft weiter)
             </label>
@@ -171,7 +265,7 @@ export function SettingsPage() {
               <legend>Aktivierte Module (Entwurf, nur Metadaten)</legend>
               <div className="module-checks">
                 {MODULE_REGISTRY.map((m) => {
-                  const checked = draft.modules.enabledIds.includes(m.id);
+                  const checked = values.modules.enabledIds.includes(m.id);
                   return (
                     <label key={m.id} className="check-row">
                       <input
@@ -180,9 +274,9 @@ export function SettingsPage() {
                         disabled={saving}
                         onChange={(e) => {
                           const next = e.target.checked
-                            ? [...draft.modules.enabledIds, m.id]
-                            : draft.modules.enabledIds.filter((id) => id !== m.id);
-                          updateDraft({ ...draft, modules: { enabledIds: next } });
+                            ? [...values.modules.enabledIds, m.id]
+                            : values.modules.enabledIds.filter((id) => id !== m.id);
+                          updateDraft({ ...values, modules: { enabledIds: next } });
                         }}
                       />
                       {m.displayName} <span className="mono">({m.id})</span>
@@ -193,7 +287,7 @@ export function SettingsPage() {
             </fieldset>
 
             <div className="button-row">
-              <button type="submit" disabled={saving || !dirty}>{saving ? 'Speichern läuft …' : 'Konfiguration speichern'}</button>
+              <button type="submit" disabled={saving || !dirty || conflict || staleBase}>{saving ? 'Speichern läuft …' : 'Konfiguration speichern'}</button>
               <button type="button" disabled={saving || !dirty} onClick={discardDraft}>Entwurf verwerfen</button>
               <button type="button" disabled={saving} onClick={reloadConfirmed}>Neu laden</button>
             </div>
