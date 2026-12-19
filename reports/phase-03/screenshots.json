@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T23:25:19.322Z",
+  "generatedAt": "2026-12-19T00:52:35.732Z",
   "note": "Aufnahmen der technischen Phase-03-Testoberfläche (Tauri 2, synthetische Test-Engine); keine produktiven Inhalte.",
   "screenshots": [
     {
       "name": "1920x1080-s100-dashboard",
       "file": "reports/screenshots/phase03-desktop/1920x1080-s100-dashboard.png",
-      "bytes": 83225,
+      "bytes": 83033,
       "clientWidth": 1920,
       "clientHeight": 1080,
       "route": "/",
@@ -17,7 +17,7 @@
     {
       "name": "1920x1080-s100-modules",
       "file": "reports/screenshots/phase03-desktop/1920x1080-s100-modules.png",
-      "bytes": 115237,
+      "bytes": 115220,
       "clientWidth": 1920,
       "clientHeight": 1080,
       "route": "/modules",
@@ -29,7 +29,7 @@
     {
       "name": "1920x1080-s125-dashboard",
       "file": "reports/screenshots/phase03-desktop/1920x1080-s125-dashboard.png",
-      "bytes": 104531,
+      "bytes": 104530,
       "clientWidth": 1920,
       "clientHeight": 1080,
       "route": "/",
@@ -41,7 +41,7 @@
     {
       "name": "1920x1080-s125-modules",
       "file": "reports/screenshots/phase03-desktop/1920x1080-s125-modules.png",
-      "bytes": 115090,
+      "bytes": 115070,
       "clientWidth": 1920,
       "clientHeight": 1080,
       "route": "/modules",
@@ -53,7 +53,7 @@
     {
       "name": "1920x1080-s150-dashboard",
       "file": "reports/screenshots/phase03-desktop/1920x1080-s150-dashboard.png",
-      "bytes": 147194,
+      "bytes": 146666,
       "clientWidth": 1920,
       "clientHeight": 1080,
       "route": "/",
@@ -65,7 +65,7 @@
     {
       "name": "1920x1080-s150-modules",
       "file": "reports/screenshots/phase03-desktop/1920x1080-s150-modules.png",
-      "bytes": 167369,
+      "bytes": 167349,
       "clientWidth": 1920,
       "clientHeight": 1080,
       "route": "/modules",
@@ -77,7 +77,7 @@
     {
       "name": "1365x768-s100-dashboard",
       "file": "reports/screenshots/phase03-desktop/1365x768-s100-dashboard.png",
-      "bytes": 61010,
+      "bytes": 60815,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/",
@@ -89,7 +89,7 @@
     {
       "name": "1365x768-s100-modules",
       "file": "reports/screenshots/phase03-desktop/1365x768-s100-modules.png",
-      "bytes": 72064,
+      "bytes": 72041,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/modules",
@@ -101,7 +101,7 @@
     {
       "name": "1365x768-s125-dashboard",
       "file": "reports/screenshots/phase03-desktop/1365x768-s125-dashboard.png",
-      "bytes": 70558,
+      "bytes": 70650,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/",
@@ -113,7 +113,7 @@
     {
       "name": "1365x768-s125-modules",
       "file": "reports/screenshots/phase03-desktop/1365x768-s125-modules.png",
-      "bytes": 74793,
+      "bytes": 74769,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/modules",
@@ -125,7 +125,7 @@
     {
       "name": "1365x768-s150-dashboard",
       "file": "reports/screenshots/phase03-desktop/1365x768-s150-dashboard.png",
-      "bytes": 103299,
+      "bytes": 102855,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/",
@@ -137,7 +137,7 @@
     {
       "name": "1365x768-s150-modules",
       "file": "reports/screenshots/phase03-desktop/1365x768-s150-modules.png",
-      "bytes": 87107,
+      "bytes": 87083,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/modules",
@@ -149,7 +149,7 @@
     {
       "name": "940x740-s100-dashboard",
       "file": "reports/screenshots/phase03-desktop/940x740-s100-dashboard.png",
-      "bytes": 53914,
+      "bytes": 53782,
       "clientWidth": 940,
       "clientHeight": 740,
       "route": "/",
@@ -161,7 +161,7 @@
     {
       "name": "940x740-s100-modules",
       "file": "reports/screenshots/phase03-desktop/940x740-s100-modules.png",
-      "bytes": 52633,
+      "bytes": 52643,
       "clientWidth": 940,
       "clientHeight": 740,
       "route": "/modules",
@@ -173,7 +173,7 @@
     {
       "name": "940x740-s125-dashboard",
       "file": "reports/screenshots/phase03-desktop/940x740-s125-dashboard.png",
-      "bytes": 50405,
+      "bytes": 50378,
       "clientWidth": 940,
       "clientHeight": 740,
       "route": "/",
@@ -185,7 +185,7 @@
     {
       "name": "940x740-s125-modules",
       "file": "reports/screenshots/phase03-desktop/940x740-s125-modules.png",
-      "bytes": 47824,
+      "bytes": 47837,
       "clientWidth": 940,
       "clientHeight": 740,
       "route": "/modules",
@@ -197,7 +197,7 @@
     {
       "name": "940x740-s150-dashboard",
       "file": "reports/screenshots/phase03-desktop/940x740-s150-dashboard.png",
-      "bytes": 52490,
+      "bytes": 52505,
       "clientWidth": 940,
       "clientHeight": 740,
       "route": "/",
@@ -209,7 +209,7 @@
     {
       "name": "940x740-s150-modules",
       "file": "reports/screenshots/phase03-desktop/940x740-s150-modules.png",
-      "bytes": 58581,
+      "bytes": 58591,
       "clientWidth": 940,
       "clientHeight": 740,
       "route": "/modules",
@@ -221,7 +221,7 @@
     {
       "name": "1365x768-settings",
       "file": "reports/screenshots/phase03-desktop/1365x768-settings.png",
-      "bytes": 57177,
+      "bytes": 57129,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/settings",
@@ -233,7 +233,7 @@
     {
       "name": "1365x768-diagnostics",
       "file": "reports/screenshots/phase03-desktop/1365x768-diagnostics.png",
-      "bytes": 49141,
+      "bytes": 49074,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/diagnostics",
@@ -245,7 +245,7 @@
     {
       "name": "1365x768-about",
       "file": "reports/screenshots/phase03-desktop/1365x768-about.png",
-      "bytes": 55720,
+      "bytes": 55707,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/about",
@@ -257,7 +257,7 @@
     {
       "name": "1365x768-module-detail",
       "file": "reports/screenshots/phase03-desktop/1365x768-module-detail.png",
-      "bytes": 48874,
+      "bytes": 48862,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/modules/boostRoles",
@@ -269,7 +269,7 @@
     {
       "name": "state-engine-stopped-dashboard",
       "file": "reports/screenshots/phase03-desktop/state-engine-stopped-dashboard.png",
-      "bytes": 50710,
+      "bytes": 50691,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/",
@@ -281,7 +281,7 @@
     {
       "name": "state-engine-stopped-modules",
       "file": "reports/screenshots/phase03-desktop/state-engine-stopped-modules.png",
-      "bytes": 60547,
+      "bytes": 60527,
       "clientWidth": 1365,
       "clientHeight": 768,
       "route": "/modules",
@@ -293,7 +293,7 @@
     {
       "name": "state-reconnected",
       "file": "reports/screenshots/phase03-desktop/state-reconnected.png",
-      "bytes": 60810,
+      "bytes": 60787,
       "clientWidth": 1365,
       "clientHeight": 768,
       "view": "dashboard",
@@ -302,7 +302,7 @@
     {
       "name": "state-engine-crashed",
       "file": "reports/screenshots/phase03-desktop/state-engine-crashed.png",
-      "bytes": 52835,
+      "bytes": 52839,
       "clientWidth": 1365,
       "clientHeight": 768,
       "view": "dashboard",
@@ -311,7 +311,7 @@
     {
       "name": "state-reconnected-new-instance",
       "file": "reports/screenshots/phase03-desktop/state-reconnected-new-instance.png",
-      "bytes": 60897,
+      "bytes": 60829,
       "clientWidth": 1365,
       "clientHeight": 768,
       "view": "dashboard",
@@ -320,7 +320,7 @@
     {
       "name": "state-engine-stopped-after-ui",
       "file": "reports/screenshots/phase03-desktop/state-engine-stopped-after-ui.png",
-      "bytes": 52305,
+      "bytes": 52280,
       "clientWidth": 1365,
       "clientHeight": 768,
       "view": "dashboard",
@@ -329,7 +329,7 @@
     {
       "name": "state-incompatible-protocol",
       "file": "reports/screenshots/phase03-desktop/state-incompatible-protocol.png",
-      "bytes": 51278,
+      "bytes": 51265,
       "clientWidth": 1365,
       "clientHeight": 768,
       "view": "dashboard",
@@ -338,7 +338,7 @@
     {
       "name": "state-corrupt-state-file",
       "file": "reports/screenshots/phase03-desktop/state-corrupt-state-file.png",
-      "bytes": 51010,
+      "bytes": 50994,
       "clientWidth": 1365,
       "clientHeight": 768,
       "view": "dashboard",
@@ -347,7 +347,7 @@
     {
       "name": "state-simulated-error",
       "file": "reports/screenshots/phase03-desktop/state-simulated-error.png",
-      "bytes": 60410,
+      "bytes": 60417,
       "clientWidth": 1365,
       "clientHeight": 768,
       "view": "dashboard",
@@ -356,7 +356,7 @@
     {
       "name": "state-window-restored",
       "file": "reports/screenshots/phase03-desktop/state-window-restored.png",
-      "bytes": 56708,
+      "bytes": 56687,
       "clientWidth": 1184,
       "clientHeight": 721,
       "view": "dashboard",

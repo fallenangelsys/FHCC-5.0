@@ -303,7 +303,7 @@ wiederkehrende Prüfung im Abschlussbericht beschrieben.
 - Abschlussprüfung im Phase-03-Branch (18.12.2026): `npm run verify:phase03`
   bestanden (Exit 0) – Syntax 27 JavaScript-Dateien, JSON 39 Dateien, ESLint
   0 Fehler / 4 Hinweise in bestehenden Prototyp-/Hilfsskripten, `check:docs`
-  OK (50 Pflichtdateien, 42 Markdown-Dateien, 181 relative Links, 12 ADRs,
+  OK (50 Pflichtdateien, 42 Markdown-Dateien, 184 relative Links, 12 ADRs,
   5 Mermaid-Diagramme), 23 Repository-Tests, 52 Vitest-Tests, 5 Prozess-/IPC-
   Tests, 20 Rust-Tests und strenge Typprüfung. `npm run check:secrets --
   --no-gitleaks` sauber (292 Dateien im Arbeitsbaum, 17 Commits Historie).

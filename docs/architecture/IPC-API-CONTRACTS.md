@@ -67,7 +67,6 @@ zulässig; unbekannte Felder werden von den Zod-Schemas abgewiesen
 ```json
 {
   "requestId": "6f1c2c3e-8a4e-4b7e-9d0e-1a2b3c4d5e6f",
-  "protocolVersion": 1,
   "error": {
     "code": "CONFIG_CONFLICT",
     "message": "Konfiguration wurde inzwischen geändert.",
@@ -76,12 +75,15 @@ zulässig; unbekannte Felder werden von den Zod-Schemas abgewiesen
 }
 ```
 
+Das Fehler-Envelope enthält `requestId` und `error` (ohne `protocolVersion`).
 Der Rust-Client prüft bei jeder 2xx-Antwort: gültiges JSON, `requestId`
 identisch mit der gesendeten ID, `protocolVersion == 1`, kein `error`-Objekt,
 `data` vorhanden. Abweichungen ergeben `ENGINE_BAD_RESPONSE` bzw.
-`ENGINE_INCOMPATIBLE_PROTOCOL`. Nicht-2xx-Antworten werden aus dem
-Fehler-Envelope abgebildet; unlesbare Fehlerkörper ergeben einen generischen
-Code mit HTTP-Status in `details`.
+`ENGINE_INCOMPATIBLE_PROTOCOL`. Nicht-2xx-Antworten werden anhand des
+Fehlercodes im Envelope und des HTTP-Status abgebildet; unlesbare
+Fehlerkörper ergeben einen generischen Code mit HTTP-Status in `details`.
+Einen Protokollkonflikt meldet die Engine mit HTTP 426 und
+`error.code: ENGINE_INCOMPATIBLE_PROTOCOL`.
 
 ## 4. Endpunkte und Datenverträge
 
@@ -120,8 +122,10 @@ Die kanonische Liste `ERROR_CODES` umfasst:
   `ENGINE_ALREADY_RUNNING`.
 - **Client/Verbindung:** `ENGINE_STATE_MISSING`, `ENGINE_STATE_INVALID`,
   `ENGINE_UNAVAILABLE`, `ENGINE_TIMEOUT`, `ENGINE_BAD_RESPONSE`,
-  `ENGINE_TRANSPORT`, `UI_BRIDGE_ERROR`, `UNSUPPORTED_FEATURE`,
-  `INTERNAL_ERROR`.
+  `ENGINE_TRANSPORT`, `ENGINE_UNSUPPORTED_MODE`, `ENGINE_AUTH_FAILED`,
+  `ENGINE_PAYLOAD_TOO_LARGE`, `ENGINE_HTTP_ERROR`, `ENGINE_ERROR`,
+  `UI_BRIDGE_ERROR`, `UI_WINDOW_ERROR`, `UI_TEST_HARNESS_ERROR`,
+  `UNSUPPORTED_FEATURE`, `INTERNAL_ERROR`.
 
 Retry-fähig (`retryable: true`) sind ausschließlich `ENGINE_UNAVAILABLE`,
 `ENGINE_TIMEOUT`, `ENGINE_TRANSPORT`, `ENGINE_STATE_MISSING`,
@@ -130,12 +134,15 @@ Rust-Client). Alle anderen Fehler sind nicht automatisch wiederholbar.
 Benutzertexte und technische Details sind getrennt
 ([ERROR-STATUS-MODEL.md](ERROR-STATUS-MODEL.md)).
 
-HTTP-Zuordnungen der Engine: 400 für Eingabe-/Formatfehler, 401
-`UNAUTHORIZED`, 403 `FORBIDDEN_ORIGIN`/`BAD_HOST`, 404 `NOT_FOUND`, 405
-`METHOD_NOT_ALLOWED`, 409 `CONFIG_CONFLICT`/`REQUEST_ID_CONFLICT`, 413
-`PAYLOAD_TOO_LARGE`, 415 `UNSUPPORTED_MEDIA_TYPE`, 422
-`CONFIG_VALIDATION`/`TEST_EVENT_INVALID`/`ENGINE_INCOMPATIBLE_PROTOCOL`, 500
-`INTERNAL_ERROR`. Der Client wertet primär den Fehlercode im Envelope aus.
+HTTP-Zuordnungen der Engine: 400 `INVALID_REQUEST`, `INVALID_REQUEST_ID`,
+`INVALID_PROTOCOL_VERSION`, `BAD_HOST`, `CONFIG_VALIDATION`,
+`TEST_EVENT_INVALID`, `SHUTDOWN_CONFIRMATION_REQUIRED`; 401 `UNAUTHORIZED`;
+403 `FORBIDDEN_ORIGIN`; 404 `NOT_FOUND`; 405 `METHOD_NOT_ALLOWED`; 409
+`CONFIG_CONFLICT`, `CONFIG_CORRUPT`, `CONFIG_UNSUPPORTED_VERSION`,
+`REQUEST_ID_CONFLICT`; 413 `PAYLOAD_TOO_LARGE`; 415
+`UNSUPPORTED_MEDIA_TYPE`; 426 `ENGINE_INCOMPATIBLE_PROTOCOL`; 500
+`CONFIG_STORAGE_FAILED`, `INTERNAL_ERROR`. Der Client wertet primär den
+Fehlercode im Envelope aus.
 
 ## 6. Schutz gegen doppelte Aktionen und verspätete Antworten
 

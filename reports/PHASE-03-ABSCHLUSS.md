@@ -1,14 +1,15 @@
 # FHCC 5.0 – Phase-03-Abschlussbericht
 
-Stand: 18.12.2026 · Technische Vorschau `0.3.0` · Branch `feature/phase-03-foundation`
+Stand: 19.12.2026 · Technische Vorschau `0.3.0` · Branch `feature/phase-03-foundation`
 
 **Grenze:** Phase 03 ist technisch abgeschlossen und endet hier. Es wurde
 **keine** Phase 04 begonnen, **kein** endgültiges Design festgelegt, **keine**
 fachliche Modulimplementierung und **keine** produktive Bot-Integration
 erstellt, **keine** Daten migriert, **keine** produktive Installation
 durchgeführt und **kein** Release veröffentlicht. Die produktive
-FHCC-4.2-Installation blieb unverändert. Die unabhängige Prüfung und die
-Owner-Freigabe stehen aus.
+FHCC-4.2-Installation blieb unverändert. Die unabhängige Prüfung ist
+durchgeführt und ihre Befunde sind umgesetzt (Abschnitt 17); die
+Owner-Freigabe steht aus.
 
 Die Nachweise sind auf GitHub im Branch `feature/phase-03-foundation` und in
 Pull Request #1 abgelegt. Alle Nachweise verwenden ausschließlich synthetische
@@ -27,10 +28,22 @@ erhalten und wurden nicht verändert.
 
 ## 3. Commit-Hash
 
-- Implementierungs- und Doku-Commit: _(wird nach dem Commit und den
-  CI-Läufen hier eingetragen)_
-- Finale Branchspitze: _(wird nach Abschluss von Prüfung, Audit und
-  Doku-Abschluss hier eingetragen; siehe auch Pull Request #1)_
+Branch `feature/phase-03-foundation` (Basis `main`: `e7ace85`). Commits in
+Reihenfolge:
+
+| Commit | Inhalt |
+| --- | --- |
+| `019b5b0` | Phase-03-Fundament: Tauri-Client, Test-Engine, Pakete, Praxis-Harness, IPC-/Prozesstests |
+| `2c85e27` | CI: Doku-Prüfung und Windows-Build/Test |
+| `0e13d79` | 15 Architekturdokumente, 12 ADRs, Bericht, Nachweise, 32 Screenshots, README/CHANGELOG/Plan/Matrix |
+| `9e28cec` | CI: Gitleaks-Download gegen transiente Timeouts gehärtet (Retry/Zeitlimits) |
+| `4254691` | Test: Warten auf Übersicht in `App.test.tsx` (Race auf Ubuntu behoben, Issue #9) |
+| `e223021` | Audit-Korrekturen: Fehlercode-Katalog, Rust-Warnungen/toter Code, Harness-Prozessfilter (Abschnitt 17) |
+| _(Doku-Commit)_ | Abschlussbericht, synchronisierte Dokumente und finale Nachweise (dieser Commit; Hash im GitHub-Verlauf und in Pull Request #1) |
+
+Die **finale Branchspitze** ist der letzte Doku-Commit, der diesen Bericht
+enthält. Der Hash steht im GitHub-Verlauf, in Pull Request #1 und in der
+Abschlussmeldung; ein Commit kann seinen eigenen Hash nicht enthalten.
 
 ## 4. Architekturübersicht
 
@@ -68,7 +81,7 @@ azyklisch (ADR-0004).
 | --- | --- | --- |
 | Desktop-Client | `apps/desktop/src-tauri/src/{main,lib,engine_client,window_state,dpapi,error}.rs` | Start mit Fehlerbehandlung, Fenster/Tray, Schließen in Tray, App-Beenden ≠ Engine-Stopp, Fensterzustand mit Rahmenkompensation, 16 Kommandos, Navigations-Allowlist |
 | Frontend | `apps/desktop/src/{api,state,components,pages}` | API-Brücke mit Zod, `EngineProvider` (2-s-Poll, Backoff ×1,5 bis max. 10 s, Generationszähler), `useResource` mit Stale-Schutz, Entwurf vs. bestätigte Konfiguration, Fehlergrenze, Tastaturgrundlage |
-| Test-Engine | `apps/engine/src/{main,args,http-server,state-file,instance-lock,config-service,logger,sqlite-check}.ts` | Testmodus-Zwang (Exit 2), Einzelinstanz-Lock (Exit 3), Crash-Simulation (Exit 70), sauberer Shutdown (Exit 0), 7 Routen unter `/api/v1`, Idempotenz, Größenlimits |
+| Test-Engine | `apps/engine/src/{main,args,http-server,state-file,instance-lock,test-engine,sqlite-check}.ts`; Konfigurationsspeicher `packages/configuration/`, Logger `packages/diagnostics/src/logger.ts` | Testmodus-Zwang (Exit 2), Einzelinstanz-Lock (Exit 3), Crash-Simulation (Exit 70), sauberer Shutdown (Exit 0), 8 Routen unter `/api/v1`, Idempotenz, Größenlimits |
 | Verträge | `packages/contracts/src/` | `PROTOCOL_VERSION=1`, 8 Endpunkte, Zod-Schemas (`.strict()`), Fehlercodes, 33er-Modulregistry |
 | Konfiguration | `packages/configuration/src/` | Schema v1, Defaults, Validierung, Revision/`expectedRevision` (409), atomare Speicherung, `.bak`, nie automatisches Überschreiben beschädigter Stände |
 | Diagnose | `packages/diagnostics/src/` | Statusableitung (unbekannt ≠ 0/aktiv), Fehlertexte, Redaktion, rotierender JSONL-Logger |
@@ -234,8 +247,8 @@ realistischen Datenmengen erneut geprüft
 
 | Prüfung | Befehl | Ergebnis |
 | --- | --- | --- |
-| Syntax / JSON / Lint | `npm run check:syntax`, `check:json`, `lint` | bestanden (Ergebnis siehe Abschnitt 22/„Prüfungen“ unten) |
-| Dokumentation | `npm run check:docs` | bestanden (15 Architekturdokumente, 12 ADRs, ≥ 2 Mermaid-Diagramme, 23 Abschlussabschnitte, 32 Screenshots) |
+| Syntax / JSON / Lint | `npm run check:syntax`, `check:json`, `lint` | bestanden (27 JS-Dateien, 39 JSON-Dateien, ESLint 0 Fehler / 4 Hinweise in bestehenden Prototyp-/Hilfsskripten) |
+| Dokumentation | `npm run check:docs` | bestanden (50 Pflichtdateien, 42 Markdown-Dateien, 184 relative Links, 15 Architekturdokumente, 12 ADRs, 5 Mermaid-Diagramme, 23 Abschlussabschnitte, 32 Screenshots) |
 | Repository-Tests | `npm test` | bestanden |
 | Typprüfung | `npm run typecheck` (TypeScript strict) | bestanden |
 | Vitest | `npm run test:unit` | **52 Tests bestanden** (Shared 4, Contracts 7, Diagnostics 6, Configuration 8, Engine 8, Desktop 19) |
@@ -284,30 +297,45 @@ realistischen Datenmengen erneut geprüft
   Rust-Tests (inkl. Fehlerfälle) geprüft; ein automatisiertes Frontend-Tool
   gibt es nicht.
 
-**CI-Läufe:** _(werden nach dem Commit und den automatischen Läufen mit
-Lauf-IDs hier eingetragen; Jobs: Secret-Scan, Checks auf Ubuntu,
-Tauri-Desktop auf Windows mit Rust-Tests und Release-Build)._
+**CI-Läufe für den geprüften Code-Commit `e223021`** (GitHub Actions, alle
+Jobs grün: Secret-Scan, Syntax/JSON/Lint/Doku/Node-Tests auf Ubuntu,
+Tauri-Desktop auf Windows mit Rust-Tests und Release-Build):
+
+| Workflow | Ereignis | Lauf-ID | Ergebnis |
+| --- | --- | --- | --- |
+| CI | push | 50421674715 | success |
+| CI | pull_request | 50421679494 | success |
+| Prototype Release Builds | pull_request | 50421679400 | success |
+
+Der abschließende Doku-/Nachweis-Commit auf demselben Branch enthält keine
+Codeänderungen und wird von derselben CI geprüft; die Lauf-IDs stehen in
+Pull Request #1. Frühere grüne Läufe: `4254691` (CI push 50417663294, CI PR
+50417667314, Prototype PR 50417667262), `0e13d79` (CI PR 50415955121,
+Prototype PR 50415955365); der Push-Lauf 50415950975 schlug nur wegen des
+Gitleaks-Download-Timeouts fehl (Fix `9e28cec`).
 
 ## 14. Windows-Nachweise
 
 Umgebung: Windows 11 Pro Build 26300 x64, 16 logische CPUs (AMD Ryzen 9 PRO
 8945HS), 61,8 GB RAM, 2560×1440 bei 100 % Skalierung; produktive Prozesse
-liefen weiter (Störfaktor, nur beobachtet). Release-EXE: **3.676.672 Bytes**.
-Alle Werte aus `reports/phase-03/practical-checks.json` (Lauf ohne Fehler;
-Temp-Verzeichnis entfernt).
+liefen weiter (Störfaktor, nur beobachtet). Release-EXE: **3.676.160 Bytes**.
+Alle Werte stammen aus dem finalen Lauf vom 19.12.2026 (00:47–00:52 UTC) mit
+neu gebauter Release-EXE nach den Audit-Korrekturen
+(`reports/phase-03/practical-checks.json`; Lauf ohne Fehler, Temp-Verzeichnis
+entfernt).
 
 | Nachweis | Ergebnis |
 | --- | --- |
-| Anwendungsstart bis Bereitmeldung | **453 ms** (erster Matrix-Start 458 ms) |
-| Erste Statusanfrage an Engine | **392 ms** nach UI-Start |
+| Anwendungsstart bis Bereitmeldung | **325 ms** (erster Matrix-Start 325 ms) |
+| Erste Statusanfrage an Engine | **286 ms** nach UI-Start |
 | Oberfläche ohne Engine | startet und bleibt bedienbar, Status „Engine gestoppt“; Screenshots `state-engine-stopped-*.png` |
-| Wiederverbindung nach Engine-Start | **1771 ms** (aus Engine-Log beobachtet) |
-| Engine-Neustart nach Crash | neue `instanceId`, neuer Token, **1155 ms** bis erste Statusanfrage, `matchesNewInstance: true`, `instanceIdChanged: true`, `tokenChanged: true` |
+| Wiederverbindung nach Engine-Start | **1787 ms** (aus Engine-Log beobachtet) |
+| Engine-Neustart nach Crash | neue `instanceId`, neuer Token, **1599 ms** bis erste Statusanfrage, `matchesNewInstance: true`, `instanceIdChanged: true`, `tokenChanged: true` |
 | UI-Abbruch, Engine läuft weiter | UI hart beendet (`taskkill`), Engine-PID lebt, `/api/v1/status` vorher/nachher 200, gleiche Instanz |
 | Engine-Absturz (harter Kill) | stale `engine.json` bleibt liegen, UI-Prozess und Fenster leben, Screenshot `state-engine-crashed.png` |
 | Zweiter UI-Start | 2 UI-Prozesse, 1 Engine-Prozess, Instanz unverändert |
 | Kontrolliertes Beenden | Exit 0, `engine.json` entfernt, UI bleibt sichtbar und bedienbar (Screenshots) |
-| Inkompatible Protokollversion (`protocolVersion: 99`) | UI startet, lebt, zeigt klaren Fehlerzustand; kein Netzwerkzugriff (Rust-Test) |
+| Inkompatible Protokollversion (`protocolVersion: 99`) | UI startet, lebt, zeigt klaren Fehlerzustand; dass dabei kein Netzwerkaufruf erfolgt, belegt der Rust-Test `corrupt_and_incompatible_state_files_are_rejected_before_any_network_call` |
 | Beschädigte `engine.json` | UI startet, lebt, zeigt Fehlerzustand |
 | Simulierter Fehler (`error.raise`) | UI zeigt Fehlerzustand, lebt |
 | Fenster minimieren/maximieren/wiederherstellen | `iconic: true`, `zoomed: true`, danach `zoomed: false` |
@@ -330,28 +358,28 @@ n = 13 à 5 s; Engine allein n = 4):
 
 | Zustand | Gesamt Working Set | UI | WebView2 | Engine | CPU gesamt (normiert) |
 | --- | --- | --- | --- | --- | --- |
-| Sichtbar, Leerlauf | **421,74 MB** | 24,86 MB | 338,38 MB | 58,50 MB | Median 0 % (Mittel 0,07 %) |
-| Minimiert | **421,01 MB** | 24,90 MB | 337,54 MB | 58,57 MB | Median 0,08 % |
-| In Tray geschlossen | **422,24 MB** | 24,95 MB | 338,54 MB | 58,75 MB | Median 0,08 % |
-| 60-s-Soak sichtbar | **432,74 MB** | 24,80 MB | 348,63 MB | 59,06 MB | Median 0,04 % |
-| 60-s-Soak geschlossen/Tray | **436,04 MB** | 24,79 MB | 351,47 MB | 59,79 MB | Median 0,08 % |
-| Engine allein (UI beendet) | **59,79 MB** | – | – | 59,79 MB | – |
+| Sichtbar, Leerlauf | **421,24 MB** | 24,85 MB | 338,78 MB | 57,67 MB | Median 0,05 % (Mittel 0,07 %) |
+| Minimiert | **420,80 MB** | 24,89 MB | 338,15 MB | 57,76 MB | Median 0,04 % |
+| In Tray geschlossen | **422,26 MB** | 24,93 MB | 339,34 MB | 57,99 MB | Median 0 % (Mittel 0,02 %) |
+| 60-s-Soak sichtbar | **432,35 MB** | 24,87 MB | 348,76 MB | 58,73 MB | Median 0,05 % |
+| 60-s-Soak geschlossen/Tray | **436,05 MB** | 24,85 MB | 352,13 MB | 59,09 MB | Median 0,06 % (Mittel 0,05 %) |
+| Engine allein (UI beendet) | **59,19 MB** | – | – | 59,19 MB | – |
 
 Ehrliche Einordnung:
 
 - Der Verbund besteht aus 8 Prozessen (1 UI, 6 WebView2, 1 Engine); die
-  Engine allein belegt 59,79 MB.
+  Engine allein belegt 59,19 MB.
 - Zwischen sichtbarem und verborgenem Betrieb zeigte sich **keine messbare
   Einsparung**: RAM blieb nahezu gleich (im 60-s-Soak sogar leicht höher,
-  436,04 vs. 432,74 MB), die WebView2-CPU lag verborgen bei Median 0,08 %
+  436,05 vs. 432,35 MB), die WebView2-CPU lag verborgen bei Median 0,06 %
   (sichtbar 0,04 %) der Gesamt-CPU – beides im Rauschbereich. Die Forderung
   „keine unnötigen UI-Animationen im Hintergrund“ ist in der technischen
   Oberfläche nur insoweit belegt, als keine Animationen implementiert sind;
   eine gezielte Hintergrund-Drosselung wurde nicht nachgewiesen.
 - Die Werte sind nicht mit der vollständigen FHCC-4.2-App vergleichbar (leere
   technische Testoberfläche, keine Modullogik, keine Discord-Verbindung).
-- CPU-Werte je Kern (Median, Mittel): WebView2 sichtbar 0 % (0,72 %),
-  Engine 0 % (0,34 %); Details in `practical-checks.json`.
+- CPU-Werte je Kern (Median, Mittel): WebView2 sichtbar 0,74 % (1,09 %),
+  Engine sichtbar 0 % (0 %); Details in `practical-checks.json`.
 
 ## 16. Screenshots
 
@@ -371,8 +399,47 @@ Ehrliche Einordnung:
 
 ## 17. Auditbefunde
 
-_(Unabhängige Prüfung wird nach Abschluss der Prüfläufe und des Commits
-durchgeführt; Befunde und Ergebnis werden in diesem Abschnitt ergänzt.)_
+Die unabhängige Prüfung wurde am 19.12.2026 nach Commit `4254691` und den
+grünen CI-Läufen durchgeführt (nur lesend; eigener Bericht des Prüfers).
+Bewertung: **SPEC 8/10, DESIGN 8/10, CORRECTNESS 8/10, QUALITY 7/10**.
+
+**Ausdrücklich bestätigt:**
+- Prozessisolierung, IPC-Sicherheit und Mehrfachstarts sind über die **realen
+  Einstiegspunkte** belegt (Release-EXE `fhcc5-desktop.exe`, Engine-Prozess
+  `apps/engine/dist/main.js`, Rust-Client gegen echte Engine), nicht nur über
+  Hilfsfunktionstests.
+- Fehlende praktische Tray- und DPI-Prüfungen sind konsistent als **offen**
+  gekennzeichnet (Bericht, TEST-STRATEGY, DESKTOP-CLIENT, README).
+- 32 Screenshots vorhanden und synthetisch (Stichprobe geprüft), 23
+  Berichtsabschnitte, 15 Architekturdokumente, 12 ADRs, 5 Mermaid-Diagramme,
+  SQLite 8/8, Manifest 45 Einträge intakt.
+- Produktion unberührt (Prozess-Snapshot identisch, kein eigener Restprozess,
+  Harness-Temp-Ordner entfernt); Issues #2–#7/#9 geschlossen, #8 offen für
+  Prüfung/Freigabe, Milestone 3 aktualisiert.
+
+**Befunde und Umgang (alle behoben oder eingeordnet):**
+
+| # | Schwere | Befund | Umsetzung |
+| --- | --- | --- | --- |
+| 1 | hoch | PR #1 noch Entwurf mit Platzhaltertext | PR-Beschreibung vollständig ersetzt, PR auf „Ready for review“ gesetzt (GitHub) |
+| 2 | mittel | IPC-Doku wich vom getesteten Verhalten ab (HTTP-Statuszuordnung, Fehler-Envelope mit `protocolVersion`) | Doku an Code und Tests angepasst: `IPC-API-CONTRACTS.md` §3/§5, `CONFIGURATION.md` §2, `FHCC-ENGINE.md` §4 (Fehler-Envelope `{requestId, error}`; 400/426/409 korrekt) |
+| 3 | mittel | Bericht: nicht existierende Dateinamen, falscher Verweis, falscher CPU-Vergleichswert | §5 Dateiliste korrigiert, §13 Verweis korrigiert, §15 Werte aus JSON korrigiert |
+| 4 | mittel | `docs/FHCC-5.0-OFFENE-PUNKTE.md` noch mit „keine Technologieentscheidung“ | Synchronisiert: O-01–O-03 entschieden markiert, O-14–O-17 neu, Tray/DPI als offen, nächste Schritte aktualisiert |
+| 5 | mittel | Eigener SQLite-Temp-Ordner und Prüflogs unter `%TEMP%` verblieben | Eigene Reste entfernt; Ursache: abgebrochener früherer SQLite-Lauf; finaler Lauf ohne Reste (Abschnitt 22) |
+| 6 | niedrig | Harness bereinigte jeden `fhcc5-desktop.exe` statt nur eigener Prozesse | `ownProcesses()` verlangt jetzt die Harness-Kennung in der Kommandozeile; Aufräumen erfasst nur eigene Prozesse |
+| 7 | niedrig | Fest verdrahtete Felder `enginePort: null`, `networkRequestPossible: false` im Praxis-JSON | Aus dem Harness entfernt; stattdessen ehrlicher Hinweis auf den Rust-Test; JSON wurde mit dem finalen Lauf neu erzeugt |
+| 8 | niedrig | Rust nutzte 7 Fehlercodes außerhalb des Katalogs (`ENGINE_UNSUPPORTED_MODE`, `ENGINE_AUTH_FAILED`, `ENGINE_PAYLOAD_TOO_LARGE`, `ENGINE_HTTP_ERROR`, `ENGINE_ERROR`, `UI_WINDOW_ERROR`, `UI_TEST_HARNESS_ERROR`) | In `ERROR_CODES`, `EngineErrorSchema`, `USER_MESSAGES` und `IPC-API-CONTRACTS.md` §5 ergänzt |
+| 9 | niedrig | Toter Code und 10 Rust-Compiler-Warnungen | Entfernt/bereinigt: `started_at`, `state_file()`, `path()`, `void replayHeaders`, wirkungsloses `map_err`, falsch platzierter Doc-Kommentar, DPAPI-Test-Gate; Rust-Tests kompilieren ohne Warnungen |
+| 10 | niedrig | `FHCC-ENGINE.md` listete nur 4 Prozesstests; Linkanzahl in P02-Nachkorrektur veraltet | 5 Prozesstests inkl. IPC-Schutztest eingetragen; Linkanzahl auf 184 aktualisiert |
+| 11 | niedrig | Zeitpunkt der Praxisnachweise nicht eingeordnet | Hinweis ergänzt: Audit-Korrekturen sind nicht-funktional, Praxis-Lauf mit neu gebauter Release-EXE wiederholt; Nachweise in diesem Bericht stammen aus dem finalen Lauf |
+
+**Grenzen der Prüfung:** Es gab genau eine unabhängige Prüfung (Auftrag).
+Die Korrekturen wurden nicht erneut auditiert, sondern durch die vollständigen
+automatisierten Prüfungen, die grünen CI-Läufe und den wiederholten
+Praxis-Lauf verifiziert. Der Auditor führte `cargo test` und den
+Praxis-Harness nicht selbst aus; diese sind durch lokale Läufe und die
+CI-Läufe belegt. Die Aussage „keine produktiven Datenbanken geöffnet“ stützt
+sich auf Codeisolation und Prozess-Snapshot und ist von außen nicht messbar.
 
 ## 18. Behobene Fehler
 
@@ -386,6 +453,9 @@ durchgeführt; Befunde und Ergebnis werden in diesem Abschnitt ergänzt.)_
 | Secret-Scan blockierte App-Icons | Binärdatei-Allowlist zu eng | Icon-Ausnahme in `.gitleaks.toml`/Scanner + Test |
 | P02-F01..F08 | siehe Abschnitt 7 | siehe `PHASE-02-NACHKORREKTUR.md` |
 | `scripts/screenshots.mjs --only` überschrieb das Manifest | Manifest wurde nur mit dem gewählten Prototyp neu geschrieben | Bestehende Einträge anderer Prototypen werden übernommen und sortiert; 45-Einträge-Prüfung in `check-docs` |
+| `App.test.tsx`: sporadischer CI-Fehlschlag auf Ubuntu (Lauf 50417065106) | Test prüfte die Übersichtskachel unmittelbar nach dem Status-Banner, obwohl die Übersicht unabhängig geladen wird (Race) | Test wartet auf die Übersicht und prüft die Online-Zeile verschärft auf „Unbekannt“ ohne „0“ (Issue #9; 5 Wiederholungen + 52/52 Vitest) |
+| CI: Gitleaks-Download im Push-Lauf 50415950975 nach 300 s Timeout | `curl` ohne Wiederholung/Zeitlimit; transienter Netzwerkfehler (PR-Lauf grün) | `curl` mit Retry, Verbindungs- und Gesamtzeitlimit; CI-Läufe für `4254691` grün |
+| Auditbefunde 2–10 | Doku-/Katalog-/Harness-/Aufräumlücken | Siehe Abschnitt 17; alle behoben und geprüft |
 
 ## 19. Bekannte Einschränkungen
 
@@ -458,11 +528,17 @@ Vollständig in
   (`remainingOwnProcesses: []`); alle gestarteten UI-/Engine-Prozesse beendet.
 - Temp-Verzeichnis `%TEMP%/fhcc5-phase03-practical` entfernt
   (`tempDirRemoved: true`); Testdatenbanken und SQLite-Temp-Dateien gelöscht.
+- Nachtrag nach Audit: Ein eigener SQLite-Testordner eines abgebrochenen
+  früheren Laufs (`%TEMP%/fhcc5-sqlite-*`) und temporäre Prüflogs wurden
+  gezielt entfernt; der finale Praxis- und SQLite-Lauf hinterließ keine
+  eigenen Reste (geprüft).
 - Keine fremden Temp-Verzeichnisse oder Prozesse angefasst (u. a.
   `fhcc-advanced-discord-*`, `fhcc-birthdays-*`, `FHCC-Updates` unberührt).
-- Speicherbelegung: Laufwerk C: **208,36 GB belegt** vor und nach dem
-  Lauf (744,38 GB frei); freier RAM 42.221,3 MB vorher / 42.154,3 MB nachher
-  (normales Systemrauschen, Testprozesse beendet).
+- Speicherbelegung im finalen Lauf: Laufwerk C: **211,58 GB belegt** vorher /
+  211,57 GB nachher (741,16 / 741,17 GB frei); freier RAM 42.034,5 MB vorher /
+  42.025,7 MB nachher (normales Systemrauschen, Testprozesse beendet). Der
+  Anstieg gegenüber dem früheren Lauf (208,36 GB) entsteht durch lokale
+  Build-Artefakte (`target/`), die nicht eingecheckt sind.
 - Repository: keine großen Build-Artefakte eingecheckt (`node_modules/`,
   `dist/`, `target/`, EXE lokal und ignoriert); keine Installer/ZIP-Archive
   erzeugt oder aufbewahrt; Nachweise (JSON, Screenshots, Berichte) erhalten.
@@ -488,5 +564,27 @@ Vollständig in
 
 ## Prüfungen dieses Abschlusses
 
-_(Ergebnisse der Abschlussprüfungen, CI-Läufe und des Audits werden nach dem
-Commit und den Läufen hier ergänzt.)_
+- `npm run verify:phase03`: **Exit 0** – Syntax 27 JS-Dateien; JSON 39
+  Dateien; ESLint 0 Fehler / 4 Hinweise (bestehende Prototyp-/Hilfsskripte);
+  Doku 50 Pflichtdateien, 42 Markdown-Dateien, 184 relative Links, 21
+  Kriterien, 12 ADRs, 5 Mermaid-Diagramme, 23 Abschlussabschnitte;
+  Repository-Tests 23/23; Typprüfung bestanden; Vitest 52/52; Prozess/IPC
+  5/5; Rust 20/20 (ohne Compiler-Warnungen).
+- `npm run check:secrets -- --no-gitleaks`: **sauber** (Arbeitsbaum 292
+  Dateien, Historie 23 Commits); Gitleaks zusätzlich in der CI.
+- `npm run phase03:sqlite`: **8/8 bestanden**, `allPassed: true` (Lauf
+  19.12.2026 00:55 UTC), danach keine Temp-Reste eigenen Ursprungs.
+- `node scripts/phase03-practical.mjs`: **Exit 0**, `checks.completed: true`,
+  `error: null`, 32 Screenshots; `cleanup`: `leftoverProcessesFound: []`,
+  `tempDirRemoved: true`, `remainingOwnProcesses: []`,
+  `productionProcessesUnchanged: true` (Lauf 19.12.2026 00:47–00:52 UTC mit
+  dem Code von `e223021`, Release-EXE 3.676.160 Bytes).
+- Unabhängige Prüfung: einmal durchgeführt (Abschnitt 17); Befunde umgesetzt
+  in `e223021`; keine erneute Prüfung (Auftrag).
+- CI-Läufe für `e223021`: siehe Abschnitt 13; der abschließende
+  Doku-/Nachweis-Commit enthält keine Codeänderungen und wird von derselben
+  CI geprüft (Lauf-IDs in Pull Request #1).
+- GitHub: Branch `feature/phase-03-foundation` veröffentlicht, Pull Request
+  #1 bereit zur Prüfung, Issues #2–#9, Milestone 3.
+- **Grenze gewahrt:** keine Phase 04 begonnen, keine Migration, keine
+  produktive Installation, kein Release.

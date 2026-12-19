@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T22:14:20.416Z",
+  "generatedAt": "2026-12-19T00:55:24.213Z",
   "environment": {
     "runtime": "Node.js v24.22.1 (ohne Electron)",
     "platform": "win32",
@@ -14,52 +14,52 @@
       "name": "open-read-write",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 15.42
+      "durationMs": 16.08
     },
     {
       "name": "transaction-commit",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 7.37
+      "durationMs": 6.2
     },
     {
       "name": "transaction-rollback",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 2.71
+      "durationMs": 1.31
     },
     {
       "name": "integrity-check",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 3.98
+      "durationMs": 1.11
     },
     {
       "name": "backup",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 13.37
+      "durationMs": 9.03
     },
     {
       "name": "restore",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 4.6
+      "durationMs": 1.9
     },
     {
       "name": "locked-database",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 173.81
+      "durationMs": 173.76
     },
     {
       "name": "corrupted-database",
       "status": "passed",
       "detail": "ok",
-      "durationMs": 1.05
+      "durationMs": 0.87
     }
   ],
   "allPassed": true,
-  "sizeBytes": null,
+  "mainDatabaseBytes": 8192,
   "note": "Keine produktiven Datenbanken geöffnet oder verändert. Testdatenbanken wurden nach dem Lauf gelöscht."
 }

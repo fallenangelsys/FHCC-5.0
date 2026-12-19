@@ -51,10 +51,9 @@ Zweistufig, identische Regeln in Frontend und Engine:
    Registry, Duplikaterkennung; Fehler werden als `{path, message}` gemeldet
    (z. B. `modules.enabledIds.0: Unbekannte Modul-ID: foo`).
 
-Fehlerergebnisse: `CONFIG_VALIDATION` (422) mit `details.issues`,
-`CONFIG_CONFLICT` (409) mit `details.currentRevision`, `CONFIG_CORRUPT`
-(500 oder Ladefehler), `CONFIG_UNSUPPORTED_VERSION`,
-`CONFIG_STORAGE_FAILED`. `ConfigStore.load()` unterscheidet `ok`
+Fehlerergebnisse: `CONFIG_VALIDATION` (HTTP 400) mit `details.issues`,
+`CONFIG_CONFLICT` (409) mit `details.currentRevision`, `CONFIG_CORRUPT` (409),
+`CONFIG_UNSUPPORTED_VERSION` (409), `CONFIG_STORAGE_FAILED` (500). `ConfigStore.load()` unterscheidet `ok`
 (`source: file | default_created`), `corrupt`, `unsupported_version`,
 `storage_error`. Beschädigte/unbekannte Dateien werden **nie** durch
 Standardwerte ersetzt oder überschrieben; die Oberfläche zeigt einen

@@ -87,7 +87,8 @@ folgende Prüfungen, bevor eine Route ausgeführt wird:
 10. **Antworten:** `{requestId, protocolVersion, data}` mit
     `Content-Type: application/json; charset=utf-8`, `Cache-Control: no-store`,
     `X-Content-Type-Options: nosniff`. Fehler:
-    `{requestId, protocolVersion, error:{code,message,details?}}`.
+    `{requestId, error:{code,message,details?}}` (ohne `protocolVersion`;
+    Protokollkonflikt: HTTP 426 mit `ENGINE_INCOMPATIBLE_PROTOCOL`).
 
 Antwortgröße wird vom Rust-Client auf 512 KiB begrenzt; die Engine begrenzt
 Anfragen auf 64 KiB und Konfigurationsnutzlasten auf 8 KiB.
@@ -143,9 +144,12 @@ Logeinträge, um Verbindungs- und Wiederverbindungszeiten zu messen.
 
 - Vitest (`apps/engine/test/engine.test.ts`): API-Contracts, Validierung,
   Testmodus, Idempotenz, Konfigurationsfehler, Test-Engine-Zustände.
-- Node-Prozesstests (`tests/phase03/engine-process.test.mjs`): Verweigerung
-  ohne Testmodus, Einzelinstanz + kontrolliertes Beenden, Absturz mit stale
-  Zustandsdatei + neuer Token nach Neustart, Protokollversionskonflikt.
+- Node-Prozesstests (`tests/phase03/engine-process.test.mjs`, 5 Tests):
+  Verweigerung ohne Testmodus, Einzelinstanz + kontrolliertes Beenden,
+  Absturz mit stale Zustandsdatei + neuer Token nach Neustart, IPC-Schutz
+  gegen den echten Prozess (fehlender/falscher Token → 401, `Origin` und
+  `Sec-Fetch-Site` → 403, falscher `Host` → 400), Protokollversionskonflikt
+  (426).
 - Rust-Integrationstest (`engine_client.rs`): startet die echte Node-Engine,
   prüft Status, 33 Module, Konfigurationsspeichern, Konflikt,
   Testereignis, kontrolliertes Beenden und Entfernen der Zustandsdatei.
