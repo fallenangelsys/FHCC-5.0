@@ -91,9 +91,9 @@ Daraus folgt:
 
 | Punkt | Entscheidung | Grundlage | Status |
 | --- | --- | --- | --- |
-| F0 | **Bedingte Freigabe des überarbeiteten Plans, Designvergleichs, Modulabgleichs, Prüfplans und der Abweichungen A-01 bis A-11 unter Auflagen AUD-01 bis AUD-05** (unabhängige Prüfung + Owner) | dieses Dokument, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md), [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | **bedingt erteilt am 19.12.2026; Auflagen vorbereitet, unabhängige Kontrolle ausstehend – Implementierung gesperrt** |
+| F0 | **Bedingte Freigabe des überarbeiteten Plans, Designvergleichs, Modulabgleichs, Prüfplans und der Abweichungen A-01 bis A-11 unter Auflagen AUD-01 bis AUD-05** (unabhängige Prüfung + Owner) | dieses Dokument, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md), [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | **bestätigt am 19.12.2026 durch Owner nach unabhängiger Kontrolle von PR #13/Merge `d4c8a89`; ergänzende Auflage AUD-01; Entwicklungsfreigabe ausschließlich P04-02** (§3.3) |
 | F1 | Designrichtung annehmen | Original-HTML als Design-Master | **erteilt am 19.12.2026** (nur Designrichtung) |
-| F2 | Tokens (7 Schemes, DM Sans, Abstände, Radien, Fokus, Bewegung) freigeben | Token-Übersicht, Kontrastwerte inkl. VIS-02 (A-11) | ausstehend |
+| F2 | Tokens (7 Schemes, DM Sans, Abstände, Radien, Fokus, Bewegung) freigeben | Token-Übersicht, Kontrastwerte inkl. VIS-02 (A-11) | ausstehend – P04-02 vorgelegt ([P04-02-Prüfbericht](../reports/phase-04/P04-02-PRUEFBERICHT.md)) |
 | F3 | Komponenten einzeln freigeben | Komponentenübersicht in der App | ausstehend |
 | F4 | Rahmen, Navigation, Suche, Modulverwaltung, Detailseiten, Editoren, Studios, Serververwaltung, Accounts, System freigeben | Screenshot-Vergleich (S-01 bis S-06), Funktionsprüfungen | ausstehend |
 | F5 | Einbau in `apps/desktop` freigeben | P04-02 bis P04-09 geprüft | ausstehend |
@@ -134,13 +134,36 @@ bleiben unverändert; kein Gate wird übersprungen oder eigenständig geschlosse
 | AUD-04 | Vollständige Theme-Dokumentation | Referenzaufnahmen für Cotton Candy, Forest, Orange ergänzt; alle sieben Themes visuell dokumentiert; Kontrastwerte, Darstellungsunterschiede und Befunde dokumentiert | P04-00, P04-02, P04-11 | **erledigt:** 25 Aufnahmen (7 Themes), [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md); Kontrastwerte aus `design-master-checks.json` |
 | AUD-05 | Eindeutige Prüf- und Referenz-IDs | QA-Vergleichstests von V-01..V-08 auf **VIS-01..VIS-08** umbenannt; Designvergleich V-01..V-44 bleibt historischer Namensraum; alle Querverweise aktualisiert | P04-00, P04-11 | **erledigt:** Namensraumtabelle Prüfplan §1.1, Querverweise in Plan/Prüfplan/Analyse/OFFENE-PUNKTE, `check:docs` grün |
 
+### 3.3 Owner-Bestätigung F0 und Freigabe P04-02 (19.12.2026)
+
+Die unabhängige dokumentarische Kontrolle von PR #13, Merge-Commit
+`d4c8a89805b2375aa60111d6336dbe76488f35ea`, CI, F0-Abschlussbericht,
+Phase-04-Plan und Feldabdeckungsmatrix ist erfolgt. Der Owner hat **F0 bestätigt**
+und **ausschließlich P04-02 – Design-Tokens** freigegeben.
+
+- **Ergänzende Auflage AUD-01:** Die 521 Katalogfelder bleiben verbindlicher
+  Bestandsnachweis. Fehlende Feldtypen, Validierungsregeln, feldspezifische
+  Abhängigkeiten und genaue Registerzuordnungen dürfen nicht erfunden werden.
+  Für die visuelle Umsetzung benötigte Informationen sind vor den betroffenen
+  Komponenten und Moduldetailseiten zu erheben; die vollständige fachliche
+  Implementierung bleibt Phase 06 vorbehalten. Die 521 Bestandsfelder sind keine
+  funktionale Obergrenze für FHCC 5.0.
+- Parallele neue Konzepte für IAM, Core Engine und Module sind **keine**
+  Implementierungsfreigabe.
+- **P04-02 vorgelegt:** [P04-02-Prüfbericht](../reports/phase-04/P04-02-PRUEFBERICHT.md),
+  [TOKEN-MATRIX](../reports/phase-04/TOKEN-MATRIX.md), `packages/design-tokens`,
+  Token-Vorschau und Token-Screenshots; **F2-Abnahme ausstehend**.
+- **Keine eigenständige Fortsetzung mit P04-03** oder späteren Arbeitspaketen.
+  Produktive Installation, Discord-Verbindungen, Systemeinstellungen und
+  produktive Daten bleiben unverändert.
+
 ## 4. Arbeitspakete
 
 | ID | Arbeitspaket | Inhalt | Ergebnis | Abnahme |
 | --- | --- | --- | --- | --- |
 | P04-00 | Sicherung, Analyse und Dokumentation des Masters | Original sichern, SHA-256, Analyse, Vergleich, Modulabgleich, überholte Vorschau kennzeichnen, Vorschau-Server, Galerien, Prüfplan; **F0-Auflagen:** Feldabdeckungsmatrix (AUD-01), deterministischer Testmodus (AUD-02), Versions-Guard (AUD-03), sieben Theme-Referenzen (AUD-04), ID-Namensräume (AUD-05) | Dokumentation und Nachweise dieses Stands | **abgeschlossen** (Dokumentation, keine Implementierung) |
-| P04-01 | Planprüfung und Freigabe F0 | unabhängige Prüfung dieses Plans; Owner entscheidet F0 und A-01 bis A-11; Auflagen AUD-01 bis AUD-05 vorbereiten; unabhängige Kontrolle bestätigt F0-Erfüllung | Freigabevermerk | **bedingt erteilt 19.12.2026; Auflagen erfüllt, Kontrolle ausstehend – Implementierung gesperrt** |
-| P04-02 | Design-Tokens aus dem Master | 7 StarryNight-Schemes (je 23 `--spice-*`, 29 `--fh-*`), DM Sans Regular/Bold inkl. Lizenzhinweis, Abstände, Radien, Schatten, Fokus, Bewegungsstufen; Kontrastprüfung an tatsächlich gerenderten Positionen in allen 7 Themes (A-11, VIS-01, VIS-02); **erst nach Bestätigung der F0-Auflagen beginnen** | Token-Modul im bestehenden Monorepo, Token-Dokument | Owner (F2) |
+| P04-01 | Planprüfung und Freigabe F0 | unabhängige Prüfung dieses Plans; Owner entscheidet F0 und A-01 bis A-11; Auflagen AUD-01 bis AUD-05 vorbereiten; unabhängige Kontrolle bestätigt F0-Erfüllung | Freigabevermerk | **abgeschlossen** – F0 am 19.12.2026 bestätigt, P04-02 freigegeben (§3.3) |
+| P04-02 | Design-Tokens aus dem Master | 7 StarryNight-Schemes (je 23 `--spice-*`, 29 `--fh-*`), DM Sans Regular/Bold inkl. Lizenzhinweis, Abstände, Radien, Schatten, Fokus, Bewegungsstufen; Kontrastprüfung an tatsächlich gerenderten Positionen in allen 7 Themes (A-11, VIS-01, VIS-02) | Token-Modul `packages/design-tokens`, Token-Matrix, Vorschau, Screenshots, Prüfbericht | **abgeschlossen 19.12.2026 – F2-Abnahme ausstehend; P04-03 gesperrt** (Owner F2) |
 | P04-03 | Scheme- und Bewegungsmechanik | Theme-Auswahlfeld „Design“ mit 7 Schemes, Persistenz, CSS-Spiegelung/Fallback, „Animation an/aus“ inkl. **Persistenz gemäß A-05 Variante B** (dauerhaft speichern und nach Neustart wiederherstellen) über die bestehende Konfigurationsschicht mit Validierung (A-04), `prefers-reduced-motion`, Verhalten gemäß A-09 | Theme-Steuerung mit Tests (F-24, VIS-01) | Owner (F3) |
 | P04-04 | Komponentenbibliothek | Button (primär/sekundär/klein/Icon/Suche/Text), Eingabefelder, Auswahl, Schalter, Status-Chip, Pill, Favoritenstern, Karten, Kacheln, Kategorie-/Register-Schaltfläche, Flyout, Dialog, Toast, Hinweisbox, Leerzustand, Kennzahlen, Listen/Tabellen, Ansichtsumschalter, Datei-Upload | wiederverwendbare Komponenten inkl. Tests | Owner je Komponente (F3) |
 | P04-05 | StarryNight und Animationen | Himmelverlauf, Canvas-Sterne (`ceil(w×h/4000)`, DPR), 4 Twinkle-Ebenen, Glows, 4 WAAPI-Sternschnuppen, Pause bei verborgenem Tab, ResizeObserver, Schalter, reduzierte Bewegung; Leistungsmessung nach §6; **deterministischer Testmodus AUD-02** (Seed, Animationen bei definierter Zeit eingefroren, keine Änderung am regulären Erscheinungsbild) für Screenshot-Vergleiche | Animationsbausteine, `reports/phase-04/animation-budget.json`, deterministischer Screenshot-Nachweis | Owner (F4) |

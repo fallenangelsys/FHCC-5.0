@@ -22,14 +22,17 @@ const PREFIXES = [
   '/design/design-master/',
   '/reports/screenshots/design-master/',
   '/reports/screenshots/designvergleich/',
+  '/reports/screenshots/design-tokens/',
   '/reports/screenshots/phase04-preview/',
   '/reports/phase-04/',
+  '/packages/design-tokens/assets/fonts/',
   '/docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md',
 ];
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
+  '.ttf': 'font/ttf',
 };
 
 const server = createServer((req, res) => {
@@ -60,4 +63,6 @@ server.listen(PORT, HOST, () => {
   console.log(`[preview] Design-Master: http://${HOST}:${PORT}${MASTER_URL}`);
   console.log(`[preview] Referenzaufnahmen: http://${HOST}:${PORT}/reports/screenshots/design-master/`);
   console.log(`[preview] Vergleichsgalerie: http://${HOST}:${PORT}/reports/screenshots/designvergleich/`);
+  console.log(`[preview] Token-Vorschau (P04-02): http://${HOST}:${PORT}/reports/phase-04/token-vorschau/`);
+  console.log(`[preview] Token-Vergleichsansichten: http://${HOST}:${PORT}/reports/screenshots/design-tokens/`);
 });

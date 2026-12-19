@@ -93,7 +93,7 @@ node scripts/serve-design-master.mjs          # Vorschau + Galerien auf 127.0.0.
 
 | Bereich | Master-Baseline | Spätere App-Implementierung | Nachweis |
 | --- | --- | --- | --- |
-| Visueller Vergleich / Pixelvergleich | 25 deterministische Referenzaufnahmen, 7 Themes; Pixelvergleich gegen App **offen** | **offen** (VIS-01 bis VIS-08) | 25 Referenz-PNG; später `visual-diff.json` |
+| Visueller Vergleich / Pixelvergleich | 25 deterministische Referenzaufnahmen, 7 Themes; **P04-02:** Token-Gleichheit 364/364 und VIS-02-Teilnachweis 63/63 in der Token-Vorschau bestanden; Pixelvergleich gegen App **offen** | **offen** (VIS-01 bis VIS-08; P04-02-Teilnachweis in `design-token-checks.json`) | 25 Referenz-PNG + 7 Token-Screenshots; später `visual-diff.json` |
 | Screenshot-Vergleiche | 25 Master-Aufnahmen (7 Themes) + 5 Vergleichspaare **bestanden** (Sichtprüfung); App-Aufnahmen **offen** | **offen** (S-01 bis S-06) | Galerien, Manifest |
 | Funktions- und Interaktionstests | 51/51 Prüfungen **bestanden**; 4 Befunde | **offen** (F-01 bis F-24) | `design-master-checks.json` |
 | Feldabdeckung (AUD-01) | 521/521 Felder, 0 Duplikate, 0 unzugeordnet; 19 Matrix-Auszüge dokumentiert | **offen** (FLD-09 bis FLD-11, Phase 06) | `FELDABDECKUNGSMATRIX.md`, `feldabdeckung.json` |
@@ -184,8 +184,8 @@ freigegeben, gebaut und geprüft ist. Jede Prüfung erhält einen Nachweis unter
 
 | ID | Prüfung | Vorgehen | Nachweis | Status |
 | --- | --- | --- | --- | --- |
-| VIS-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | offen |
-| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | offen |
+| VIS-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | **teilweise:** Token-Modul/Vorschau 364/364 Werte exakt (0 Abweichungen, P04-02); App-Ebene offen (ab F5/P04-11) |
+| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); echte App-Positionen inkl. Sternenfeld/Dialoge/Flyouts offen |
 | VIS-03 | Pixelvergleich Standardansichten | App und Master bei identischem Viewport (1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844), DPR 1, frischem Profil, gestoppter Animation, fixierter Uhrzeit und identischen Inhalten aufnehmen; Pixel-/Struktur-Diff mit Toleranz und Begründung je Abweichung | `visual-diff.json`, Screenshot-Paare | offen |
 | VIS-04 | Pixelvergleich Detailansichten | 33 Moduldetails (Stichprobe mindestens 4 Beispielmodule vollständig, alle 33 auf korrekte Registerzahl), Bot-Profil (5 Register), Serververwaltung (9 Register), Halo, Embed, Website, Accounts, System | Screenshot-Paare | offen |
 | VIS-05 | Farb- und Typografievergleich | 7 Schemes im Vollbild, DM Sans geladen (kein Fallback sichtbar), Überschriftengrößen und Radien stichprobenartig messen | Messprotokoll | offen |

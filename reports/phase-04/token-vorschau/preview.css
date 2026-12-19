@@ -1,0 +1,753 @@
+/* FHCC 5.0 – P04-02 Design-Tokens
+ * Generiert aus design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html (SHA-256 44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d).
+ * Nicht von Hand bearbeiten: node scripts/build-design-tokens.mjs
+ * Originalwerte: 7 StarryNight-Schemes (23 --spice-*, 29 --fh-*), Basistokens,
+ * extrahierte Skalen (--fh5-*). Keine visuellen Änderungen am Master.
+ */
+
+@font-face {
+  font-family: DM;
+  src: url('../../../packages/design-tokens/assets/fonts/DMSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DM;
+  src: url('../../../packages/design-tokens/assets/fonts/DMSans-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+/* StarryNight Base (Standard) */
+:root {
+  color-scheme: dark;
+  --spice-star: #FFFFFF;
+  --spice-star-glow: #FFFFFF;
+  --spice-shooting-star: #FFFFFF;
+  --spice-shooting-star-glow: #FFFFFF;
+  --spice-main: #000000;
+  --spice-main-elevated: #152238;
+  --spice-card: #152238;
+  --spice-sidebar: #142B44;
+  --spice-sidebar-alt: #000000;
+  --spice-text: #FFFFFF;
+  --spice-subtext: #ADB5BD;
+  --spice-button-active: #FFF3C4;
+  --spice-button: #FFF3C4;
+  --spice-button-disabled: #000000;
+  --spice-highlight: #191919;
+  --spice-highlight-elevated: #152238;
+  --spice-shadow: #000000;
+  --spice-selected-row: #FFFFFF;
+  --spice-misc: #7F7F7F;
+  --spice-notification-error: #E22134;
+  --spice-notification: #4687D6;
+  --spice-tab-active: #333333;
+  --spice-player: #181818;
+  --fh-panel: #152238;
+  --fh-raised: #131f32;
+  --fh-row: #111c2e;
+  --fh-soft: #0f1828;
+  --fh-border: #FFFFFF29;
+  --fh-border-hover: #FFFFFF66;
+  --fh-on-panel: #FFFFFF;
+  --fh-on-panel-muted: #ADB5BD;
+  --fh-panel-accent: #85919e;
+  --fh-panel-green: #89ffc8;
+  --fh-panel-green-bg: #123c28;
+  --fh-row-ink-inverse: #FFFFFF;
+  --fh-button-ink: #000000;
+  --fh-button-active-ink: #000000;
+  --fh-page-ink: #FFFFFF;
+  --fh-page-muted: #ADB5BD;
+  --fh-page-green: #77f0ac;
+  --fh-footer-ink: #ADB5BD;
+  --fh-hero-ink: #FFFFFF;
+  --fh-hero-muted: #ADB5BD;
+  --fh-action: #85919e;
+  --fh-action-hover: #707a85;
+  --fh-action-pressed: #606872;
+  --fh-action-ink: #000000;
+  --fh-action-hover-ink: #000000;
+  --fh-action-pressed-ink: #FFFFFF;
+  --fh-action-soft: #303d50;
+  --fh-action-soft-ink: #FFFFFF;
+  --fh-action-outline: #85919e;
+}
+
+/* StarryNight Cotton-candy */
+[data-fh-scheme="Cotton-candy"] {
+  --spice-star: #FFFFFF;
+  --spice-star-glow: #FFFFFF;
+  --spice-shooting-star: #FFFFFF;
+  --spice-shooting-star-glow: #FFFFFF;
+  --spice-main: #000000;
+  --spice-main-elevated: #9F45B0;
+  --spice-card: #9F45B0;
+  --spice-sidebar: #509BE1;
+  --spice-sidebar-alt: #FF71B2;
+  --spice-text: #FFFFFF;
+  --spice-subtext: #FFF4F4;
+  --spice-button-active: #D3E9FF;
+  --spice-button: #D3E9FF;
+  --spice-button-disabled: #FFFFFF;
+  --spice-highlight: #A763B6;
+  --spice-highlight-elevated: #7F78BE;
+  --spice-shadow: #000000;
+  --spice-selected-row: #FFA0AD;
+  --spice-misc: #7F7F7F;
+  --spice-notification-error: #E22134;
+  --spice-notification: #4687D6;
+  --spice-tab-active: #333333;
+  --spice-player: #181818;
+  --fh-panel: #9F45B0;
+  --fh-raised: #8f3e9e;
+  --fh-row: #823990;
+  --fh-soft: #71317d;
+  --fh-border: #FFFFFF29;
+  --fh-border-hover: #FFFFFF66;
+  --fh-on-panel: #FFFFFF;
+  --fh-on-panel-muted: #FFF4F4;
+  --fh-panel-accent: #ffeaf3;
+  --fh-panel-green: #89ffc8;
+  --fh-panel-green-bg: #123c28;
+  --fh-row-ink-inverse: #FFFFFF;
+  --fh-button-ink: #000000;
+  --fh-button-active-ink: #000000;
+  --fh-page-ink: #000000;
+  --fh-page-muted: #000000;
+  --fh-page-green: #000000;
+  --fh-footer-ink: #000000;
+  --fh-hero-ink: #000000;
+  --fh-hero-muted: #000000;
+  --fh-action: #ff9ac8;
+  --fh-action-hover: #d681a8;
+  --fh-action-pressed: #b86f90;
+  --fh-action-ink: #000000;
+  --fh-action-hover-ink: #000000;
+  --fh-action-pressed-ink: #000000;
+  --fh-action-soft: #b659b6;
+  --fh-action-soft-ink: #000000;
+  --fh-action-outline: #ffeaf3;
+}
+
+/* StarryNight Forest */
+[data-fh-scheme="Forest"] {
+  --spice-star: #FFFFFF;
+  --spice-star-glow: #FFFFFF;
+  --spice-shooting-star: #FFFFFF;
+  --spice-shooting-star-glow: #FFFFFF;
+  --spice-main: #000000;
+  --spice-main-elevated: #011502;
+  --spice-card: #011502;
+  --spice-sidebar: #14442B;
+  --spice-sidebar-alt: #000000;
+  --spice-text: #FFFFFF;
+  --spice-subtext: #ADB5BD;
+  --spice-button-active: #9893DA;
+  --spice-button: #C4C6FF;
+  --spice-button-disabled: #000000;
+  --spice-highlight: #191919;
+  --spice-highlight-elevated: #011502;
+  --spice-shadow: #000000;
+  --spice-selected-row: #FFFFFF;
+  --spice-misc: #DBF9F4;
+  --spice-notification-error: #E22134;
+  --spice-notification: #77BE80;
+  --spice-tab-active: #333333;
+  --spice-player: #181818;
+  --fh-panel: #011502;
+  --fh-raised: #011302;
+  --fh-row: #011102;
+  --fh-soft: #010f01;
+  --fh-border: #FFFFFF29;
+  --fh-border-hover: #FFFFFF66;
+  --fh-on-panel: #FFFFFF;
+  --fh-on-panel-muted: #ADB5BD;
+  --fh-panel-accent: #87a093;
+  --fh-panel-green: #89ffc8;
+  --fh-panel-green-bg: #123c28;
+  --fh-row-ink-inverse: #FFFFFF;
+  --fh-button-ink: #000000;
+  --fh-button-active-ink: #000000;
+  --fh-page-ink: #FFFFFF;
+  --fh-page-muted: #ADB5BD;
+  --fh-page-green: #77f0ac;
+  --fh-footer-ink: #ADB5BD;
+  --fh-hero-ink: #FFFFFF;
+  --fh-hero-muted: #ADB5BD;
+  --fh-action: #87a093;
+  --fh-action-hover: #71867b;
+  --fh-action-pressed: #61736a;
+  --fh-action-ink: #000000;
+  --fh-action-hover-ink: #000000;
+  --fh-action-pressed-ink: #FFFFFF;
+  --fh-action-soft: #213625;
+  --fh-action-soft-ink: #FFFFFF;
+  --fh-action-outline: #87a093;
+}
+
+/* StarryNight Galaxy */
+[data-fh-scheme="Galaxy"] {
+  --spice-star: #FFFFFF;
+  --spice-star-glow: #FFFFFF;
+  --spice-shooting-star: #FFFFFF;
+  --spice-shooting-star-glow: #FFFFFF;
+  --spice-main: #000000;
+  --spice-main-elevated: #9F45B0;
+  --spice-card: #9F45B0;
+  --spice-sidebar: #B133C9;
+  --spice-sidebar-alt: #00076F;
+  --spice-text: #FFE4F2;
+  --spice-subtext: #FFFFFF;
+  --spice-button-active: #FFF3C4;
+  --spice-button: #FFF3C4;
+  --spice-button-disabled: #939BB6;
+  --spice-highlight: #9D00FF;
+  --spice-highlight-elevated: #9D00FF;
+  --spice-shadow: #000000;
+  --spice-selected-row: #FFFFFF;
+  --spice-misc: #7F7F7F;
+  --spice-notification-error: #E22134;
+  --spice-notification: #4687D6;
+  --spice-tab-active: #333333;
+  --spice-player: #181818;
+  --fh-panel: #9F45B0;
+  --fh-raised: #8f3e9e;
+  --fh-row: #823990;
+  --fh-soft: #71317d;
+  --fh-border: #FFFFFF29;
+  --fh-border-hover: #FFFFFF66;
+  --fh-on-panel: #FFFFFF;
+  --fh-on-panel-muted: #FFFFFF;
+  --fh-panel-accent: #f7eafa;
+  --fh-panel-green: #89ffc8;
+  --fh-panel-green-bg: #123c28;
+  --fh-row-ink-inverse: #FFFFFF;
+  --fh-button-ink: #000000;
+  --fh-button-active-ink: #000000;
+  --fh-page-ink: #FFE4F2;
+  --fh-page-muted: #FFFFFF;
+  --fh-page-green: #77f0ac;
+  --fh-footer-ink: #FFFFFF;
+  --fh-hero-ink: #FFE4F2;
+  --fh-hero-muted: #FFFFFF;
+  --fh-action: #cf81de;
+  --fh-action-hover: #ae6cba;
+  --fh-action-pressed: #955da0;
+  --fh-action-ink: #000000;
+  --fh-action-hover-ink: #000000;
+  --fh-action-pressed-ink: #FFFFFF;
+  --fh-action-soft: #ab53bb;
+  --fh-action-soft-ink: #000000;
+  --fh-action-outline: #f7eafa;
+}
+
+/* StarryNight Orange */
+[data-fh-scheme="Orange"] {
+  --spice-star: #FFE234;
+  --spice-star-glow: #FFF3AD;
+  --spice-shooting-star: #FFF099;
+  --spice-shooting-star-glow: #FFFCEA;
+  --spice-main: #000000;
+  --spice-main-elevated: #E69138;
+  --spice-card: #C37728;
+  --spice-sidebar: #E69138;
+  --spice-sidebar-alt: #000000;
+  --spice-text: #FFFFFF;
+  --spice-subtext: #FFFFFF;
+  --spice-button-active: #E06666;
+  --spice-button: #FBE39B;
+  --spice-button-disabled: #000000;
+  --spice-highlight: #191919;
+  --spice-highlight-elevated: #E69138;
+  --spice-shadow: #000000;
+  --spice-selected-row: #FFFFFF;
+  --spice-misc: #F9F7DB;
+  --spice-notification-error: #E22134;
+  --spice-notification: #E69138;
+  --spice-tab-active: #333333;
+  --spice-player: #181818;
+  --fh-panel: #C37728;
+  --fh-raised: #c9853e;
+  --fh-row: #ce8f4f;
+  --fh-soft: #d49e66;
+  --fh-border: #080A1429;
+  --fh-border-hover: #080A1466;
+  --fh-on-panel: #000000;
+  --fh-on-panel-muted: #000000;
+  --fh-panel-accent: #271e15;
+  --fh-panel-green: #0a4729;
+  --fh-panel-green-bg: #d6fbe5;
+  --fh-row-ink-inverse: #080A14;
+  --fh-button-ink: #000000;
+  --fh-button-active-ink: #000000;
+  --fh-page-ink: #FFFFFF;
+  --fh-page-muted: #FFFFFF;
+  --fh-page-green: #77f0ac;
+  --fh-footer-ink: #000000;
+  --fh-hero-ink: #FFFFFF;
+  --fh-hero-muted: #FFFFFF;
+  --fh-action: #efb980;
+  --fh-action-hover: #c99b6c;
+  --fh-action-pressed: #ac855c;
+  --fh-action-ink: #000000;
+  --fh-action-hover-ink: #000000;
+  --fh-action-pressed-ink: #000000;
+  --fh-action-soft: #ce873d;
+  --fh-action-soft-ink: #000000;
+  --fh-action-outline: #271e15;
+}
+
+/* StarryNight Sky */
+[data-fh-scheme="Sky"] {
+  --spice-star: #FFFFFF;
+  --spice-star-glow: #FFFFFF;
+  --spice-shooting-star: #FFFFFF;
+  --spice-shooting-star-glow: #FFFFFF;
+  --spice-main: #000000;
+  --spice-main-elevated: #6B94F5;
+  --spice-card: #6B94F5;
+  --spice-sidebar: #62CFF4;
+  --spice-sidebar-alt: #1E48A9;
+  --spice-text: #FFFFFF;
+  --spice-subtext: #040A18;
+  --spice-button-active: #FFF3C4;
+  --spice-button: #FFF3C4;
+  --spice-button-disabled: #000000;
+  --spice-highlight: #95B3F8;
+  --spice-highlight-elevated: #AAC2F9;
+  --spice-shadow: #000000;
+  --spice-selected-row: #FFFFFF;
+  --spice-misc: #7F7F7F;
+  --spice-notification-error: #E22134;
+  --spice-notification: #4687D6;
+  --spice-tab-active: #333333;
+  --spice-player: #181818;
+  --fh-panel: #6B94F5;
+  --fh-raised: #7a9ff6;
+  --fh-row: #86a7f7;
+  --fh-soft: #96b3f8;
+  --fh-border: #080A1429;
+  --fh-border-hover: #080A1466;
+  --fh-on-panel: #000000;
+  --fh-on-panel-muted: #040A18;
+  --fh-panel-accent: #202f34;
+  --fh-panel-green: #0a4729;
+  --fh-panel-green-bg: #d6fbe5;
+  --fh-row-ink-inverse: #080A14;
+  --fh-button-ink: #000000;
+  --fh-button-active-ink: #000000;
+  --fh-page-ink: #FFFFFF;
+  --fh-page-muted: #FFFFFF;
+  --fh-page-green: #77f0ac;
+  --fh-footer-ink: #040A18;
+  --fh-hero-ink: #FFFFFF;
+  --fh-hero-muted: #FFFFFF;
+  --fh-action: #99e0f8;
+  --fh-action-hover: #81bcd0;
+  --fh-action-pressed: #6ea1b3;
+  --fh-action-ink: #000000;
+  --fh-action-hover-ink: #000000;
+  --fh-action-pressed-ink: #000000;
+  --fh-action-soft: #76a6f6;
+  --fh-action-soft-ink: #000000;
+  --fh-action-outline: #202f34;
+}
+
+/* StarryNight Sunrise */
+[data-fh-scheme="Sunrise"] {
+  --spice-star: #FFFFFF;
+  --spice-star-glow: #FFFFFF;
+  --spice-shooting-star: #FFFFFF;
+  --spice-shooting-star-glow: #FFFFFF;
+  --spice-main: #000000;
+  --spice-main-elevated: #C49C48;
+  --spice-card: #C49C48;
+  --spice-sidebar: #F83D41;
+  --spice-sidebar-alt: #FFAE41;
+  --spice-text: #FFFFFF;
+  --spice-subtext: #E0E0E0;
+  --spice-button-active: #FFF3C4;
+  --spice-button: #FFF3C4;
+  --spice-button-disabled: #000000;
+  --spice-highlight: #191919;
+  --spice-highlight-elevated: #C49C48;
+  --spice-shadow: #000000;
+  --spice-selected-row: #000000;
+  --spice-misc: #7F7F7F;
+  --spice-notification-error: #E22134;
+  --spice-notification: #4687D6;
+  --spice-tab-active: #333333;
+  --spice-player: #181818;
+  --fh-panel: #C49C48;
+  --fh-raised: #caa65a;
+  --fh-row: #cfae69;
+  --fh-soft: #d5b97d;
+  --fh-border: #080A1429;
+  --fh-border-hover: #080A1466;
+  --fh-on-panel: #000000;
+  --fh-on-panel-muted: #000000;
+  --fh-panel-accent: #452929;
+  --fh-panel-green: #0a4729;
+  --fh-panel-green-bg: #d6fbe5;
+  --fh-row-ink-inverse: #080A14;
+  --fh-button-ink: #000000;
+  --fh-button-active-ink: #000000;
+  --fh-page-ink: #000000;
+  --fh-page-muted: #000000;
+  --fh-page-green: #000000;
+  --fh-footer-ink: #000000;
+  --fh-hero-ink: #000000;
+  --fh-hero-muted: #000000;
+  --fh-action: #fb9698;
+  --fh-action-hover: #d37e80;
+  --fh-action-pressed: #b56c6d;
+  --fh-action-ink: #000000;
+  --fh-action-hover-ink: #000000;
+  --fh-action-pressed-ink: #000000;
+  --fh-action-soft: #d19b5b;
+  --fh-action-soft-ink: #000000;
+  --fh-action-outline: #452929;
+}
+
+/* Semantische Basistokens aus :root (effektiver Stand des Masters) */
+:root {
+  --rail: 250px;
+  --warning: #f8cb77;
+  --ease: cubic-bezier(.2,.72,.24,1);
+  --radius: 22px;
+  --sky-glow: #a7a4ff;
+  --sky-star: #ddd8ff;
+  --base: var(--spice-main);
+  --side: transparent;
+  --sky-grad: linear-gradient(180deg,var(--spice-sidebar-alt) 0%,var(--spice-sidebar) 100%);
+  --panel: var(--fh-panel);
+  --panel2: var(--fh-raised);
+  --row: var(--fh-row);
+  --ink: var(--spice-text);
+  --muted: var(--fh-page-muted);
+  --stroke: var(--fh-border);
+  --hero: var(--fh-panel);
+  --shadow: 0 12px 35px #00000029;
+  --soft: var(--fh-soft);
+  --green: #77f0ac;
+  --green-bg: #123c28;
+  --accent: var(--fh-panel-accent);
+  --btn: var(--fh-action);
+  --btn-hover: var(--fh-action-hover);
+}
+
+/* Responsive Basistokens aus Medienabfragen des Masters */
+@media(min-width:1650px) {
+  :root {
+    --rail: 278px;
+  }
+}
+@media(max-width:1150px) {
+  :root {
+    --rail: 212px;
+  }
+}
+
+/* Kontextabhängige Tokens (Master-Definition und Scheme-Overrides; Scheme-Attribut data-fh-scheme) */
+:root {
+  --fh-label-scrim: transparent;
+}
+[data-fh-scheme="Galaxy"], [data-fh-scheme="Orange"], [data-fh-scheme="Sky"] {
+  --fh-label-scrim: rgb(0 0 0 / 58%);
+}
+
+/* Extrahierte Skalen-Tokens (Rohwerte aus dem Master, IDs siehe TOKEN-MATRIX.md) */
+:root {
+  --fh5-font-family: DM,system-ui,sans-serif;
+  --fh5-space-01: -38px;
+  --fh5-space-02: -32px;
+  --fh5-space-03: 1px;
+  --fh5-space-04: 2px;
+  --fh5-space-05: 3px;
+  --fh5-space-06: 4px;
+  --fh5-space-07: 5px;
+  --fh5-space-08: 6px;
+  --fh5-space-09: 7px;
+  --fh5-space-10: 8px;
+  --fh5-space-11: 9px;
+  --fh5-space-12: 10px;
+  --fh5-space-13: 11px;
+  --fh5-space-14: 12px;
+  --fh5-space-15: 13px;
+  --fh5-space-16: 14px;
+  --fh5-space-17: 15px;
+  --fh5-space-18: 16px;
+  --fh5-space-19: 17px;
+  --fh5-space-20: 18px;
+  --fh5-space-21: 19px;
+  --fh5-space-22: 20px;
+  --fh5-space-23: 21px;
+  --fh5-space-24: 22px;
+  --fh5-space-25: 23px;
+  --fh5-space-26: 24px;
+  --fh5-space-27: 25px;
+  --fh5-space-28: 26px;
+  --fh5-space-29: 27px;
+  --fh5-space-30: 28px;
+  --fh5-space-31: 30px;
+  --fh5-space-32: 32px;
+  --fh5-space-33: 36px;
+  --fh5-space-34: 38px;
+  --fh5-space-35: 40px;
+  --fh5-space-36: 42px;
+  --fh5-space-37: 50px;
+  --fh5-space-fluid-01: 0 clamp(18px,3vw,60px);
+  --fh5-space-fluid-02: 12px clamp(20px,3vw,60px) 25px;
+  --fh5-space-fluid-03: 19px clamp(18px,3vw,60px);
+  --fh5-space-fluid-04: 9px clamp(20px,3vw,60px);
+  --fh5-space-fluid-05: clamp(16px,1.8vw,25px);
+  --fh5-space-fluid-06: clamp(7px,2vw,18px);
+  --fh5-radius-01: 0 10px 10px 0;
+  --fh5-radius-02: 1px;
+  --fh5-radius-03: 5px;
+  --fh5-radius-04: 6px;
+  --fh5-radius-05: 8px;
+  --fh5-radius-06: 9px;
+  --fh5-radius-07: 10px;
+  --fh5-radius-08: 10px 0 0 10px;
+  --fh5-radius-09: 11px;
+  --fh5-radius-10: 12px;
+  --fh5-radius-11: 13px;
+  --fh5-radius-12: 14px;
+  --fh5-radius-13: 14px 14px 14px 4px;
+  --fh5-radius-14: 14px 14px 4px 14px;
+  --fh5-radius-15: 15px;
+  --fh5-radius-16: 16px;
+  --fh5-radius-17: 17px;
+  --fh5-radius-18: 18px;
+  --fh5-radius-19: 19px;
+  --fh5-radius-20: 20px;
+  --fh5-radius-21: 22px;
+  --fh5-radius-22: 23px;
+  --fh5-radius-23: 24px;
+  --fh5-radius-24: 26px;
+  --fh5-radius-25: 29px;
+  --fh5-radius-26: 30px;
+  --fh5-radius-27: 50%;
+  --fh5-radius-28: var(--radius);
+  --fh5-shadow-01: 0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent);
+  --fh5-shadow-02: 0 0 0 3px var(--soft);
+  --fh5-shadow-03: 0 0 8px 2px var(--spice-star-glow);
+  --fh5-shadow-04: 0 10px 25px #0003;
+  --fh5-shadow-05: 0 10px 28px #08071d35;
+  --fh5-shadow-06: 0 15px 40px #0004;
+  --fh5-shadow-07: 0 15px 40px #08071c55;
+  --fh5-shadow-08: 0 20px 70px #0006;
+  --fh5-shadow-09: 0 22px 65px #08061d65;
+  --fh5-shadow-10: 0 5px 16px #0e092237;
+  --fh5-shadow-11: 0 5px 16px #27196530;
+  --fh5-shadow-12: 0 6px 15px #0003;
+  --fh5-shadow-13: 0 6px 18px #3a27c54d;
+  --fh5-shadow-14: 0 8px 15px #0003;
+  --fh5-shadow-15: 0 8px 18px #09071b26;
+  --fh5-shadow-16: inset 0 0 0 2px var(--fh-panel-accent);
+  --fh5-shadow-17: var(--shadow);
+  --fh5-effect-01: blur(10px);
+  --fh5-effect-02: blur(12px);
+  --fh5-effect-03: blur(14px);
+  --fh5-effect-04: blur(16px);
+  --fh5-effect-05: blur(22px);
+  --fh5-effect-06: blur(4px);
+  --fh5-font-size-01: 0;
+  --fh5-font-size-02: 8px;
+  --fh5-font-size-03: 9px;
+  --fh5-font-size-04: 10px;
+  --fh5-font-size-05: 11px;
+  --fh5-font-size-06: 12px;
+  --fh5-font-size-07: 13px;
+  --fh5-font-size-08: 14px;
+  --fh5-font-size-09: 15px;
+  --fh5-font-size-10: 16px;
+  --fh5-font-size-11: 17px;
+  --fh5-font-size-12: 18px;
+  --fh5-font-size-13: 19px;
+  --fh5-font-size-14: 20px;
+  --fh5-font-size-15: 21px;
+  --fh5-font-size-16: 22px;
+  --fh5-font-size-17: 23px;
+  --fh5-font-size-18: 24px;
+  --fh5-font-size-19: 25px;
+  --fh5-font-size-20: 26px;
+  --fh5-font-size-21: 29px;
+  --fh5-font-size-22: 32px;
+  --fh5-font-size-23: 33px;
+  --fh5-font-size-24: 35px;
+  --fh5-font-size-25: 38px;
+  --fh5-font-size-26: 40px;
+  --fh5-font-size-27: 44px;
+  --fh5-font-size-28: clamp(22px,6.8vw,33px);
+  --fh5-font-size-29: clamp(23px,2.7vw,39px);
+  --fh5-font-size-30: clamp(27px,8vw,35px);
+  --fh5-font-size-31: clamp(28px,3vw,44px);
+  --fh5-font-size-32: clamp(28px,3vw,45px);
+  --fh5-font-size-33: clamp(29px,3vw,45px);
+  --fh5-font-size-34: clamp(34px,4.0vw,68px);
+  --fh5-font-size-35: clamp(35px,4.2vw,64px);
+  --fh5-font-weight-01: 400;
+  --fh5-font-weight-02: 500;
+  --fh5-font-weight-03: 600;
+  --fh5-font-weight-04: 650;
+  --fh5-font-weight-05: 700;
+  --fh5-font-weight-06: 750;
+  --fh5-font-weight-07: 800;
+  --fh5-font-weight-08: 850;
+  --fh5-font-weight-09: 900;
+  --fh5-line-height-01: .98;
+  --fh5-line-height-02: 1;
+  --fh5-line-height-03: 1.04;
+  --fh5-line-height-04: 1.08;
+  --fh5-line-height-05: 1.12;
+  --fh5-line-height-06: 1.15;
+  --fh5-line-height-07: 1.2;
+  --fh5-line-height-08: 1.3;
+  --fh5-line-height-09: 1.35;
+  --fh5-line-height-10: 1.4;
+  --fh5-line-height-11: 1.45;
+  --fh5-line-height-12: 1.5;
+  --fh5-line-height-13: 1.55;
+  --fh5-letter-spacing-01: -.07em;
+  --fh5-letter-spacing-02: -.068em;
+  --fh5-letter-spacing-03: -.06em;
+  --fh5-letter-spacing-04: -.05em;
+  --fh5-letter-spacing-05: -.045em;
+  --fh5-letter-spacing-06: -.04em;
+  --fh5-letter-spacing-07: -.035em;
+  --fh5-letter-spacing-08: -.03em;
+  --fh5-letter-spacing-09: -.025em;
+  --fh5-letter-spacing-10: .07em;
+  --fh5-letter-spacing-11: .12em;
+  --fh5-letter-spacing-12: .13em;
+  --fh5-letter-spacing-13: .16em;
+  --fh5-text-transform-01: uppercase;
+  --fh5-duration-01: 0ms;
+  --fh5-duration-02: 0.001ms;
+  --fh5-duration-03: 25ms;
+  --fh5-duration-04: 50ms;
+  --fh5-duration-05: 75ms;
+  --fh5-duration-06: 150ms;
+  --fh5-duration-07: 160ms;
+  --fh5-duration-08: 180ms;
+  --fh5-duration-09: 200ms;
+  --fh5-duration-10: 220ms;
+  --fh5-duration-11: 240ms;
+  --fh5-duration-12: 250ms;
+  --fh5-duration-13: 260ms;
+  --fh5-duration-14: 280ms;
+  --fh5-duration-15: 300ms;
+  --fh5-duration-16: 350ms;
+  --fh5-duration-17: 360ms;
+  --fh5-duration-18: 380ms;
+  --fh5-duration-19: 400ms;
+  --fh5-duration-20: 650ms;
+  --fh5-duration-21: 5000ms;
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Token-Vorschau P04-02 – reine Demonstrationsansicht, keine Komponentenabnahme.
+ * Alle sichtbaren Werte verwenden Tokens aus tokens.css.
+ * ------------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--spice-main);
+  color: var(--fh-page-ink);
+  font-family: var(--fh5-font-family);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.sky { position: fixed; inset: 0; z-index: -1; background: var(--sky-grad); }
+.preview-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.preview-header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 6px clamp(18px, 3vw, 48px) 4px; }
+/* Master L486–L494: Scrim nur unter exponierten Labels in Galaxy/Orange/Sky; im Preview nachgebildet. */
+:is([data-fh-scheme="Galaxy"],[data-fh-scheme="Orange"],[data-fh-scheme="Sky"]) :is(.brand, .crumb, .demo, .hero > div, .page-head > div) { background: var(--fh-label-scrim); border-radius: 12px; padding: 8px 10px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand strong { font-size: 20px; letter-spacing: -.05em; line-height: 1; font-weight: 800; display: block; }
+.brand small { font-size: 9px; letter-spacing: .16em; margin-top: 4px; display: block; }
+.crumb { font-size: 13px; }
+.demo { font-size: 12px; margin-left: auto; }
+.theme-control { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
+#theme { appearance: auto; background: var(--fh-action-soft); color: var(--fh-action-soft-ink); border: 1px solid var(--fh-action-outline); border-radius: 11px; padding: 8px 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+#theme:focus-visible { outline: 2px solid var(--fh-page-ink); outline-offset: 3px; }
+.preview-note { margin: 0 clamp(18px, 3vw, 48px); padding: 4px 12px; background: var(--fh-panel); color: var(--fh-on-panel); border: 1px solid var(--fh-border); border-radius: 12px; font-size: 12px; }
+.content { flex: 1; width: 100%; max-width: 1500px; margin: 0 auto; padding: 6px clamp(18px, 3vw, 48px) 4px; display: flex; flex-direction: column; gap: 6px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.hero { padding: 0; color: var(--fh-hero-ink); }
+.hero h1 { margin: 0; font-size: clamp(35px, 4.2vw, 64px); line-height: 1.04; font-weight: 900; letter-spacing: -.06em; }
+.hero .status { color: var(--fh-hero-muted); font-size: 14px; font-weight: 700; margin: 8px 0 0; }
+.page-head { padding-top: 0; }
+.page-head h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 900; color: var(--fh-page-ink); }
+.page-head p { margin: 6px 0 0; color: var(--fh-page-muted); font-size: 13px; }
+.grid-main { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 12px; }
+.grid-secondary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.panel { background: var(--fh-panel); color: var(--fh-on-panel); border: 1px solid var(--fh-border); border-radius: 22px; padding: 12px 14px; }
+.panel h2 { margin: 0 0 9px; font-size: 16px; font-weight: 800; }
+.panel h3 { margin: 8px 0 5px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--fh-on-panel-muted); }
+.surface-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+.surface { border: 1px solid var(--fh-border); border-radius: 12px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
+.surface small { font-size: 11px; }
+#surface-panel { background: var(--fh-panel); }
+#text-on-panel { color: var(--fh-on-panel); }
+#text-on-panel-muted { color: var(--fh-on-panel-muted); }
+#surface-row { background: var(--fh-row); }
+#text-on-row { color: var(--fh-on-panel); }
+#surface-raised { background: var(--fh-raised); }
+#text-on-raised { color: var(--fh-on-panel); }
+.controls-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 7px 11px; font-size: 12px; font-weight: 700; }
+.btn-primary { background: var(--fh-action); color: var(--fh-action-ink); }
+#sample-action-hover { background: var(--fh-action-hover); color: var(--fh-action-hover-ink); }
+#sample-action-pressed { background: var(--fh-action-pressed); color: var(--fh-action-pressed-ink); }
+.btn-secondary { background: var(--fh-action-soft); color: var(--fh-action-soft-ink); border: 1px solid var(--fh-border); }
+#text-action { color: var(--fh-action-ink); }
+#text-action-hover { color: var(--fh-action-hover-ink); }
+#text-action-pressed { color: var(--fh-action-pressed-ink); }
+#text-action-soft { color: var(--fh-action-soft-ink); }
+.pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; background: var(--fh-panel-green-bg); }
+#text-pill-green { color: var(--fh-panel-green); }
+.focus-sky-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12px; color: var(--fh-page-muted); }
+.focus-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+.focus-demo { display: inline-flex; align-items: center; background: var(--fh-action-soft); color: var(--fh-action-soft-ink); border-radius: 11px; padding: 7px 11px; font-size: 12px; font-weight: 700; outline: 2px solid var(--fh-action-outline); outline-offset: 3px; }
+.focus-page { background: transparent; color: var(--fh-page-ink); outline-color: var(--fh-page-ink); }
+.focus-button { font: inherit; font-size: 12px; font-weight: 700; color: var(--fh-on-panel); background: var(--fh-row); border: 1px solid var(--fh-border); border-radius: 11px; padding: 7px 11px; }
+.focus-button:focus-visible { outline: 2px solid var(--fh-action-outline); outline-offset: 3px; }
+.panel-hint { margin: 10px 0 0; color: var(--fh-on-panel-muted); font-size: 11px; }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 7px; }
+.chip { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 10px; line-height: 1.25; color: var(--fh-on-panel); }
+.chip i { width: 10px; height: 10px; flex: none; border-radius: 3px; border: 1px solid var(--fh-border-hover); }
+.chip code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, "Cascadia Mono", monospace; }
+.font-specimen { margin: 0; font-size: 18px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.font-specimen span { font-weight: 400; font-size: 13px; color: var(--fh-on-panel-muted); }
+.font-specimen b { font-weight: 700; font-size: 13px; }
+.font-proof { margin: 8px 0; font-size: 17px; line-height: 1.3; }
+.token-line { margin: 5px 0 0; font-size: 11px; color: var(--fh-on-panel-muted); }
+.radius-row { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; }
+.radius-demo { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 38px; background: var(--fh-row); border: 1px solid var(--fh-border); color: var(--fh-on-panel); font-size: 11px; }
+.shadows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.shadow-demo { border-radius: 10px; background: var(--fh-row); padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; font-size: 10px; min-width: 0; }
+.shadow-demo code { color: var(--fh-on-panel); font-size: 10px; }
+.shadow-demo span { color: var(--fh-on-panel-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.motion-track { margin: 11px 0 5px; height: 12px; border-radius: 999px; background: var(--fh-row); overflow: hidden; }
+.motion-sample { display: block; height: 100%; width: 40%; border-radius: 999px; background: var(--spice-star); animation: preview-twinkle var(--fh5-duration-21) linear infinite; animation-delay: -1.25s; animation-play-state: paused; }
+.motion-track:hover .motion-sample { animation-play-state: running; }
+@keyframes preview-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+/* AUD-02: deterministischer Testmodus (nur Prüflauf, nicht im regulären Aufruf). */
+html[data-deterministic="1"] *, html[data-deterministic="1"] *::before, html[data-deterministic="1"] *::after { transition: none !important; animation: none !important; }
+.preview-footer { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px clamp(18px, 3vw, 48px); font-size: 12px; color: var(--fh-footer-ink); }
+.doc-link { margin: 0; font-size: 11px; color: var(--fh-page-muted); }
+.doc-link a { color: var(--fh-page-ink); }
+@media (max-width: 1150px) {
+  .grid-main, .grid-secondary, .intro { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .motion-sample { animation: none !important; opacity: .5; }
+}

@@ -19,7 +19,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
 | 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
 | 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **abgeschlossen**, in `main` gemergt (PR #1, Merge-Commit `1e1a1d5`) |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich freigegeben (F1)**; Analyse, Designvergleich, Modulabgleich, Prüfplan und überarbeiteter Plan vorgelegt; **F0 bedingt freigegeben (19.12.2026), A-01 bis A-11 entschieden, F0-Auflagen vorbereitet, unabhängige Kontrolle ausstehend**; Implementierung gesperrt |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich (F1)**; **F0 am 19.12.2026 durch Owner bestätigt** (unabhängige Kontrolle PR #13, ergänzende Auflage AUD-01); **P04-02 Design-Tokens abgeschlossen und vorgelegt, F2-Abnahme ausstehend**; **P04-03 und später gesperrt** |
 | 05–12 | Module, Bot-Engine, Migration, Tests, Installer, Abnahme | Gesperrt bis zur jeweiligen Freigabe |
 
 > **Phase-Grenze:** Nach der Architekturprüfung folgen Entwürfe. Verbindliche Technologiewahl:
@@ -31,7 +31,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), Phase-04-Plan überarbeitet, F0 bedingt freigegeben (19.12.2026), unabhängige Kontrolle der F0-Auflagen ausstehend
+- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), F0 am 19.12.2026 bestätigt, P04-02 Design-Tokens abgeschlossen (F2-Abnahme ausstehend), P04-03 gesperrt
 - **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
 - **Verbindlicher Design-Master:** [design/design-master/](design/design-master/README.md) (Original-HTML, unverändert, klickbare Vorschau)
 - **Analyse des Masters:** [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md)
@@ -118,6 +118,10 @@ aus `prototypes/shared/data.json`.
 | [reports/phase-04/FELDABDECKUNGSMATRIX.md](reports/phase-04/FELDABDECKUNGSMATRIX.md) | AUD-01: alle 521 Katalogfelder einzeln (Modul, Ansicht, Arbeitspaket, Datenquelle); maschinenlesbar in `feldabdeckung.json` |
 | [reports/phase-04/THEME-REFERENZ.md](reports/phase-04/THEME-REFERENZ.md) | AUD-04: alle sieben Themes, Kontrastwerte, Darstellungsunterschiede, Befunde |
 | [reports/phase-04/design-master-checks.json](reports/phase-04/design-master-checks.json) | Maschinelle Master-Nachweise (51 Prüfungen, Kontrast, Responsive, Determinismus, Befunde) |
+| [reports/phase-04/P04-02-PRUEFBERICHT.md](reports/phase-04/P04-02-PRUEFBERICHT.md) | P04-02 Design-Tokens: Ergebnis, Kontrast A-11, Nachweise, Befunde; F2-Abnahme ausstehend |
+| [reports/phase-04/TOKEN-MATRIX.md](reports/phase-04/TOKEN-MATRIX.md) | Vollständige Token-Matrix mit Quellzeilen (7 Schemes × 52 Farbwerte, Basistokens, Skalen, Typografie, Fokus, Bewegung) |
+| [reports/phase-04/design-token-checks.json](reports/phase-04/design-token-checks.json) | Maschinelle Token-Nachweise (14/14 Prüfungen, Kontrast, 364 Variablen, 7 Screenshots) |
+| [reports/phase-04/token-vorschau/index.html](reports/phase-04/token-vorschau/index.html) | Token-Vorschau P04-02 (7 Schemes, keine Komponentenabnahme); Vergleichsgalerie: [reports/screenshots/design-tokens/](reports/screenshots/design-tokens/index.html) |
 | [reports/screenshots/design-master/](reports/screenshots/design-master/index.html) | 25 Referenzaufnahmen des Masters (alle sieben Themes, deterministischer Modus) mit Galerie und Manifest |
 | [reports/screenshots/designvergleich/](reports/screenshots/designvergleich/index.html) | Vergleichsgalerie: überholte Vorschau ↔ Master |
 | [design/phase-04-preview/](design/phase-04-preview/README.md) | **Überholte Vorschau** mit Banner gekennzeichnet, nur historischer Nachweis; keine Implementierungsgrundlage |

@@ -62,6 +62,9 @@ export const BINARY_ALLOWLIST = [
   /^prototypes\/tauri\/icon-source\.png$/i,
   /^prototypes\/tauri\/scripts\/icon-source\.png$/i,
   /^apps\/desktop\/src-tauri\/icons\/[^/]+\.(png|ico|icns)$/i,
+  // P04-02: DM Sans Regular/Bold, bytegenau aus den Base64-Blöcken des Design-Masters
+  // extrahiert (SHA-256 und Lizenz in packages/design-tokens/THIRD-PARTY-NOTICES.md).
+  /^packages\/design-tokens\/assets\/fonts\/DMSans-(Regular|Bold)\.ttf$/i,
   /^\.githooks\/[^/]+$/i,
 ];
 

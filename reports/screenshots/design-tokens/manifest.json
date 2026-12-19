@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "generator": "scripts/check-design-tokens.mjs",
+  "requirement": "P04-02 / VIS-02-Teilnachweis / AUD-02",
+  "master": {
+    "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+    "sha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "bytes": 348905
+  },
+  "deterministicMode": {
+    "seed": 20261219,
+    "algorithm": "Mulberry32",
+    "frozenAtMs": 1250,
+    "testHarnessMotions": "transition:none, animation:none über html[data-deterministic=\"1\"]; nur im Prüflauf"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "screenshots": [
+    {
+      "scheme": "Base",
+      "file": "reports/screenshots/design-tokens/01-token-vorschau-base-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 255871,
+      "sha256": "a10f0f932a25aa192d05a09fd68e2bcbff4f9c9097a5cb54af09dfe9de473cdc",
+      "secondRunSha256": "a10f0f932a25aa192d05a09fd68e2bcbff4f9c9097a5cb54af09dfe9de473cdc",
+      "byteIdentical": true,
+      "masterReference": "reports/screenshots/design-master/01-uebersicht-base-1440x900.png",
+      "masterReferenceExists": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "file": "reports/screenshots/design-tokens/02-token-vorschau-cotton-candy-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 253698,
+      "sha256": "01780444637217cef9b23eb92866458cd27b55e07d74c333380a4d0b9d229e2c",
+      "secondRunSha256": "01780444637217cef9b23eb92866458cd27b55e07d74c333380a4d0b9d229e2c",
+      "byteIdentical": true,
+      "masterReference": "reports/screenshots/design-master/23-uebersicht-cotton-candy-1440x900.png",
+      "masterReferenceExists": true
+    },
+    {
+      "scheme": "Forest",
+      "file": "reports/screenshots/design-tokens/03-token-vorschau-forest-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 253294,
+      "sha256": "59e2d0e83d5184d99e542514a543758249bd4183ff6f74afd8057776b5e71871",
+      "secondRunSha256": "59e2d0e83d5184d99e542514a543758249bd4183ff6f74afd8057776b5e71871",
+      "byteIdentical": true,
+      "masterReference": "reports/screenshots/design-master/24-uebersicht-forest-1440x900.png",
+      "masterReferenceExists": true
+    },
+    {
+      "scheme": "Galaxy",
+      "file": "reports/screenshots/design-tokens/04-token-vorschau-galaxy-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 253304,
+      "sha256": "34c8d7b2d4b57c7c22a8e6dad04b508053af11a05eba52b1d36477171e3c5e88",
+      "secondRunSha256": "34c8d7b2d4b57c7c22a8e6dad04b508053af11a05eba52b1d36477171e3c5e88",
+      "byteIdentical": true,
+      "masterReference": "reports/screenshots/design-master/14-uebersicht-galaxy-1440x900.png",
+      "masterReferenceExists": true
+    },
+    {
+      "scheme": "Orange",
+      "file": "reports/screenshots/design-tokens/05-token-vorschau-orange-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 250711,
+      "sha256": "56ce371d89ba4d00364dc8aaec3bea28490413740b819b160f5a612c7e6fa19f",
+      "secondRunSha256": "56ce371d89ba4d00364dc8aaec3bea28490413740b819b160f5a612c7e6fa19f",
+      "byteIdentical": true,
+      "masterReference": "reports/screenshots/design-master/25-uebersicht-orange-1440x900.png",
+      "masterReferenceExists": true
+    },
+    {
+      "scheme": "Sky",
+      "file": "reports/screenshots/design-tokens/06-token-vorschau-sky-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 257770,
+      "sha256": "6b85de44bdb6a30bd8fc6322cd22966b3abd1bf260ff2dca13a41283f13d45e9",
+      "secondRunSha256": "6b85de44bdb6a30bd8fc6322cd22966b3abd1bf260ff2dca13a41283f13d45e9",
+      "byteIdentical": true,
+      "masterReference": "reports/screenshots/design-master/15-uebersicht-sky-1440x900.png",
+      "masterReferenceExists": true
+    },
+    {
+      "scheme": "Sunrise",
+      "file": "reports/screenshots/design-tokens/07-token-vorschau-sunrise-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 250297,
+      "sha256": "acdbfcd32f7838cff08403c409dd3e11964af8d9a78d669a44a87f64718571b2",
+      "secondRunSha256": "acdbfcd32f7838cff08403c409dd3e11964af8d9a78d669a44a87f64718571b2",
+      "byteIdentical": true,
+      "masterReference": "reports/screenshots/design-master/13-uebersicht-sunrise-1440x900.png",
+      "masterReferenceExists": true
+    }
+  ],
+  "gallery": "reports/screenshots/design-tokens/index.html",
+  "preview": "reports/phase-04/token-vorschau/index.html"
+}
