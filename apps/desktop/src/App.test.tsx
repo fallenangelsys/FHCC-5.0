@@ -46,7 +46,11 @@ describe('application shell and offline behavior', () => {
   it('shows engine reachable with Discord disconnected and never shows missing online count as zero', async () => {
     renderApp(createMockApi());
     await waitFor(() => expect(screen.getByText('Engine aktiv – Discord getrennt')).toBeTruthy());
-    expect(screen.getByText('Unbekannt (nicht simuliert)')).toBeTruthy();
+    // Die Übersicht wird unabhängig vom Status geladen; auf ihr Eintreffen warten.
+    await waitFor(() => expect(screen.getByText('Unbekannt (nicht simuliert)')).toBeTruthy());
+    const onlineValue = screen.getByText('Online').nextElementSibling;
+    expect(onlineValue?.textContent).toContain('Unbekannt (nicht simuliert)');
+    expect(onlineValue?.textContent).not.toMatch(/\b0\b/);
     expect(screen.queryByText(/Online\s*0/)).toBeNull();
   });
 
