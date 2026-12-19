@@ -19,7 +19,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
 | 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
 | 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **abgeschlossen**, in `main` gemergt (PR #1, Merge-Commit `1e1a1d5`) |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich freigegeben (F1)**; Analyse, Designvergleich, Modulabgleich, Prüfplan und überarbeiteter Plan vorgelegt; **F0 (Planfreigabe) und A-01 bis A-10 ausstehend**; Implementierung gesperrt |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich freigegeben (F1)**; Analyse, Designvergleich, Modulabgleich, Prüfplan und überarbeiteter Plan vorgelegt; **F0 bedingt freigegeben (19.12.2026), A-01 bis A-11 entschieden, F0-Auflagen vorbereitet, unabhängige Kontrolle ausstehend**; Implementierung gesperrt |
 | 05–12 | Module, Bot-Engine, Migration, Tests, Installer, Abnahme | Gesperrt bis zur jeweiligen Freigabe |
 
 > **Phase-Grenze:** Nach der Architekturprüfung folgen Entwürfe. Verbindliche Technologiewahl:
@@ -31,7 +31,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), Phase-04-Plan überarbeitet, F0 ausstehend
+- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), Phase-04-Plan überarbeitet, F0 bedingt freigegeben (19.12.2026), unabhängige Kontrolle der F0-Auflagen ausstehend
 - **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
 - **Verbindlicher Design-Master:** [design/design-master/](design/design-master/README.md) (Original-HTML, unverändert, klickbare Vorschau)
 - **Analyse des Masters:** [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md)
@@ -103,19 +103,22 @@ aus `prototypes/shared/data.json`.
 | [reports/phase-03/](reports/phase-03/) | Rohnachweise: praktische Windows-Prüfung, Screenshots, SQLite-Kompatibilität |
 | [reports/screenshots/phase03-desktop/](reports/screenshots/phase03-desktop/) | 32 Aufnahmen der technischen Testoberfläche (synthetische Daten) |
 
-### Phase 04 – Verbindlicher Design-Master und Planung (F0 ausstehend)
+### Phase 04 – Verbindlicher Design-Master und Planung (F0 bedingt freigegeben, Kontrolle ausstehend)
 
 | Dokument | Inhalt |
 | --- | --- |
 | [design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html](design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html) | **Verbindlicher Design-Master** (Original-HTML des Owners, unverändert, SHA-256 `44ee7baa…c202d`); selbst die klickbare Vorschau |
 | [design/design-master/README.md](design/design-master/README.md) | Integrität, Öffnen über `scripts/serve-design-master.mjs`, Inhalt, Befunde, Lizenzen |
 | [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | Vollständige Analyse: Layout, Navigation, Farben/Schemes, Typografie, Icons, Modulkarten, Favoriten, 105 Register, Animationen, alle 93 JavaScript-Funktionen, Responsive, Datenschutz |
-| [reports/phase-04/DESIGNVERGLEICH.md](reports/phase-04/DESIGNVERGLEICH.md) | Vollständiger Vergleich überholte Vorschau ↔ Master (V-01 bis V-44), nicht übernommene Alt-Elemente, Abweichungen A-01 bis A-10 |
+| [reports/phase-04/DESIGNVERGLEICH.md](reports/phase-04/DESIGNVERGLEICH.md) | Vollständiger Vergleich überholte Vorschau ↔ Master (V-01 bis V-44, historischer Namensraum), nicht übernommene Alt-Elemente, Abweichungen A-01 bis A-11 |
 | [reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md](reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | Abgleich aller 33 Module mit Registry/Funktionsmatrix: 3 Titel, 31 Gruppen, 31 Felderzahlen (458 statt 521), 33 Beschreibungen weichen ab (A-01) |
-| [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md) | Überarbeiteter Plan: F0 bis F7, A-01 bis A-10, P04-00 bis P04-12, Leistungsbudget, T-01/T-02 |
-| [docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md](docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) | Prüfplan mit Statusregeln: 50/50 Master-Baseline bestanden, 4 Befunde, 6 nicht durchgeführte Prüfungen, App-Prüfungen offen |
-| [reports/phase-04/design-master-checks.json](reports/phase-04/design-master-checks.json) | Maschinelle Master-Nachweise (Prüfungen, Kontrast, Responsive, Befunde) |
-| [reports/screenshots/design-master/](reports/screenshots/design-master/index.html) | 22 Referenzaufnahmen des Masters mit Galerie und Manifest |
+| [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md) | Überarbeiteter Plan: F0 bis F7, Owner-Entscheidungen A-01 bis A-11, Auflagen AUD-01 bis AUD-05, P04-00 bis P04-12, Leistungsbudget, T-01/T-02; **Implementierung bis Kontrollbestätigung gesperrt** |
+| [docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md](docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) | Prüfplan mit Statusregeln, Namensräumen (VIS-01..VIS-08, V-01..V-44), 51/51 Master-Baseline bestanden, 4 Befunde, 6 nicht durchgeführte Prüfungen, App-Prüfungen offen |
+| [reports/phase-04/F0-ABSCHLUSSBERICHT.md](reports/phase-04/F0-ABSCHLUSSBERICHT.md) | Abschlussbericht zu den F0-Auflagen: Entscheidungen, AUD-01 bis AUD-05, Nachweise, offene Punkte |
+| [reports/phase-04/FELDABDECKUNGSMATRIX.md](reports/phase-04/FELDABDECKUNGSMATRIX.md) | AUD-01: alle 521 Katalogfelder einzeln (Modul, Ansicht, Arbeitspaket, Datenquelle); maschinenlesbar in `feldabdeckung.json` |
+| [reports/phase-04/THEME-REFERENZ.md](reports/phase-04/THEME-REFERENZ.md) | AUD-04: alle sieben Themes, Kontrastwerte, Darstellungsunterschiede, Befunde |
+| [reports/phase-04/design-master-checks.json](reports/phase-04/design-master-checks.json) | Maschinelle Master-Nachweise (51 Prüfungen, Kontrast, Responsive, Determinismus, Befunde) |
+| [reports/screenshots/design-master/](reports/screenshots/design-master/index.html) | 25 Referenzaufnahmen des Masters (alle sieben Themes, deterministischer Modus) mit Galerie und Manifest |
 | [reports/screenshots/designvergleich/](reports/screenshots/designvergleich/index.html) | Vergleichsgalerie: überholte Vorschau ↔ Master |
 | [design/phase-04-preview/](design/phase-04-preview/README.md) | **Überholte Vorschau** mit Banner gekennzeichnet, nur historischer Nachweis; keine Implementierungsgrundlage |
 
@@ -208,8 +211,11 @@ node scripts/phase03-practical.mjs   # praktische Windows-Prüfung (isoliertes T
 ```bash
 # Design-Master und Galerien lokal bereitstellen (nur 127.0.0.1:4176)
 node scripts/serve-design-master.mjs      # http://127.0.0.1:4176/ -> Original-Master
-node scripts/check-design-master.mjs      # 50 Prüfungen, 4 Befunde, 22 Referenzaufnahmen
+node scripts/check-design-master.mjs      # 51 Prüfungen, 4 Befunde, 25 Referenzaufnahmen (deterministisch, 7 Themes)
 node scripts/audit-design-master-modules.mjs  # Abgleich der 33 Module mit dem Funktionskatalog
+node scripts/build-field-coverage.mjs    # AUD-01: Abdeckungsmatrix der 521 Katalogfelder
+node scripts/check-version-policy.mjs    # AUD-03: dynamische Versionsquelle/Guard
+node scripts/build-theme-reference.mjs   # AUD-04: Theme-Referenz aus den Nachweisen
 
 # Überholte Vorschau (nur Historie) erzeugen
 node scripts/build-phase04-preview.mjs

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T15:26:08.232Z",
+  "generator": "scripts/check-version-policy.mjs",
+  "requirement": "AUD-03",
+  "masterHardcodedVersion": "4.2.1-test.7",
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": [],
+    "open": [
+      "VER-05"
+    ],
+    "currentVersion": "0.3.0",
+    "hardcodedHits": 0
+  },
+  "checks": [
+    {
+      "id": "VER-01",
+      "title": "Zentrale Versionsquellen (package.json, apps/desktop/package.json, tauri.conf.json, Cargo.toml) sind konsistent",
+      "pass": true,
+      "evidence": {
+        "rootPackageJson": "0.3.0",
+        "desktopPackageJson": "0.3.0",
+        "tauriConfJson": "0.3.0",
+        "cargoToml": "0.3.0"
+      }
+    },
+    {
+      "id": "VER-02",
+      "title": "Master-Version \"4.2.1-test.7\" ist nicht in den Anwendungsquellen fest verdrahtet",
+      "pass": true,
+      "evidence": {
+        "scannedFiles": 27,
+        "hits": []
+      }
+    },
+    {
+      "id": "VER-03",
+      "title": "App-Info liefert die tatsächliche Version aus der zentralen Quelle (CARGO_PKG_VERSION)",
+      "pass": true,
+      "evidence": {
+        "appInfoUsesCargo": true,
+        "contractHasAppVersion": true
+      }
+    },
+    {
+      "id": "VER-04",
+      "title": "Oberfläche zeigt die App-Version nur aus der App-Info (keine erfundene Version); unbekannter Zustand wird als „Version unbekannt“ ausgewiesen",
+      "pass": true,
+      "evidence": {
+        "appUsesAppInfo": true,
+        "appHasUnknownFallback": true
+      }
+    },
+    {
+      "id": "VER-05",
+      "status": "open",
+      "title": "Bestehende Statusanzeige (Fußzeile/System) bleibt in Gestaltung und Position erhalten; nur Werte werden dynamisch",
+      "evidence": {
+        "note": "Designvorgabe für P04-06/P04-07/P04-09; im Master ist die Statusanzeige statisch (4.2.1-test.7, Offline, Datenstand). Umsetzung und Abnahme erfolgen in Phase 04 (Prüfplan VER-05); wird hier nicht als bestanden gezählt."
+      }
+    }
+  ],
+  "appSourceNotes": {
+    "versionSource": "apps/desktop/src-tauri/src/lib.rs: app_version: env!(\"CARGO_PKG_VERSION\")",
+    "display": "apps/desktop/src/App.tsx: versionLabel aus appInfo.data.appVersion, sonst „Version unbekannt“; AboutPage zeigt appVersion/protocolVersion",
+    "remainingImplementation": "Verbindungs- und Datenstatus (Offline/Live, Datenstand, Build-Info) müssen in P04-07/P04-09 aus vorhandenen Laufzeitquellen gespeist werden; kein fest codierter Master-Text „4.2.1-test.7 · Offline · Datenstand: 18.12.2026“."
+  }
+}

@@ -9,10 +9,52 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 3 – F0-Auflagen und bedingte Freigabe (19.12.2026)
+
+Der Owner hat F0 **bedingt freigegeben** (Owner-Entscheidungen A-01 bis A-11,
+Auflagen AUD-01 bis AUD-05). Alle ausführbaren Auflagen sind vorbereitet und
+dokumentiert; die Umsetzung bleibt bis zur Bestätigung der unabhängigen
+Kontrolle gesperrt (**keine Phase-04-Implementierung, kein P04-02**).
+
+#### Hinzugefügt
+
+- `reports/phase-04/F0-ABSCHLUSSBERICHT.md`: Abschlussbericht zu den
+  F0-Auflagen (Entscheidungen, AUD-01 bis AUD-05, Nachweise, offene Punkte).
+- AUD-01: `reports/phase-04/FELDABDECKUNGSMATRIX.md` und
+  `reports/phase-04/feldabdeckung.json` mit allen 521 Katalogfeldern einzeln
+  (Modul, Ansicht, Arbeitspaket P04-07/Phase 06, Feldtyp, Validierung,
+  Abhängigkeiten, Datenquelle); erzeugt von `scripts/build-field-coverage.mjs`.
+  Befund: 14 Matrix-Detaillisten vollständig, 19 nur Auszug (offen dokumentiert);
+  Feldtypen/Validierungen nicht im Katalog belegt (Phase 06).
+- AUD-02: deterministischer Testmodus in `scripts/check-design-master.mjs`
+  (Mulberry32-Seed 20261219, Animationen bei 1250 ms eingefroren, unverändertes
+  reguläres Erscheinungsbild); Nachweis SHOT-02 byte-identisch.
+- AUD-03: `scripts/check-version-policy.mjs` und
+  `reports/phase-04/version-policy-check.json` (4/4 ausführbare Prüfungen
+  bestanden, VER-05 offen: zentrale Version 0.3.0, keine feste „4.2.1-test.7“
+  in App-Quellen, App-Info aus CARGO_PKG_VERSION).
+- AUD-04: Referenzaufnahmen 23–25 für Cotton Candy, Forest und Orange;
+  `reports/phase-04/THEME-REFERENZ.md` mit Kontrastwerten, Unterschieden und
+  Befunden für alle sieben Themes; erzeugt von `scripts/build-theme-reference.mjs`.
+- AUD-05: Prüfplan-Namensraum `VIS-01` bis `VIS-08` (früher V-01..V-08);
+  Designvergleich `V-01` bis `V-44` bleibt historisch; Querverweise aktualisiert.
+
+#### Geändert
+
+- Plan und Prüfplan: Owner-Entscheidungen A-01 bis A-11 (u. a. A-05 Variante B,
+  A-08 bedingt, A-11 verpflichtend) und AUD-01 bis AUD-05 eingearbeitet;
+  F0-Status „bedingt erteilt, unabhängige Kontrolle ausstehend“; Gates F0–F7
+  und Sperre bis Kontrollbestätigung dokumentiert; Pixel-Toleranzen und
+  deterministisches Verfahren definiert.
+- Master-Baseline auf **51/51 Prüfungen**, **25 Referenzaufnahmen** (alle sieben
+  Themes) aktualisiert; README, Master-README, Offene Punkte (O-04, O-18 bis
+  O-20), Analyse, Entwicklungsplan und Designvergleich angeglichen.
+
 ### Runde 2 – Verbindlicher Design-Master (19.12.2026)
 
 Designrichtung F1 durch den Owner erteilt (Original-HTML als Design-Master);
-frühere Vorschau überholt; **keine Phase-04-Implementierung, F0 ausstehend**.
+frühere Vorschau überholt; **keine Phase-04-Implementierung**; F0 wurde in
+Runde 3 bedingt erteilt.
 
 #### Hinzugefügt
 
@@ -34,11 +76,11 @@ frühere Vorschau überholt; **keine Phase-04-Implementierung, F0 ausstehend**.
   31 Gruppen, 31 Felderzahlen (458 statt 521) und 33 Beschreibungen weichen
   vom verbindlichen Funktionskatalog ab (Abweichung A-01).
 - Prüfplan `docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md` mit Statusregeln,
-  50 bestandenen Master-Baseline-Prüfungen, 4 Befunden, 6 ausdrücklich nicht
+  Master-Baseline-Prüfungen (in Runde 3 auf 51/51 erweitert), 4 Befunden, 6 ausdrücklich nicht
   durchgeführten Prüfungen und offenen App-Prüfungen (visuell, Screenshots,
   Funktion, Responsive, Windows-DPI, Barrierefreiheit, CPU/RAM/GPU, Sicherheit,
   Regression).
-- Prüfskripte `scripts/check-design-master.mjs` (50 Prüfungen, 22
+- Prüfskripte `scripts/check-design-master.mjs` (in Runde 3: 51 Prüfungen, 25
   Referenzaufnahmen unter `reports/screenshots/design-master/`, Nachweise
   `reports/phase-04/design-master-checks.json`),
   `scripts/audit-design-master-modules.mjs` und lokaler Vorschau-Server
@@ -47,14 +89,14 @@ frühere Vorschau überholt; **keine Phase-04-Implementierung, F0 ausstehend**.
 #### Geändert
 
 - `docs/FHCC-5.0-PHASE-04-PLAN.md` vollständig überarbeitet: F0 bis F7,
-  A-01 bis A-10, P04-00 bis P04-12, Leistungsbudget wortgleich erhalten,
+  A-01 bis A-11 (Runde 3), P04-00 bis P04-12, Leistungsbudget wortgleich erhalten,
   T-01/T-02 und frühere Befunde P04-F01 bis P04-F04 übernommen.
 - Überholte Vorschau gekennzeichnet: Banner in
   `design/phase-04-preview/index.html` (aus `index.template.html` neu erzeugt),
   `design/phase-04-preview/README.md`, `reports/screenshots/phase04-preview/index.html`,
   `reports/phase-04/BEFUNDE-VORSCHAU.md` und `reports/phase-04/MODUL-ABGLEICH.md`.
 - README, Entwicklungsplan und offene Punkte aktualisiert; neue offene Punkte
-  O-18 (A-01 bis A-10), O-19 (F0), O-20 (Kontrast an gerenderter Position)
+  O-18 (A-01 bis A-11, in Runde 3 erweitert), O-19 (F0), O-20 (Kontrast an gerenderter Position)
   aufgenommen; O-04 aktualisiert, O-14 bleibt offen.
 
 #### Überholt / historisch

@@ -96,21 +96,26 @@ Kurz:
 ## 4. Bestätigte Prüfungen und Befunde
 
 `node scripts/check-design-master.mjs` hat den Master in Chrome Headless
-(CDP) geprüft: **50 von 50 Prüfungen bestanden**, **vier Befunde** dokumentiert.
+(CDP) geprüft: **51 von 51 Prüfungen bestanden**, **vier Befunde** dokumentiert.
 Rohnachweise: [design-master-checks.json](../../reports/phase-04/design-master-checks.json).
-Referenzaufnahmen (22 PNG; Größen 1440 × 900, 1280 × 820, 940 × 740,
-600 × 900 und 390 × 844; Schemes Base, Sunrise, Galaxy und Sky; Dialog,
-Flyout, Moduldetails):
+Referenzaufnahmen (**25 PNG**; Größen 1440 × 900, 1280 × 820, 940 × 740,
+600 × 900 und 390 × 844; **alle sieben Themes** Base, Cotton Candy, Forest,
+Galaxy, Orange, Sky, Sunrise; Dialog, Flyout, Moduldetails):
 [reports/screenshots/design-master/](../../reports/screenshots/design-master/index.html)
-mit [manifest.json](../../reports/screenshots/design-master/manifest.json).
+mit [manifest.json](../../reports/screenshots/design-master/manifest.json). Alle
+Aufnahmen entstehen im deterministischen Testmodus (AUD-02: Seed 20261219,
+Animationen bei 1250 ms eingefroren); die Wiederholung ist byte-identisch.
+Kontrastwerte, Darstellungsunterschiede und Befunde aller sieben Themes:
+[THEME-REFERENZ.md](../../reports/phase-04/THEME-REFERENZ.md).
 
-Befunde am Master (nicht eigenmächtig geändert; Entscheidung des Owners nötig):
+Befunde am Master (nicht eigenmächtig geändert; Entscheidungen des Owners vom
+19.12.2026 sind in [Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §7 verbindlich):
 
-| ID | Befund | Vorschlag |
+| ID | Befund | Entscheidung/Umgang |
 | --- | --- | --- |
-| F-ANIM-01 | Der Schalter „Animation“ wird nicht gespeichert; nach Neuladen ist Animation wieder an | In der App optional persistieren (A-05 in [Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §7) |
-| F-THEME-01 | Kein Hell/Dunkel-Schalter; `data-theme="light"` ist toter Legacy-CSS-Zweig | Kein Hellmodus in Phase 04; nur die sieben Schemes (A-09) |
-| F-A11Y-02 | Kein Skip-Link zum Hauptinhalt | In der App als unsichtbare Barrierefreiheits-Ergänzung vorsehen (A-06) |
+| F-ANIM-01 | Der Schalter „Animation“ wird nicht gespeichert; nach Neuladen ist Animation wieder an | **A-05 Variante B:** In der App dauerhaft speichern und nach Neustart wiederherstellen |
+| F-THEME-01 | Kein Hell/Dunkel-Schalter; `data-theme="light"` ist toter Legacy-CSS-Zweig | **A-09:** kein Hellmodus in Phase 04; nur die sieben StarryNight-Themes |
+| F-A11Y-02 | Kein Skip-Link zum Hauptinhalt | **A-06:** in der App als barrierefreier Skip-Link ohne Änderung des regulären Erscheinungsbilds |
 | F-RESP-01 | 390/380-px-Prüfung erfolgte über CDP-Geräte-Emulation, nicht auf echtem Windows-Display | Echte Windows-DPI-Prüfung bleibt T-02 (offen) |
 
 Weitere, nicht durchgeführte Prüfungen (ausdrücklich **nicht bestanden**,
@@ -124,7 +129,8 @@ Der Master enthält alle 33 Modul-IDs, weicht aber in den angezeigten
 Metadaten vom verbindlichen Funktionskatalog ab: 3 Titel, 31 Gruppen
 (6 Master-Gruppen gegenüber 6 Binding-Kategorien), 31 Felderzahlen (Summe 458
 statt 521) und 33 Kurzbeschreibungen. Einzelheiten, Tabelle und
-Lösungsvorschlag (vorab freizugeben als A-01):
+Lösung (A-01 am 19.12.2026 freigegeben: Binding-Daten, alle 33 Module und
+521 Katalogfelder berücksichtigen; [FELDABDECKUNGSMATRIX.md](../../reports/phase-04/FELDABDECKUNGSMATRIX.md)):
 [MODUL-ABGLEICH-DESIGN-MASTER.md](../../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md).
 Maschinell: [design-master-module-alignment.json](../../reports/phase-04/design-master-module-alignment.json).
 
@@ -155,8 +161,9 @@ Der Originalkopf des Masters enthält unverändert:
 Der MIT-Hinweis und der Shooting-Star-Hinweis stehen vollständig im
 Kommentarblock der Originaldatei (Zeilen 4–30) und dürfen nicht entfernt
 werden. Die Projektlizenz von FHCC 5.0 ist weiterhin offen (O-11). Vor einer
-Auslieferung der App (P04-10) müssen die Schrift- und Theme-Hinweise in einer
-Drittteil-Lizenzdatei der Anwendung übernommen werden (A-07 im Plan).
+Auslieferung der App (P04-10) müssen sämtliche erforderlichen Drittanbieter-
+Lizenzhinweise vollständig in einer Drittteil-Lizenzdatei der Anwendung
+mitgeführt werden (**A-07 freigegeben**).
 
 ## 8. Weiterführende Dokumente
 
@@ -166,6 +173,8 @@ Drittteil-Lizenzdatei der Anwendung übernommen werden (A-07 im Plan).
 | [DESIGNVERGLEICH.md](../../reports/phase-04/DESIGNVERGLEICH.md) | Vollständiger Vergleich Master ↔ überholte Vorschau, Screenshot-Paare, Abweichungen |
 | [MODUL-ABGLEICH-DESIGN-MASTER.md](../../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | Abgleich aller 33 Module mit Funktionsmatrix und Registry |
 | [FHCC-5.0-PHASE-04-PRUEFPLAN.md](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) | Vollständiger Prüfplan mit Nachweisen, Status und offenen Prüfungen |
-| [FHCC-5.0-PHASE-04-PLAN.md](../../docs/FHCC-5.0-PHASE-04-PLAN.md) | Überarbeiteter Umsetzungsplan (Freigabe F0 ausstehend) |
-| [reports/screenshots/design-master/](../../reports/screenshots/design-master/index.html) | 22 Referenzaufnahmen des Originals |
-| [reports/phase-04/design-master-checks.json](../../reports/phase-04/design-master-checks.json) | Maschinenlesbare Prüfnachweise (50 Prüfungen, 4 Befunde) |
+| [FHCC-5.0-PHASE-04-PLAN.md](../../docs/FHCC-5.0-PHASE-04-PLAN.md) | Überarbeiteter Umsetzungsplan (F0 bedingt freigegeben 19.12.2026, Kontrolle ausstehend) |
+| [THEME-REFERENZ.md](../../reports/phase-04/THEME-REFERENZ.md) | Alle sieben Themes: Referenzaufnahmen, Kontrastwerte, Unterschiede, Befunde |
+| [F0-ABSCHLUSSBERICHT.md](../../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | Nachweis der F0-Auflagen A-01 bis A-11 und AUD-01 bis AUD-05 |
+| [reports/screenshots/design-master/](../../reports/screenshots/design-master/index.html) | 25 Referenzaufnahmen des Originals (alle sieben Themes) |
+| [reports/phase-04/design-master-checks.json](../../reports/phase-04/design-master-checks.json) | Maschinenlesbare Prüfnachweise (51 Prüfungen, 4 Befunde) |

@@ -2,7 +2,15 @@
 
 Stand: 19.12.2026 · Phase 04, Entwurfsphase · **keine Implementierung** ·
 Designrichtung F1 durch den Owner freigegeben (Original-HTML als Design-Master);
-die bisherige Vorschau ist **überholt**
+die bisherige Vorschau ist **überholt** · F0 bedingt freigegeben; unabhängige
+Kontrolle der Auflagen ausstehend
+
+**Namensraum (AUD-05):** Die IDs `V-01` bis `V-44` in diesem Dokument sind der
+historische Namensraum des **Designvergleichs** (überholte Vorschau ↔ Master)
+und werden nicht umbenannt. Die visuellen Vergleichstests der späteren App
+heißen im [Prüfplan](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) §6.1
+`VIS-01` bis `VIS-08` (früher V-01..V-08; der frühere Kontrasttest V-02 ist
+jetzt VIS-02).
 
 ## 1. Auftrag, Quellen und Methode
 
@@ -19,8 +27,8 @@ weiterverwendet wird.
 | Herkunft | Eigene Neuentwicklung durch den Agenten | Originaldatei des Owners |
 | Größe | ca. 65,5 KB | 348.905 Bytes, 1.281 Zeilen |
 | SHA-256 | nicht bindend | `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d` |
-| Prüfung | 14/14 in Chrome Headless ([preview-checks.json](preview-checks.json)) – historisch | 50/50 in Chrome Headless, 4 Befunde ([design-master-checks.json](design-master-checks.json)) |
-| Screenshots | 8 Aufnahmen, [Galerie](../screenshots/phase04-preview/index.html) – historisch | 22 Aufnahmen, [Galerie](../screenshots/design-master/index.html) |
+| Prüfung | 14/14 in Chrome Headless ([preview-checks.json](preview-checks.json)) – historisch | 51/51 in Chrome Headless, 4 Befunde ([design-master-checks.json](design-master-checks.json)) |
+| Screenshots | 8 Aufnahmen, [Galerie](../screenshots/phase04-preview/index.html) – historisch | 25 Aufnahmen (alle sieben Themes, deterministischer Modus), [Galerie](../screenshots/design-master/index.html) |
 | Analyse | [Bericht Phase 04](BEFUNDE-VORSCHAU.md) – historisch | [Design-Master-Analyse](../../docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md) |
 | Modulabgleich | [MODUL-ABGLEICH.md](MODUL-ABGLEICH.md) – historisch, Katalog war dort korrekt gebunden | [MODUL-ABGLEICH-DESIGN-MASTER.md](MODUL-ABGLEICH-DESIGN-MASTER.md) – 3 Titel, 31 Gruppen, 31 Felderzahlen, 33 Beschreibungen weichen ab |
 | Vergleichsgalerie | – | [reports/screenshots/designvergleich/index.html](../screenshots/designvergleich/index.html) |
@@ -68,7 +76,7 @@ Kurzfassung der größten Unterschiede:
 - **Moduldaten:** alte Vorschau war an den verbindlichen Funktionskatalog
   gebunden (Titel, 6 Kategorien, 521 Felder); der Master zeigt 3 abweichende
   Titel, 6 eigene Gruppen, 458 Felder und 33 eigene Kurzbeschreibungen – hier
-  ist eine vorab freizugebende Angleichung nötig (A-01).
+  ist eine freigegebene Angleichung nötig (A-01).
 
 ## 3. Vollständiger Abweichungskatalog
 
@@ -97,7 +105,7 @@ und der [Analyse](../../docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md) belegt.
 | V-17 | Karten/Kacheln | Panel mit `backdrop-filter`, 14–20 px Radius, Listen mit Chips/Badges | Flächen mit `--fh-panel`, 1-px-Rahmen, Kacheln mit 3-px-Hover, Karten 24 px Padding; keine Unschärfe auf Karten | Master übernehmen |
 | V-18 | Icons | Textglyphen (◈ ⬡ ★ ◐ …) und CSS-Punkte | 36 einheitliche Inline-SVG-Icons (24 × 24, `stroke-width 1.7`) + CSS-Emblem | Master übernehmen |
 | V-19 | Modulkatalog – Kopf | „Modulkatalog“, Lead-Text | „Module“, Untertitel „Fallen Heaven · Modulverwaltung“, Button „System & Diagnose“, Zusammenfassung 33 / 24 / 9 mit Archivstand | Master übernehmen |
-| V-20 | Kategorien | Auswahlfeld mit „Alle“ + 6 Binding-Kategorien (Support, Moderation, Community, Wirtschaft, Automatisierung, Verwaltung) | Klebende Kategorienleiste mit „Alle Module“, „Favoriten“, 6 Master-Gruppen (Sicherheit & Moderation 7, Community 5, Rollen & Economy 8, Server & Voice 6, Integrationen 4, System 3) | Master-Gestaltung; Datenbindung an Binding-Kategorien vorab freigeben (A-01) |
+| V-20 | Kategorien | Auswahlfeld mit „Alle“ + 6 Binding-Kategorien (Support, Moderation, Community, Wirtschaft, Automatisierung, Verwaltung) | Klebende Kategorienleiste mit „Alle Module“, „Favoriten“, 6 Master-Gruppen (Sicherheit & Moderation 7, Community 5, Rollen & Economy 8, Server & Voice 6, Integrationen 4, System 3) | Master-Gestaltung; Datenbindung an Binding-Kategorien freigegeben (A-01) |
 | V-21 | Modulkarten | Icon-Kachel, Stern, Titel, Beschreibung, Kategorie-Chip, Status-Badge (Bereit/Läuft/Prüfen/Blockiert/Deaktiviert), „X Felder · v1.0.0“, „Details“ | Glyphe 42 px, Status-Chip Aktiv/Inaktiv, Stern, Titel-Button, Kurzbeschreibung, Meta („X Archivfelder“ / „5 Bereiche“ / „8 Ansichten“), „Konfigurieren →“ | Master übernehmen; Feldzahlen aus Funktionsmatrix (A-01) |
 | V-22 | Statusmodell | 5 Status-Badges aus Protokolldaten | 2 Status: Aktiv (grüner Punkt, 24) / Inaktiv (9) | Master übernehmen; echte Laufzeitstatus in der App müssen ehrlich abgebildet werden (A-02) |
 | V-23 | Katalogsteuerung | Suche, Kategorie, Status, „Nur Favoriten“-Button, „Filter zurücksetzen“ | Suche, Status, Sortierung (Standard/Name A–Z), Karten-/Listenansicht, „Filter zurücksetzen“, `aria-live`-Zähler | Master übernehmen |
@@ -116,11 +124,11 @@ und der [Analyse](../../docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md) belegt.
 | V-36 | Responsive – Regeln | 3 Breakpoints (1040, 920, 620 px); unter 620 px einspaltig | 15 Media Queries + 4 Container Queries (`fhcc-view`: 1100/900/820/520 px) | Master übernehmen |
 | V-37 | Responsive – Modulraster | 1280 px dreispaltig, 600 px und 390 px einspaltig | 1440 px dreispaltig, ≤1450 px zweispaltig; 600 px zweispaltig (2 × 280 px), ≤520 px Inhaltsbreite einspaltig (520/390/380 px) | Master übernehmen; Abweichung bei 600 px dokumentiert und getestet (RESP-02) |
 | V-38 | Responsive – Navigation | Unter 920 px Kopfzeile mit umgebrochener Navigation (kein Scrollen) | Kopfleiste bricht bei ≤1020/900 px um; Navigation scrollt horizontal (1280, 1024, 600, 520, 430, 390, 380 px) | Master übernehmen |
-| V-39 | Katalog-Metadaten | Titel, Kategorien, Beschreibungen, Felderzahlen aus Registry/Funktionsmatrix (33/33, 521 Felder) | 33 IDs, aber 3 Titel, 31 Gruppen, 31 Felderzahlen (458 gesamt), 33 Beschreibungen weichen ab | **Konflikt:** Design bleibt Master, Daten kommen aus Binding-Katalog → A-01 vorab freigeben |
+| V-39 | Katalog-Metadaten | Titel, Kategorien, Beschreibungen, Felderzahlen aus Registry/Funktionsmatrix (33/33, 521 Felder) | 33 IDs, aber 3 Titel, 31 Gruppen, 31 Felderzahlen (458 gesamt), 33 Beschreibungen weichen ab | **entschieden:** Design bleibt Master, Daten kommen aus Binding-Katalog → A-01 freigegeben; Abdeckung aller 521 Felder in [FELDABDECKUNGSMATRIX.md](FELDABDECKUNGSMATRIX.md) |
 | V-40 | Datenquellen | `prototypes/shared/data.json` für Status/Icon/Version, Katalogdaten aus Registry/Matrix | Statische Werte direkt im Skript (Archivstand 18.12.2026) | In der App echte Datenquellen (Phase 06/07); Master bleibt Referenz |
 | V-41 | Speicherung | 4 Schlüssel `fhcc5-phase04-preview-*` | 4 Schlüssel `fhcc.designE.*` / `fhcc.starrynight.scheme` | Technisch auf App-Speicher abbilden (A-04) |
 | V-42 | Größe/Komplexität | ca. 65 KB, eine Ansichtsdatei | 349 KB, 93 Funktionen, 36 Icons, 105 Detailregister, 6 Editor-Assets | Höherer Implementierungsaufwand; Arbeitspakete P04-02 bis P04-09 |
-| V-43 | Prüfstand | 14/14 Prüfungen, 8 Screenshots | 50/50 Prüfungen, 4 Befunde, 22 Screenshots | Neuer Prüfstand ist bindend; alter Stand historisch |
+| V-43 | Prüfstand | 14/14 Prüfungen, 8 Screenshots | 51/51 Prüfungen, 4 Befunde, 25 Screenshots (25 davon im deterministischen Modus, alle sieben Themes) | Neuer Prüfstand ist bindend; alter Stand historisch |
 | V-44 | Alter vs. neuer Prüfbericht | „Befunde P04-F01 bis P04-F04 behoben“ | F01/F02 waren Fehler der alten Vorschau; als Qualitätsregeln übernommen. F03 (Budget) bleibt. F04 (Modulabgleich) stellt sich für den Master neu (V-39) | In [Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §7 (Abweichungen) und §8 (übernommene Befunde) übernommen |
 
 ## 4. Detailvergleich der Gestaltungsbereiche
@@ -216,8 +224,8 @@ geprüfter Zustand erzeugt einen waagerechten Überlauf der Seite (RESP-01).
 Die Gegenüberstellung liegt als HTML-Galerie unter
 [reports/screenshots/designvergleich/index.html](../screenshots/designvergleich/index.html).
 Alle Master-Aufnahmen stehen einzeln in der
-[Master-Galerie](../screenshots/design-master/index.html) (22 PNG,
-Manifest: [manifest.json](../screenshots/design-master/manifest.json)); die
+[Master-Galerie](../screenshots/design-master/index.html) (25 PNG, alle sieben
+Themes; Manifest: [manifest.json](../screenshots/design-master/manifest.json)); die
 alten Aufnahmen bleiben in der
 [historischen Galerie](../screenshots/phase04-preview/index.html).
 
@@ -265,31 +273,34 @@ KEY-02, KEY-04), das Leistungsbudget bleibt bindend (P04-F03 → Plan §6), und
 alle 33 Module werden gegen den verbindlichen Funktionskatalog abgeglichen
 (P04-F04 → [MODUL-ABGLEICH-DESIGN-MASTER.md](MODUL-ABGLEICH-DESIGN-MASTER.md)).
 
-## 7. Technisch notwendige Abweichungen (vorab freizugeben)
+## 7. Verbindliche Owner-Entscheidungen zu technischen Abweichungen (A-01 bis A-11)
 
 Die folgenden Punkte sind keine Designänderungen, sondern für die Umsetzung in
-der bestehenden Architektur zu entscheiden. Sie stehen mit Begründung und
-Vorschlag in [Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §7 und sind
-**offen**, bis der Owner sie freigibt:
+der bestehenden Architektur zu entscheiden. Der Owner hat sie am 19.12.2026
+verbindlich entschieden; maßgeblich ist [Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md)
+§7. Der Master bleibt unverändert.
 
-| ID | Thema | Kurzfassung |
+| ID | Thema | Kurzfassung und Entscheidung |
 | --- | --- | --- |
-| A-01 | Katalogdaten | Titel, Gruppen/Kategorien, Felderzahlen und Beschreibungen aus Registry/Funktionsmatrix statt der Master-Werte (sichtbare Änderungen an 31 Kacheln/Leisten, 3 Titeln, 33 Beschreibungen, 521 statt 458 Felder) |
-| A-02 | Status | Master zeigt statisch 24 Aktiv / 9 Inaktiv; die App muss echte Zustände ehrlich abbilden (Zuordnung/ggf. weitere Labels nötig) |
-| A-03 | Legacy-CSS | Nur das effektiv gerenderte Master-Design wird portiert; tote Schichten (Sidebar-Basis, Hell-Regeln, ungenutzte `scheme-grid`-Stile) entfallen |
-| A-04 | Speicherung | `localStorage`-Vorschauverhalten auf App-Konfiguration übertragen; Schlüsselnamen sind nicht bindend |
-| A-05 | Bewegungsschalter | F-ANIM-01: in der App persistieren oder wie im Master je Sitzung zurücksetzen |
-| A-06 | Skip-Link | F-A11Y-02: unsichtbaren Sprunglink als Barrierefreiheits-Ergänzung aufnehmen |
-| A-07 | Lizenzen | DM Sans OFL und StarryNight-MIT-Hinweise vor App-Auslieferung als Drittteil-Hinweise mitführen |
-| A-08 | Animationsbudget | Bei Budgetüberschreitung Effekt nach Plan §6 vereinfachen (mit Owner-Freigabe) |
-| A-09 | Kein Hellmodus | Nur die sieben StarryNight-Schemes; kein Hell/Dunkel-Schalter in Phase 04 |
-| A-10 | Umfang | Alle Master-Ansichten werden als Design-/Offline-Umsetzung geplant; fachliche Daten folgen in Phase 06/07 |
+| A-01 | Katalogdaten | Titel, Gruppen/Kategorien, Felderzahlen und Beschreibungen aus Registry/Funktionsmatrix statt der Master-Werte (sichtbare Änderungen an 31 Kacheln/Leisten, 3 Titeln, 33 Beschreibungen, 521 statt 458 Felder) – **freigegeben; alle 33 Module und 521 Felder berücksichtigen** |
+| A-02 | Status | Master zeigt statisch 24 Aktiv / 9 Inaktiv; die App muss echte Zustände ehrlich abbilden, simulierte Zustände eindeutig kennzeichnen – **freigegeben** |
+| A-03 | Legacy-CSS | Nur das effektiv gerenderte Master-Design wird portiert; tote Schichten (Sidebar-Basis, Hell-Regeln, ungenutzte `scheme-grid`-Stile) entfallen – **freigegeben** |
+| A-04 | Speicherung | `localStorage`-Vorschauverhalten auf App-Konfiguration mit Validierung übertragen; Schlüsselnamen sind nicht bindend – **freigegeben** |
+| A-05 | Bewegungsschalter | F-ANIM-01: **Variante B freigegeben** – Animationseinstellung dauerhaft speichern und nach einem Neustart wiederherstellen |
+| A-06 | Skip-Link | F-A11Y-02: barrierefreien Skip-Link ohne Änderung des regulären Erscheinungsbilds ergänzen – **freigegeben** |
+| A-07 | Lizenzen | DM Sans OFL und StarryNight-/Shooting-Star-MIT-Hinweise vollständig als Drittanbieter-Hinweise mitführen – **freigegeben** |
+| A-08 | Animationsbudget | Bei Budgetüberschreitung Effekt nach Plan §6 vereinfachen – **bedingt freigegeben: konkrete visuelle Animationsänderungen nur nach gesonderter Owner-Freigabe** |
+| A-09 | Kein Hellmodus | Alle sieben originalen StarryNight-Schemes; kein zusätzlicher Hellmodus in Phase 04 – **freigegeben** |
+| A-10 | Umfang | Alle Master-Ansichten als vollständige Offline-Designumsetzung entsprechend der bestehenden Architektur; fachliche Daten folgen in Phase 06/07 – **freigegeben** |
+| A-11 | Kontrastprüfung | Kontrast an tatsächlich gerenderten Positionen in allen sieben Themes prüfen (Gradient-Endpunkt-Rechnung in Galaxy/Orange/Sky unter 4,5:1; gerenderte Positionen im Master bestehen) – **verpflichtend** (VIS-02, ACC-07) |
 
 ## 8. Nachweise und Reproduktion
 
 ```bash
-node scripts/check-design-master.mjs          # 50 Prüfungen, 4 Befunde, 22 Referenzaufnahmen
+node scripts/check-design-master.mjs          # 51 Prüfungen, 4 Befunde, 25 Referenzaufnahmen (deterministisch, 7 Themes)
 node scripts/audit-design-master-modules.mjs  # 33 Module gegen Registry/Funktionsmatrix
+node scripts/build-field-coverage.mjs         # AUD-01: 521-Felder-Abdeckungsmatrix
+node scripts/check-version-policy.mjs          # AUD-03: Versionsquellen/Guard
 node scripts/serve-design-master.mjs          # lokale Vorschau + Galerien auf 127.0.0.1:4176
 ```
 

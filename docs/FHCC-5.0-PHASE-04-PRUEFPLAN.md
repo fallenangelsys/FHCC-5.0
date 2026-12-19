@@ -2,15 +2,18 @@
 
 Stand: 19.12.2026 · Phase 04, Entwurfsphase · **keine Implementierung** ·
 Bezug: [verbindlicher Design-Master](../design/design-master/README.md),
-[überarbeiteter Phase-04-Plan](FHCC-5.0-PHASE-04-PLAN.md)
+[überarbeiteter Phase-04-Plan](FHCC-5.0-PHASE-04-PLAN.md),
+[F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md)
 
 Dieser Prüfplan legt fest, wie Phase 04 gegen den verbindlichen Design-Master
 geprüft wird. Er trennt streng zwischen **bestandenen Prüfungen des
-Referenzstands** (Master-Baseline), **Befunden**, **offenen Prüfungen** und
-**nicht durchgeführten Prüfungen**. Nichts gilt als bestanden, solange kein
-nachvollziehbarer Nachweis vorliegt. Die Implementierung der App ist erst
-nach Freigabe F0 (unabhängige Prüfung des Plans und Owner-Freigabe) erlaubt;
-alle Prüfungen der späteren App stehen daher auf **offen**.
+Referenzstands** (Master-Baseline und F0-Audit), **Befunden**, **offenen
+Prüfungen** und **nicht durchgeführten Prüfungen**. Nichts gilt als bestanden,
+solange kein nachvollziehbarer Nachweis vorliegt. F0 wurde am 19.12.2026
+**bedingt** erteilt (Owner-Entscheidungen A-01 bis A-11, Auflagen AUD-01 bis
+AUD-05). Die F0-Auflagen sind vorbereitet; **die Implementierung der App ist
+erst nach Bestätigung der unabhängigen Kontrolle erlaubt**. Alle Prüfungen der
+späteren App stehen daher auf **offen**.
 
 ## 1. Statusregeln
 
@@ -27,13 +30,35 @@ Grundregeln:
 - Ein Screenshot, Build oder Probelauf ersetzt keine praktische Prüfung.
 - Eine Prüfung ohne verlinkten Nachweis wird nicht als bestanden geführt.
 - Befunde und technisch notwendige Abweichungen werden vorab zur Freigabe
-  vorgelegt (A-01 bis A-10 im [Plan](FHCC-5.0-PHASE-04-PLAN.md) §7); sie
-  werden nicht eigenmächtig in den Master eingearbeitet.
+  vorgelegt (A-01 bis A-11 im [Plan](FHCC-5.0-PHASE-04-PLAN.md) §7, Stand
+  19.12.2026 entschieden); sie werden nicht eigenmächtig in den Master
+  eingearbeitet.
 - Der Master bleibt unverändert (SHA-256
   `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`).
 - Alle Testdaten sind synthetisch. Keine Discord-Aufrufe, keine Tokens, keine
   produktiven Daten, keine Systemänderungen (DPI, Energie, Registry) ohne
   ausdrückliche Owner-Freigabe.
+
+### 1.1 Namensräume und eindeutige Prüf-IDs (AUD-05)
+
+Die frühere Doppelverwendung von `V-01`..`V-08` (Prüfplan) und `V-01`..`V-44`
+(Designvergleich) ist beseitigt. Es gelten getrennte Namensräume:
+
+| Präfix | Bereich | Umfang | Historische Zuordnung |
+| --- | --- | --- | --- |
+| `A-01`..`A-11` | Owner-Entscheidungen | Plan §7 | unverändert |
+| `AUD-01`..`AUD-05` | F0-Auflagen der unabhängigen Kontrolle | Plan §3.2, dieser Prüfplan | neu |
+| `V-01`..`V-44` | **Designvergleich** überholte Vorschau ↔ Master | [DESIGNVERGLEICH.md](../reports/phase-04/DESIGNVERGLEICH.md) | **bleibt unverändert als historischer Nachweis** |
+| `VIS-01`..`VIS-08` | **Visuelle Vergleichstests** Master ↔ spätere App | Prüfplan §6.1 | früher V-01..V-08; z. B. alter Kontrasttest V-02 → **VIS-02** |
+| `S-01`..`S-06` | Screenshot-Vergleiche App | Prüfplan §6.2 | unverändert |
+| `F-01`..`F-24` | Funktions-/Interaktionstests | Prüfplan §6.3 | unverändert |
+| `VER-01`..`VER-05` | Versionsrichtlinie (AUD-03) | Prüfplan §6.9 | neu |
+| `FLD-01`..`FLD-11` | Feldabdeckung (AUD-01) | Prüfplan §6.10 | neu |
+| `ACC-01`..`ACC-12` | Barrierefreiheit/Tastatur | Prüfplan §6.6 | unverändert |
+
+Bestehende Nachweise und historische Zuordnungen bleiben erhalten; die alten
+`V-02`-Hinweise auf den Kontrasttest meinen ab jetzt `VIS-02`. Der
+Designvergleich wird nicht umbenannt.
 
 ## 2. Prüfgegenstände und Nachweise
 
@@ -44,9 +69,12 @@ Grundregeln:
 | Vollständige Analyse | [FHCC-5.0-DESIGN-MASTER-ANALYSE.md](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | Layout, Farben, Typografie, Icons, Modulkarten, Animationen, Interaktionen, Responsive, alle JS-Funktionen |
 | Designvergleich | [DESIGNVERGLEICH.md](../reports/phase-04/DESIGNVERGLEICH.md) | Master ↔ überholte Vorschau, alle Abweichungen |
 | Modulabgleich | [MODUL-ABGLEICH-DESIGN-MASTER.md](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | 33 Module gegen Registry/Funktionsmatrix |
-| Maschinelle Master-Nachweise | [design-master-checks.json](../reports/phase-04/design-master-checks.json) | 50 Prüfungen, 4 Befunde, 6 nicht durchgeführt, Kontrast- und Responsive-Daten |
+| Maschinelle Master-Nachweise | [design-master-checks.json](../reports/phase-04/design-master-checks.json) | 51 Prüfungen, 4 Befunde, 6 nicht durchgeführt, Kontrast-, Responsive- und Determinismus-Daten |
 | Modulabgleich (JSON) | [design-master-module-alignment.json](../reports/phase-04/design-master-module-alignment.json) | 33 Zeilen, Abweichungszusammenfassung |
-| Referenzaufnahmen Master | [Galerie](../reports/screenshots/design-master/index.html), [manifest.json](../reports/screenshots/design-master/manifest.json) | 22 PNG aller geprüften Zustände |
+| Feldabdeckungsmatrix (AUD-01) | [FELDABDECKUNGSMATRIX.md](../reports/phase-04/FELDABDECKUNGSMATRIX.md), [feldabdeckung.json](../reports/phase-04/feldabdeckung.json) | 521 Felder einzeln, 33 Module, Prüfungen FLD-01 bis FLD-08 |
+| Theme-Referenz (AUD-04) | [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md) | alle 7 Themes, Kontrastwerte, Darstellungsunterschiede, Befunde |
+| Versionsrichtlinie (AUD-03) | [version-policy-check.json](../reports/phase-04/version-policy-check.json) | `scripts/check-version-policy.mjs`, VER-01 bis VER-05 |
+| Referenzaufnahmen Master | [Galerie](../reports/screenshots/design-master/index.html), [manifest.json](../reports/screenshots/design-master/manifest.json) | **25 PNG** (alle 7 Themes, deterministischer Modus) |
 | Vergleichsgalerie | [designvergleich/index.html](../reports/screenshots/designvergleich/index.html) | Paare überholte Vorschau ↔ Master |
 | Historische Vorschau | [phase04-preview/README.md](../design/phase-04-preview/README.md) | überholt, nur Historie |
 | Später: App-Nachweise | `reports/phase-04/implementation-*.json`, `reports/screenshots/phase04-app/` | vorgesehen, noch nicht vorhanden |
@@ -54,8 +82,10 @@ Grundregeln:
 Reproduktion der Master-Baseline:
 
 ```bash
-node scripts/check-design-master.mjs          # ~2–3 min, Chrome Headless via CDP
+node scripts/check-design-master.mjs          # ~2–3 min, Chrome Headless via CDP, deterministische Aufnahmen
 node scripts/audit-design-master-modules.mjs
+node scripts/build-field-coverage.mjs         # AUD-01: 521-Felder-Abdeckungsmatrix
+node scripts/check-version-policy.mjs         # AUD-03: Versionsquellen und Guard
 node scripts/serve-design-master.mjs          # Vorschau + Galerien auf 127.0.0.1:4176
 ```
 
@@ -63,9 +93,12 @@ node scripts/serve-design-master.mjs          # Vorschau + Galerien auf 127.0.0.
 
 | Bereich | Master-Baseline | Spätere App-Implementierung | Nachweis |
 | --- | --- | --- | --- |
-| Visueller Vergleich / Pixelvergleich | Referenzaufnahmen erstellt; Pixelvergleich gegen App **offen** | **offen** (V-01 bis V-08) | 22 Referenz-PNG; später `visual-diff.json` |
-| Screenshot-Vergleiche | 22 Master-Aufnahmen + 5 Vergleichspaare **bestanden** (Sichtprüfung); App-Aufnahmen **offen** | **offen** (S-01 bis S-06) | Galerien, Manifest |
-| Funktions- und Interaktionstests | 50/50 Prüfungen **bestanden**; 4 Befunde | **offen** (F-01 bis F-24) | `design-master-checks.json` |
+| Visueller Vergleich / Pixelvergleich | 25 deterministische Referenzaufnahmen, 7 Themes; Pixelvergleich gegen App **offen** | **offen** (VIS-01 bis VIS-08) | 25 Referenz-PNG; später `visual-diff.json` |
+| Screenshot-Vergleiche | 25 Master-Aufnahmen (7 Themes) + 5 Vergleichspaare **bestanden** (Sichtprüfung); App-Aufnahmen **offen** | **offen** (S-01 bis S-06) | Galerien, Manifest |
+| Funktions- und Interaktionstests | 51/51 Prüfungen **bestanden**; 4 Befunde | **offen** (F-01 bis F-24) | `design-master-checks.json` |
+| Feldabdeckung (AUD-01) | 521/521 Felder, 0 Duplikate, 0 unzugeordnet; 19 Matrix-Auszüge dokumentiert | **offen** (FLD-09 bis FLD-11, Phase 06) | `FELDABDECKUNGSMATRIX.md`, `feldabdeckung.json` |
+| Versionsrichtlinie (AUD-03) | Guard 4/4 ausführbare Prüfungen bestanden (Version 0.3.0, 0 feste Master-Treffer); VER-05 offen | **offen** (VER-05, App-Anzeige) | `version-policy-check.json` |
+| Theme-Dokumentation (AUD-04) | 7 Themes visuell dokumentiert, Kontrastwerte und Befunde | **bestanden** (Master) | `THEME-REFERENZ.md`, 25 PNG |
 | Responsive Darstellung | Matrix 9 × 11 Breiten **bestanden** (380–1920 px) | **offen** (R-01 bis R-06) | `responsive` in JSON, Aufnahmen |
 | Windows-DPI-Skalierung | **nicht durchgeführt** (NP-02, T-02) | **offen** (D-01 bis D-04) | später Prüfprotokoll |
 | Barrierefreiheit und Tastatur | Grundprüfung **bestanden** (A11Y-01, KEY-01 bis KEY-05); Skip-Link fehlt (F-A11Y-02); Screenreader **nicht durchgeführt** (NP-04) | **offen** (ACC-01 bis ACC-12) | JSON, später Prüfprotokoll |
@@ -74,9 +107,10 @@ node scripts/serve-design-master.mjs          # Vorschau + Galerien auf 127.0.0.
 
 ## 4. Bestandene Prüfungen der Master-Baseline
 
-Alle 50 Prüfungen wurden mit Chrome 159.0.8154.112 Headless (CDP), lokaler
+Alle 51 Prüfungen wurden mit Chrome 159.0.8154.112 Headless (CDP), lokaler
 Datei, frischen Profilen und Emulation von `prefers-reduced-motion`
-(`no-preference` und `reduce`) ausgeführt. Ergebnis: **50 bestanden,
+(`no-preference` und `reduce`) ausgeführt; die Referenzaufnahmen entstehen im
+deterministischen Testmodus (AUD-02). Ergebnis: **51 bestanden,
 0 fehlgeschlagen, 4 Befunde, 6 nicht durchgeführte Prüfungen**. Nachweise:
 [design-master-checks.json](../reports/phase-04/design-master-checks.json),
 Aufnahmen unter [reports/screenshots/design-master/](../reports/screenshots/design-master/index.html).
@@ -88,30 +122,32 @@ Aufnahmen unter [reports/screenshots/design-master/](../reports/screenshots/desi
 | UI-01 bis UI-05 | 5 | bestanden | Titel/Sprache/Marke/Navigation/Kopf-/Fußzeile; 6 Hauptnavigationseinträge; Hero, 4 Kennzahlen, Offline-Kennzeichnung; Sternenhimmel standardmäßig aktiv (Canvas, 4 Twinkle-Ebenen, Glows, 4 Sternschnuppen); kein waagerechter Überlauf bei 1440 × 900 |
 | ANIM-01 bis ANIM-03 | 3 | bestanden | Schalter stoppt/startet Meteore und Twinkle; Schalter wird nicht gespeichert (Befund F-ANIM-01); `prefers-reduced-motion` deaktiviert Animation und sperrt den Schalter |
 | THEME-01, THEME-02 | 2 | bestanden | Alle 7 Schemes über das Design-Auswahlfeld umschaltbar; Auswahl bleibt nach Neuladen erhalten; Hell/Dunkel-Schalter nicht vorhanden (Befund F-THEME-01) |
-| NAV-01 bis NAV-04 | 4 | bestanden | Flyout „Serververwaltung“ (9 Einträge, Hover); Flyout „Module“ per Pfeiltaste/Escape mit Fokus zurück; Navigation „Halo“ mit `aria-current` und Fokus auf Brotkrume; Flyout „Content Studio“ (Embed/Website Studio) |
+| NAVIS-01 bis NAVIS-04 | 4 | bestanden | Flyout „Serververwaltung“ (9 Einträge, Hover); Flyout „Module“ per Pfeiltaste/Escape mit Fokus zurück; Navigation „Halo“ mit `aria-current` und Fokus auf Brotkrume; Flyout „Content Studio“ (Embed/Website Studio) |
 | KEY-01 bis KEY-05 | 5 | bestanden | Alt+1…Alt+5; Strg+K, Suche „Booster“ → Booster-Rollen, Alt-Kürzel im Dialog gesperrt; Escape schließt nach Animation mit Fokus zurück; 16 Tab-Schritte bleiben im Dialog; sichtbarer Fokus auf den ersten 8 Tab-Stationen |
 | MOD-01 bis MOD-05 | 5 | bestanden | Katalog 33 Module/6 Gruppen/24 aktiv/9 inaktiv; Steuerleiste; Favorit mit Fokus- und Speichererhalt; Favoritenfilter/Entfernen/Leerzustand; Suche, Statusfilter, Sortierung A–Z, Listenansicht, Filter zurücksetzen |
 | DET-01 bis DET-04 | 4 | bestanden | Detailansicht Booster-Rollen (4 Register, 3 Schalter, Seitenkarten); Speichern lokal persistent; Zurücksetzen verwirft nur Ungespeichertes; Sonder-/Standardmodule (Verify 4, Economy 4, Bildmoderation 8, Allgemein 3 Register) |
 | BOT-01 | 1 | bestanden | Bot-Profil-Editor: leerer Benutzername abgelehnt; falscher Bildtyp und 400-KiB-Datei abgelehnt; gültiges PNG übernommen; Speichern und Neuladen |
-| SRV-01, SRV-02 | 2 | bestanden | Alle 9 Serververwaltungs-Register rendern; Aufbewahrung lehnt ungültige Werte ab, speichert 30 Tage lokal |
+| SRVIS-01, SRVIS-02 | 2 | bestanden | Alle 9 Serververwaltungs-Register rendern; Aufbewahrung lehnt ungültige Werte ab, speichert 30 Tage lokal |
 | HALO-01 | 1 | bestanden | Halo-Testlabor: Senden, Sprachwechsel DE/EN mit Fokus, Deaktivieren mit Speicherung |
 | STU-01 | 1 | bestanden | Embed Studio: 6 Vorlagen, DE/EN, Live-Vorschau, Entwurf speichern, Vorlagenwechsel mit Fokus |
 | WEB-01 | 1 | bestanden | Website Studio: Desktop/Tablet/Mobil (100/75/45 %), `aria-pressed` |
 | SYS-01 | 1 | bestanden | Account-Verwaltung und System & Diagnose ohne Zugangsdaten, mit Offline-Hinweis |
 | A11Y-01, A11Y-02 | 2 | bestanden | Grundprüfung über 11 Ansichten (benannte Schaltflächen, beschriftete Felder, keine doppelten IDs/ungültigen ARIA); Skip-Link-Prüfung (Ergebnis: nicht vorhanden, Befund F-A11Y-02) |
 | RESP-01, RESP-02 | 2 | bestanden | 9 Ansichten × 11 Breiten (380–1920 px) ohne waagerechten Überlauf; Modulraster 600 px zweispaltig (2 × 280 px), 520/390/380 px einspaltig (Container-Query) |
-| SHOT-01 | 1 | bestanden | 22 Referenzaufnahmen des unveränderten Masters |
+| SHOT-01, SHOT-02 | 2 | bestanden | 25 Referenzaufnahmen des unveränderten Masters (alle 7 Themes); deterministischer Modus: Seed 20261219, Animationen bei 1250 ms eingefroren, Wiederholung byte-identisch |
 | NET-01, NET-02 | 2 | bestanden | Keine Konsolenfehler/Ausnahmen/externen Netzwerkanfragen im Lauf; keine Zugangsdaten oder Discord-Aufrufe im Skript |
 
-Sichtprüfung der Referenzaufnahmen: Die Aufnahmen 01–22 wurden gesichtet
+Sichtprüfung der Referenzaufnahmen: Die Aufnahmen 01–25 wurden gesichtet
 (Übersicht, Module, Details, Bot-Profil, Serververwaltung, Halo, Studios,
-System, Suchdialog, Flyout, Sunrise/Galaxy/Sky, 600 px, 390 px, Booster-Rollen
-mobil). Die eingebettete Schrift DM Sans, das Kopfleisten-Layout und die vier
-aufgenommenen Schemes (Base, Sunrise, Galaxy, Sky) sind in den Aufnahmen
-sichtbar. Die übrigen drei Schemes (Cotton Candy, Forest, Orange) wurden über
-Token- und Kontrastprüfung sowie Funktionsumschaltung (THEME-01, KON-01,
-KON-02) geprüft, nicht als Referenzaufnahme aufgenommen. Die 600-px-Aufnahme
-zeigt die vorgesehene horizontale Scrollleiste der Navigation.
+System, Suchdialog, Flyout, **alle sieben Themes** Base/Cotton Candy/Forest/
+Galaxy/Orange/Sky/Sunrise, 600 px, 390 px, Booster-Rollen mobil). Die
+eingebettete Schrift DM Sans, das Kopfleisten-Layout und alle sieben Schemes
+sind in den Aufnahmen sichtbar. Cotton Candy, Forest und Orange wurden mit
+AUD-04 ergänzt (Dateien 23–25). Kontrastwerte, Darstellungsunterschiede und
+Befunde je Theme stehen in [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md).
+Die 600-px-Aufnahme zeigt die vorgesehene horizontale Scrollleiste der
+Navigation. Alle Aufnahmen wurden mit festem Seed und eingefrorenen
+Animationen erzeugt; der Wiederholungstest (SHOT-02) ist byte-identisch.
 
 ## 5. Befunde und nicht durchgeführte Prüfungen (Master-Baseline)
 
@@ -119,11 +155,13 @@ zeigt die vorgesehene horizontale Scrollleiste der Navigation.
 
 | ID | Befund | Nachweis | Umgang |
 | --- | --- | --- | --- |
-| F-ANIM-01 | Bewegungsschalter wird nicht gespeichert; nach Neuladen ist Animation wieder an | ANIM-02, [Analyse §11](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | Entscheidung A-05 (persistieren oder ephemer) |
-| F-THEME-01 | Kein Hell/Dunkel-Schalter; `data-theme="light"` ist toter Legacy-Zweig | THEME-01, Analyse §3.2 | Entscheidung A-09 (kein Hellmodus in Phase 04) |
-| F-A11Y-02 | Kein Skip-Link zum Hauptinhalt | A11Y-02 | Entscheidung A-06 (unsichtbare Barrierefreiheits-Ergänzung) |
+| F-ANIM-01 | Bewegungsschalter wird nicht gespeichert; nach Neuladen ist Animation wieder an | ANIM-02, [Analyse §11](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | entschieden: **A-05 Variante B** – in der App dauerhaft speichern und nach Neustart wiederherstellen |
+| F-THEME-01 | Kein Hell/Dunkel-Schalter; `data-theme="light"` ist toter Legacy-Zweig | THEME-01, Analyse §3.2 | entschieden: **A-09** – nur die 7 StarryNight-Themes, kein Hellmodus in Phase 04 |
+| F-A11Y-02 | Kein Skip-Link zum Hauptinhalt | A11Y-02 | entschieden: **A-06** – barrierefreier Skip-Link ohne Änderung des regulären Erscheinungsbilds |
+| F-DOK-01 | Funktionsmatrix führt bei 19 von 33 Modulen die Konfigurationsfelder nur auszugsweise (14 vollständig); vollständige Einzelliste nur im Inventar | [FELDABDECKUNGSMATRIX.md](../reports/phase-04/FELDABDECKUNGSMATRIX.md), `summary.matrixPartialModuleIds` | dokumentiert; alle 521 Felder über Inventar abgedeckt; Detaillisten in Phase 06/P04-12 nachziehen (FLD-10) |
+| F-META-01 | Feldtypen, Validierungen und feldspezifische Abhängigkeiten sind im Katalog nicht belegt | `feldabdeckung.json` (`metadataGaps`) | in Matrix offen ausgewiesen; Erhebung in Phase 06 (FLD-11), keine erfundenen Typen |
 | F-RESP-01 | 390/380 px nur über CDP-Geräte-Emulation geprüft, nicht auf echtem Windows-Display | RESP-01, NP-02 | bleibt als T-02 offen; keine Aussage zur echten OS-Skalierung |
-| V-02 (offen) | Reine Gradient-Endpunkt-Rechnung für `page-ink`/`hero-ink` unter 4,5:1 in Galaxy (4,21), Orange (2,48), Sky (1,79); gerenderte Positionen bestehen | KON-02, [Analyse §3.2](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | in der App an jeder gerenderten Position prüfen (A-11, V-02) |
+| VIS-02 (offen) | Reine Gradient-Endpunkt-Rechnung für `page-ink`/`hero-ink` unter 4,5:1 in Galaxy (4,21), Orange (2,48), Sky (1,79); gerenderte Positionen bestehen | KON-02, [Analyse §3.2](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | in der App an jeder gerenderten Position prüfen (A-11, VIS-02) |
 
 ### 5.2 Ausdrücklich nicht durchgeführte Prüfungen (nicht bestanden)
 
@@ -132,8 +170,8 @@ zeigt die vorgesehene horizontale Scrollleiste der Navigation.
 | NP-01 | CPU-, RAM- und GPU-Messung | Master ist statische Referenzdatei; Budgets gelten für Release-Build | P-01 bis P-08 (App) |
 | NP-02 | Echte Windows-DPI-Skalierung 125 %/150 % | Systemeinstellung ohne Owner-Freigabe nicht verändert | D-01/D-02, T-02 |
 | NP-03 | Tray-Sichtprüfung (Symbol/Menü) | betrifft die gebaute Desktop-App | D-03, T-01 |
-| NP-04 | Screenreader-Prüfung (NVDA/Narrator) | kein Screenreader im Prüflauf | A-10 |
-| NP-05 | Pixelgenauer Vergleich gegen die spätere Implementierung | Implementierung nicht freigegeben/nicht begonnen | V-01 bis V-08 |
+| NP-04 | Screenreader-Prüfung (NVDA/Narrator) | kein Screenreader im Prüflauf | ACC-10 |
+| NP-05 | Pixelgenauer Vergleich gegen die spätere Implementierung | Implementierung nicht freigegeben/nicht begonnen | VIS-01 bis VIS-08 |
 | NP-06 | Penetrationstest/WebView2-Härtung der App | nicht Teil der statischen Referenz | SEC-10, Phase 09 |
 
 ## 6. Prüfplan für die spätere App-Implementierung (Status: offen)
@@ -146,31 +184,64 @@ freigegeben, gebaut und geprüft ist. Jede Prüfung erhält einen Nachweis unter
 
 | ID | Prüfung | Vorgehen | Nachweis | Status |
 | --- | --- | --- | --- | --- |
-| V-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | offen |
-| V-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | offen |
-| V-03 | Pixelvergleich Standardansichten | App und Master bei identischem Viewport (1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844), DPR 1, frischem Profil, gestoppter Animation, fixierter Uhrzeit und identischen Inhalten aufnehmen; Pixel-/Struktur-Diff mit Toleranz und Begründung je Abweichung | `visual-diff.json`, Screenshot-Paare | offen |
-| V-04 | Pixelvergleich Detailansichten | 33 Moduldetails (Stichprobe mindestens 4 Beispielmodule vollständig, alle 33 auf korrekte Registerzahl), Bot-Profil (5 Register), Serververwaltung (9 Register), Halo, Embed, Website, Accounts, System | Screenshot-Paare | offen |
-| V-05 | Farb- und Typografievergleich | 7 Schemes im Vollbild, DM Sans geladen (kein Fallback sichtbar), Überschriftengrößen und Radien stichprobenartig messen | Messprotokoll | offen |
-| V-06 | Zustandsvergleich | Fokus, Hover, gedrückt, deaktiviert, Fehler, Leerzustand, Toast, Dialog, Flyout gegen Master-Aufnahmen | Screenshot-Paare | offen |
-| V-07 | Abweichungsklassifikation | Jede Pixeldifferenz einer Ursache zuordnen: genehmigte Abweichung (A-01 bis A-10), technisch begründet und freigegeben, oder Fehler (Nacharbeit) | Abweichungsliste mit Freigabebezug | offen |
-| V-08 | Sichtprüfung | Alle Aufnahmen durch Owner/Prüfer gesichtet; Ergebnis schriftlich | Prüfprotokoll | offen |
+| VIS-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | offen |
+| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | offen |
+| VIS-03 | Pixelvergleich Standardansichten | App und Master bei identischem Viewport (1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844), DPR 1, frischem Profil, gestoppter Animation, fixierter Uhrzeit und identischen Inhalten aufnehmen; Pixel-/Struktur-Diff mit Toleranz und Begründung je Abweichung | `visual-diff.json`, Screenshot-Paare | offen |
+| VIS-04 | Pixelvergleich Detailansichten | 33 Moduldetails (Stichprobe mindestens 4 Beispielmodule vollständig, alle 33 auf korrekte Registerzahl), Bot-Profil (5 Register), Serververwaltung (9 Register), Halo, Embed, Website, Accounts, System | Screenshot-Paare | offen |
+| VIS-05 | Farb- und Typografievergleich | 7 Schemes im Vollbild, DM Sans geladen (kein Fallback sichtbar), Überschriftengrößen und Radien stichprobenartig messen | Messprotokoll | offen |
+| VIS-06 | Zustandsvergleich | Fokus, Hover, gedrückt, deaktiviert, Fehler, Leerzustand, Toast, Dialog, Flyout gegen Master-Aufnahmen | Screenshot-Paare | offen |
+| VIS-07 | Abweichungsklassifikation | Jede Pixeldifferenz einer Ursache zuordnen: genehmigte Abweichung (A-01 bis A-11), technisch begründet und freigegeben, oder Fehler (Nacharbeit) | Abweichungsliste mit Freigabebezug | offen |
+| VIS-08 | Sichtprüfung | Alle Aufnahmen durch Owner/Prüfer gesichtet; Ergebnis schriftlich | Prüfprotokoll | offen |
 
-Verfahren für V-03 (verbindlich): Animationen im Testmodus einfrieren
-(`prefers-reduced-motion: reduce` oder Schalter „Animation aus“), Sternschnuppen
-ausblenden, Zeit- und Zufallswerte fixieren, identische Fenstergröße und
-Zoomstufe 100 %, gleiche Testsitzung für App und Master. Gemeldet werden
-Anteil abweichender Pixel, mittlere Farbdifferenz und eine Liste der
-Differenzbereiche. Ein Grenzwert wird vor dem ersten Vergleich festgelegt und
-im Nachweis genannt; sichtbare Abweichungen außerhalb genehmigter Punkte
-gelten als Fehler.
+**Deterministischer Testmodus (AUD-02, verbindlich für VIS-03/VIS-04 und S-01):**
+
+- **Zufall:** `Math.random` wird vor dem Laden der Seite durch einen festen
+  Mulberry32-Generator mit Seed **20261219** ersetzt; App und Master verwenden
+  denselben Seed. Damit sind Sternenpositionen, Glows und Sternschnuppen-Pfade
+  reproduzierbar.
+- **Animationen:** Nach dem Laden und nach jedem Ansichtswechsel werden alle
+  Animationen über `document.getAnimations()` pausiert und auf den definierten
+  Zeitpunkt **1250 ms** gesetzt (endliche Animationen auf `Endzeit − 1 ms`).
+  CSS-Übergänge werden im Testmodus auf ihren Endzustand gesetzt
+  (`transition:none` nur im Prüfskript), damit keine zeitabhängigen
+  Zwischenzustände und Layer-Effekte entstehen. Der Schalter bleibt auf
+  „Animation an“ (`data-motion="on"`); der reguläre Master wird nicht verändert
+  und `prefers-reduced-motion` wird für die Referenzaufnahmen nicht als Ersatz
+  für das Einfrieren verwendet.
+- **Gleiche Bedingungen:** Viewport (1440 × 900, 1280 × 820, 940 × 740,
+  600 × 900, 390 × 844), DPR 1, Zoom 100 %, frisches Profil, eingebettete
+  Schrift DM Sans, identische synthetische Testdaten, identisches Theme. Keine
+  Netzwerkdienste, keine Live-Daten, keine Uhrzeit-/Datumsanzeige im Master.
+- **Dynamische Bildbereiche:** Sternenfeld (Canvas), Twinkle-Glows und
+  Sternschnuppen sind durch Seed und Einfrieren deterministisch und werden
+  nicht maskiert. Text-Antialiasing (Subpixel) ist die einzige verbleibende
+  Rauschquelle. Falls die spätere App andere Renderer-Rundung zeigt, werden
+  solche Bereiche vor dem Vergleich dokumentiert maskiert – niemals
+  stillschweigend ausgeblendet.
+- **Messbare Pixel-Toleranz:** Ein Pixel gilt als abweichend, wenn ein
+  Farbkanal um mehr als **4/255** abweicht (begründet: Subpixel-Antialiasing
+  und Farbverlaufs-Rundung bei identischer Schrift; kleine echte
+  Designänderungen liegen darüber). Zulässig sind höchstens **0,10 %**
+  abweichende Pixel im Gesamtbild und **0,20 %** je benanntem Bereich.
+  Strukturelle Abweichungen (fehlende/verschobene Elemente, andere Größen,
+  Textinhalt) sind **nie** toleriert und gelten unabhängig vom Pixelanteil als
+  Fehler. Tokenwerte werden in VIS-01 exakt (0 Toleranz) verglichen.
+- **Nachweis:** `visual-diff.json` enthält Seed, eingefrorenen Zeitpunkt,
+  Browser/OS, Viewports, Toleranzen, Anteil abweichender Pixel, mittlere
+  Farbdifferenz, Differenzbereiche und Zuordnung nach VIS-07. Toleranzen werden
+  vor dem ersten Vergleich festgelegt und nicht nachträglich gelockert.
+- **Reguläres Erscheinungsbild:** Der Testmodus ist reiner Prüfcode. Die
+  spätere App erhält keine sichtbare Teststeuerung und keinen veränderten
+  Standardzustand; die 25 Referenzaufnahmen wurden im deterministischen Modus
+  byte-identisch reproduziert (SHOT-02).
 
 ### 6.2 Screenshot-Vergleiche (S)
 
 | ID | Prüfung | Vorgehen | Nachweis | Status |
 | --- | --- | --- | --- | --- |
-| S-01 | Referenzsatz der App | Die 22 Motive der Master-Referenz mit der App aufnehmen (Größen 1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844; Schemes Base, Sunrise, Galaxy, Sky; inkl. Dialog, Flyout, Moduldetails); ergänzend Aufnahmen der Schemes Cotton Candy, Forest und Orange | `reports/screenshots/phase04-app/` + Manifest | offen |
+| S-01 | Referenzsatz der App | Die **25 Motive** der Master-Referenz mit der App im deterministischen Testmodus aufnehmen (Größen 1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844; **alle sieben Schemes** Base, Cotton Candy, Forest, Galaxy, Orange, Sky, Sunrise; inkl. Dialog, Flyout, Moduldetails) | `reports/screenshots/phase04-app/` + Manifest | offen |
 | S-02 | Paarweise Gegenüberstellung | App- und Master-Aufnahme je Motiv in einer Galerie nebeneinander, mit Diff-Notiz | `reports/screenshots/designvergleich-app/index.html` | offen |
-| S-03 | Vergleichsmatrix | 5 Pflichtpaare aus dem Designvergleich, die 4 Schemes des Referenzsatzes plus die 3 ergänzenden Schemes sowie alle 4 Beispielmodule | Matrix im Prüfprotokoll | offen |
+| S-03 | Vergleichsmatrix | 5 Pflichtpaare aus dem Designvergleich, alle sieben Schemes des Referenzsatzes sowie alle 4 Beispielmodule | Matrix im Prüfprotokoll | offen |
 | S-04 | Schmale und mittlere Breiten | 600 × 900 (zweispaltig) und 390 × 844 (einspaltig) für Übersicht, Module, Detail | Screenshots + Sichtprüfung | offen |
 | S-05 | Sichtprüfung durch Owner | Vorlage der Galerie zur Abnahme (Gate F4) | Abnahmevermerk | offen |
 | S-06 | Aufbewahrung | Aufnahmen versioniert, Manifest mit SHA-256; keine privaten Daten | Manifest, Secret-Scan | offen |
@@ -179,7 +250,7 @@ gelten als Fehler.
 
 Die Master-Baseline hat die folgenden Funktionen bereits bestanden (siehe §4).
 Für die App werden dieselben Fälle sowie die zusätzlichen App-Fälle erneut
-ausgeführt. Erwartung: gleiches Verhalten; Abweichungen nur gemäß A-01 bis A-10.
+ausgeführt. Erwartung: gleiches Verhalten; Abweichungen nur gemäß A-01 bis A-11.
 Die Master-Baseline-IDs aus §4 decken die fachlichen Entsprechungen zu F-01
 bis F-20 ab; F-21 bis F-24 sind ausschließlich App-Prüfungen.
 
@@ -205,10 +276,10 @@ bis F-20 ab; F-21 bis F-24 sind ausschließlich App-Prüfungen.
 | F-18 | Leerzustände | Module, Favoriten, Serverregister, Accounts mit klaren Hinweisen | offen |
 | F-19 | Tastaturbedienung gesamt | alle Bedienelemente per Tab/Enter/Leertaste/Pfeiltasten bedienbar | offen |
 | F-20 | Keine Live-Aktionen | keine Discord-, Engine- oder Netzwerkaufrufe in Phase 04; Offline-Kennzeichnung sichtbar | offen |
-| F-21 | Echte Datenquelle (App) | Module/Titel/Kategorien/Felder/Beschreibungen aus Registry/Funktionsmatrix gemäß A-01 | offen |
-| F-22 | Laufzeitzustände (App) | echte Aktiv-/Inaktiv-/Fehlerzustände ehrlich angezeigt (A-02) | offen |
+| F-21 | Echte Datenquelle (App) | Module/Titel/Kategorien/Felder/Beschreibungen aus Registry/Funktionsmatrix gemäß A-01; alle 521 Felder gemäß Abdeckungsmatrix berücksichtigt | offen |
+| F-22 | Laufzeitzustände (App) | echte Aktiv-/Inaktiv-/Fehlerzustände ehrlich angezeigt (A-02); simulierte Zustände eindeutig gekennzeichnet | offen |
 | F-23 | Persistenz (App) | Speicherung über App-Konfiguration, Schema-Validierung, keine stillen Datenverluste (A-04) | offen |
-| F-24 | Bewegungsschalter (App) | Verhalten gemäß A-05-Entscheidung, `prefers-reduced-motion` beachtet | offen |
+| F-24 | Bewegungsschalter (App) | Verhalten gemäß **A-05 Variante B**: Einstellung dauerhaft speichern und nach Neustart wiederherstellen; `prefers-reduced-motion` beachtet | offen |
 
 ### 6.4 Responsive Darstellung (R)
 
@@ -239,7 +310,7 @@ FHCC-4.2-Installation bleibt unberührt. Bis zum Abschluss bleibt O-14 offen.
 ### 6.6 Barrierefreiheit und Tastaturbedienung (ACC)
 
 Die Test-IDs heißen `ACC-01` bis `ACC-12`, damit sie nicht mit den
-Freigabepunkten A-01 bis A-10 (Plan §7) verwechselt werden. Freigabebezüge
+Owner-Entscheidungen A-01 bis A-11 (Plan §7) verwechselt werden. Freigabebezüge
 wie „A-06“ verweisen auf den Plan.
 
 | ID | Prüfung | Erwartung | Status |
@@ -250,7 +321,7 @@ wie „A-06“ verweisen auf den Plan.
 | ACC-04 | Dialog-Fokusfalle | permanenter Fokus im `<dialog>`, Escape schließt, Fokus kehrt zum Auslöser zurück | offen |
 | ACC-05 | Fokus nach Neuzeichnen | Favoriten, Filter, Register- und Ansichtswechsel verlieren den Fokus nicht | offen |
 | ACC-06 | Namen, Rollen, Zustände | Schaltflächen benannt, Felder beschriftet, `aria-pressed`/`aria-expanded`/`aria-current` korrekt, keine doppelten IDs | offen |
-| ACC-07 | Kontrast | alle Text-/Hintergrund-Paare ≥ 4,5:1 (groß ≥ 3:1) in allen 7 Schemes an gerenderter Position (V-02) | offen |
+| ACC-07 | Kontrast | alle Text-/Hintergrund-Paare ≥ 4,5:1 (groß ≥ 3:1) in allen 7 Schemes an gerenderter Position (VIS-02) | offen |
 | ACC-08 | Reduzierte Bewegung | `prefers-reduced-motion` stoppt Animationen, Schalter gesperrt, keine Bewegung bei Seiten-/Dialogwechsel | offen |
 | ACC-09 | Formulare | sichtbare Labels, Fehlermeldungen mit `role="alert"`, Fehlerfokus, Pflichtwerte erklärt | offen |
 | ACC-10 | Screenreader | NVDA oder Windows Narrator: Übersicht, Modulkatalog, Detailansicht, Dialog, Bot-Editor stichprobenartig; Ergebnis protokolliert (NP-04) | offen |
@@ -298,12 +369,58 @@ Effekt nach Plan §6 vereinfacht (A-08); danach erneute Messung.
 | SEC-11 | Regression Phase 03 | `npm run verify:phase03` und CI (Ubuntu + Windows) grün; 52 Vitest-, 20 Rust-, 5 Prozess-/IPC-Tests, 8 SQLite-Prüfungen unverändert | offen |
 | SEC-12 | Keine Produktivwirkung | produktive FHCC-4.2-Installation unverändert; keine Systemänderungen ohne Freigabe; synthetische Daten | offen |
 
+### 6.9 Versionsrichtlinie (VER, AUD-03)
+
+Die Master-Version `4.2.1-test.7` ist eine statische Referenzangabe und darf
+**nicht** fest in die neue Anwendung übernommen werden. Die tatsächliche
+Version kommt aus der zentralen Versionsquelle; Verbindungs- und Datenstatus
+werden aus dem tatsächlichen Laufzeitzustand dargestellt. Gestaltung und
+Position der ursprünglichen Statusanzeige (Fußzeile/System) bleiben erhalten.
+
+| ID | Prüfung | Vorgehen/Nachweis | Status |
+| --- | --- | --- | --- |
+| VER-01 | Zentrale Versionsquellen konsistent | `package.json`, `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`, `Cargo.toml` stimmen überein (aktuell 0.3.0) | **Guard bestanden** (`version-policy-check.json`) |
+| VER-02 | Keine fest verdrahtete Master-Version | `scripts/check-version-policy.mjs` scannt App-Quellen auf `4.2.1-test.7`; kein Treffer | **Guard bestanden** (0 Treffer) |
+| VER-03 | Version aus zentraler Quelle | App-Info liefert `app_version` aus `CARGO_PKG_VERSION`; Vertrag prüft `appVersion` | **Guard bestanden**; App-Nachweis offen |
+| VER-04 | Keine erfundene Version in der Oberfläche | Anzeige nur aus App-Info; unbekannter Zustand „Version unbekannt“ | **Guard bestanden**; App-Nachweis offen |
+| VER-05 | Statusanzeige dynamisch, Gestaltung/Position erhalten | In der App: Version, Build-/Verbindungs-/Datenstatus aus tatsächlichem Zustand (Offline/Live, Datenstand, ggf. „keine Live-Verbindung“); keine statischen Master-Texte; Gestaltung und Position der Fußzeile/Systemanzeige wie Master; veraltete Werte klar kennzeichnen | **offen** (P04-06/P04-07/P04-09/P04-11) |
+
+Zusätzlich für die Abnahme: Ein Suchlauf über das gebaute Frontend darf
+`4.2.1-test.7` nicht als feste Anzeige enthalten (nur in Referenzdokumenten,
+Master und Tests synthetischer Altstände zulässig).
+
+### 6.10 Feldabdeckung und Funktionsmatrix (FLD, AUD-01)
+
+Die ausführbaren Prüfungen FLD-01 bis FLD-08 sind mit
+`scripts/build-field-coverage.mjs` **bestanden** und in
+[FELDABDECKUNGSMATRIX.md](../reports/phase-04/FELDABDECKUNGSMATRIX.md) sowie
+`feldabdeckung.json` belegt (33 Module, 521 Felder, 521 eindeutige Schlüssel,
+0 Duplikate, 0 nicht zugeordnet, 14 vollständige und 19 auszugsweise
+Matrixdetaillisten). Die implementierungsabhängigen Prüfungen bleiben offen:
+
+| ID | Prüfung | Abnahmekriterium | Arbeitspaket | Status |
+| --- | --- | --- | --- | --- |
+| FLD-01 | 33 Module, 521 Felder, 521 eindeutige Schlüssel | Inventar und Übersicht stimmen überein | P04-00 | **bestanden** |
+| FLD-02 | Feldzahlen je Modul stimmen mit der Matrix-Übersicht überein | keine Abweichung; Matrixdetaillisten als vollständig/Auszug gekennzeichnet | P04-00 | **bestanden** |
+| FLD-03 | Keine doppelten Feldschlüssel | 0 Duplikate | P04-00 | **bestanden** |
+| FLD-04 | Keine nicht zugeordneten Felder | alle Feldschlüssel mit Modulpräfix und Modulzuordnung | P04-00 | **bestanden** |
+| FLD-05 | Jedes Feld hat Modul, Ansicht, Arbeitspaket, funktionale Phase | 521/521 Zeilen vollständig; Offline P04-07 / fachlich Phase 06 getrennt | P04-00 | **bestanden** |
+| FLD-06 | Detailregister je Modul vorhanden | 33 Module mit mindestens 2 Registern (105 gesamt) | P04-00 | **bestanden** |
+| FLD-07 | Fehlende Metadaten offen ausgewiesen | Feldtyp/Validierung/feldspezifische Abhängigkeiten als „nicht belegt – Phase 06“ dokumentiert, keine erfundenen Werte | P04-00 | **bestanden** |
+| FLD-08 | Matrix-Detaillisten vollständig/teilweise transparent | 14 vollständig, 19 Auszüge in `matrixPartialModuleIds`; keine stille Kürzung | P04-00 | **bestanden** |
+| FLD-09 | App berücksichtigt alle 521 Felder in der Offline-Detailansicht | Jedes der 521 Felder ist in seiner Modulansicht als Offline-Feld/Schalter oder klar gekennzeichneter Platzhalter vorhanden; keine Entfernung/Zusammenfassung ohne Freigabe; Abgleich gegen `feldabdeckung.json` | P04-07 | **offen** |
+| FLD-10 | Funktionsmatrix-Detaillisten nachgezogen | Alle 19 Auszugsmodule führen ihre Felder einzeln auf; Abgleich mit Inventar 521/521 | P04-12 (Phase 06) | **offen** |
+| FLD-11 | Feldtypen, Validierung, feldspezifische Abhängigkeiten erhoben | Für alle 521 Felder in `packages/contracts` typisiert/validiert und in Matrix nachgetragen; Abweichungen begründet | Phase 06 | **offen** |
+
 ## 7. Nachweisablage und Traceability
 
 | Nachweis | Datei (geplant/aktuell) | Erzeugt durch |
 | --- | --- | --- |
 | Master-Baseline (aktuell) | [design-master-checks.json](../reports/phase-04/design-master-checks.json) | `scripts/check-design-master.mjs` |
 | Modulabgleich (aktuell) | [design-master-module-alignment.json](../reports/phase-04/design-master-module-alignment.json) | `scripts/audit-design-master-modules.mjs` |
+| Feldabdeckung (aktuell) | [FELDABDECKUNGSMATRIX.md](../reports/phase-04/FELDABDECKUNGSMATRIX.md), [feldabdeckung.json](../reports/phase-04/feldabdeckung.json) | `scripts/build-field-coverage.mjs` |
+| Theme-Referenz (aktuell) | [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md) | aus `design-master-checks.json` und Referenzaufnahmen |
+| Versionsrichtlinie (aktuell) | [version-policy-check.json](../reports/phase-04/version-policy-check.json) | `scripts/check-version-policy.mjs` |
 | Master-Screenshots (aktuell) | [reports/screenshots/design-master/](../reports/screenshots/design-master/index.html) | `scripts/check-design-master.mjs` |
 | Pixel-/Token-Vergleich (geplant) | `reports/phase-04/visual-diff.json` | App-Vergleichsskript (mit P04-11) |
 | App-Screenshots (geplant) | `reports/screenshots/phase04-app/` + `manifest.json` | Aufnahmeskript (mit P04-11) |
@@ -318,8 +435,13 @@ Traceability zu den Anforderungen des Owners:
 | Master unverändert gesichert | STA-01 (SHA-256) | bestanden |
 | Bisherige Vorschau überholt gekennzeichnet | Banner in `design/phase-04-preview/` und Berichten | erledigt (Dokument) |
 | Vollständiger Designvergleich | [DESIGNVERGLEICH.md](../reports/phase-04/DESIGNVERGLEICH.md), 44 Abweichungspositionen | erledigt (Dokument) |
-| Modulabgleich mit Funktionskatalog | [MODUL-ABGLEICH-DESIGN-MASTER.md](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | erledigt; A-01 offen |
-| Visuelle Vergleichstests | V-01 bis V-08, S-01 bis S-06 | Master-Baseline bestanden; App offen |
+| Modulabgleich mit Funktionskatalog | [MODUL-ABGLEICH-DESIGN-MASTER.md](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | erledigt; A-01 freigegeben |
+| AUD-01 Feldabdeckung | FLD-01 bis FLD-11, [FELDABDECKUNGSMATRIX.md](../reports/phase-04/FELDABDECKUNGSMATRIX.md) | FLD-01..08 bestanden; FLD-09..11 offen (Phase 06/P04-12) |
+| AUD-02 Deterministischer Testmodus | SHOT-02, VIS-03/04, S-01, Abschnitt 6.1 | Testmodus bestanden; App-Vergleich offen |
+| AUD-03 Versionsrichtlinie | VER-01 bis VER-05, `version-policy-check.json` | Guard bestanden; VER-05 offen (App) |
+| AUD-04 Theme-Dokumentation | 25 Referenzaufnahmen, [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md) | erledigt (Master) |
+| AUD-05 Eindeutige IDs | Abschnitt 1.1, Namensräume VIS/V | erledigt |
+| Visuelle Vergleichstests | VIS-01 bis VIS-08, S-01 bis S-06 | Master-Baseline bestanden; App offen |
 | Funktions-/Interaktionstests | F-01 bis F-24 | Master-Baseline bestanden; App offen |
 | Responsive Darstellung | R-01 bis R-06 | Master-Baseline bestanden; App offen |
 | Windows-DPI-Skalierung | D-01 bis D-04, T-02 | nicht durchgeführt (NP-02) |
@@ -332,7 +454,10 @@ Traceability zu den Anforderungen des Owners:
 
 Die Prüfergebnisse werden vor jedem Gate (F2 bis F7) aktualisiert. Ein Gate
 gilt nur als erfüllt, wenn alle zugehörigen Prüfungen **bestanden** sind oder
-eine dokumentierte, vom Owner freigegebene Abweichung (A-01 bis A-10)
+eine dokumentierte, vom Owner freigegebene Abweichung (A-01 bis A-11)
 vorliegt. Offene Punkte aus §5 bleiben offen, bis der Nachweis in §6
 vorliegt; sie werden in [FHCC-5.0-OFFENE-PUNKTE.md](FHCC-5.0-OFFENE-PUNKTE.md)
-geführt.
+geführt. **F0** ist bedingt erteilt; bis zur Bestätigung der F0-Auflagen durch
+die unabhängige Kontrolle beginnt keine Implementierung (insbesondere nicht
+P04-02). Die Gates F0 bis F7 werden weder übersprungen noch eigenständig als
+abgeschlossen markiert.

@@ -3,7 +3,9 @@
 Stand 19.12.2026 · Phase 01–03 abgeschlossen und in `main` gemergt
 (Merge-Commit `1e1a1d5`) · Design-Master verbindlich freigegeben (F1) ·
 überarbeiteter Phase-04-Plan, Designvergleich und Prüfplan vorgelegt ·
-Phase-04-Implementierung bis F0 (Planfreigabe) und A-01 bis A-10 gesperrt.
+F0 am 19.12.2026 bedingt freigegeben (A-01 bis A-11, Auflagen AUD-01 bis
+AUD-05 vorbereitet) · unabhängige Kontrolle ausstehend ·
+Phase-04-Implementierung bis zur Bestätigung der F0-Auflagen gesperrt.
 
 ## 1. Ziel
 
@@ -21,7 +23,7 @@ technische Altlasten.
 | 01 | Bestandsaufnahme und Architekturplanung | Quellcode-Inventar, Funktionsmatrix, Architektur IST, technische Schulden, GitHub-Grundlage | Owner (Phase 01–02 erteilt) | **abgeschlossen** |
 | 02 | Technologievergleich: Electron, Tauri und GPUI | Recherche, drei Prototypen, Messungen, Screenshots, Entscheidungsmatrix, Empfehlung | Owner (Phase 01–02 erteilt) | **abgeschlossen**, Entscheidung offen |
 | 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | **abgeschlossen**, in `main` gemergt (`1e1a1d5`) |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix auf Basis des verbindlichen Design-Masters | Owner je Abschnitt | **Design-Master F1 freigegeben**; Plan, Vergleich, Prüfplan vorgelegt; **F0 und A-01 bis A-10 ausstehend**; Implementierung gesperrt |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix auf Basis des verbindlichen Design-Masters | Owner je Abschnitt | **Design-Master F1 freigegeben**; Plan, Vergleich, Prüfplan vorgelegt; **F0 bedingt freigegeben, A-01 bis A-11 entschieden, F0-Auflagen vorbereitet, unabhängige Kontrolle ausstehend**; Implementierung gesperrt |
 | 05 | Navigation und Dashboard | Hauptnavigation, Command-Palette, Dashboard, Benachrichtigungen | Owner | gesperrt |
 | 06 | Vollständige Modul-Neugestaltung | 33 Module einzeln mit Owner besprechen und umsetzen | Owner je Modul | gesperrt |
 | 07 | Integration der Bot-Engine | Engine-Anbindung, Prozessaufsicht, Einzelinstanz, Health, Start/Stopp | Owner | gesperrt |
@@ -34,9 +36,7 @@ technische Altlasten.
 Die Milestones sind im Repository angelegt. Phase 01–03 sind umgesetzt und in
 `main` gemergt. Für Phase 04 ist die Designrichtung F1 durch die Freigabe der
 Original-HTML als Design-Master erteilt. Die Implementierung beginnt erst nach
-F0 (unabhängige Prüfung und Owner-Freigabe des überarbeiteten Plans,
-[PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md)) und der Entscheidung über die
-technisch notwendigen Abweichungen A-01 bis A-10. Phase 05–12 bleiben gesperrt.
+Bestätigung der F0-Auflagen durch die unabhängige Kontrolle ([PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md) §3.1; F0 bedingt freigegeben, A-01 bis A-11 entschieden). Phase 05–12 bleiben gesperrt.
 
 ## 3. Git-Strategie
 
@@ -134,9 +134,10 @@ PR #1 ist in `main` gemergt. Der verbindliche Design-Master liegt in
 [design/design-master/](../design/design-master/README.md); Analyse,
 Designvergleich, Modulabgleich und Prüfplan sind erstellt und der
 Phase-04-Plan ist überarbeitet ([FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md)).
-Als Nächstes folgen die unabhängige Prüfung dieses Pakets und die
-Owner-Freigabe **F0** einschließlich der Abweichungen **A-01 bis A-10**
-(O-18, O-19). Erst danach beginnt P04-02 (Tokens). Die frühere Vorschau unter
+**F0** ist am 19.12.2026 bedingt freigegeben (Entscheidungen **A-01 bis A-11**,
+Auflagen AUD-01 bis AUD-05 vorbereitet; O-18/O-19). Als Nächstes prüft die
+unabhängige Kontrolle die Erfüllung der F0-Auflagen. Erst nach deren Bestätigung
+beginnt P04-02 (Tokens); bis dahin bleibt die Implementierung gesperrt. Die frühere Vorschau unter
 [design/phase-04-preview/](../design/phase-04-preview/README.md) ist überholt
 und gekennzeichnet. Die offenen praktischen Prüfungen Tray-Sichtprüfung und
 echte Windows-DPI-Skalierung 125 %/150 % sind als T-01 und T-02 in Abschnitt 5
@@ -192,13 +193,21 @@ Abschnitts umfasst ausschließlich den vorgestellten Abschnitt.
   zeigt 33/33 IDs sowie Abweichungen bei 3 Titeln, 31 Gruppen, 31
   Felderzahlen (458 statt 521) und 33 Beschreibungen (A-01).
 - **Prüfplan:** [FHCC-5.0-PHASE-04-PRUEFPLAN.md](FHCC-5.0-PHASE-04-PRUEFPLAN.md)
-  trennt 50/50 bestandene Master-Baseline-Prüfungen (4 Befunde, 6 nicht
-  durchgeführte Prüfungen) von den offenen App-Prüfungen.
+  trennt 51/51 bestandene Master-Baseline-Prüfungen (4 Befunde, 6 nicht
+  durchgeführte Prüfungen) von den offenen App-Prüfungen; Namensräume
+  VIS-01..VIS-08 (App-Vergleich) und V-01..V-44 (Designvergleich).
 - **Plan:** [FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md) beschreibt
-  F0 bis F7, A-01 bis A-10, P04-00 bis P04-12, das Leistungsbudget und
+  F0 bis F7, die verbindlichen Owner-Entscheidungen A-01 bis A-11, die
+  F0-Auflagen AUD-01 bis AUD-05, P04-00 bis P04-12, das Leistungsbudget und
   T-01/T-02.
-- **Status:** Dokumentation abgeschlossen; die Implementierung ist bis F0
-  gesperrt. Die frühere Vorschau unter
+- **F0-Auflagen:** [F0-ABSCHLUSSBERICHT.md](../reports/phase-04/F0-ABSCHLUSSBERICHT.md),
+  [FELDABDECKUNGSMATRIX.md](../reports/phase-04/FELDABDECKUNGSMATRIX.md)
+  (521 Felder), [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md)
+  (sieben Themes), deterministischer Testmodus (Seed 20261219) und
+  Versions-Guard (AUD-03) sind vorbereitet.
+- **Status:** F0 am 19.12.2026 **bedingt freigegeben**; die unabhängige
+  Kontrolle der Auflagenerfüllung steht aus. Die Implementierung (insbesondere
+  P04-02) bleibt bis zu deren Bestätigung gesperrt. Die frühere Vorschau unter
   [design/phase-04-preview/](../design/phase-04-preview/README.md) ist überholt.
 - Offene Owner-Entscheidungen siehe
   [ARCHITEKTUR-ENTSCHEIDUNGEN.md](architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md)

@@ -24,6 +24,43 @@ const REPORT_REL = 'reports/phase-04/design-master-checks.json';
 const SHOT_DIR_REL = 'reports/screenshots/design-master';
 const SHOT_DIR = join(ROOT, SHOT_DIR_REL);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// AUD-02: deterministischer Testmodus für visuelle Vergleiche (nur im Prüflauf, nicht im Master).
+const DET_SEED = 20261219;
+const DET_FROZEN_MS = 1250;
+const DET_INIT_SCRIPT = `(() => {
+  let a = ${DET_SEED} >>> 0;
+  Math.random = function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  window.__FHCC_DETERMINISTIC__ = { seed: ${DET_SEED}, algorithm: 'Mulberry32', frozenAtMs: ${DET_FROZEN_MS} };
+})();`;
+// AUD-02: CSS-Übergänge im Testmodus auf den Endzustand setzen (keine zeitabhängigen Zwischenzustände, kein Eingriff in den Master).
+const NO_TRANSITIONS_JS = `(() => {
+  if (document.getElementById('fhcc-deterministic-no-transitions')) return true;
+  const s = document.createElement('style');
+  s.id = 'fhcc-deterministic-no-transitions';
+  s.textContent = '*,*::before,*::after{transition:none!important}';
+  document.head.appendChild(s);
+  return true;
+})()`;
+const FREEZE_JS = `(() => {
+  const frozenAt = ${DET_FROZEN_MS};
+  const animations = document.getAnimations();
+  for (const a of animations) {
+    try {
+      const timing = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+      const end = timing && Number.isFinite(timing.endTime) ? timing.endTime : null;
+      const at = end === null ? frozenAt : Math.max(0, Math.min(frozenAt, end - 1));
+      a.pause();
+      a.currentTime = at;
+    } catch {}
+  }
+  return { animations: animations.length, frozenAtMs: frozenAt };
+})()`;
 
 function findChrome() {
   const candidates = [
@@ -217,10 +254,16 @@ try {
   }
   async function shot(name, { width = 1440, height = 900, reduce = 'no-preference', setup = null, clear = true } = {}) {
     await openMaster(width, height, { reduce, clear });
+    await ev(NO_TRANSITIONS_JS);
     if (setup) { await ev(setup); await sleep(650); }
+    // AUD-02: Animationen an definierter Zeit einfrieren (Testmodus, kein Eingriff in den Master).
+    await ev(FREEZE_JS);
+    await sleep(120);
+    const frozen = await ev(FREEZE_JS);
     const data = await S('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     writeFileSync(join(SHOT_DIR, name), Buffer.from(data.data, 'base64'));
     await sleep(80);
+    return frozen;
   }
 
   // ---------- 1. Übersicht / Grundzustand ----------
@@ -638,7 +681,9 @@ try {
     'Chrome Headless läuft auf Windows; Breiten unter ca. 500 px werden über CDP-Geräte-Emulation geprüft. Eine echte Windows-DPI-Prüfung (125/150 %) steht weiterhin als T-02 aus.',
     'T-02 bleibt offen; keine Aussage zur echten OS-Skalierung.');
 
-  // ---------- 12. Referenzaufnahmen ----------
+  // ---------- 12. Referenzaufnahmen (deterministischer Modus, AUD-02/AUD-04) ----------
+  await S('Page.addScriptToEvaluateOnNewDocument', { source: DET_INIT_SCRIPT });
+  await S('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 });
   const screenshotDefs = [
     ['01-uebersicht-base-1440x900.png', 1440, 900, 'Übersicht (Dashboard), Scheme Base', null],
     ['02-module-base-1440x900.png', 1440, 900, 'Modulverwaltung, 33 Module in 6 Gruppen', `go('modules')`],
@@ -652,9 +697,9 @@ try {
     ['10-system-base-1440x900.png', 1440, 900, 'System & Diagnose', `go('system')`],
     ['11-suche-dialog-base-1440x900.png', 1440, 900, 'Suchdialog (Strg+K) mit Treffer „Booster-Rollen“', `(()=>{document.querySelector('.searchbtn').focus();openSearch();const i=document.querySelector('#quickSearch');i.value='Booster';i.dispatchEvent(new Event('input',{bubbles:true}));})()`],
     ['12-flyout-serververwaltung-base-1440x900.png', 1440, 900, 'Flyout-Menü Serververwaltung', `(()=>{const b=document.querySelector('#nav-community').getBoundingClientRect();const evt=new PointerEvent('pointerenter',{bubbles:true,pointerType:'mouse'});document.querySelector('#nav-community').dispatchEvent(evt);showMenu('community');})()`],
-    ['13-uebersicht-sunrise-1440x900.png', 1440, 900, 'Übersicht, Scheme Sunrise', `applyScheme('Sunrise')`],
-    ['14-uebersicht-galaxy-1440x900.png', 1440, 900, 'Übersicht, Scheme Galaxy', `applyScheme('Galaxy')`],
-    ['15-uebersicht-sky-1440x900.png', 1440, 900, 'Übersicht, Scheme Sky', `applyScheme('Sky')`],
+    ['13-uebersicht-sunrise-1440x900.png', 1440, 900, 'Übersicht, Scheme Sunrise', `applyScheme('Sunrise')`, 'Sunrise'],
+    ['14-uebersicht-galaxy-1440x900.png', 1440, 900, 'Übersicht, Scheme Galaxy', `applyScheme('Galaxy')`, 'Galaxy'],
+    ['15-uebersicht-sky-1440x900.png', 1440, 900, 'Übersicht, Scheme Sky', `applyScheme('Sky')`, 'Sky'],
     ['16-uebersicht-1280x820.png', 1280, 820, 'Übersicht, 1280 × 820', null],
     ['17-module-1280x820.png', 1280, 820, 'Modulverwaltung, 1280 × 820', `go('modules')`],
     ['18-module-940x740.png', 940, 740, 'Modulverwaltung, 940 × 740', `go('modules')`],
@@ -662,17 +707,51 @@ try {
     ['20-uebersicht-390x844.png', 390, 844, 'Übersicht, 390 × 844', null],
     ['21-module-390x844.png', 390, 844, 'Modulverwaltung, 390 × 844', `go('modules')`],
     ['22-modul-booster-rollen-390x844.png', 390, 844, 'Moduldetail Booster-Rollen, 390 × 844', `openModule('boostRoles')`],
+    ['23-uebersicht-cotton-candy-1440x900.png', 1440, 900, 'Übersicht, Scheme Cotton Candy', `applyScheme('Cotton-candy')`, 'Cotton Candy'],
+    ['24-uebersicht-forest-1440x900.png', 1440, 900, 'Übersicht, Scheme Forest', `applyScheme('Forest')`, 'Forest'],
+    ['25-uebersicht-orange-1440x900.png', 1440, 900, 'Übersicht, Scheme Orange', `applyScheme('Orange')`, 'Orange'],
   ];
   const manifestShots = [];
-  for (const [file, width, height, title, setup] of screenshotDefs) {
-    const reduce = width >= 1280 && !title.includes('Sunrise') && !title.includes('Galaxy') && !title.includes('Sky') ? 'no-preference' : 'reduce';
-    await shot(file, { width, height, reduce, setup });
-    manifestShots.push({ file, path: `${SHOT_DIR_REL}/${file}`, title, width, height, scheme: title.includes('Sunrise') ? 'Sunrise' : title.includes('Galaxy') ? 'Galaxy' : title.includes('Sky') ? 'Sky' : 'Base', source: MASTER_REL, sourceSha256: MASTER_SHA256, kind: 'reference-screenshot' });
+  let lastFrozen = null;
+  for (const [file, width, height, title, setup, scheme = 'Base'] of screenshotDefs) {
+    lastFrozen = await shot(file, { width, height, reduce: 'no-preference', setup });
+    manifestShots.push({ file, path: `${SHOT_DIR_REL}/${file}`, title, width, height, scheme, source: MASTER_REL, sourceSha256: MASTER_SHA256, kind: 'reference-screenshot', deterministic: { seed: DET_SEED, algorithm: 'Mulberry32', frozenAtMs: DET_FROZEN_MS } });
     await sleep(60);
   }
-  check('SHOT-01', 'Nachweise', `${manifestShots.length} Referenzaufnahmen des unveränderten Design-Masters erzeugt`,
-    manifestShots.every((s) => existsSync(join(SHOT_DIR, s.file))), { count: manifestShots.length, dir: SHOT_DIR_REL });
-  writeFileSync(join(SHOT_DIR, 'manifest.json'), JSON.stringify({ schema: 1, generatedAt: new Date().toISOString(), source: MASTER_REL, sourceSha256: MASTER_SHA256, note: 'Referenzaufnahmen des verbindlichen Design-Masters; keine Phase-04-Implementierung.', screenshots: manifestShots }, null, 2) + '\n');
+  // Reproduzierbarkeitsnachweis: Standardaufnahme (Base) und Theme-Aufnahme mit Setup (Orange) je ein zweites Mal erzeugen und Byte-Hash vergleichen.
+  const duplicateTargets = [
+    { file: manifestShots[0].file, setup: null },
+    { file: manifestShots.find((s) => s.scheme === 'Orange').file, setup: `applyScheme('Orange')` },
+  ];
+  const duplicateCaptures = [];
+  let detState = null;
+  for (const target of duplicateTargets) {
+    await S('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 });
+    const firstHash = createHash('sha256').update(readFileSync(join(SHOT_DIR, target.file))).digest('hex');
+    await openMaster(1440, 900, { reduce: 'no-preference', clear: true });
+    await ev(NO_TRANSITIONS_JS);
+    if (target.setup) { await ev(target.setup); await sleep(650); }
+    lastFrozen = await ev(FREEZE_JS); await sleep(120); await ev(FREEZE_JS);
+    const rerun = await S('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+    const rerunHash = createHash('sha256').update(Buffer.from(rerun.data, 'base64')).digest('hex');
+    detState = await ev(`({ seed: window.__FHCC_DETERMINISTIC__?.seed, algorithm: window.__FHCC_DETERMINISTIC__?.algorithm, frozenAtMs: window.__FHCC_DETERMINISTIC__?.frozenAtMs, theme: document.documentElement.dataset.scheme, motion: document.documentElement.dataset.motion, stars: document.querySelector('.starrynight-stars')?.width, animations: document.getAnimations().length })`);
+    duplicateCaptures.push({ file: target.file, setup: target.setup, firstSha256: firstHash, rerunSha256: rerunHash, identical: firstHash === rerunHash, freezeResult: lastFrozen });
+  }
+  const determinism = {
+    mode: 'deterministic-visual-test',
+    seed: DET_SEED, prng: 'Mulberry32 (Math.random im Seitenskript überschrieben, nur im Prüflauf)',
+    frozenAtMs: DET_FROZEN_MS, freezeMethod: 'CSS-Übergänge im Testmodus deaktiviert (Endzustand); Animationen via document.getAnimations(): pause() + currentTime (finite Animationen am Ende - 1 ms, unendliche bei 1250 ms)',
+    regularAppearanceUnchanged: true,
+    dynamicAreas: ['Sternenpositionen (Canvas + Twinkle-Glows) über festen Seed reproduzierbar', 'Sternschnuppen/Twinkle-Animationen bei 1250 ms eingefroren', 'Ansichts-/Dialoganimationen am Endzustand eingefroren', 'keine Uhrzeit-/Datumsanzeige im Master (statische Archivdaten)'],
+    duplicateCapture: duplicateCaptures[0],
+    duplicateCaptures,
+    state: { ...detState, freezeResult: lastFrozen },
+  };
+  check('SHOT-01', 'Nachweise', `${manifestShots.length} Referenzaufnahmen des unveränderten Design-Masters erzeugt (alle 7 Themes, deterministischer Modus)`,
+    manifestShots.every((s) => existsSync(join(SHOT_DIR, s.file))) && new Set(manifestShots.map((s) => s.scheme)).size === 7, { count: manifestShots.length, schemes: [...new Set(manifestShots.map((s) => s.scheme))], dir: SHOT_DIR_REL });
+  check('SHOT-02', 'Nachweise', 'Deterministischer Testmodus: feste Sternenpositionen (Seed 20261219) und eingefrorene Animationen erzeugen byte-identische Wiederholung (Base und Orange mit Theme-Setup)',
+    duplicateCaptures.every((c) => c.identical === true) && detState.seed === DET_SEED && detState.motion === 'on', determinism);
+  writeFileSync(join(SHOT_DIR, 'manifest.json'), JSON.stringify({ schema: 1, generatedAt: new Date().toISOString(), source: MASTER_REL, sourceSha256: MASTER_SHA256, note: 'Referenzaufnahmen des verbindlichen Design-Masters; keine Phase-04-Implementierung. Deterministischer Testmodus: Seed 20261219, Animationen bei 1250 ms eingefroren.', deterministic: determinism, screenshots: manifestShots }, null, 2) + '\n');
   const galleryRows = manifestShots.map((s) => `    <figure>\n      <a href="./${s.file}"><img src="./${s.file}" alt="${s.title}" loading="lazy"></a>\n      <figcaption><strong>${s.title}</strong><span>${s.width} × ${s.height} · Scheme ${s.scheme} · <a href="./${s.file}">PNG öffnen</a></span></figcaption>\n    </figure>`).join('\n');
   const gallery = `<!doctype html>
 <html lang="de">
@@ -709,7 +788,7 @@ try {
   </div>
 </header>
 <main>
-  <p>Aufnahmen mit Chrome Headless (CDP), frische Profile, synthetische Archivdaten des Masters. Aufnahmen ab 1280 px zeigen den Standardzustand mit Animation an; kleinere Breiten und die zusätzlichen Schemes wurden mit reduzierter Bewegung aufgenommen. Der Sternenhimmel ist bei aktiven Animationen zufällig verteilt; für Pixelvergleiche wird im Prüfplan ein deterministischer Modus (Animation aus, feste Daten) festgelegt.</p>
+  <p>Aufnahmen mit Chrome Headless (CDP), frische Profile, synthetische Archivdaten des Masters. Alle 25 Referenzaufnahmen werden im <strong>deterministischen Testmodus</strong> erzeugt (AUD-02): fester Zufallsseed <code>20261219</code> (Mulberry32) für die Sternenpositionen und Animationen bei <code>1250 ms</code> eingefroren; der reguläre Master bleibt unverändert. Enthalten sind alle sieben StarryNight-Themes (Base, Cotton Candy, Forest, Galaxy, Orange, Sky, Sunrise) sowie die Breiten 1440, 1280, 940, 600 und 390 px.</p>
   <div class="grid">
 ${galleryRows}
   </div>
@@ -750,6 +829,7 @@ ${galleryRows}
     checks,
     findings,
     responsive: responsive.map((r) => ({ ...r, views: Object.fromEntries(Object.entries(r.views).map(([k, v]) => [k, { pass: v.pass, docOverflow: v.docOverflow, viewOverflow: v.viewOverflow, contentOverflow: v.contentOverflow, offenderCount: v.offenderCount, navScrolls: v.navScrolls }])) })),
+    deterministicTestMode: determinism,
     screenshots: { dir: SHOT_DIR_REL, manifest: `${SHOT_DIR_REL}/manifest.json`, gallery: `${SHOT_DIR_REL}/index.html`, entries: manifestShots },
     notPerformed,
   };
