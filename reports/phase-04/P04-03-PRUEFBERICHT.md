@@ -494,7 +494,25 @@ unabhängige Nachkontrolle und F3-Freigabe stehen aus.
 
 ### 8.6 Nachweise der Nachkontrollen (GitHub/CI)
 
-- **Implementierungs-Commit / PR / CI:** werden nach Commit, Push, PR, Merge
-  und grüner CI ergänzt.
+- **Implementierungs-Commit:** `cce1444796a447d29d277a3dc8f2e8e70320757b`
+  (Branch `fix/phase-04-p04-03-f3-nk`)
+- **Pull Request:** [#22 – P04-03: Nachkontrollen F3-NK-01/02 (Speichersperre, Inhaltsabgleich, Backup-Doku, Sichtprüfung)](https://github.com/fallenangelsys/FHCC-5.0/pull/22)
+- **CI auf dem Commit `cce1444`:**
+  [Push-Run 50540838144](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50540838144)
+  und [PR-Run 50540851682](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50540851682)
+  – jeweils **success** (3/3 Jobs: Secret-Scan, Syntax/JSON/Lint/Doku/Node-Tests
+  inkl. Typecheck/Vitest/Prozess-/SQLite-Tests, Tauri-Desktop Rust-Tests und
+  Release-Build).
+- **Merge auf `main`:** Merge-Commit
+  `098ff7947b65a1f16083f5c706dd3f30ec6765c3` (PR #22).
+- **CI auf `main` (`098ff79`):** Workflow-Run
+  [50541821090](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50541821090)
+  – **success** (3/3 Jobs, `completed/success`).
+- **Design-Master unverändert:** SHA-256
+  `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+  348.905 Bytes.
+- Die GitHub-/CI-Referenzen wurden anschließend über einen separaten
+  Nachweis-Commit/PR ergänzt; Inhalt und Nachweise der Nachkontrollen bleiben
+  unverändert.
 - **Status:** Nachkontrollen F3-NK-01/02 vorgelegt; **unabhängige Nachkontrolle
   und F3-Abnahme ausstehend; P04-04+ gesperrt**.
