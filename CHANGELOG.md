@@ -9,6 +9,64 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 4 – P04-02 Design-Tokens und F0-Bestätigung (19.12.2026)
+
+Der Owner hat F0 nach unabhängiger Kontrolle von PR #13/Merge `d4c8a89`
+bestätigt und **ausschließlich P04-02** freigegeben (ergänzende Auflage AUD-01:
+keine erfundenen Feldmetadaten, 521 Felder keine funktionale Obergrenze).
+P04-02 ist abgeschlossen und vorgelegt; **F2-Abnahme ausstehend, P04-03 nicht
+begonnen**. Keine Änderung am Master, keine Einbindung in `apps/desktop`, keine
+produktive Installation oder Datenänderung.
+
+#### Hinzugefügt
+
+- Neues Workspace-Paket `packages/design-tokens` (`@fhcc5/design-tokens`):
+  `tokens.json`, `styles/tokens.css`, `src/index.ts`, Tests, README und
+  `THIRD-PARTY-NOTICES.md` (StarryNight/Shooting Star MIT, DM Sans OFL 1.1
+  inklusive Volltext).
+- DM Sans Regular (56.344 B) und Bold (56.268 B) bytegenau aus den
+  Master-Base64-Blöcken extrahiert (`packages/design-tokens/assets/fonts/`).
+- 7 StarryNight-Schemes mit je 23 `--spice-*` und 29 `--fh-*` (364 Werte),
+  JS- und CSS-Gegenprüfung 0 Abweichungen; 23 Basistokens, 1 responsives
+  Basistoken (`--rail`: 250px, 278px ab 1650px, 212px bis 1150px),
+  1 kontextabhängiges Token (`--fh-label-scrim`: transparent, in
+  Galaxy/Orange/Sky `rgb(0 0 0 / 58%)`), 53 Farb-Literale,
+  37 Abstands- und 6 Fluid-Tokens, 28 Radien, 17 Schatten, 6 Effekte,
+  35 Schriftgrößen, 9 Gewichte, 13 Zeilenhöhen, 13 Laufweiten, 12 Fokusregeln,
+  17 Übergänge, 23 Animationen, 10 Keyframes, 21 Dauer-Tokens,
+  9 JS-Bewegungsparameter, 9 Reduced-Motion-Regeln.
+- `scripts/build-design-tokens.mjs`: deterministische Extraktion mit `--check`;
+  erzeugt `reports/phase-04/TOKEN-MATRIX.md` und `reports/phase-04/design-tokens.json`.
+- `scripts/build-token-preview.mjs` und `scripts/check-design-tokens.mjs`:
+  Token-Vorschau (7 Schemes, keine Komponentenabnahme), Chrome-Headless-Prüfung,
+  `reports/phase-04/design-token-checks.json`, 7 Token-Screenshots (1440×900,
+  byteidentisch) und Vergleichsgalerie `reports/screenshots/design-tokens/`.
+- `reports/phase-04/P04-02-PRUEFBERICHT.md` als vollständiger Prüfbericht für
+  unabhängige Kontrolle und F2.
+- Tests: `packages/design-tokens/test/design-tokens.test.ts` (11 Tests) und
+  `tests/design-tokens.test.mjs` (3 Tests); npm-Skripte `tokens:build`,
+  `tokens:preview`, `tokens:check`.
+
+#### Geändert
+
+- Plan §3.3 (Owner-Bestätigung F0, ergänzende AUD-01, Freigabe nur P04-02),
+  Gate-Tabelle, P04-01/P04-02-Status, Prüfplan VIS-01/VIS-02 (Teilnachweise),
+  Offene Punkte (O-04, O-19, O-20, O-21), README und Vorschau-Server.
+- `scripts/secret-scan.mjs`: die zwei DM-Sans-TTFs sind als dokumentierte
+  Binärdateien exakt allowlistet (keine Abschwächung der Regeln).
+- `package.json`/`package-lock.json`: Workspace `packages/design-tokens`,
+  `build:node` und Token-Skripte.
+
+#### Prüfungen
+
+- `scripts/check-design-tokens.mjs`: 14/14 bestanden; 364/364 Variablen exakt,
+  63/63 Token-Paare (4,5:1), 63/63 Himmelspositionen (A-11, VIS-02-Teilnachweis),
+  7/7 Scrim-Prüfungen (--fh-label-scrim) bestanden, 21/21 Fokusprüfungen (3:1),
+  7/7 Screenshots byteidentisch (Footer im 1440×900-Viewport sichtbar), keine
+externen Netzwerkaufrufe, keine Browserfehler.
+- Vitest 63/63, Node-Tests 26/26, `typecheck` grün, Lint 0 Fehler (4 vorbestehende
+  Warnungen), Syntax/JSON/Docs/Secret-Scan/Prototypen grün.
+
 ### Runde 3 – F0-Auflagen und bedingte Freigabe (19.12.2026)
 
 Der Owner hat F0 **bedingt freigegeben** (Owner-Entscheidungen A-01 bis A-11,

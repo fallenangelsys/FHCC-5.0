@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de" data-fh-scheme="Base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>FHCC 5.0 – P04-02 Token-Vorschau – Base</title>
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="preview-shell">
+  <header class="preview-header">
+    <div class="brand"><div><strong>FHCC 5.0</strong><small>DESIGN-TOKENS · P04-02</small></div></div>
+    <span class="crumb">Vorschau / Design-Tokens</span>
+    <span class="demo">Token-Vorschau · P04-02 · Master 44ee7baa</span>
+    <label class="theme-control">Scheme
+      <select id="theme" aria-label="StarryNight-Scheme wählen">
+        <option value="Base">Base</option><option value="Cotton-candy">Cotton-candy</option><option value="Forest">Forest</option><option value="Galaxy">Galaxy</option><option value="Orange">Orange</option><option value="Sky">Sky</option><option value="Sunrise">Sunrise</option>
+      </select>
+    </label>
+  </header>
+  <p class="preview-note" role="note">Token-Vorschau (P04-02) – keine Komponenten- oder Designabnahme. Werte unverändert aus dem Design-Master; Einbau in die App erst nach F5.</p>
+  <main class="content">
+    <div class="focus-sky-row">
+      <span>Fokus über dem Himmel (page-ink):</span>
+      <span class="focus-demo focus-page" id="focus-page">Fokus Seite</span>
+    </div>
+    <div class="intro">
+      <div class="hero">
+        <div>
+          <h1>Design-Tokens</h1>
+          <p class="status">7 StarryNight-Schemes · DM Sans Regular/Bold · Abstände, Radien, Schatten, Fokus, Bewegung</p>
+        </div>
+      </div>
+      <div class="page-head">
+        <div>
+          <h1>Token-Übersicht</h1>
+          <p>Aktives Scheme: <strong id="current-scheme">Base</strong> · 364 Farbwerte aus JS und CSS gegengeprüft (0 Abweichungen).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <section class="panel" aria-labelledby="surfaces-title">
+        <h2 id="surfaces-title">Oberflächen, Bedienelemente und Kontraste</h2>
+        <div class="surface-row">
+          <div class="surface" id="surface-panel"><span id="text-on-panel">Panel-Text</span><small id="text-on-panel-muted">Panel gedämpft</small></div>
+          <div class="surface" id="surface-row"><span id="text-on-row">Zeilen-Text</span></div>
+          <div class="surface" id="surface-raised"><span id="text-on-raised">Erhöhter Text</span></div>
+        </div>
+        <div class="controls-row">
+          <span class="btn btn-primary" id="sample-action"><span id="text-action">Aktion</span></span>
+          <span class="btn btn-primary" id="sample-action-hover"><span id="text-action-hover">Aktion Hover</span></span>
+          <span class="btn btn-primary" id="sample-action-pressed"><span id="text-action-pressed">Aktion Gedrückt</span></span>
+          <span class="btn btn-secondary" id="sample-action-soft"><span id="text-action-soft">Sekundär</span></span>
+          <span class="pill" id="sample-pill-green"><span id="text-pill-green">Status OK</span></span>
+        </div>
+        <div class="focus-row">
+          <span class="focus-demo focus-action" id="focus-action">Fokus Aktion</span>
+          <button type="button" class="focus-button">Fokussierbare Probe</button>
+        </div>
+        <p class="panel-hint">Gerenderte Token-Paare für die Kontrastprüfung (A-11, VIS-02-Teilnachweis). Die endgültigen Komponenten entstehen erst ab P04-04/F5.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="scheme-title">
+        <h2 id="scheme-title">StarryNight-Farbschemata (52 Tokens je Scheme)</h2>
+        <h3>Spice (23)</h3>
+        <div class="chips" id="spice-chips"><span class="chip" title="--spice-star"><i style="background:var(--spice-star)"></i><code>star</code></span><span class="chip" title="--spice-star-glow"><i style="background:var(--spice-star-glow)"></i><code>star-glow</code></span><span class="chip" title="--spice-shooting-star"><i style="background:var(--spice-shooting-star)"></i><code>shooting-star</code></span><span class="chip" title="--spice-shooting-star-glow"><i style="background:var(--spice-shooting-star-glow)"></i><code>shooting-star-glow</code></span><span class="chip" title="--spice-main"><i style="background:var(--spice-main)"></i><code>main</code></span><span class="chip" title="--spice-main-elevated"><i style="background:var(--spice-main-elevated)"></i><code>main-elevated</code></span><span class="chip" title="--spice-card"><i style="background:var(--spice-card)"></i><code>card</code></span><span class="chip" title="--spice-sidebar"><i style="background:var(--spice-sidebar)"></i><code>sidebar</code></span><span class="chip" title="--spice-sidebar-alt"><i style="background:var(--spice-sidebar-alt)"></i><code>sidebar-alt</code></span><span class="chip" title="--spice-text"><i style="background:var(--spice-text)"></i><code>text</code></span><span class="chip" title="--spice-subtext"><i style="background:var(--spice-subtext)"></i><code>subtext</code></span><span class="chip" title="--spice-button-active"><i style="background:var(--spice-button-active)"></i><code>button-active</code></span><span class="chip" title="--spice-button"><i style="background:var(--spice-button)"></i><code>button</code></span><span class="chip" title="--spice-button-disabled"><i style="background:var(--spice-button-disabled)"></i><code>button-disabled</code></span><span class="chip" title="--spice-highlight"><i style="background:var(--spice-highlight)"></i><code>highlight</code></span><span class="chip" title="--spice-highlight-elevated"><i style="background:var(--spice-highlight-elevated)"></i><code>highlight-elevated</code></span><span class="chip" title="--spice-shadow"><i style="background:var(--spice-shadow)"></i><code>shadow</code></span><span class="chip" title="--spice-selected-row"><i style="background:var(--spice-selected-row)"></i><code>selected-row</code></span><span class="chip" title="--spice-misc"><i style="background:var(--spice-misc)"></i><code>misc</code></span><span class="chip" title="--spice-notification-error"><i style="background:var(--spice-notification-error)"></i><code>notification-error</code></span><span class="chip" title="--spice-notification"><i style="background:var(--spice-notification)"></i><code>notification</code></span><span class="chip" title="--spice-tab-active"><i style="background:var(--spice-tab-active)"></i><code>tab-active</code></span><span class="chip" title="--spice-player"><i style="background:var(--spice-player)"></i><code>player</code></span></div>
+        <h3>FHCC v2 (29)</h3>
+        <div class="chips" id="fh-chips"><span class="chip" title="--fh-panel"><i style="background:var(--fh-panel)"></i><code>panel</code></span><span class="chip" title="--fh-raised"><i style="background:var(--fh-raised)"></i><code>raised</code></span><span class="chip" title="--fh-row"><i style="background:var(--fh-row)"></i><code>row</code></span><span class="chip" title="--fh-soft"><i style="background:var(--fh-soft)"></i><code>soft</code></span><span class="chip" title="--fh-border"><i style="background:var(--fh-border)"></i><code>border</code></span><span class="chip" title="--fh-border-hover"><i style="background:var(--fh-border-hover)"></i><code>border-hover</code></span><span class="chip" title="--fh-on-panel"><i style="background:var(--fh-on-panel)"></i><code>on-panel</code></span><span class="chip" title="--fh-on-panel-muted"><i style="background:var(--fh-on-panel-muted)"></i><code>on-panel-muted</code></span><span class="chip" title="--fh-panel-accent"><i style="background:var(--fh-panel-accent)"></i><code>panel-accent</code></span><span class="chip" title="--fh-panel-green"><i style="background:var(--fh-panel-green)"></i><code>panel-green</code></span><span class="chip" title="--fh-panel-green-bg"><i style="background:var(--fh-panel-green-bg)"></i><code>panel-green-bg</code></span><span class="chip" title="--fh-row-ink-inverse"><i style="background:var(--fh-row-ink-inverse)"></i><code>row-ink-inverse</code></span><span class="chip" title="--fh-button-ink"><i style="background:var(--fh-button-ink)"></i><code>button-ink</code></span><span class="chip" title="--fh-button-active-ink"><i style="background:var(--fh-button-active-ink)"></i><code>button-active-ink</code></span><span class="chip" title="--fh-page-ink"><i style="background:var(--fh-page-ink)"></i><code>page-ink</code></span><span class="chip" title="--fh-page-muted"><i style="background:var(--fh-page-muted)"></i><code>page-muted</code></span><span class="chip" title="--fh-page-green"><i style="background:var(--fh-page-green)"></i><code>page-green</code></span><span class="chip" title="--fh-footer-ink"><i style="background:var(--fh-footer-ink)"></i><code>footer-ink</code></span><span class="chip" title="--fh-hero-ink"><i style="background:var(--fh-hero-ink)"></i><code>hero-ink</code></span><span class="chip" title="--fh-hero-muted"><i style="background:var(--fh-hero-muted)"></i><code>hero-muted</code></span><span class="chip" title="--fh-action"><i style="background:var(--fh-action)"></i><code>action</code></span><span class="chip" title="--fh-action-hover"><i style="background:var(--fh-action-hover)"></i><code>action-hover</code></span><span class="chip" title="--fh-action-pressed"><i style="background:var(--fh-action-pressed)"></i><code>action-pressed</code></span><span class="chip" title="--fh-action-ink"><i style="background:var(--fh-action-ink)"></i><code>action-ink</code></span><span class="chip" title="--fh-action-hover-ink"><i style="background:var(--fh-action-hover-ink)"></i><code>action-hover-ink</code></span><span class="chip" title="--fh-action-pressed-ink"><i style="background:var(--fh-action-pressed-ink)"></i><code>action-pressed-ink</code></span><span class="chip" title="--fh-action-soft"><i style="background:var(--fh-action-soft)"></i><code>action-soft</code></span><span class="chip" title="--fh-action-soft-ink"><i style="background:var(--fh-action-soft-ink)"></i><code>action-soft-ink</code></span><span class="chip" title="--fh-action-outline"><i style="background:var(--fh-action-outline)"></i><code>action-outline</code></span></div>
+        <p class="token-line">Kontext-Token <code>--fh-label-scrim</code>: <span id="label-scrim-value">transparent</span> (Galaxy/Orange/Sky: <code>rgb(0 0 0 / 58%)</code>)</p>
+      </section>
+    </div>
+
+    <div class="grid-secondary">
+      <section class="panel" aria-labelledby="typo-title">
+        <h2 id="typo-title">Typografie</h2>
+        <p class="font-specimen"><strong>DM Sans</strong> <span>Regular 400</span> <b>Bold 700–900</b></p>
+        <p class="font-proof">Fallen Heaven Control Center 5.0 – Schriftprobe 0123456789</p>
+        <p class="token-line">Größen: <span style="font-size:var(--fh5-font-size-06)">12px</span> · <span style="font-size:var(--fh5-font-size-09)">15px</span> · <span style="font-size:var(--fh5-font-size-14)">20px</span></p>
+        <p class="token-line">35 Größen · 9 Gewichte · 13 Zeilenhöhen · 13 Laufweiten</p>
+        <p class="token-line">Lizenz: SIL Open Font License 1.1 · siehe THIRD-PARTY-NOTICES.md</p>
+      </section>
+      <section class="panel" aria-labelledby="shape-title">
+        <h2 id="shape-title">Radien und Schatten</h2>
+        <div class="radius-row"><span class="radius-demo" style="border-radius:var(--fh5-radius-09)">11px</span><span class="radius-demo" style="border-radius:var(--fh5-radius-21)">22px</span><span class="radius-demo" style="border-radius:var(--fh5-radius-27)">50%</span></div>
+        <div class="shadows"><div class="shadow-demo" style="box-shadow:var(--fh5-shadow-01)"><code>SHADOW-01</code><span>0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent)</span></div><div class="shadow-demo" style="box-shadow:var(--fh5-shadow-02)"><code>SHADOW-02</code><span>0 0 0 3px var(--soft)</span></div><div class="shadow-demo" style="box-shadow:var(--fh5-shadow-03)"><code>SHADOW-03</code><span>0 0 8px 2px var(--spice-star-glow)</span></div><div class="shadow-demo" style="box-shadow:var(--fh5-shadow-04)"><code>SHADOW-04</code><span>0 10px 25px #0003</span></div></div>
+        <p class="token-line">28 Radien · 17 Schatten · 6 Effekte</p>
+      </section>
+      <section class="panel" aria-labelledby="motion-title">
+        <h2 id="motion-title">Fokus und Bewegung</h2>
+        <p class="token-line">Fokus: 12 Regeln · Outline 2px/3px · Offset 2px/3px · Farben action-outline / page-ink</p>
+        <p class="token-line">Übergänge: 17 · Animationen: 23 · Keyframes: 10</p>
+        <p class="token-line">Dauern: 21 Tokens (150ms bis 5000ms) · Easing: ease, linear, var(--ease)</p>
+        <div class="motion-track" aria-hidden="true"><span class="motion-sample"></span></div>
+        <p class="token-line">Beispielanimation mit Token-Dauer 5000ms; Übergangsprobe 150ms; reduzierte Bewegung wird beachtet.</p>
+      </section>
+    </div>
+    <p class="doc-link">Vollständige Matrix mit Quellzeilen: <a href="../TOKEN-MATRIX.md">TOKEN-MATRIX.md</a> · Prüfbericht: <a href="../P04-02-PRUEFBERICHT.md">P04-02-PRUEFBERICHT.md</a> · Vergleich: <a href="../../screenshots/design-tokens/index.html">Token-Screenshots</a></p>
+  </main>
+  <footer class="preview-footer footer">
+    <span>FHCC 5.0 · P04-02 Token-Vorschau · Master unverändert</span>
+    <span>Keine produktive Nutzung · keine Discord-Verbindung · keine Designfreigabe</span>
+  </footer>
+</div>
+<script>
+(() => {
+  const names = ["Base","Cotton-candy","Forest","Galaxy","Orange","Sky","Sunrise"];
+  const select = document.getElementById('theme');
+  const current = document.getElementById('current-scheme');
+  const scrimValue = document.getElementById('label-scrim-value');
+  function apply(name) {
+    if (!names.includes(name)) name = 'Base';
+    document.documentElement.dataset.fhScheme = name;
+    if (select) select.value = name;
+    if (current) current.textContent = name;
+    if (scrimValue) scrimValue.textContent = getComputedStyle(document.documentElement).getPropertyValue('--fh-label-scrim').trim();
+    document.title = 'FHCC 5.0 – P04-02 Token-Vorschau – ' + name;
+  }
+  if (select) select.addEventListener('change', () => apply(select.value));
+  const initial = new URLSearchParams(location.search).get('scheme') || 'Base';
+  apply(initial);
+  window.__FHCC_TOKENS_PREVIEW__ = { scheme: () => document.documentElement.dataset.fhScheme, apply, names };
+})();
+</script>
+</body>
+</html>

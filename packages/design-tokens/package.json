@@ -1,0 +1,28 @@
+{
+  "name": "@fhcc5/design-tokens",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "FHCC 5.0 – P04-02 Design-Tokens aus dem unveränderten Design-Master (7 StarryNight-Schemes, DM Sans, Skalen, Fokus, Bewegung)",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./styles/tokens.css",
+    "./tokens.json": "./src/generated/tokens.json",
+    "./notices": "./THIRD-PARTY-NOTICES.md"
+  },
+  "files": [
+    "dist",
+    "styles",
+    "assets",
+    "src/generated/tokens.json",
+    "THIRD-PARTY-NOTICES.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --config ../../vitest.config.ts"
+  }
+}
