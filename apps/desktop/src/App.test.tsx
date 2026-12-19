@@ -135,8 +135,8 @@ describe('configuration editor', () => {
   });
 
   it('validates module IDs locally and shows field errors', async () => {
-    const values = { general: { language: 'de' as const, minimizeToTray: true, startEngineWithUi: false as const }, modules: { enabledIds: ['tickets'] } };
-    const api = createMockApi({ getConfig: async () => ({ schemaVersion: 1, revision: 2, updatedAt: '2026-12-18T10:00:00.000Z', values }) });
+    const values = { general: { language: 'de' as const, minimizeToTray: true, startEngineWithUi: false as const }, modules: { enabledIds: ['tickets'] }, appearance: { scheme: 'Base' as const, motion: true } };
+    const api = createMockApi({ getConfig: async () => ({ schemaVersion: 2, revision: 2, updatedAt: '2026-12-18T10:00:00.000Z', values }) });
     renderApp(api, '/settings');
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Gespeicherter Stand' })).toBeTruthy());
     // Toggle a module on and off again, then save works with valid values.

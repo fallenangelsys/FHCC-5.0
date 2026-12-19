@@ -1,32 +1,43 @@
 import { useEffect, useState } from 'react';
-import { MODULE_REGISTRY, type ConfigDocument, type ConfigValues } from '@fhcc5/contracts';
+import { MODULE_REGISTRY, type ConfigValues } from '@fhcc5/contracts';
 import { cloneConfigValues, validateConfigValues, type ConfigIssue } from '@fhcc5/configuration';
 import { formatDateTime } from '@fhcc5/shared';
 import { normalizeUnknownError, type StructuredError } from '@fhcc5/diagnostics';
 import { useEngine } from '../state/EngineProvider.js';
-import { useApi } from '../state/context.js';
-import { useResource } from '../state/useResource.js';
+import { SCHEME_LABELS, useTheme } from '../state/ThemeProvider.js';
 import { ErrorNotice, InfoNotice } from '../components/ui.js';
 
 export function SettingsPage() {
-  const api = useApi();
-  const { reachable, instanceEpoch } = useEngine();
-  const { resource, reload } = useResource(() => api.getConfig(), [api, reachable, instanceEpoch], reachable);
+  const { reachable } = useEngine();
+  const theme = useTheme();
+  const {
+    configDoc: confirmed,
+    configStatus,
+    configError,
+    saving,
+    saveValues,
+    reloadConfig,
+    scheme,
+    motionPreference,
+    reducedMotion,
+  } = theme;
 
-  const [confirmed, setConfirmed] = useState<ConfigDocument | null>(null);
   const [draft, setDraft] = useState<ConfigValues | null>(null);
-  const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<StructuredError | null>(null);
   const [issues, setIssues] = useState<ConfigIssue[]>([]);
   const [success, setSuccess] = useState<string | null>(null);
 
-  // Bestätigte Backend-Konfiguration übernehmen; ein vorhandener Entwurf wird nicht überschrieben.
+  // Bestätigte Backend-Konfiguration übernehmen; ein vorhandener Entwurf wird nicht überschrieben,
+  // die Darstellung wird jedoch immer aus der zentralen Konfiguration gespiegelt (keine parallele Theme-Ablage).
   useEffect(() => {
-    if (resource.state === 'ready') {
-      setConfirmed(resource.data);
-      setDraft((prev) => prev ?? cloneConfigValues(resource.data.values));
-    }
-  }, [resource]);
+    if (!confirmed) return;
+    setDraft((prev) => {
+      if (!prev) return cloneConfigValues(confirmed.values);
+      const next = cloneConfigValues(prev);
+      next.appearance = { ...confirmed.values.appearance };
+      return next;
+    });
+  }, [confirmed]);
 
   const dirty = Boolean(draft && confirmed && JSON.stringify(draft) !== JSON.stringify(confirmed.values));
 
@@ -47,18 +58,14 @@ export function SettingsPage() {
       setIssues(validation.issues);
       return;
     }
-    setSaving(true);
     try {
-      const saved = await api.saveConfig({ expectedRevision: confirmed.revision, values: validation.value });
+      const saved = await saveValues(validation.value);
       // Erfolg wird erst nach bestätigter Antwort der Engine angezeigt.
-      setConfirmed(saved);
       setDraft(cloneConfigValues(saved.values));
       setSuccess(`Konfiguration bestätigt gespeichert (Revision ${saved.revision}).`);
     } catch (e) {
       setSaveError(normalizeUnknownError(e));
       setSuccess(null);
-    } finally {
-      setSaving(false);
     }
   }
 
@@ -72,18 +79,17 @@ export function SettingsPage() {
 
   function reloadConfirmed() {
     setDraft(null);
-    setConfirmed(null);
     setSaveError(null);
     setIssues([]);
     setSuccess(null);
-    reload();
+    reloadConfig();
   }
 
   return (
     <div className="page">
       <header className="page-head">
         <div>
-          <p className="eyebrow">Versionierte Konfiguration (Schema v1)</p>
+          <p className="eyebrow">Versionierte Konfiguration (Schema v2)</p>
           <h1>Einstellungen der Test-Engine</h1>
           <p className="lead">Gespeicherter Stand und Entwurf sind getrennt. Eine Speicherung wird nur nach bestätigter Antwort der Engine als erfolgreich angezeigt. Die Werte gelten ausschließlich für die synthetische Test-Engine.</p>
         </div>
@@ -91,10 +97,10 @@ export function SettingsPage() {
 
       {!reachable ? (
         <InfoNotice tone="neutral">Die Test-Engine ist nicht erreichbar. Gespeicherte Konfiguration und Entwurf können derzeit nicht geladen oder gespeichert werden.</InfoNotice>
-      ) : resource.state === 'loading' ? (
+      ) : configStatus === 'loading' ? (
         <p role="status">Konfiguration wird geladen …</p>
-      ) : resource.state === 'error' ? (
-        <ErrorNotice error={resource.error} onRetry={reloadConfirmed} />
+      ) : configStatus === 'error' ? (
+        <ErrorNotice error={configError} onRetry={reloadConfirmed} />
       ) : null}
 
       {saveError ? (
@@ -116,7 +122,7 @@ export function SettingsPage() {
         </div>
       ) : null}
 
-      {confirmed && draft && reachable ? (
+      {confirmed && draft && reachable && configStatus !== 'error' ? (
         <>
           <section className="panel" aria-labelledby="saved-state-title">
             <h2 id="saved-state-title">Gespeicherter Stand</h2>
@@ -124,8 +130,11 @@ export function SettingsPage() {
               <dt>Schema-Version</dt><dd>{confirmed.schemaVersion}</dd>
               <dt>Revision</dt><dd>{confirmed.revision}</dd>
               <dt>Zuletzt gespeichert</dt><dd>{formatDateTime(confirmed.updatedAt)}</dd>
+              <dt>Design</dt><dd>{SCHEME_LABELS[scheme]}</dd>
+              <dt>Animation</dt><dd>{motionPreference ? 'an' : 'aus'}{reducedMotion ? ' (Systemeinstellung: reduzierte Bewegung aktiv)' : ''}</dd>
               <dt>Status</dt><dd>{dirty ? 'Ungespeicherte Änderungen im Entwurf' : 'Entwurf entspricht dem gespeicherten Stand'}</dd>
             </dl>
+            <p className="hint">Design und Animation werden über die Kopfleiste geändert und dauerhaft in dieser zentralen Konfiguration gespeichert (Schema v2). Dieser Entwurf ändert Sprache, Tray-Verhalten und Modul-Metadaten.</p>
           </section>
 
           <form

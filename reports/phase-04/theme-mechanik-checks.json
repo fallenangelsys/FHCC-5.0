@@ -1,0 +1,1235 @@
+{
+  "schema": "fhcc5.p04-03.theme-mechanism-checks/v1",
+  "generatedAt": "2026-12-19T18:51:47.339Z",
+  "master": {
+    "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+    "expectedSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "actualSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "unchanged": true
+  },
+  "checks": [
+    {
+      "id": "THEME-STAT-01",
+      "area": "Statik",
+      "title": "Design-Master unverändert (SHA-256)",
+      "pass": true,
+      "details": {
+        "sha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d"
+      }
+    },
+    {
+      "id": "THEME-STAT-02",
+      "area": "Statik",
+      "title": "Desktop bindet das Token-Paket ein und nutzt keine hartcodierten Farben",
+      "pass": true,
+      "details": {
+        "tokenImport": true,
+        "hardcodedHex": [],
+        "hardcodedRgb": []
+      }
+    },
+    {
+      "id": "THEME-STAT-03",
+      "area": "Statik",
+      "title": "Token-Paket, Vertrag und App decken exakt 7 Schemes ab",
+      "pass": true,
+      "details": {
+        "tokenSchemes": [
+          "Base",
+          "Cotton-candy",
+          "Forest",
+          "Galaxy",
+          "Orange",
+          "Sky",
+          "Sunrise"
+        ],
+        "contractSchemes": [
+          "Base",
+          "Cotton-candy",
+          "Forest",
+          "Galaxy",
+          "Orange",
+          "Sky",
+          "Sunrise"
+        ]
+      }
+    },
+    {
+      "id": "THEME-STAT-04",
+      "area": "Statik",
+      "title": "Keine parallele Ablage; Einstellungen und Kopfleiste nutzen dieselbe Konfigurationsschicht",
+      "pass": true,
+      "details": {
+        "storageHits": [],
+        "singleWritePath": true
+      }
+    },
+    {
+      "id": "THEME-STAT-05",
+      "area": "Statik",
+      "title": "Bewegung wird über data-motion und prefers-reduced-motion gesteuert",
+      "pass": true,
+      "details": {
+        "attr": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "id": "THEME-BR-01",
+      "area": "Browser",
+      "title": "Alle 7 Schemes über Design-Auswahlfeld, CSS-Spiegelung und Token-Werte (364 Variablen + Scrim)",
+      "pass": true,
+      "details": {
+        "schemes": [
+          {
+            "scheme": "Base",
+            "variablesChecked": 52,
+            "mismatches": 0,
+            "scrimOk": true,
+            "ok": true
+          },
+          {
+            "scheme": "Cotton-candy",
+            "variablesChecked": 52,
+            "mismatches": 0,
+            "scrimOk": true,
+            "ok": true
+          },
+          {
+            "scheme": "Forest",
+            "variablesChecked": 52,
+            "mismatches": 0,
+            "scrimOk": true,
+            "ok": true
+          },
+          {
+            "scheme": "Galaxy",
+            "variablesChecked": 52,
+            "mismatches": 0,
+            "scrimOk": true,
+            "ok": true
+          },
+          {
+            "scheme": "Orange",
+            "variablesChecked": 52,
+            "mismatches": 0,
+            "scrimOk": true,
+            "ok": true
+          },
+          {
+            "scheme": "Sky",
+            "variablesChecked": 52,
+            "mismatches": 0,
+            "scrimOk": true,
+            "ok": true
+          },
+          {
+            "scheme": "Sunrise",
+            "variablesChecked": 52,
+            "mismatches": 0,
+            "scrimOk": true,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "THEME-BR-02",
+      "area": "Browser",
+      "title": "Tatsächliche Oberfläche nutzt Theme-Farben und die geladene Schrift DM (DM Sans)",
+      "pass": true,
+      "details": {
+        "actualPanelColors": true,
+        "fontLoaded": true
+      }
+    },
+    {
+      "id": "THEME-BR-03",
+      "area": "Browser",
+      "title": "Bewegungsschalter speichert an/aus über die zentrale Konfiguration und setzt data-motion",
+      "pass": true,
+      "details": {
+        "beforeSaveCalls": 6,
+        "off": {
+          "motion": "off",
+          "text": "Animation aus",
+          "pressed": "false",
+          "saved": {
+            "expectedRevision": 6,
+            "scheme": "Sunrise",
+            "motion": false,
+            "revision": 7
+          }
+        },
+        "on": {
+          "motion": "on",
+          "text": "Animation an",
+          "pressed": "true",
+          "saved": {
+            "expectedRevision": 7,
+            "scheme": "Sunrise",
+            "motion": true,
+            "revision": 8
+          }
+        },
+        "toggleOffSaved": true,
+        "toggleOnSaved": true,
+        "revisionContinuity": true
+      }
+    },
+    {
+      "id": "THEME-BR-04",
+      "area": "Browser",
+      "title": "prefers-reduced-motion hat Vorrang; Schalter deaktiviert, keine Speicherung",
+      "pass": true,
+      "details": {
+        "motion": "off",
+        "toggleDisabled": true,
+        "toggleTitle": "Systemeinstellung: reduzierte Bewegung",
+        "toggleText": "Animation aus",
+        "pressed": "false",
+        "noteVisible": true,
+        "savesBeforeClick": 8,
+        "savesAfterClick": 8,
+        "noSaveWhileReduced": true,
+        "restoredMotionOn": true
+      }
+    },
+    {
+      "id": "THEME-BR-05",
+      "area": "Browser",
+      "title": "Einstellungsseite zeigt denselben gespeicherten Design-/Animationsstand",
+      "pass": true,
+      "details": {
+        "pairs": {
+          "Schema-Version": "2",
+          "Revision": "9",
+          "Zuletzt gespeichert": "18.12.2026, 11:05:08",
+          "Design": "Forest",
+          "Animation": "an",
+          "Status": "Entwurf entspricht dem gespeicherten Stand"
+        },
+        "schemeAttr": "Forest",
+        "selectValue": "Forest",
+        "heading": "Einstellungen der Test-Engine"
+      }
+    },
+    {
+      "id": "THEME-BR-06",
+      "area": "Browser",
+      "title": "Keine externen Netzwerkanfragen und keine Browserfehler im Prüflauf",
+      "pass": true,
+      "details": {
+        "network": {
+          "requestCount": 7,
+          "hosts": [
+            "127.0.0.1:57011"
+          ],
+          "external": []
+        },
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "THEME-BR-07",
+      "area": "Browser",
+      "title": "Screenshots (7 Themes + Einstellungen) erzeugt",
+      "pass": true,
+      "details": [
+        {
+          "scheme": "Base",
+          "file": "reports/screenshots/theme-mechanik/base.png",
+          "bytes": 161255,
+          "sha256": "cb5056c6764abb83370b8dc7df7e6754e44d38ea49400903bf2e3b614c1fa542"
+        },
+        {
+          "scheme": "Cotton-candy",
+          "file": "reports/screenshots/theme-mechanik/cotton-candy.png",
+          "bytes": 158936,
+          "sha256": "5110304bafc364077c4e11f8f574fe7e064669ec4617068650a4eeb26820bc53"
+        },
+        {
+          "scheme": "Forest",
+          "file": "reports/screenshots/theme-mechanik/forest.png",
+          "bytes": 159521,
+          "sha256": "a07bb5efb84475077ccade7d613c30957d693121a0fe39732170b02fd89c325f"
+        },
+        {
+          "scheme": "Galaxy",
+          "file": "reports/screenshots/theme-mechanik/galaxy.png",
+          "bytes": 155054,
+          "sha256": "d9dc61aa99b43071792b99904339e0649d0c6bfbf2d103d26d7dc63495c05e18"
+        },
+        {
+          "scheme": "Orange",
+          "file": "reports/screenshots/theme-mechanik/orange.png",
+          "bytes": 155294,
+          "sha256": "b7719e2cf433c83cb9366d825997fdba300b12d94bdc5a95a8e5e1e9d88361e0"
+        },
+        {
+          "scheme": "Sky",
+          "file": "reports/screenshots/theme-mechanik/sky.png",
+          "bytes": 159477,
+          "sha256": "981321b7bdd254e08ebe07e914cce6ba81482c9c46db3ab0b1a279db2bda05c5"
+        },
+        {
+          "scheme": "Sunrise",
+          "file": "reports/screenshots/theme-mechanik/sunrise.png",
+          "bytes": 155666,
+          "sha256": "fffd66f0da40957e26d11d8ab16ad7964de6109f209535c17c2699a4d11c01f9"
+        },
+        {
+          "scheme": "Forest (Einstellungsseite)",
+          "file": "reports/screenshots/theme-mechanik/einstellungen-forest.png",
+          "bytes": 148579,
+          "sha256": "578aa0de9d719709712b2a28002704bcab26cea3de9641e62bb6eca173f6202a"
+        }
+      ]
+    }
+  ],
+  "results": {
+    "browserStatic": {
+      "sevenSchemes": true,
+      "sevenSchemeVariables": true,
+      "scrim": true,
+      "actualPanelColors": true,
+      "fontLoaded": true,
+      "sevenOptions": true,
+      "motion": true,
+      "reducedMotion": true,
+      "settingsSynced": true,
+      "noExternalRequests": true,
+      "noBrowserErrors": true
+    },
+    "browser": {
+      "schemes": [
+        {
+          "scheme": "Base",
+          "state": {
+            "scheme": "Base",
+            "motion": "on",
+            "vars": {
+              "--spice-star": "#FFFFFF",
+              "--spice-star-glow": "#FFFFFF",
+              "--spice-shooting-star": "#FFFFFF",
+              "--spice-shooting-star-glow": "#FFFFFF",
+              "--spice-main": "#000000",
+              "--spice-main-elevated": "#152238",
+              "--spice-card": "#152238",
+              "--spice-sidebar": "#142B44",
+              "--spice-sidebar-alt": "#000000",
+              "--spice-text": "#FFFFFF",
+              "--spice-subtext": "#ADB5BD",
+              "--spice-button-active": "#FFF3C4",
+              "--spice-button": "#FFF3C4",
+              "--spice-button-disabled": "#000000",
+              "--spice-highlight": "#191919",
+              "--spice-highlight-elevated": "#152238",
+              "--spice-shadow": "#000000",
+              "--spice-selected-row": "#FFFFFF",
+              "--spice-misc": "#7F7F7F",
+              "--spice-notification-error": "#E22134",
+              "--spice-notification": "#4687D6",
+              "--spice-tab-active": "#333333",
+              "--spice-player": "#181818",
+              "--fh-panel": "#152238",
+              "--fh-raised": "#131f32",
+              "--fh-row": "#111c2e",
+              "--fh-soft": "#0f1828",
+              "--fh-border": "#FFFFFF29",
+              "--fh-border-hover": "#FFFFFF66",
+              "--fh-on-panel": "#FFFFFF",
+              "--fh-on-panel-muted": "#ADB5BD",
+              "--fh-panel-accent": "#85919e",
+              "--fh-panel-green": "#89ffc8",
+              "--fh-panel-green-bg": "#123c28",
+              "--fh-row-ink-inverse": "#FFFFFF",
+              "--fh-button-ink": "#000000",
+              "--fh-button-active-ink": "#000000",
+              "--fh-page-ink": "#FFFFFF",
+              "--fh-page-muted": "#ADB5BD",
+              "--fh-page-green": "#77f0ac",
+              "--fh-footer-ink": "#ADB5BD",
+              "--fh-hero-ink": "#FFFFFF",
+              "--fh-hero-muted": "#ADB5BD",
+              "--fh-action": "#85919e",
+              "--fh-action-hover": "#707a85",
+              "--fh-action-pressed": "#606872",
+              "--fh-action-ink": "#000000",
+              "--fh-action-hover-ink": "#000000",
+              "--fh-action-pressed-ink": "#FFFFFF",
+              "--fh-action-soft": "#303d50",
+              "--fh-action-soft-ink": "#FFFFFF",
+              "--fh-action-outline": "#85919e",
+              "--fh-label-scrim": "transparent"
+            },
+            "headerBg": "rgb(21, 34, 56)",
+            "headerBgExpectedRaw": "#152238",
+            "panelBg": "rgb(21, 34, 56)",
+            "panelBgExpectedRaw": "#152238",
+            "bodyColor": "rgb(255, 255, 255)",
+            "selectValue": "Base",
+            "selectDisabled": false,
+            "optionValues": [
+              "Base",
+              "Cotton-candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "optionLabels": [
+              "Base",
+              "Cotton Candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "toggleText": "Animation an",
+            "togglePressed": "true",
+            "toggleDisabled": false,
+            "toggleTitle": "Animation an oder aus (dauerhaft gespeichert)",
+            "heading": "Systemzustand",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "fontStatus": "loaded",
+            "bodyFont": "DM, system-ui, sans-serif"
+          },
+          "variablesChecked": 52,
+          "varMismatches": [],
+          "scrim": {
+            "expected": "transparent",
+            "actual": "transparent",
+            "ok": true
+          },
+          "headerBg": {
+            "actual": "rgb(21, 34, 56)",
+            "expectedToken": "#152238",
+            "ok": true
+          },
+          "panelBgOk": true,
+          "ok": true
+        },
+        {
+          "scheme": "Cotton-candy",
+          "state": {
+            "scheme": "Cotton-candy",
+            "motion": "on",
+            "vars": {
+              "--spice-star": "#FFFFFF",
+              "--spice-star-glow": "#FFFFFF",
+              "--spice-shooting-star": "#FFFFFF",
+              "--spice-shooting-star-glow": "#FFFFFF",
+              "--spice-main": "#000000",
+              "--spice-main-elevated": "#9F45B0",
+              "--spice-card": "#9F45B0",
+              "--spice-sidebar": "#509BE1",
+              "--spice-sidebar-alt": "#FF71B2",
+              "--spice-text": "#FFFFFF",
+              "--spice-subtext": "#FFF4F4",
+              "--spice-button-active": "#D3E9FF",
+              "--spice-button": "#D3E9FF",
+              "--spice-button-disabled": "#FFFFFF",
+              "--spice-highlight": "#A763B6",
+              "--spice-highlight-elevated": "#7F78BE",
+              "--spice-shadow": "#000000",
+              "--spice-selected-row": "#FFA0AD",
+              "--spice-misc": "#7F7F7F",
+              "--spice-notification-error": "#E22134",
+              "--spice-notification": "#4687D6",
+              "--spice-tab-active": "#333333",
+              "--spice-player": "#181818",
+              "--fh-panel": "#9F45B0",
+              "--fh-raised": "#8f3e9e",
+              "--fh-row": "#823990",
+              "--fh-soft": "#71317d",
+              "--fh-border": "#FFFFFF29",
+              "--fh-border-hover": "#FFFFFF66",
+              "--fh-on-panel": "#FFFFFF",
+              "--fh-on-panel-muted": "#FFF4F4",
+              "--fh-panel-accent": "#ffeaf3",
+              "--fh-panel-green": "#89ffc8",
+              "--fh-panel-green-bg": "#123c28",
+              "--fh-row-ink-inverse": "#FFFFFF",
+              "--fh-button-ink": "#000000",
+              "--fh-button-active-ink": "#000000",
+              "--fh-page-ink": "#000000",
+              "--fh-page-muted": "#000000",
+              "--fh-page-green": "#000000",
+              "--fh-footer-ink": "#000000",
+              "--fh-hero-ink": "#000000",
+              "--fh-hero-muted": "#000000",
+              "--fh-action": "#ff9ac8",
+              "--fh-action-hover": "#d681a8",
+              "--fh-action-pressed": "#b86f90",
+              "--fh-action-ink": "#000000",
+              "--fh-action-hover-ink": "#000000",
+              "--fh-action-pressed-ink": "#000000",
+              "--fh-action-soft": "#b659b6",
+              "--fh-action-soft-ink": "#000000",
+              "--fh-action-outline": "#ffeaf3",
+              "--fh-label-scrim": "transparent"
+            },
+            "headerBg": "rgb(159, 69, 176)",
+            "headerBgExpectedRaw": "#9F45B0",
+            "panelBg": "rgb(159, 69, 176)",
+            "panelBgExpectedRaw": "#9F45B0",
+            "bodyColor": "rgb(0, 0, 0)",
+            "selectValue": "Cotton-candy",
+            "selectDisabled": false,
+            "optionValues": [
+              "Base",
+              "Cotton-candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "optionLabels": [
+              "Base",
+              "Cotton Candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "toggleText": "Animation an",
+            "togglePressed": "true",
+            "toggleDisabled": false,
+            "toggleTitle": "Animation an oder aus (dauerhaft gespeichert)",
+            "heading": "Systemzustand",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "fontStatus": "loaded",
+            "bodyFont": "DM, system-ui, sans-serif"
+          },
+          "variablesChecked": 52,
+          "varMismatches": [],
+          "scrim": {
+            "expected": "transparent",
+            "actual": "transparent",
+            "ok": true
+          },
+          "headerBg": {
+            "actual": "rgb(159, 69, 176)",
+            "expectedToken": "#9F45B0",
+            "ok": true
+          },
+          "panelBgOk": true,
+          "ok": true
+        },
+        {
+          "scheme": "Forest",
+          "state": {
+            "scheme": "Forest",
+            "motion": "on",
+            "vars": {
+              "--spice-star": "#FFFFFF",
+              "--spice-star-glow": "#FFFFFF",
+              "--spice-shooting-star": "#FFFFFF",
+              "--spice-shooting-star-glow": "#FFFFFF",
+              "--spice-main": "#000000",
+              "--spice-main-elevated": "#011502",
+              "--spice-card": "#011502",
+              "--spice-sidebar": "#14442B",
+              "--spice-sidebar-alt": "#000000",
+              "--spice-text": "#FFFFFF",
+              "--spice-subtext": "#ADB5BD",
+              "--spice-button-active": "#9893DA",
+              "--spice-button": "#C4C6FF",
+              "--spice-button-disabled": "#000000",
+              "--spice-highlight": "#191919",
+              "--spice-highlight-elevated": "#011502",
+              "--spice-shadow": "#000000",
+              "--spice-selected-row": "#FFFFFF",
+              "--spice-misc": "#DBF9F4",
+              "--spice-notification-error": "#E22134",
+              "--spice-notification": "#77BE80",
+              "--spice-tab-active": "#333333",
+              "--spice-player": "#181818",
+              "--fh-panel": "#011502",
+              "--fh-raised": "#011302",
+              "--fh-row": "#011102",
+              "--fh-soft": "#010f01",
+              "--fh-border": "#FFFFFF29",
+              "--fh-border-hover": "#FFFFFF66",
+              "--fh-on-panel": "#FFFFFF",
+              "--fh-on-panel-muted": "#ADB5BD",
+              "--fh-panel-accent": "#87a093",
+              "--fh-panel-green": "#89ffc8",
+              "--fh-panel-green-bg": "#123c28",
+              "--fh-row-ink-inverse": "#FFFFFF",
+              "--fh-button-ink": "#000000",
+              "--fh-button-active-ink": "#000000",
+              "--fh-page-ink": "#FFFFFF",
+              "--fh-page-muted": "#ADB5BD",
+              "--fh-page-green": "#77f0ac",
+              "--fh-footer-ink": "#ADB5BD",
+              "--fh-hero-ink": "#FFFFFF",
+              "--fh-hero-muted": "#ADB5BD",
+              "--fh-action": "#87a093",
+              "--fh-action-hover": "#71867b",
+              "--fh-action-pressed": "#61736a",
+              "--fh-action-ink": "#000000",
+              "--fh-action-hover-ink": "#000000",
+              "--fh-action-pressed-ink": "#FFFFFF",
+              "--fh-action-soft": "#213625",
+              "--fh-action-soft-ink": "#FFFFFF",
+              "--fh-action-outline": "#87a093",
+              "--fh-label-scrim": "transparent"
+            },
+            "headerBg": "rgb(1, 21, 2)",
+            "headerBgExpectedRaw": "#011502",
+            "panelBg": "rgb(1, 21, 2)",
+            "panelBgExpectedRaw": "#011502",
+            "bodyColor": "rgb(255, 255, 255)",
+            "selectValue": "Forest",
+            "selectDisabled": false,
+            "optionValues": [
+              "Base",
+              "Cotton-candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "optionLabels": [
+              "Base",
+              "Cotton Candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "toggleText": "Animation an",
+            "togglePressed": "true",
+            "toggleDisabled": false,
+            "toggleTitle": "Animation an oder aus (dauerhaft gespeichert)",
+            "heading": "Systemzustand",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "fontStatus": "loaded",
+            "bodyFont": "DM, system-ui, sans-serif"
+          },
+          "variablesChecked": 52,
+          "varMismatches": [],
+          "scrim": {
+            "expected": "transparent",
+            "actual": "transparent",
+            "ok": true
+          },
+          "headerBg": {
+            "actual": "rgb(1, 21, 2)",
+            "expectedToken": "#011502",
+            "ok": true
+          },
+          "panelBgOk": true,
+          "ok": true
+        },
+        {
+          "scheme": "Galaxy",
+          "state": {
+            "scheme": "Galaxy",
+            "motion": "on",
+            "vars": {
+              "--spice-star": "#FFFFFF",
+              "--spice-star-glow": "#FFFFFF",
+              "--spice-shooting-star": "#FFFFFF",
+              "--spice-shooting-star-glow": "#FFFFFF",
+              "--spice-main": "#000000",
+              "--spice-main-elevated": "#9F45B0",
+              "--spice-card": "#9F45B0",
+              "--spice-sidebar": "#B133C9",
+              "--spice-sidebar-alt": "#00076F",
+              "--spice-text": "#FFE4F2",
+              "--spice-subtext": "#FFFFFF",
+              "--spice-button-active": "#FFF3C4",
+              "--spice-button": "#FFF3C4",
+              "--spice-button-disabled": "#939BB6",
+              "--spice-highlight": "#9D00FF",
+              "--spice-highlight-elevated": "#9D00FF",
+              "--spice-shadow": "#000000",
+              "--spice-selected-row": "#FFFFFF",
+              "--spice-misc": "#7F7F7F",
+              "--spice-notification-error": "#E22134",
+              "--spice-notification": "#4687D6",
+              "--spice-tab-active": "#333333",
+              "--spice-player": "#181818",
+              "--fh-panel": "#9F45B0",
+              "--fh-raised": "#8f3e9e",
+              "--fh-row": "#823990",
+              "--fh-soft": "#71317d",
+              "--fh-border": "#FFFFFF29",
+              "--fh-border-hover": "#FFFFFF66",
+              "--fh-on-panel": "#FFFFFF",
+              "--fh-on-panel-muted": "#FFFFFF",
+              "--fh-panel-accent": "#f7eafa",
+              "--fh-panel-green": "#89ffc8",
+              "--fh-panel-green-bg": "#123c28",
+              "--fh-row-ink-inverse": "#FFFFFF",
+              "--fh-button-ink": "#000000",
+              "--fh-button-active-ink": "#000000",
+              "--fh-page-ink": "#FFE4F2",
+              "--fh-page-muted": "#FFFFFF",
+              "--fh-page-green": "#77f0ac",
+              "--fh-footer-ink": "#FFFFFF",
+              "--fh-hero-ink": "#FFE4F2",
+              "--fh-hero-muted": "#FFFFFF",
+              "--fh-action": "#cf81de",
+              "--fh-action-hover": "#ae6cba",
+              "--fh-action-pressed": "#955da0",
+              "--fh-action-ink": "#000000",
+              "--fh-action-hover-ink": "#000000",
+              "--fh-action-pressed-ink": "#FFFFFF",
+              "--fh-action-soft": "#ab53bb",
+              "--fh-action-soft-ink": "#000000",
+              "--fh-action-outline": "#f7eafa",
+              "--fh-label-scrim": "rgb(0 0 0 / 58%)"
+            },
+            "headerBg": "rgb(159, 69, 176)",
+            "headerBgExpectedRaw": "#9F45B0",
+            "panelBg": "rgb(159, 69, 176)",
+            "panelBgExpectedRaw": "#9F45B0",
+            "bodyColor": "rgb(255, 228, 242)",
+            "selectValue": "Galaxy",
+            "selectDisabled": false,
+            "optionValues": [
+              "Base",
+              "Cotton-candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "optionLabels": [
+              "Base",
+              "Cotton Candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "toggleText": "Animation an",
+            "togglePressed": "true",
+            "toggleDisabled": false,
+            "toggleTitle": "Animation an oder aus (dauerhaft gespeichert)",
+            "heading": "Systemzustand",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "fontStatus": "loaded",
+            "bodyFont": "DM, system-ui, sans-serif"
+          },
+          "variablesChecked": 52,
+          "varMismatches": [],
+          "scrim": {
+            "expected": "rgb(0 0 0 / 58%)",
+            "actual": "rgb(0 0 0 / 58%)",
+            "ok": true
+          },
+          "headerBg": {
+            "actual": "rgb(159, 69, 176)",
+            "expectedToken": "#9F45B0",
+            "ok": true
+          },
+          "panelBgOk": true,
+          "ok": true
+        },
+        {
+          "scheme": "Orange",
+          "state": {
+            "scheme": "Orange",
+            "motion": "on",
+            "vars": {
+              "--spice-star": "#FFE234",
+              "--spice-star-glow": "#FFF3AD",
+              "--spice-shooting-star": "#FFF099",
+              "--spice-shooting-star-glow": "#FFFCEA",
+              "--spice-main": "#000000",
+              "--spice-main-elevated": "#E69138",
+              "--spice-card": "#C37728",
+              "--spice-sidebar": "#E69138",
+              "--spice-sidebar-alt": "#000000",
+              "--spice-text": "#FFFFFF",
+              "--spice-subtext": "#FFFFFF",
+              "--spice-button-active": "#E06666",
+              "--spice-button": "#FBE39B",
+              "--spice-button-disabled": "#000000",
+              "--spice-highlight": "#191919",
+              "--spice-highlight-elevated": "#E69138",
+              "--spice-shadow": "#000000",
+              "--spice-selected-row": "#FFFFFF",
+              "--spice-misc": "#F9F7DB",
+              "--spice-notification-error": "#E22134",
+              "--spice-notification": "#E69138",
+              "--spice-tab-active": "#333333",
+              "--spice-player": "#181818",
+              "--fh-panel": "#C37728",
+              "--fh-raised": "#c9853e",
+              "--fh-row": "#ce8f4f",
+              "--fh-soft": "#d49e66",
+              "--fh-border": "#080A1429",
+              "--fh-border-hover": "#080A1466",
+              "--fh-on-panel": "#000000",
+              "--fh-on-panel-muted": "#000000",
+              "--fh-panel-accent": "#271e15",
+              "--fh-panel-green": "#0a4729",
+              "--fh-panel-green-bg": "#d6fbe5",
+              "--fh-row-ink-inverse": "#080A14",
+              "--fh-button-ink": "#000000",
+              "--fh-button-active-ink": "#000000",
+              "--fh-page-ink": "#FFFFFF",
+              "--fh-page-muted": "#FFFFFF",
+              "--fh-page-green": "#77f0ac",
+              "--fh-footer-ink": "#000000",
+              "--fh-hero-ink": "#FFFFFF",
+              "--fh-hero-muted": "#FFFFFF",
+              "--fh-action": "#efb980",
+              "--fh-action-hover": "#c99b6c",
+              "--fh-action-pressed": "#ac855c",
+              "--fh-action-ink": "#000000",
+              "--fh-action-hover-ink": "#000000",
+              "--fh-action-pressed-ink": "#000000",
+              "--fh-action-soft": "#ce873d",
+              "--fh-action-soft-ink": "#000000",
+              "--fh-action-outline": "#271e15",
+              "--fh-label-scrim": "rgb(0 0 0 / 58%)"
+            },
+            "headerBg": "rgb(195, 119, 40)",
+            "headerBgExpectedRaw": "#C37728",
+            "panelBg": "rgb(195, 119, 40)",
+            "panelBgExpectedRaw": "#C37728",
+            "bodyColor": "rgb(255, 255, 255)",
+            "selectValue": "Orange",
+            "selectDisabled": false,
+            "optionValues": [
+              "Base",
+              "Cotton-candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "optionLabels": [
+              "Base",
+              "Cotton Candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "toggleText": "Animation an",
+            "togglePressed": "true",
+            "toggleDisabled": false,
+            "toggleTitle": "Animation an oder aus (dauerhaft gespeichert)",
+            "heading": "Systemzustand",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "fontStatus": "loaded",
+            "bodyFont": "DM, system-ui, sans-serif"
+          },
+          "variablesChecked": 52,
+          "varMismatches": [],
+          "scrim": {
+            "expected": "rgb(0 0 0 / 58%)",
+            "actual": "rgb(0 0 0 / 58%)",
+            "ok": true
+          },
+          "headerBg": {
+            "actual": "rgb(195, 119, 40)",
+            "expectedToken": "#C37728",
+            "ok": true
+          },
+          "panelBgOk": true,
+          "ok": true
+        },
+        {
+          "scheme": "Sky",
+          "state": {
+            "scheme": "Sky",
+            "motion": "on",
+            "vars": {
+              "--spice-star": "#FFFFFF",
+              "--spice-star-glow": "#FFFFFF",
+              "--spice-shooting-star": "#FFFFFF",
+              "--spice-shooting-star-glow": "#FFFFFF",
+              "--spice-main": "#000000",
+              "--spice-main-elevated": "#6B94F5",
+              "--spice-card": "#6B94F5",
+              "--spice-sidebar": "#62CFF4",
+              "--spice-sidebar-alt": "#1E48A9",
+              "--spice-text": "#FFFFFF",
+              "--spice-subtext": "#040A18",
+              "--spice-button-active": "#FFF3C4",
+              "--spice-button": "#FFF3C4",
+              "--spice-button-disabled": "#000000",
+              "--spice-highlight": "#95B3F8",
+              "--spice-highlight-elevated": "#AAC2F9",
+              "--spice-shadow": "#000000",
+              "--spice-selected-row": "#FFFFFF",
+              "--spice-misc": "#7F7F7F",
+              "--spice-notification-error": "#E22134",
+              "--spice-notification": "#4687D6",
+              "--spice-tab-active": "#333333",
+              "--spice-player": "#181818",
+              "--fh-panel": "#6B94F5",
+              "--fh-raised": "#7a9ff6",
+              "--fh-row": "#86a7f7",
+              "--fh-soft": "#96b3f8",
+              "--fh-border": "#080A1429",
+              "--fh-border-hover": "#080A1466",
+              "--fh-on-panel": "#000000",
+              "--fh-on-panel-muted": "#040A18",
+              "--fh-panel-accent": "#202f34",
+              "--fh-panel-green": "#0a4729",
+              "--fh-panel-green-bg": "#d6fbe5",
+              "--fh-row-ink-inverse": "#080A14",
+              "--fh-button-ink": "#000000",
+              "--fh-button-active-ink": "#000000",
+              "--fh-page-ink": "#FFFFFF",
+              "--fh-page-muted": "#FFFFFF",
+              "--fh-page-green": "#77f0ac",
+              "--fh-footer-ink": "#040A18",
+              "--fh-hero-ink": "#FFFFFF",
+              "--fh-hero-muted": "#FFFFFF",
+              "--fh-action": "#99e0f8",
+              "--fh-action-hover": "#81bcd0",
+              "--fh-action-pressed": "#6ea1b3",
+              "--fh-action-ink": "#000000",
+              "--fh-action-hover-ink": "#000000",
+              "--fh-action-pressed-ink": "#000000",
+              "--fh-action-soft": "#76a6f6",
+              "--fh-action-soft-ink": "#000000",
+              "--fh-action-outline": "#202f34",
+              "--fh-label-scrim": "rgb(0 0 0 / 58%)"
+            },
+            "headerBg": "rgb(107, 148, 245)",
+            "headerBgExpectedRaw": "#6B94F5",
+            "panelBg": "rgb(107, 148, 245)",
+            "panelBgExpectedRaw": "#6B94F5",
+            "bodyColor": "rgb(255, 255, 255)",
+            "selectValue": "Sky",
+            "selectDisabled": false,
+            "optionValues": [
+              "Base",
+              "Cotton-candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "optionLabels": [
+              "Base",
+              "Cotton Candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "toggleText": "Animation an",
+            "togglePressed": "true",
+            "toggleDisabled": false,
+            "toggleTitle": "Animation an oder aus (dauerhaft gespeichert)",
+            "heading": "Systemzustand",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "fontStatus": "loaded",
+            "bodyFont": "DM, system-ui, sans-serif"
+          },
+          "variablesChecked": 52,
+          "varMismatches": [],
+          "scrim": {
+            "expected": "rgb(0 0 0 / 58%)",
+            "actual": "rgb(0 0 0 / 58%)",
+            "ok": true
+          },
+          "headerBg": {
+            "actual": "rgb(107, 148, 245)",
+            "expectedToken": "#6B94F5",
+            "ok": true
+          },
+          "panelBgOk": true,
+          "ok": true
+        },
+        {
+          "scheme": "Sunrise",
+          "state": {
+            "scheme": "Sunrise",
+            "motion": "on",
+            "vars": {
+              "--spice-star": "#FFFFFF",
+              "--spice-star-glow": "#FFFFFF",
+              "--spice-shooting-star": "#FFFFFF",
+              "--spice-shooting-star-glow": "#FFFFFF",
+              "--spice-main": "#000000",
+              "--spice-main-elevated": "#C49C48",
+              "--spice-card": "#C49C48",
+              "--spice-sidebar": "#F83D41",
+              "--spice-sidebar-alt": "#FFAE41",
+              "--spice-text": "#FFFFFF",
+              "--spice-subtext": "#E0E0E0",
+              "--spice-button-active": "#FFF3C4",
+              "--spice-button": "#FFF3C4",
+              "--spice-button-disabled": "#000000",
+              "--spice-highlight": "#191919",
+              "--spice-highlight-elevated": "#C49C48",
+              "--spice-shadow": "#000000",
+              "--spice-selected-row": "#000000",
+              "--spice-misc": "#7F7F7F",
+              "--spice-notification-error": "#E22134",
+              "--spice-notification": "#4687D6",
+              "--spice-tab-active": "#333333",
+              "--spice-player": "#181818",
+              "--fh-panel": "#C49C48",
+              "--fh-raised": "#caa65a",
+              "--fh-row": "#cfae69",
+              "--fh-soft": "#d5b97d",
+              "--fh-border": "#080A1429",
+              "--fh-border-hover": "#080A1466",
+              "--fh-on-panel": "#000000",
+              "--fh-on-panel-muted": "#000000",
+              "--fh-panel-accent": "#452929",
+              "--fh-panel-green": "#0a4729",
+              "--fh-panel-green-bg": "#d6fbe5",
+              "--fh-row-ink-inverse": "#080A14",
+              "--fh-button-ink": "#000000",
+              "--fh-button-active-ink": "#000000",
+              "--fh-page-ink": "#000000",
+              "--fh-page-muted": "#000000",
+              "--fh-page-green": "#000000",
+              "--fh-footer-ink": "#000000",
+              "--fh-hero-ink": "#000000",
+              "--fh-hero-muted": "#000000",
+              "--fh-action": "#fb9698",
+              "--fh-action-hover": "#d37e80",
+              "--fh-action-pressed": "#b56c6d",
+              "--fh-action-ink": "#000000",
+              "--fh-action-hover-ink": "#000000",
+              "--fh-action-pressed-ink": "#000000",
+              "--fh-action-soft": "#d19b5b",
+              "--fh-action-soft-ink": "#000000",
+              "--fh-action-outline": "#452929",
+              "--fh-label-scrim": "transparent"
+            },
+            "headerBg": "rgb(196, 156, 72)",
+            "headerBgExpectedRaw": "#C49C48",
+            "panelBg": "rgb(196, 156, 72)",
+            "panelBgExpectedRaw": "#C49C48",
+            "bodyColor": "rgb(0, 0, 0)",
+            "selectValue": "Sunrise",
+            "selectDisabled": false,
+            "optionValues": [
+              "Base",
+              "Cotton-candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "optionLabels": [
+              "Base",
+              "Cotton Candy",
+              "Forest",
+              "Galaxy",
+              "Orange",
+              "Sky",
+              "Sunrise"
+            ],
+            "toggleText": "Animation an",
+            "togglePressed": "true",
+            "toggleDisabled": false,
+            "toggleTitle": "Animation an oder aus (dauerhaft gespeichert)",
+            "heading": "Systemzustand",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "fontStatus": "loaded",
+            "bodyFont": "DM, system-ui, sans-serif"
+          },
+          "variablesChecked": 52,
+          "varMismatches": [],
+          "scrim": {
+            "expected": "transparent",
+            "actual": "transparent",
+            "ok": true
+          },
+          "headerBg": {
+            "actual": "rgb(196, 156, 72)",
+            "expectedToken": "#C49C48",
+            "ok": true
+          },
+          "panelBgOk": true,
+          "ok": true
+        }
+      ],
+      "screenshots": [
+        {
+          "scheme": "Base",
+          "file": "reports/screenshots/theme-mechanik/base.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 161255,
+          "sha256": "cb5056c6764abb83370b8dc7df7e6754e44d38ea49400903bf2e3b614c1fa542"
+        },
+        {
+          "scheme": "Cotton-candy",
+          "file": "reports/screenshots/theme-mechanik/cotton-candy.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 158936,
+          "sha256": "5110304bafc364077c4e11f8f574fe7e064669ec4617068650a4eeb26820bc53"
+        },
+        {
+          "scheme": "Forest",
+          "file": "reports/screenshots/theme-mechanik/forest.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 159521,
+          "sha256": "a07bb5efb84475077ccade7d613c30957d693121a0fe39732170b02fd89c325f"
+        },
+        {
+          "scheme": "Galaxy",
+          "file": "reports/screenshots/theme-mechanik/galaxy.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 155054,
+          "sha256": "d9dc61aa99b43071792b99904339e0649d0c6bfbf2d103d26d7dc63495c05e18"
+        },
+        {
+          "scheme": "Orange",
+          "file": "reports/screenshots/theme-mechanik/orange.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 155294,
+          "sha256": "b7719e2cf433c83cb9366d825997fdba300b12d94bdc5a95a8e5e1e9d88361e0"
+        },
+        {
+          "scheme": "Sky",
+          "file": "reports/screenshots/theme-mechanik/sky.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 159477,
+          "sha256": "981321b7bdd254e08ebe07e914cce6ba81482c9c46db3ab0b1a279db2bda05c5"
+        },
+        {
+          "scheme": "Sunrise",
+          "file": "reports/screenshots/theme-mechanik/sunrise.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 155666,
+          "sha256": "fffd66f0da40957e26d11d8ab16ad7964de6109f209535c17c2699a4d11c01f9"
+        },
+        {
+          "scheme": "Forest (Einstellungsseite)",
+          "file": "reports/screenshots/theme-mechanik/einstellungen-forest.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 148579,
+          "sha256": "578aa0de9d719709712b2a28002704bcab26cea3de9641e62bb6eca173f6202a"
+        }
+      ],
+      "motion": {
+        "beforeSaveCalls": 6,
+        "off": {
+          "motion": "off",
+          "text": "Animation aus",
+          "pressed": "false",
+          "saved": {
+            "expectedRevision": 6,
+            "scheme": "Sunrise",
+            "motion": false,
+            "revision": 7
+          }
+        },
+        "on": {
+          "motion": "on",
+          "text": "Animation an",
+          "pressed": "true",
+          "saved": {
+            "expectedRevision": 7,
+            "scheme": "Sunrise",
+            "motion": true,
+            "revision": 8
+          }
+        },
+        "toggleOffSaved": true,
+        "toggleOnSaved": true,
+        "revisionContinuity": true
+      },
+      "reducedMotion": {
+        "motion": "off",
+        "toggleDisabled": true,
+        "toggleTitle": "Systemeinstellung: reduzierte Bewegung",
+        "toggleText": "Animation aus",
+        "pressed": "false",
+        "noteVisible": true,
+        "savesBeforeClick": 8,
+        "savesAfterClick": 8,
+        "noSaveWhileReduced": true,
+        "restoredMotionOn": true
+      },
+      "settings": {
+        "pairs": {
+          "Schema-Version": "2",
+          "Revision": "9",
+          "Zuletzt gespeichert": "18.12.2026, 11:05:08",
+          "Design": "Forest",
+          "Animation": "an",
+          "Status": "Entwurf entspricht dem gespeicherten Stand"
+        },
+        "schemeAttr": "Forest",
+        "selectValue": "Forest",
+        "heading": "Einstellungen der Test-Engine"
+      },
+      "network": {
+        "requestCount": 7,
+        "hosts": [
+          "127.0.0.1:57011"
+        ],
+        "external": []
+      },
+      "consoleErrors": []
+    },
+    "browserChecks": {
+      "sevenSchemes": true,
+      "sevenSchemeVariables": true,
+      "scrim": true,
+      "actualPanelColors": true,
+      "fontLoaded": true,
+      "sevenOptions": true,
+      "motion": true,
+      "reducedMotion": true,
+      "settingsSynced": true,
+      "noExternalRequests": true,
+      "noBrowserErrors": true
+    }
+  },
+  "screenshotDir": "reports/screenshots/theme-mechanik",
+  "limitations": [
+    "Browser-Prüfung nutzt die gebaute Oberfläche mit einer lokalen Prüf-Bridge anstelle der Rust-Tauri-Brücke.",
+    "Die echte Tauri-/WebView2-Anwendung und die Engine-Prozess-Persistenz werden durch Vitest-/Node-Tests geprüft, nicht durch diese Browser-Prüfung.",
+    "VIS-02/ACC-07 an späteren App-Positionen und VIS-01..VIS-08 auf Komponenten-/App-Ebene bleiben verpflichtend offen."
+  ],
+  "browser": {
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "browser": "Chrome/159.0.8154.112"
+  },
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": [],
+    "ok": true
+  }
+}

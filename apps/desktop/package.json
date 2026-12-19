@@ -16,6 +16,7 @@
   "dependencies": {
     "@fhcc5/configuration": "0.3.0",
     "@fhcc5/contracts": "0.3.0",
+    "@fhcc5/design-tokens": "0.3.0",
     "@fhcc5/diagnostics": "0.3.0",
     "@fhcc5/shared": "0.3.0",
     "@tauri-apps/api": "2.13.0",

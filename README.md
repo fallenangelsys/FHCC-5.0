@@ -19,7 +19,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
 | 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
 | 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **abgeschlossen**, in `main` gemergt (PR #1, Merge-Commit `1e1a1d5`) |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich (F1)**; **F0 am 19.12.2026 durch Owner bestätigt** (unabhängige Kontrolle PR #13, ergänzende Auflage AUD-01); **P04-02 Design-Tokens abgeschlossen und vorgelegt, F2-Abnahme ausstehend**; **P04-03 und später gesperrt** |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich (F1)**; **F0 am 19.12.2026 durch Owner bestätigt**; **P04-02 Design-Tokens am 19.12.2026 F2-abgenommen**; **P04-03 Theme-Mechanik umgesetzt und vorgelegt, F3-Abnahme ausstehend**; **P04-04 und später gesperrt** |
 | 05–12 | Module, Bot-Engine, Migration, Tests, Installer, Abnahme | Gesperrt bis zur jeweiligen Freigabe |
 
 > **Phase-Grenze:** Nach der Architekturprüfung folgen Entwürfe. Verbindliche Technologiewahl:
@@ -31,7 +31,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), F0 am 19.12.2026 bestätigt, P04-02 Design-Tokens abgeschlossen (F2-Abnahme ausstehend), P04-03 gesperrt
+- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), F0 am 19.12.2026 bestätigt, P04-02 Design-Tokens F2-abgenommen (19.12.2026, Grundlage `9d6dd58`), P04-03 Theme-Mechanik vorgelegt (F3-Abnahme ausstehend), P04-04+ gesperrt
 - **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
 - **Verbindlicher Design-Master:** [design/design-master/](design/design-master/README.md) (Original-HTML, unverändert, klickbare Vorschau)
 - **Analyse des Masters:** [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md)
@@ -103,7 +103,7 @@ aus `prototypes/shared/data.json`.
 | [reports/phase-03/](reports/phase-03/) | Rohnachweise: praktische Windows-Prüfung, Screenshots, SQLite-Kompatibilität |
 | [reports/screenshots/phase03-desktop/](reports/screenshots/phase03-desktop/) | 32 Aufnahmen der technischen Testoberfläche (synthetische Daten) |
 
-### Phase 04 – Verbindlicher Design-Master und Planung (F0 bedingt freigegeben, Kontrolle ausstehend)
+### Phase 04 – Verbindlicher Design-Master, P04-02 und P04-03
 
 | Dokument | Inhalt |
 | --- | --- |
@@ -112,13 +112,16 @@ aus `prototypes/shared/data.json`.
 | [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | Vollständige Analyse: Layout, Navigation, Farben/Schemes, Typografie, Icons, Modulkarten, Favoriten, 105 Register, Animationen, alle 93 JavaScript-Funktionen, Responsive, Datenschutz |
 | [reports/phase-04/DESIGNVERGLEICH.md](reports/phase-04/DESIGNVERGLEICH.md) | Vollständiger Vergleich überholte Vorschau ↔ Master (V-01 bis V-44, historischer Namensraum), nicht übernommene Alt-Elemente, Abweichungen A-01 bis A-11 |
 | [reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md](reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | Abgleich aller 33 Module mit Registry/Funktionsmatrix: 3 Titel, 31 Gruppen, 31 Felderzahlen (458 statt 521), 33 Beschreibungen weichen ab (A-01) |
-| [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md) | Überarbeiteter Plan: F0 bis F7, Owner-Entscheidungen A-01 bis A-11, Auflagen AUD-01 bis AUD-05, P04-00 bis P04-12, Leistungsbudget, T-01/T-02; **Implementierung bis Kontrollbestätigung gesperrt** |
+| [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md) | Überarbeiteter Plan: F0 bis F7, Owner-Entscheidungen A-01 bis A-11, Auflagen AUD-01 bis AUD-05, P04-00 bis P04-12, Leistungsbudget, T-01/T-02; **F2-Abnahme P04-02 und P04-03-Freigabe dokumentiert (§3.4); P04-04+ gesperrt** |
 | [docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md](docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) | Prüfplan mit Statusregeln, Namensräumen (VIS-01..VIS-08, V-01..V-44), 51/51 Master-Baseline bestanden, 4 Befunde, 6 nicht durchgeführte Prüfungen, App-Prüfungen offen |
 | [reports/phase-04/F0-ABSCHLUSSBERICHT.md](reports/phase-04/F0-ABSCHLUSSBERICHT.md) | Abschlussbericht zu den F0-Auflagen: Entscheidungen, AUD-01 bis AUD-05, Nachweise, offene Punkte |
 | [reports/phase-04/FELDABDECKUNGSMATRIX.md](reports/phase-04/FELDABDECKUNGSMATRIX.md) | AUD-01: alle 521 Katalogfelder einzeln (Modul, Ansicht, Arbeitspaket, Datenquelle); maschinenlesbar in `feldabdeckung.json` |
 | [reports/phase-04/THEME-REFERENZ.md](reports/phase-04/THEME-REFERENZ.md) | AUD-04: alle sieben Themes, Kontrastwerte, Darstellungsunterschiede, Befunde |
 | [reports/phase-04/design-master-checks.json](reports/phase-04/design-master-checks.json) | Maschinelle Master-Nachweise (51 Prüfungen, Kontrast, Responsive, Determinismus, Befunde) |
-| [reports/phase-04/P04-02-PRUEFBERICHT.md](reports/phase-04/P04-02-PRUEFBERICHT.md) | P04-02 Design-Tokens: Ergebnis, Kontrast A-11, Nachweise, Befunde; F2-Abnahme ausstehend |
+| [reports/phase-04/P04-02-PRUEFBERICHT.md](reports/phase-04/P04-02-PRUEFBERICHT.md) | P04-02 Design-Tokens: Ergebnis, Kontrast A-11, Nachweise, Befunde; **F2 am 19.12.2026 abgenommen** |
+| [reports/phase-04/P04-03-PRUEFBERICHT.md](reports/phase-04/P04-03-PRUEFBERICHT.md) | P04-03 Theme-Mechanik: Änderungen, Tests, Risiken, Screenshots, GitHub-/CI-Nachweise; **F3-Abnahme ausstehend** |
+| [reports/phase-04/theme-mechanik-checks.json](reports/phase-04/theme-mechanik-checks.json) | Maschinelle Theme-Nachweise: 12/12 Prüfungen, 7 Schemes × 52 Variablen + Scrim, Bewegungs-/Reduced-Motion-/Einstellungs-/Netzwerkprüfung |
+| [reports/screenshots/theme-mechanik/](reports/screenshots/theme-mechanik/index.html) | 7 Theme-Screenshots der gebauten Oberfläche + Einstellungsseite (1440 × 900, lokale Prüf-Bridge, Manifest mit SHA-256) |
 | [reports/phase-04/TOKEN-MATRIX.md](reports/phase-04/TOKEN-MATRIX.md) | Vollständige Token-Matrix mit Quellzeilen (7 Schemes × 52 Farbwerte, Basistokens, Skalen, Typografie, Fokus, Bewegung) |
 | [reports/phase-04/design-token-checks.json](reports/phase-04/design-token-checks.json) | Maschinelle Token-Nachweise (15/15 Prüfungen inkl. 7 Scrim-Werte gegen den Master, Kontrast, 364 Variablen, 7 Screenshots) |
 | [reports/phase-04/token-vorschau/index.html](reports/phase-04/token-vorschau/index.html) | Token-Vorschau P04-02 (7 Schemes, keine Komponentenabnahme); Vergleichsgalerie: [reports/screenshots/design-tokens/](reports/screenshots/design-tokens/index.html) |

@@ -22,6 +22,7 @@ import {
   ConfigDocumentSchema,
   cloneConfigValues,
   createDefaultConfig,
+  migrateConfigDocumentV1,
   validateConfigValues,
   validateConfigDocument,
   type ConfigDocument,
@@ -139,12 +140,25 @@ export class ConfigStore {
     } catch {
       return { status: 'corrupt', message: 'Konfigurationsdatei enthält kein gültiges JSON.' };
     }
+    const version = parsed && typeof parsed === 'object' && 'schemaVersion' in parsed
+      ? (parsed as { schemaVersion?: unknown }).schemaVersion
+      : undefined;
+    if (version === 1) {
+      const migrated = migrateConfigDocumentV1(parsed);
+      if (!migrated.ok) return { status: 'corrupt', message: 'Konfigurationsdatei (Schema 1) enthält ungültige Werte.' };
+      try {
+        copyFileSync(this.filePath, this.backupPath);
+        atomicWriteJson(this.filePath, migrated.value);
+        return { status: 'ok', config: migrated.value, source: 'migrated_v1' };
+      } catch (error) {
+        return { status: 'storage_error', message: `Konfiguration (Schema 1) konnte nicht auf Schema 2 übernommen werden: ${describeFsError(error)}` };
+      }
+    }
+    if (version !== undefined && version !== CONFIG_SCHEMA_VERSION) {
+      return { status: 'unsupported_version', foundVersion: String(version) };
+    }
     const basic = ConfigDocumentSchema.safeParse(parsed);
     if (!basic.success) {
-      const shape = parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null;
-      if (shape && 'schemaVersion' in shape && shape.schemaVersion !== CONFIG_SCHEMA_VERSION) {
-        return { status: 'unsupported_version', foundVersion: String(shape.schemaVersion) };
-      }
       return { status: 'corrupt', message: 'Konfigurationsdatei entspricht nicht dem Schema.' };
     }
     const validated = validateConfigDocument(parsed);

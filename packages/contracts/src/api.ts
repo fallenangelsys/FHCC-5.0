@@ -170,8 +170,21 @@ export const ShutdownRequestSchema = z.object({ confirm: z.literal(SHUTDOWN_CONF
 export const ShutdownDataSchema = z.object({ stopping: z.literal(true) }).strict();
 export type ShutdownData = z.infer<typeof ShutdownDataSchema>;
 
-/** Versioniertes Konfigurationsmodell (Phase 03: bewusst klein, keine Modul-Fachkonfiguration). */
-export const CONFIG_SCHEMA_VERSION = 1 as const;
+/** Versioniertes Konfigurationsmodell (Phase 04: Schema v2 mit Darstellung/Theme). */
+export const CONFIG_SCHEMA_VERSION = 2 as const;
+
+/** Die sieben originalen StarryNight-Schemes (A-09, kein Hellmodus). */
+export const THEME_SCHEMES = ['Base', 'Cotton-candy', 'Forest', 'Galaxy', 'Orange', 'Sky', 'Sunrise'] as const;
+export const ThemeSchemeSchema = z.enum(THEME_SCHEMES);
+export type ThemeScheme = z.infer<typeof ThemeSchemeSchema>;
+
+export const AppearanceSchema = z
+  .object({
+    scheme: ThemeSchemeSchema,
+    motion: z.boolean(),
+  })
+  .strict();
+export type Appearance = z.infer<typeof AppearanceSchema>;
 
 export const ConfigValuesSchema = z
   .object({
@@ -187,6 +200,7 @@ export const ConfigValuesSchema = z
         enabledIds: z.array(z.string().min(1).max(64)).max(33),
       })
       .strict(),
+    appearance: AppearanceSchema,
   })
   .strict();
 export type ConfigValues = z.infer<typeof ConfigValuesSchema>;

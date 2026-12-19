@@ -5,6 +5,8 @@ import { EngineProvider, useEngine } from './state/EngineProvider.js';
 import { createDesktopApi, type DesktopApi } from './api/desktop.js';
 import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { WindowControls } from './components/WindowControls.js';
+import { ThemeControl } from './components/ThemeControl.js';
+import { ThemeProvider } from './state/ThemeProvider.js';
 import { DashboardPage } from './pages/DashboardPage.js';
 import { ModuleDetailPage, ModulesPage } from './pages/ModulesPage.js';
 import { DiagnosticsPage } from './pages/DiagnosticsPage.js';
@@ -29,8 +31,7 @@ function NotFoundPage() {
   );
 }
 
-/** Inhalt der Anwendung ohne Router – für Tests mit MemoryRouter verwendbar. */
-export function AppContent() {
+function AppShell() {
   const location = useLocation();
   const api = useApi();
   const { status, appInfo } = useEngine();
@@ -57,6 +58,7 @@ export function AppContent() {
             </NavLink>
           ))}
         </nav>
+        <ThemeControl />
         <span className="version" title="Anwendungsversion">{versionLabel}</span>
       </header>
       <div className="test-banner" role="note">
@@ -83,6 +85,15 @@ export function AppContent() {
         <span>Keine produktive Nutzung · Lizenz nicht gewählt (UNLICENSED)</span>
       </footer>
     </div>
+  );
+}
+
+/** Inhalt der Anwendung ohne Router – für Tests mit MemoryRouter verwendbar. */
+export function AppContent() {
+  return (
+    <ThemeProvider>
+      <AppShell />
+    </ThemeProvider>
   );
 }
 
