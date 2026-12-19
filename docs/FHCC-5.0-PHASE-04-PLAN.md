@@ -180,8 +180,10 @@ erteilt.
   revisionssichere Einstellungsentwürfe, **F3-AUD-03** asynchrone
   Zustandskonsistenz, **F3-AUD-04** ehrliche Offline-Anzeige. Umsetzung und
   Nachweise im [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)
-  §7; **unabhängige Nachkontrolle und F3-Freigabe ausstehend, P04-04 ff.
-  weiter gesperrt**.
+  §7; GitHub-Nachweis: PR #20, Implementierungs-Commit `40b7a21`, Merge-Commit
+  `8809eb5`; CI-Runs 50532702306 (PR) und 50533326843 (`main`) jeweils
+  erfolgreich; **unabhängige Nachkontrolle und F3-Freigabe ausstehend,
+  P04-04 ff. weiter gesperrt**.
 - Die F2-Abnahme ist **keine** vollständige Design-, Komponenten- oder
   Barrierefreiheitsabnahme. VIS-02/ACC-07 an späteren App-Positionen sowie
   VIS-01 bis VIS-08 auf Komponenten-/App-Ebene bleiben verpflichtend offen.

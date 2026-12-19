@@ -51,6 +51,9 @@ Datenbankoptimierung, **P04-04+ gesperrt**.
   GitHub-/CI-Referenzen im [P04-03-Prüfbericht](reports/phase-04/P04-03-PRUEFBERICHT.md) §7.
 - **Weiterhin offen:** unabhängige Nachkontrolle/F3, VIS-02/ACC-07,
   VIS-01..VIS-08, StarryNight-Animation, T-01/T-02.
+- **GitHub/CI:** PR #20, Commit `40b7a21`, Merge `8809eb5`; CI-Run
+  50532702306 (PR) und 50533326843 (`main`) erfolgreich; Referenzen über
+  Nachweis-Commit/PR ergänzt.
 
 ### Runde 6 – F2-Abnahme P04-02 und P04-03 Theme-Mechanik (19.12.2026)
 
