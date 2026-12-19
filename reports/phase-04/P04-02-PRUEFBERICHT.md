@@ -309,7 +309,14 @@ Farb- oder Designänderungen vorgenommen (F2-AUD-03).
 | CI auf PR-Kopf `a09e034` | **3/3 Prüfungen erfolgreich** in beiden Workflow-Läufen (Push und Pull Request): Syntax/JSON/Lint/Doku/Phase-01–03-Tests, Secret-Scan, Tauri-Desktop (Rust-Tests, Release-Build) |
 | Merge | PR #14 per Merge-Commit `6413094d0e5cc2e395046af791772bd48c3a67d7` in `main` gemergt |
 | CI auf `main` (`6413094`) | **3/3 Prüfungen erfolgreich** – Workflow-Lauf `50513153488`: Syntax/JSON/Lint/Doku/Phase-01–03-Tests, Secret-Scan, Tauri-Desktop (Rust-Tests, Release-Build) |
-| Nachweis-Commit | Reiner Dokumentations-Commit nach dem Merge (dieser Abschnitt); keine Codeänderung gegenüber `a09e034`. |
+| Nachweis-Commit P04-02 | Reiner Dokumentations-Commit nach dem Merge (PR #15, Merge `316abef318a9a73f419583aeb5a0c13fe850e58c`); keine Codeänderung gegenüber `a09e034`. |
+| Branch F2-Nachbesserung | `fix/phase-04-p04-02-f2-nachbesserung` von `main` (`316abef`) |
+| Nachbesserungs-Commit | `af0c0325937667424dd281cedfaa6ac663061eb9` (11 Dateien) |
+| Pull Request F2-Nachbesserung | [#16 – F2-Nachbesserungen P04-02: Farbnormalisierung, Doku-Konsistenz, offene Kontrastprüfung](https://github.com/fallenangelsys/FHCC-5.0/pull/16) |
+| CI auf PR-Kopf `af0c032` | **6/6 Prüfungen erfolgreich** in beiden Workflow-Läufen (Push und Pull Request): Syntax/JSON/Lint/Doku/Phase-01–03-Tests, Secret-Scan, Tauri-Desktop (Rust-Tests, Release-Build) |
+| Merge F2-Nachbesserung | PR #16 per Merge-Commit `6200dcff639cdceddaadf19baf70221420325244` in `main` gemergt |
+| CI auf `main` (`6200dcf`) | **3/3 Prüfungen erfolgreich** – Workflow-Lauf `50520604083`: Syntax/JSON/Lint/Doku/Phase-01–03-Tests, Secret-Scan, Tauri-Desktop (Rust-Tests, Release-Build) |
+| Nachweis-Commit F2-Nachbesserung | Reiner Dokumentations-Commit nach dem Merge (dieser Abschnitt); keine Codeänderung gegenüber `af0c032`. |
 
 Der Design-Master ist in `main` unverändert (`44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
 348.905 Bytes). Keine Einbindung in `apps/desktop`, keine Änderung an
