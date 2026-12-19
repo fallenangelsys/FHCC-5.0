@@ -177,8 +177,10 @@ geführt.
 ## 8. GitHub-Nachweis
 
 - Branch: `docs/phase-04-f0-conditions` (von `main` bei `5b208ec065c88c790fa5733c73438f8ae3ace3ed`)
-- Pull Request: **wird nach Erstellung eingetragen** (Nummer, Commit-SHA, CI-Status)
-- CI-Status: **wird nach dem Push geprüft** (Ubuntu + Windows, alle Jobs)
+- Pull Request: **#13** – https://github.com/fallenangelsys/FHCC-5.0/pull/13
+- Inhalt-Commit: **`51a2a54`** (`docs(phase-04): erfüllte F0-Auflagen dokumentieren und nachweisen`)
+- CI-Status für `51a2a54`: **grün** – 3/3 Prüfläufe erfolgreich (`Tauri-Desktop (Rust-Tests, Release-Build)`, `Secret-Scan (Gitleaks + eigene Regeln)`, `Syntax, JSON, Lint, Doku, Phase-01/02-Tests, Phase-03-Node-Tests`)
+- Dieser GitHub-Nachweis wird mit einem Dokumentations-Commit im selben PR ergänzt; der CI-Lauf dieses Commits wird vor dem Merge geprüft.
 - Der frühere PR #12 (`5b208ec`) bleibt als Vorgeschichte erhalten.
 
 ## 9. Bestätigung: Master und produktive Installation unverändert
@@ -208,7 +210,7 @@ geführt.
 | 4. Implementierungsabhängige Aufgaben mit Abnahmekriterien, Arbeitspaketen, Nachweisen | erfüllt | Plan P04-02..P04-12, Prüfplan VIS/VER/FLD/S |
 | 5. Integrität des Masters erneut prüfen | erfüllt | Abschnitt 9, STA-01 |
 | 6. Relevante Repository-Prüfungen durchführen | erfüllt | Abschnitt 6 (Abschlusslauf) |
-| 7. Änderungen und Nachweise auf GitHub dokumentieren | erfüllt | Abschnitt 8 (PR/CI nach Push) |
+| 7. Änderungen und Nachweise auf GitHub dokumentieren | erfüllt | Abschnitt 8: PR #13, Commit `51a2a54`, CI 3/3 grün; Dokumentations-Commit im selben PR |
 | 8. Abschlussbericht vorlegen | erfüllt | dieses Dokument |
 
 **Nächster Schritt:** Die unabhängige Kontrollinstanz prüft die Erfüllung der
