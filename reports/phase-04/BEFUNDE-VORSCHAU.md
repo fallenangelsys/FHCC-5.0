@@ -1,7 +1,17 @@
-# Phase 04 – Befunde der Kontrolle vor der Designfreigabe F1
+# Phase 04 – Befunde der Kontrolle vor der Designfreigabe F1 (historisch)
+
+> **Historisches Dokument – überholt seit 19.12.2026.** Die hier beschriebenen
+> Befunde und Korrekturen P04-F01 bis P04-F04 betreffen die frühere
+> Phase-04-Vorschau. Der Owner hat die Original-HTML als verbindlichen
+> Design-Master freigegeben; die frühere Vorschau ist keine Grundlage der
+> Implementierung mehr. Die Qualitätsregeln aus P04-F01 bis P04-F04 sind in den
+> [überarbeiteten Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §8 und den
+> [Prüfplan](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) übernommen. Aktuell:
+> [DESIGNVERGLEICH.md](DESIGNVERGLEICH.md), [Design-Master](../../design/design-master/README.md),
+> [Master-Prüfnachweise](design-master-checks.json).
 
 Stand: 19.12.2026 · Branch `fix/phase-04-preview-review` · **Entwurfsphase, keine
-Phase-04-Implementierung, keine Designfreigabe**
+Phase-04-Implementierung, keine Designfreigabe** (historischer Stand)
 
 Die unabhängige Kontrolle hat den GitHub-Abschluss von Phase 03 und den
 Phase-04-Plan bestätigt und vor der Designfreigabe F1 vier Befunde an der

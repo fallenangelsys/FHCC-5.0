@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T14:22:06.287Z",
+  "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+  "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+  "note": "Referenzaufnahmen des verbindlichen Design-Masters; keine Phase-04-Implementierung.",
+  "screenshots": [
+    {
+      "file": "01-uebersicht-base-1440x900.png",
+      "path": "reports/screenshots/design-master/01-uebersicht-base-1440x900.png",
+      "title": "Übersicht (Dashboard), Scheme Base",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "02-module-base-1440x900.png",
+      "path": "reports/screenshots/design-master/02-module-base-1440x900.png",
+      "title": "Modulverwaltung, 33 Module in 6 Gruppen",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "03-modul-booster-rollen-base-1440x900.png",
+      "path": "reports/screenshots/design-master/03-modul-booster-rollen-base-1440x900.png",
+      "title": "Moduldetail Booster-Rollen",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "04-modul-verify-base-1440x900.png",
+      "path": "reports/screenshots/design-master/04-modul-verify-base-1440x900.png",
+      "title": "Moduldetail Mitglieder-Verifizierung",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "05-bot-profil-base-1440x900.png",
+      "path": "reports/screenshots/design-master/05-bot-profil-base-1440x900.png",
+      "title": "Bot-Profil & Branding (Editor mit Vorschau)",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "06-serververwaltung-events-base-1440x900.png",
+      "path": "reports/screenshots/design-master/06-serververwaltung-events-base-1440x900.png",
+      "title": "Serververwaltung / Events",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "07-halo-testlabor-base-1440x900.png",
+      "path": "reports/screenshots/design-master/07-halo-testlabor-base-1440x900.png",
+      "title": "Serververwaltung / Halo-Testlabor",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "08-embed-studio-base-1440x900.png",
+      "path": "reports/screenshots/design-master/08-embed-studio-base-1440x900.png",
+      "title": "Embed Studio",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "09-website-studio-base-1440x900.png",
+      "path": "reports/screenshots/design-master/09-website-studio-base-1440x900.png",
+      "title": "Website Studio",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "10-system-base-1440x900.png",
+      "path": "reports/screenshots/design-master/10-system-base-1440x900.png",
+      "title": "System & Diagnose",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "11-suche-dialog-base-1440x900.png",
+      "path": "reports/screenshots/design-master/11-suche-dialog-base-1440x900.png",
+      "title": "Suchdialog (Strg+K) mit Treffer „Booster-Rollen“",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "12-flyout-serververwaltung-base-1440x900.png",
+      "path": "reports/screenshots/design-master/12-flyout-serververwaltung-base-1440x900.png",
+      "title": "Flyout-Menü Serververwaltung",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "13-uebersicht-sunrise-1440x900.png",
+      "path": "reports/screenshots/design-master/13-uebersicht-sunrise-1440x900.png",
+      "title": "Übersicht, Scheme Sunrise",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Sunrise",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "14-uebersicht-galaxy-1440x900.png",
+      "path": "reports/screenshots/design-master/14-uebersicht-galaxy-1440x900.png",
+      "title": "Übersicht, Scheme Galaxy",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Galaxy",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "15-uebersicht-sky-1440x900.png",
+      "path": "reports/screenshots/design-master/15-uebersicht-sky-1440x900.png",
+      "title": "Übersicht, Scheme Sky",
+      "width": 1440,
+      "height": 900,
+      "scheme": "Sky",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "16-uebersicht-1280x820.png",
+      "path": "reports/screenshots/design-master/16-uebersicht-1280x820.png",
+      "title": "Übersicht, 1280 × 820",
+      "width": 1280,
+      "height": 820,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "17-module-1280x820.png",
+      "path": "reports/screenshots/design-master/17-module-1280x820.png",
+      "title": "Modulverwaltung, 1280 × 820",
+      "width": 1280,
+      "height": 820,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "18-module-940x740.png",
+      "path": "reports/screenshots/design-master/18-module-940x740.png",
+      "title": "Modulverwaltung, 940 × 740",
+      "width": 940,
+      "height": 740,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "19-module-600x900.png",
+      "path": "reports/screenshots/design-master/19-module-600x900.png",
+      "title": "Modulverwaltung, 600 × 900",
+      "width": 600,
+      "height": 900,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "20-uebersicht-390x844.png",
+      "path": "reports/screenshots/design-master/20-uebersicht-390x844.png",
+      "title": "Übersicht, 390 × 844",
+      "width": 390,
+      "height": 844,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "21-module-390x844.png",
+      "path": "reports/screenshots/design-master/21-module-390x844.png",
+      "title": "Modulverwaltung, 390 × 844",
+      "width": 390,
+      "height": 844,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    },
+    {
+      "file": "22-modul-booster-rollen-390x844.png",
+      "path": "reports/screenshots/design-master/22-modul-booster-rollen-390x844.png",
+      "title": "Moduldetail Booster-Rollen, 390 × 844",
+      "width": 390,
+      "height": 844,
+      "scheme": "Base",
+      "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+      "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+      "kind": "reference-screenshot"
+    }
+  ]
+}

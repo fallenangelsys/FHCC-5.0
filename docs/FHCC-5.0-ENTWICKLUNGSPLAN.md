@@ -1,8 +1,9 @@
 # FHCC 5.0 – Entwicklungsplan
 
 Stand 19.12.2026 · Phase 01–03 abgeschlossen und in `main` gemergt
-(Merge-Commit `1e1a1d5`) · Phase-04-Vorschau und -Plan vorgelegt ·
-Implementierung von Phase 04 bis zur Abschnittsfreigabe gesperrt.
+(Merge-Commit `1e1a1d5`) · Design-Master verbindlich freigegeben (F1) ·
+überarbeiteter Phase-04-Plan, Designvergleich und Prüfplan vorgelegt ·
+Phase-04-Implementierung bis F0 (Planfreigabe) und A-01 bis A-10 gesperrt.
 
 ## 1. Ziel
 
@@ -20,7 +21,7 @@ technische Altlasten.
 | 01 | Bestandsaufnahme und Architekturplanung | Quellcode-Inventar, Funktionsmatrix, Architektur IST, technische Schulden, GitHub-Grundlage | Owner (Phase 01–02 erteilt) | **abgeschlossen** |
 | 02 | Technologievergleich: Electron, Tauri und GPUI | Recherche, drei Prototypen, Messungen, Screenshots, Entscheidungsmatrix, Empfehlung | Owner (Phase 01–02 erteilt) | **abgeschlossen**, Entscheidung offen |
 | 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | **abgeschlossen**, in `main` gemergt (`1e1a1d5`) |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix | Owner je Abschnitt | **Vorschau und Plan vorgelegt**; Einzelabnahme vor Einbau |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix auf Basis des verbindlichen Design-Masters | Owner je Abschnitt | **Design-Master F1 freigegeben**; Plan, Vergleich, Prüfplan vorgelegt; **F0 und A-01 bis A-10 ausstehend**; Implementierung gesperrt |
 | 05 | Navigation und Dashboard | Hauptnavigation, Command-Palette, Dashboard, Benachrichtigungen | Owner | gesperrt |
 | 06 | Vollständige Modul-Neugestaltung | 33 Module einzeln mit Owner besprechen und umsetzen | Owner je Modul | gesperrt |
 | 07 | Integration der Bot-Engine | Engine-Anbindung, Prozessaufsicht, Einzelinstanz, Health, Start/Stopp | Owner | gesperrt |
@@ -31,9 +32,11 @@ technische Altlasten.
 | 12 | Finale Produktivabnahme | Abnahmekatalog, Sichtprüfung, Owner-Freigabe, kontrollierte Installation | Owner | gesperrt |
 
 Die Milestones sind im Repository angelegt. Phase 01–03 sind umgesetzt und in
-`main` gemergt. Die Freigabe von Phase 04 gilt für Vorschauen und die
-Abschnittsabnahme; die Implementierung beginnt nach Freigabe F1/F2 aus
-[PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md). Phase 05–12 bleiben gesperrt.
+`main` gemergt. Für Phase 04 ist die Designrichtung F1 durch die Freigabe der
+Original-HTML als Design-Master erteilt. Die Implementierung beginnt erst nach
+F0 (unabhängige Prüfung und Owner-Freigabe des überarbeiteten Plans,
+[PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md)) und der Entscheidung über die
+technisch notwendigen Abweichungen A-01 bis A-10. Phase 05–12 bleiben gesperrt.
 
 ## 3. Git-Strategie
 
@@ -127,17 +130,20 @@ Die vollständige Risikoliste steht in
 
 ## 8. Nächster Schritt
 
-PR #1 ist in `main` gemergt. Die interaktive Vorschau liegt in
-[design/phase-04-preview/](../design/phase-04-preview/README.md), der
-vollständige Umsetzungsplan in [FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md).
-Der Owner prüft die Vorschau (Freigabepunkt F1) und gibt danach die
-Designrichtung und die ersten Tokens frei (F2). Die offenen Bildbefunde aus
-Phase 03 (Abschnitt 16 des Abschlussberichts) sind eingearbeitet. Die offenen
-praktischen Prüfungen Tray-Sichtprüfung und echte Windows-DPI-Skalierung
-125 %/150 % sind als Aufgaben T-01 und T-02 in Abschnitt 4 des Phase-04-Plans
-erfasst und bleiben bis zur Durchführung offen (O-14). Jede größere
-Gestaltung wird dem Owner vor dem Einbau gezeigt. Die Freigabe eines Entwurfs
-umfasst ausschließlich den vorgestellten Abschnitt.
+PR #1 ist in `main` gemergt. Der verbindliche Design-Master liegt in
+[design/design-master/](../design/design-master/README.md); Analyse,
+Designvergleich, Modulabgleich und Prüfplan sind erstellt und der
+Phase-04-Plan ist überarbeitet ([FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md)).
+Als Nächstes folgen die unabhängige Prüfung dieses Pakets und die
+Owner-Freigabe **F0** einschließlich der Abweichungen **A-01 bis A-10**
+(O-18, O-19). Erst danach beginnt P04-02 (Tokens). Die frühere Vorschau unter
+[design/phase-04-preview/](../design/phase-04-preview/README.md) ist überholt
+und gekennzeichnet. Die offenen praktischen Prüfungen Tray-Sichtprüfung und
+echte Windows-DPI-Skalierung 125 %/150 % sind als T-01 und T-02 in Abschnitt 5
+des Phase-04-Plans erfasst und bleiben bis zur Durchführung offen (O-14). Der
+Kontrast an gerenderter Position bleibt als A-11/O-20 offen. Jede größere
+Gestaltung wird dem Owner vor dem Einbau gezeigt; die Freigabe eines
+Abschnitts umfasst ausschließlich den vorgestellten Abschnitt.
 
 ## 9. Phase 03 – Umfang und Ergebnis
 
@@ -166,20 +172,34 @@ umfasst ausschließlich den vorgestellten Abschnitt.
   WebView-Zoomstufen bei 100-%-Systemskalierung) und manueller Sichtblick auf
   Tray-Symbol und -Menü (UIA-Automatisierung unter Windows 11 ohne Treffer).
   Beide sind als T-01/T-02 im [Phase-04-Plan](FHCC-5.0-PHASE-04-PLAN.md)
-  Abschnitt 4 übernommen und bleiben bis zur Durchführung offen.
+  Abschnitt 5 übernommen und bleiben bis zur Durchführung offen.
 
-## 10. Phase 04 – Vorschau und Plan
+## 10. Phase 04 – Design-Master und Plan
 
-- **Vorschau:** [design/phase-04-preview/](../design/phase-04-preview/README.md)
-  ist eine eigenständige, klickbare HTML-Datei mit Navigation, Farbwechsel
-  (Dunkel/Hell, fünf Akzente), Favoriten und responsivem Modulkatalog. Sie
-  nutzt ausschließlich synthetische Daten und ist nicht in `apps/desktop`
-  eingebaut.
+- **Verbindlicher Design-Master:**
+  [design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html](../design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html)
+  ist die unveränderte Original-HTML des Owners (SHA-256 `44ee7baa…c202d`),
+  selbst die klickbare Vorschau und die visuelle und funktionale Referenz.
+  Designrichtung F1 wurde am 19.12.2026 erteilt.
+- **Analyse:** [FHCC-5.0-DESIGN-MASTER-ANALYSE.md](FHCC-5.0-DESIGN-MASTER-ANALYSE.md)
+  dokumentiert Layout, Navigation, Farben/Schemes, Typografie, Icons,
+  Modulkarten, Favoriten, 105 Register, Animationen, alle 93
+  JavaScript-Funktionen, Responsive und Datenschutz.
+- **Vergleich:** [DESIGNVERGLEICH.md](../reports/phase-04/DESIGNVERGLEICH.md)
+  stellt die überholte Vorschau vollständig gegenüber (V-01 bis V-44,
+  Screenshot-Paare, nicht übernommene Alt-Elemente).
+- **Modulabgleich:** [MODUL-ABGLEICH-DESIGN-MASTER.md](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md)
+  zeigt 33/33 IDs sowie Abweichungen bei 3 Titeln, 31 Gruppen, 31
+  Felderzahlen (458 statt 521) und 33 Beschreibungen (A-01).
+- **Prüfplan:** [FHCC-5.0-PHASE-04-PRUEFPLAN.md](FHCC-5.0-PHASE-04-PRUEFPLAN.md)
+  trennt 50/50 bestandene Master-Baseline-Prüfungen (4 Befunde, 6 nicht
+  durchgeführte Prüfungen) von den offenen App-Prüfungen.
 - **Plan:** [FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md) beschreibt
-  die Arbeitspakete P04-01 bis P04-11, die Freigabepunkte F1 bis F7 und die
-  offenen praktischen Prüfungen T-01/T-02.
-- **Status:** Entwurf abgeschlossen; die Implementierung beginnt erst nach
-  Freigabe der Vorschau und der einzelnen Designabschnitte.
+  F0 bis F7, A-01 bis A-10, P04-00 bis P04-12, das Leistungsbudget und
+  T-01/T-02.
+- **Status:** Dokumentation abgeschlossen; die Implementierung ist bis F0
+  gesperrt. Die frühere Vorschau unter
+  [design/phase-04-preview/](../design/phase-04-preview/README.md) ist überholt.
 - Offene Owner-Entscheidungen siehe
   [ARCHITEKTUR-ENTSCHEIDUNGEN.md](architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md)
   und [FHCC-5.0-OFFENE-PUNKTE.md](FHCC-5.0-OFFENE-PUNKTE.md).

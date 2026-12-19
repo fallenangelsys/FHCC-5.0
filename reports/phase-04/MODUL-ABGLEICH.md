@@ -1,6 +1,14 @@
-# Phase 04 – Abgleich der 33 Module mit dem verbindlichen Funktionskatalog
+# Phase 04 – Abgleich der 33 Module mit dem verbindlichen Funktionskatalog (historisch)
 
-Stand: 19.12.2026 · Befund **P04-F04** · Entwurfsphase, keine Implementierung
+> **Historisches Dokument – überholt seit 19.12.2026.** Dieser Abgleich gehört
+> zur früheren, überholten Phase-04-Vorschau. Maßgeblich ist jetzt der Abgleich
+> des verbindlichen Design-Masters:
+> [MODUL-ABGLEICH-DESIGN-MASTER.md](MODUL-ABGLEICH-DESIGN-MASTER.md)
+> (33 von 33 IDs vorhanden; 3 Titel, 31 Gruppen, 31 Felderzahlen und 33
+> Beschreibungen weichen vom Funktionskatalog ab – Abweichung A-01 im
+> [Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md)).
+
+Stand: 19.12.2026 · Befund **P04-F04** · Entwurfsphase, keine Implementierung (historischer Stand)
 
 ## 1. Auftrag und Quellen
 

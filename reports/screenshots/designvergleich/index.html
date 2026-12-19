@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>FHCC 5.0 · Vergleich: überholte Phase-04-Vorschau ↔ verbindlicher Design-Master</title>
+<style>
+  :root {
+    --bg: #050b13; --panel: #0d1928; --row: #122236; --border: rgba(160, 190, 230, 0.18);
+    --text: #f2f6fb; --muted: #aeb9c7; --accent: #9ec5ff; --warn: #ffd08a; --bad: #ff9b9b;
+    --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--text); font-size: 15px; line-height: 1.55;
+    background: linear-gradient(180deg, #03060c 0%, #0b1a2e 100%); min-height: 100vh;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 32px 20px 60px; }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: clamp(24px, 3vw, 36px); line-height: 1.15; margin: 0 0 10px; }
+  h2 { font-size: 20px; margin: 34px 0 10px; }
+  p { margin: 0 0 10px; max-width: 1000px; }
+  .lead { color: var(--muted); }
+  .banner {
+    display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+    padding: 12px 16px; margin: 14px 0 4px; border-radius: 12px;
+    background: #2a1a08; border: 1px solid rgba(255, 208, 138, .45); color: #ffe6bd; font-weight: 600;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0; color: var(--muted); font-size: 13px; }
+  .badge-old, .badge-new {
+    display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .badge-old { background: rgba(255, 155, 155, .14); color: var(--bad); border: 1px solid rgba(255, 155, 155, .4); }
+  .badge-new { background: rgba(137, 255, 200, .12); color: #9df3c9; border: 1px solid rgba(137, 255, 200, .4); }
+  .pair {
+    margin-top: 20px; padding: 16px; border-radius: 16px; background: var(--panel);
+    border: 1px solid var(--border);
+  }
+  .pair-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
+  .pair-head h3 { margin: 0; font-size: 17px; }
+  .pair-head .size { color: var(--muted); font-size: 12.5px; }
+  .pair p { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .shots { grid-template-columns: 1fr; } }
+  figure { margin: 0; background: var(--row); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 9px 11px; font-size: 12.5px; color: var(--muted); }
+  figcaption strong { color: var(--text); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .links a { display: inline-flex; padding: 7px 12px; border-radius: 9px; background: var(--row); border: 1px solid var(--border); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .links a:hover { border-color: var(--accent); }
+  .note { margin-top: 26px; padding: 14px 16px; border-radius: 12px; background: var(--row); border: 1px solid var(--border); color: var(--muted); font-size: 13.5px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--text); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">FHCC 5.0 · Phase 04 · Entwurfsphase · keine Implementierung</p>
+  <h1>Designvergleich: überholte Vorschau ↔ verbindlicher Design-Master</h1>
+  <p class="lead">Gegenüberstellung der früheren Phase-04-Vorschau (überholt, nur Historie) mit der
+    Original-HTML des Owners, die seit 19.12.2026 der verbindliche Design-Master für Phase 04 ist.
+    Vollständige Tabelle aller Abweichungen:
+    <a href="../../../reports/phase-04/DESIGNVERGLEICH.md">DESIGNVERGLEICH.md</a> ·
+    <a href="../../../docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md">Master-Analyse</a>.</p>
+
+  <div class="banner" role="note">
+    <span>Die linke Spalte ist überholt und keine Implementierungsgrundlage.</span>
+    <span>Verbindlich ist ausschließlich der unveränderte Design-Master
+      (SHA-256 <code>44ee7baa…c202d</code>).</span>
+  </div>
+
+  <div class="legend">
+    <span><span class="badge-old">Überholt</span> frühere Phase-04-Vorschau</span>
+    <span><span class="badge-new">Verbindlich</span> Design-Master (Original, unverändert)</span>
+    <span>Alle Aufnahmen: Chrome 159, synthetische Daten, keine Live-Verbindung.</span>
+  </div>
+
+  <div class="links">
+    <a href="../../../design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html">Original-Master öffnen (klickbare Vorschau)</a>
+    <a href="../design-master/">22 Referenzaufnahmen des Masters</a>
+    <a href="../phase04-preview/">Alte 8 Vorschau-Aufnahmen (historisch)</a>
+    <a href="../../../reports/phase-04/design-master-checks.json">Prüfnachweise (JSON)</a>
+  </div>
+
+  <h2>Screenshot-Paare</h2>
+
+  <section class="pair">
+    <div class="pair-head"><h3>1 · Übersicht</h3><span class="size">1280 × 820</span></div>
+    <p>Links die überholte Vorschau mit linker Seitenleiste, sechs simulierten Kennzahlen und
+      Dunkel/Aurora. Rechts der Master mit horizontaler Kopfleiste, Hero „FALLEN HEAVEN.“,
+      vier Kennzahlen, Serveraktivität/Systemstatus, Base-Scheme und DM Sans.</p>
+    <div class="shots">
+      <figure>
+        <a href="../phase04-preview/01-uebersicht-dunkel-aurora.png"><img src="../phase04-preview/01-uebersicht-dunkel-aurora.png" alt="Überholte Vorschau: Übersicht, Dunkel, Aurora, 1280 × 820" loading="lazy"></a>
+        <figcaption><span class="badge-old">Überholt</span><strong>Vorschau:</strong> Übersicht · Dunkel · Aurora</figcaption>
+      </figure>
+      <figure>
+        <a href="../design-master/16-uebersicht-1280x820.png"><img src="../design-master/16-uebersicht-1280x820.png" alt="Design-Master: Übersicht, Base, 1280 × 820" loading="lazy"></a>
+        <figcaption><span class="badge-new">Verbindlich</span><strong>Master:</strong> Übersicht · Base</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div class="pair-head"><h3>2 · Modulverwaltung / Modulkatalog</h3><span class="size">1280 × 820</span></div>
+    <p>Links Filterformular mit Kategorie-Dropdown (Binding-Kategorien), fünf Status-Badges und
+      Detail-Dialog. Rechts die Master-Modulverwaltung mit Zusammenfassung 33 / 24 / 9,
+      Kategorienleiste (Favoriten + sechs Master-Gruppen), Suche/Status/Sortierung/Ansicht und
+      Kacheln mit „Konfigurieren →“. Hinweis: Die Metadaten des Masters weichen vom verbindlichen
+      Funktionskatalog ab (A-01).</p>
+    <div class="shots">
+      <figure>
+        <a href="../phase04-preview/02-modulkatalog-dunkel-aurora.png"><img src="../phase04-preview/02-modulkatalog-dunkel-aurora.png" alt="Überholte Vorschau: Modulkatalog, Dunkel, Aurora, 1280 × 820" loading="lazy"></a>
+        <figcaption><span class="badge-old">Überholt</span><strong>Vorschau:</strong> Modulkatalog · Dunkel · Aurora</figcaption>
+      </figure>
+      <figure>
+        <a href="../design-master/17-module-1280x820.png"><img src="../design-master/17-module-1280x820.png" alt="Design-Master: Modulverwaltung, Base, 1280 × 820" loading="lazy"></a>
+        <figcaption><span class="badge-new">Verbindlich</span><strong>Master:</strong> Modulverwaltung · Base</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div class="pair-head"><h3>3 · Farbsystem (Konzeptvergleich)</h3><span class="size">1280 × 820 ↔ 1440 × 900</span></div>
+    <p>Links das alte Konzept „Hell + Ember“ (Hell/Dunkel-Umschalter, fünf Akzente). Rechts ein
+      Master-Scheme „Sunrise“ aus den sieben StarryNight-Schemes (Base, Cotton Candy, Forest,
+      Galaxy, Orange, Sky, Sunrise), umgeschaltet über das Auswahlfeld „Design“. Kein Hellmodus,
+      keine alten Akzentnamen.</p>
+    <div class="shots">
+      <figure>
+        <a href="../phase04-preview/03-modulkatalog-hell-ember.png"><img src="../phase04-preview/03-modulkatalog-hell-ember.png" alt="Überholte Vorschau: Modulkatalog, Hell, Ember, 1280 × 820" loading="lazy"></a>
+        <figcaption><span class="badge-old">Überholt</span><strong>Vorschau:</strong> Hell · Ember</figcaption>
+      </figure>
+      <figure>
+        <a href="../design-master/13-uebersicht-sunrise-1440x900.png"><img src="../design-master/13-uebersicht-sunrise-1440x900.png" alt="Design-Master: Übersicht, Sunrise, 1440 × 900" loading="lazy"></a>
+        <figcaption><span class="badge-new">Verbindlich</span><strong>Master:</strong> Sunrise</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div class="pair-head"><h3>4 · Modulraster bei 600 px</h3><span class="size">600 × 900</span></div>
+    <p>Links die überholte Vorschau (Hell/Ember, einspaltig, Filterformular). Rechts der Master
+      (Base, umgebrochene Kopfleiste mit horizontal scrollender Navigation, zweispaltiges Raster
+      mit 2 × 280 px, Kategorien im zweispaltigen Raster). Erst unterhalb 520 px Inhaltsbreite
+      wird der Master einspaltig.</p>
+    <div class="shots">
+      <figure>
+        <a href="../phase04-preview/04-modulkatalog-600-hell-ember.png"><img src="../phase04-preview/04-modulkatalog-600-hell-ember.png" alt="Überholte Vorschau: Modulkatalog, 600 × 900" loading="lazy"></a>
+        <figcaption><span class="badge-old">Überholt</span><strong>Vorschau:</strong> 600 × 900</figcaption>
+      </figure>
+      <figure>
+        <a href="../design-master/19-module-600x900.png"><img src="../design-master/19-module-600x900.png" alt="Design-Master: Modulverwaltung, 600 × 900" loading="lazy"></a>
+        <figcaption><span class="badge-new">Verbindlich</span><strong>Master:</strong> 600 × 900</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div class="pair-head"><h3>5 · Modulraster bei 390 px</h3><span class="size">390 × 844</span></div>
+    <p>Links die überholte Vorschau (Hell/Abyss, einspaltig). Rechts der Master (Base,
+      einspaltig, Kategorienleiste einspaltig, horizontale Navigation). Die schmalen Breiten
+      wurden in Chrome Headless über CDP-Geräte-Emulation geprüft; echte Windows-DPI-Skalierung
+      bleibt offen (T-02, F-RESP-01).</p>
+    <div class="shots">
+      <figure>
+        <a href="../phase04-preview/05-modulkatalog-390-hell-abyss.png"><img src="../phase04-preview/05-modulkatalog-390-hell-abyss.png" alt="Überholte Vorschau: Modulkatalog, 390 × 844" loading="lazy"></a>
+        <figcaption><span class="badge-old">Überholt</span><strong>Vorschau:</strong> 390 × 844</figcaption>
+      </figure>
+      <figure>
+        <a href="../design-master/21-module-390x844.png"><img src="../design-master/21-module-390x844.png" alt="Design-Master: Modulverwaltung, 390 × 844" loading="lazy"></a>
+        <figcaption><span class="badge-new">Verbindlich</span><strong>Master:</strong> 390 × 844</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>Nur im Master enthalten (ohne Gegenstück in der alten Vorschau):</strong>
+    Moduldetailseiten mit 105 Registern (z. B. <a href="../design-master/03-modul-booster-rollen-base-1440x900.png">Booster-Rollen</a>,
+    <a href="../design-master/04-modul-verify-base-1440x900.png">Verify</a>),
+    <a href="../design-master/05-bot-profil-base-1440x900.png">Bot-Profil-Editor</a>,
+    <a href="../design-master/06-serververwaltung-events-base-1440x900.png">Serververwaltung</a>,
+    <a href="../design-master/07-halo-testlabor-base-1440x900.png">Halo-Testlabor</a>,
+    <a href="../design-master/08-embed-studio-base-1440x900.png">Embed Studio</a>,
+    <a href="../design-master/09-website-studio-base-1440x900.png">Website Studio</a>,
+    <a href="../design-master/10-system-base-1440x900.png">System &amp; Diagnose</a>,
+    <a href="../design-master/11-suche-dialog-base-1440x900.png">Suchdialog</a> und
+    <a href="../design-master/12-flyout-serververwaltung-base-1440x900.png">Flyout</a>.
+    Die vollständige Abweichungsliste (V-01 bis V-44) steht in
+    <a href="../../../reports/phase-04/DESIGNVERGLEICH.md">DESIGNVERGLEICH.md</a>.
+    Die alte Aufnahme 08 (Übersicht 940 × 740) und die Master-Aufnahme 18 (Module 940 × 740)
+    zeigen unterschiedliche Ansichten und sind kein Vergleichspaar.
+  </div>
+
+  <footer>
+    Erzeugt am 19.12.2026 für Phase 04 (Entwurfsphase, keine Implementierung). Keine produktiven
+    Daten, keine Discord- oder Engine-Verbindung. Lokal erreichbar über
+    <code>node scripts/serve-design-master.mjs</code>.
+  </footer>
+</div>
+</body>
+</html>
