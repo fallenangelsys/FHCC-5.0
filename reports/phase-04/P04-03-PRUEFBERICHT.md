@@ -333,9 +333,12 @@ unabhängige Nachkontrolle und F3-Freigabe stehen aus.
 - `npm run theme:check`: **12/12 bestanden** (erneut ausgeführt, Nachweise
   [`theme-mechanik-checks.json`](theme-mechanik-checks.json) und Screenshots
   aktualisiert).
-- Node-Tests, Prozess-Tests, Typecheck, Vite-Build, Lint (0 Fehler,
-  4 vorbestehende Warnungen), Syntax/JSON/Doku/Prototypen/Secret-Scan: grün
-  (Ergebnisse in §7.6 nachgetragen).
+- `npm test` (Node): **27/27 bestanden**; `npm run test:process`: **5/5
+  bestanden**; `npm run typecheck`: grün; `npm run build -w @fhcc5/desktop`:
+  grün; `npm run lint`: **0 Fehler, 4 vorbestehende Warnungen**;
+  `check:syntax`, `check:json`, `check:docs`, `check:prototypes`,
+  `check:secrets -- --no-gitleaks`: grün. Vitest wurde dreimal wiederholt:
+  **88/88** je Lauf.
 - Unverändert: Design-Master (SHA-256
   `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
   348.905 Bytes), Farben/Schriften/Animationen/Token-Werte, keine produktiven
@@ -344,8 +347,29 @@ unabhängige Nachkontrolle und F3-Freigabe stehen aus.
 - **Weiter verpflichtend offen:** VIS-02/ACC-07 an App-Positionen,
   VIS-01..VIS-08 auf Komponenten-/App-Ebene, StarryNight-Animation (P04-05),
   T-01/T-02; keine vorzeitige Abnahme.
-- **GitHub/CI der Nachbesserung:** wird nach Commit/PR/CI in §7.6 ergänzt.
+- **GitHub/CI der Nachbesserung:** PR #20, Merge `8809eb5`, CI auf PR und
+  `main` erfolgreich (§7.6).
 
 ### 7.6 Nachweise der Nachbesserung (GitHub/CI)
 
-- ausstehend – wird nach Push, PR, CI und Merge ergänzt.
+- **Implementierungs-Commit:** `40b7a21ed0b77eba89b379d7f23a911544ea3616`
+  (Branch `fix/phase-04-p04-03-f3-aud`)
+- **Pull Request:** [#20 – F3-AUD-01..04 Nachbesserungen P04-03 Theme-Mechanik](https://github.com/fallenangelsys/FHCC-5.0/pull/20)
+- **CI auf dem PR-Head `40b7a21`:** Workflow-Run
+  [50532702306](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50532702306)
+  – **success** (3/3 Jobs: Secret-Scan, Node/Syntax/JSON/Lint/Doku/Node-Tests
+  inkl. Typecheck/Vitest/Prozess-/SQLite-Tests, Tauri-Desktop Rust-Tests und
+  Release-Build).
+- **Merge auf `main`:** Merge-Commit
+  `8809eb5e5b39f995229079650caa38ac9353f844` (PR #20).
+- **CI auf `main` (`8809eb5`):** Workflow-Run
+  [50533326843](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50533326843)
+  – **success** (3/3 Jobs, `completed/success`).
+- **Design-Master unverändert:** SHA-256
+  `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+  348.905 Bytes.
+- Die GitHub-/CI-Referenzen wurden anschließend über einen separaten
+  Nachweis-Commit/PR (Branch `docs/p04-03-f3-aud-nachweis`) ergänzt; Inhalt
+  und Nachweise der Nachbesserung bleiben unverändert.
+- **Status:** Nachbesserungen F3-AUD-01..04 vorgelegt; **unabhängige
+  Nachkontrolle und F3-Abnahme ausstehend; P04-04+ gesperrt**.
