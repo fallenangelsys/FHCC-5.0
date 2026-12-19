@@ -61,10 +61,6 @@ impl EngineClient {
         }
     }
 
-    pub fn state_file(&self) -> &PathBuf {
-        &self.state_file
-    }
-
     fn read_state(&self) -> Result<EngineState, CmdError> {
         let raw = match fs::read_to_string(&self.state_file) {
             Ok(raw) => raw,
@@ -148,9 +144,8 @@ impl EngineClient {
         };
         match outcome {
             Ok(response) => {
-                let status = response.status();
                 let text = self.read_limited(response)?;
-                self.parse_success(&text, &request_id).map_err(|err| if status >= 400 { err } else { err })
+                self.parse_success(&text, &request_id)
             }
             Err(ureq::Error::Status(status, response)) => {
                 let text = self.read_limited(response).unwrap_or_default();

@@ -5,6 +5,11 @@
 //! test secrets only. The bearer token of the local IPC interface is never
 //! stored here; it lives in the user-scoped engine state file.
 
+// Die DPAPI-Primitive ist die vorbereitete Grundlage für die spätere
+// Credential-Ablage (Phase 05) und wird in Phase 03 ausschließlich durch
+// synthetische Tests genutzt.
+#![allow(dead_code)]
+
 /// Application-specific DPAPI entropy. It is not a secret; it binds ciphertext
 /// to this application context.
 const ENTROPY: &[u8] = b"FHCC5-credential-v1";

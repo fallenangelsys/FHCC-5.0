@@ -136,7 +136,6 @@ pub struct AppState {
     window_state: WindowStateStore,
     harness: TestHarness,
     last_save: Mutex<Option<Instant>>,
-    started_at: Instant,
 }
 
 fn monitor_rects(window: &WebviewWindow) -> (Vec<MonitorRect>, MonitorRect) {
@@ -267,7 +266,6 @@ fn setup_app(app: &mut tauri::App, harness: TestHarness) -> Result<(), Box<dyn s
         window_state: WindowStateStore::new(ui_data_dir.join("window-state.json")),
         harness: harness.clone(),
         last_save: Mutex::new(None),
-        started_at: Instant::now(),
     });
 
     let window_config = app
@@ -445,8 +443,7 @@ fn test_mark_ready(route: String, state: State<AppState>) -> Result<(), CmdError
         let payload = json!({
             "pid": std::process::id(),
             "route": route,
-            "atMs": SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0),
-            "startedAtMs": 0
+            "atMs": SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
         });
         let tmp = path.with_extension("json.tmp");
         std::fs::write(&tmp, payload.to_string()).map_err(|_| CmdError::new("UI_TEST_HARNESS_ERROR", "Bereitschaftsdatei nicht schreibbar."))?;

@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::Mutex;
 
 pub const MIN_WIDTH: u32 = 880;
@@ -61,9 +61,6 @@ impl StoredWindowState {
     }
 }
 
-/// Clamps a saved window rectangle so that it is always reachable on the
-/// current monitor layout (DPI and display changes included). Dimensions are
-/// physical pixels as reported by the operating system.
 /// Computes the inner (client) size that makes the outer window size match the
 /// saved bounds. Tauri's `set_size` sets the inner size, while `outer_size`
 /// includes title bar and borders.
@@ -83,6 +80,9 @@ pub fn inner_size_for_outer(
     )
 }
 
+/// Clamps a saved window rectangle so that it is always reachable on the
+/// current monitor layout (DPI and display changes included). Dimensions are
+/// physical pixels as reported by the operating system.
 pub fn normalize_bounds(bounds: WindowBounds, monitors: &[MonitorRect], primary: &MonitorRect) -> WindowBounds {
     let max_width = primary.width.max(MIN_WIDTH);
     let max_height = primary.height.max(MIN_HEIGHT);
@@ -126,10 +126,6 @@ impl WindowStateStore {
             path,
             save_lock: Mutex::new(()),
         }
-    }
-
-    pub fn path(&self) -> &Path {
-        &self.path
     }
 
     pub fn load(&self) -> Option<StoredWindowState> {

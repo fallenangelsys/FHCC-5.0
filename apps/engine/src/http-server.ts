@@ -427,7 +427,6 @@ export async function startEngineServer(options: EngineServerOptions): Promise<R
       logger.info('Anfrage verarbeitet', requestId, { method, path: pathname, status });
     }
     if (postAction) postAction();
-    void replayHeaders;
   }
 
   await new Promise<void>((resolvePromise, rejectPromise) => {

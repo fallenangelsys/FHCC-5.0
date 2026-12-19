@@ -103,8 +103,12 @@ function prodSnapshot() {
 }
 
 function ownProcesses() {
+  // Nur eigene Prozesse: UI-Prozesse tragen die Bereitschaftsdatei unter
+  // %TEMP%/fhcc5-phase03-practical in der Kommandozeile, Engine-Prozesse
+  // zusätzlich main.js im Datenverzeichnis des Harness. Fremde Fenster
+  // desselben EXE-Namens werden nicht erfasst.
   const script =
-    "$all = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { ($_.Name -eq 'fhcc5-desktop.exe') -or (($_.Name -eq 'node.exe') -and $_.CommandLine -and $_.CommandLine.Contains('fhcc5-phase03-practical') -and $_.CommandLine.Contains('main.js')) }); " +
+    "$all = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { (($_.Name -eq 'fhcc5-desktop.exe') -and $_.CommandLine -and $_.CommandLine.Contains('fhcc5-phase03-practical')) -or (($_.Name -eq 'node.exe') -and $_.CommandLine -and $_.CommandLine.Contains('fhcc5-phase03-practical') -and $_.CommandLine.Contains('main.js')) }); " +
     "$all | ForEach-Object { @{ pid = [int]$_.ProcessId; name = $_.Name; command = $_.CommandLine } } | ConvertTo-Json -Compress";
   const res = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], { encoding: 'utf8', timeout: 30000 });
   const text = (res.stdout || '').trim();
@@ -118,7 +122,7 @@ function ownProcesses() {
 }
 
 function cleanupOwnLeftovers() {
-  const found = ownProcesses().filter((p) => p.name === 'fhcc5-desktop.exe' || (p.command || '').includes(RUN_TAG));
+  const found = ownProcesses();
   for (const p of found) {
     log(`Räume eigenen Alt-Testprozess auf: ${p.name} PID ${p.pid}`);
     killTree(p.pid);
@@ -615,9 +619,8 @@ async function main() {
   result.scenarios.incompatibleEngineProtocol = {
     uiReady: true,
     uiProcessAlive: processAlive(uiIncompat.pid),
-    enginePort: null,
-    networkRequestPossible: false,
     screenshot: shotIncompat.file,
+    note: 'Der Harness misst hier nur den UI-Zustand. Dass bei inkompatibler Protokollversion kein Netzwerkaufruf erfolgt, belegt der Rust-Test corrupt_and_incompatible_state_files_are_rejected_before_any_network_call.',
   };
   await closeUiKill(uiIncompat);
 
@@ -810,7 +813,7 @@ try {
   }
   await sleep(300);
   result.cleanup.tempDirRemoved = !existsSync(RUN);
-  result.cleanup.remainingOwnProcesses = ownProcesses().filter((p) => p.name === 'fhcc5-desktop.exe' || (p.command || '').includes(RUN_TAG)).map((p) => ({ pid: p.pid, name: p.name }));
+  result.cleanup.remainingOwnProcesses = ownProcesses().map((p) => ({ pid: p.pid, name: p.name }));
   try {
     result.baseline.systemAfter = systemInfo();
     result.baseline.productionProcessesAfter = prodSnapshot();
