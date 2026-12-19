@@ -269,7 +269,20 @@ T-01/T-02, NP-01..NP-06, VIS-01..VIS-08 auf App-Ebene, FLD-09..FLD-11, VER-05.
 
 ## 12. GitHub-Nachweis
 
-Wird nach dem Commit mit Branch, Commits, PR-Nummer und CI-Status ergänzt.
+| Gegenstand | Nachweis |
+| --- | --- |
+| Branch | `feat/phase-04-p04-02-design-tokens` von `main` (`d4c8a89`) |
+| Implementierungs-Commit | `a09e034723a3780c8c3469bde13bc53f59f17671` (38 Dateien) |
+| Pull Request | [#14 – P04-02: Design-Tokens aus dem Master extrahieren und nachweisen](https://github.com/fallenangelsys/FHCC-5.0/pull/14) |
+| CI auf PR-Kopf `a09e034` | **3/3 Prüfungen erfolgreich** in beiden Workflow-Läufen (Push und Pull Request): Syntax/JSON/Lint/Doku/Phase-01–03-Tests, Secret-Scan, Tauri-Desktop (Rust-Tests, Release-Build) |
+| Merge | PR #14 per Merge-Commit `6413094d0e5cc2e395046af791772bd48c3a67d7` in `main` gemergt |
+| CI auf `main` (`6413094`) | **3/3 Prüfungen erfolgreich** – Workflow-Lauf `50513153488`: Syntax/JSON/Lint/Doku/Phase-01–03-Tests, Secret-Scan, Tauri-Desktop (Rust-Tests, Release-Build) |
+| Nachweis-Commit | Reiner Dokumentations-Commit nach dem Merge (dieser Abschnitt); keine Codeänderung gegenüber `a09e034`. |
+
+Der Design-Master ist in `main` unverändert (`44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+348.905 Bytes). Keine Einbindung in `apps/desktop`, keine Änderung an
+produktiver Installation, Discord-Verbindungen, Systemeinstellungen oder Daten.
+P04-03 wurde nicht begonnen.
 
 ## 13. Nächster Schritt
 
