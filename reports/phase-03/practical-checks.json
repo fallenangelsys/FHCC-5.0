@@ -1,0 +1,2301 @@
+{
+  "startedAt": "2026-12-19T00:47:36.629Z",
+  "application": "FHCC 5.0 Technische Vorschau (Phase 03)",
+  "note": "Synthetische Test-Engine, isolierte Testverzeichnisse, keine produktiven Daten oder Dienste.",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32 x64",
+    "release": "10.0.26300",
+    "logicalCpus": 16,
+    "cpuModel": "AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics",
+    "totalMemGB": 61.8,
+    "exeBytes": 3676160,
+    "engineScript": "apps/engine/dist/main.js",
+    "testModeOnly": true
+  },
+  "baseline": {
+    "systemBefore": {
+      "diskUsedGB": 211.58,
+      "freeMemMB": 42034.5,
+      "totalMemMB": 63266.5,
+      "diskFreeGB": 741.16
+    },
+    "productionProcessesBefore": [
+      {
+        "pids": [
+          276,
+          8792,
+          13228,
+          13592,
+          14460,
+          16688,
+          18268
+        ],
+        "name": "FHCC",
+        "count": 7
+      },
+      {
+        "pids": [
+          4984,
+          15544,
+          16784,
+          17296,
+          17736,
+          17784,
+          18164
+        ],
+        "name": "DiscordBotClient",
+        "count": 7
+      },
+      {
+        "pids": [
+          18896
+        ],
+        "name": "ollama",
+        "count": 1
+      }
+    ],
+    "systemAfter": {
+      "diskUsedGB": 211.57,
+      "freeMemMB": 42025.7,
+      "totalMemMB": 63266.5,
+      "diskFreeGB": 741.17
+    },
+    "productionProcessesAfter": [
+      {
+        "pids": [
+          276,
+          8792,
+          13228,
+          13592,
+          14460,
+          16688,
+          18268
+        ],
+        "name": "FHCC",
+        "count": 7
+      },
+      {
+        "pids": [
+          4984,
+          15544,
+          16784,
+          17296,
+          17736,
+          17784,
+          18164
+        ],
+        "name": "DiscordBotClient",
+        "count": 7
+      },
+      {
+        "pids": [
+          18896
+        ],
+        "name": "ollama",
+        "count": 1
+      }
+    ]
+  },
+  "checks": {
+    "engineA": {
+      "instanceId": "162417c6-17c6-4836-b96f-b302cc9bdd58",
+      "pid": 15328,
+      "port": 57332,
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "testMode": true,
+      "startedAt": "2026-12-19T00:47:37.771Z"
+    },
+    "matrix": [
+      {
+        "name": "1920x1080-s100-dashboard",
+        "route": "/",
+        "windowSize": "1920x1080",
+        "zoom": 1,
+        "readyMs": 325,
+        "client": {
+          "width": 1920,
+          "height": 1080
+        },
+        "bytes": 83033
+      },
+      {
+        "name": "1920x1080-s100-modules",
+        "route": "/modules",
+        "windowSize": "1920x1080",
+        "zoom": 1,
+        "readyMs": 329,
+        "client": {
+          "width": 1920,
+          "height": 1080
+        },
+        "bytes": 115220
+      },
+      {
+        "name": "1920x1080-s125-dashboard",
+        "route": "/",
+        "windowSize": "1920x1080",
+        "zoom": 1.25,
+        "readyMs": 326,
+        "client": {
+          "width": 1920,
+          "height": 1080
+        },
+        "bytes": 104530
+      },
+      {
+        "name": "1920x1080-s125-modules",
+        "route": "/modules",
+        "windowSize": "1920x1080",
+        "zoom": 1.25,
+        "readyMs": 327,
+        "client": {
+          "width": 1920,
+          "height": 1080
+        },
+        "bytes": 115070
+      },
+      {
+        "name": "1920x1080-s150-dashboard",
+        "route": "/",
+        "windowSize": "1920x1080",
+        "zoom": 1.5,
+        "readyMs": 328,
+        "client": {
+          "width": 1920,
+          "height": 1080
+        },
+        "bytes": 146666
+      },
+      {
+        "name": "1920x1080-s150-modules",
+        "route": "/modules",
+        "windowSize": "1920x1080",
+        "zoom": 1.5,
+        "readyMs": 377,
+        "client": {
+          "width": 1920,
+          "height": 1080
+        },
+        "bytes": 167349
+      },
+      {
+        "name": "1365x768-s100-dashboard",
+        "route": "/",
+        "windowSize": "1365x768",
+        "zoom": 1,
+        "readyMs": 327,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 60815
+      },
+      {
+        "name": "1365x768-s100-modules",
+        "route": "/modules",
+        "windowSize": "1365x768",
+        "zoom": 1,
+        "readyMs": 389,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 72041
+      },
+      {
+        "name": "1365x768-s125-dashboard",
+        "route": "/",
+        "windowSize": "1365x768",
+        "zoom": 1.25,
+        "readyMs": 326,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 70650
+      },
+      {
+        "name": "1365x768-s125-modules",
+        "route": "/modules",
+        "windowSize": "1365x768",
+        "zoom": 1.25,
+        "readyMs": 325,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 74769
+      },
+      {
+        "name": "1365x768-s150-dashboard",
+        "route": "/",
+        "windowSize": "1365x768",
+        "zoom": 1.5,
+        "readyMs": 328,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 102855
+      },
+      {
+        "name": "1365x768-s150-modules",
+        "route": "/modules",
+        "windowSize": "1365x768",
+        "zoom": 1.5,
+        "readyMs": 325,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 87083
+      },
+      {
+        "name": "940x740-s100-dashboard",
+        "route": "/",
+        "windowSize": "940x740",
+        "zoom": 1,
+        "readyMs": 312,
+        "client": {
+          "width": 940,
+          "height": 740
+        },
+        "bytes": 53782
+      },
+      {
+        "name": "940x740-s100-modules",
+        "route": "/modules",
+        "windowSize": "940x740",
+        "zoom": 1,
+        "readyMs": 328,
+        "client": {
+          "width": 940,
+          "height": 740
+        },
+        "bytes": 52643
+      },
+      {
+        "name": "940x740-s125-dashboard",
+        "route": "/",
+        "windowSize": "940x740",
+        "zoom": 1.25,
+        "readyMs": 375,
+        "client": {
+          "width": 940,
+          "height": 740
+        },
+        "bytes": 50378
+      },
+      {
+        "name": "940x740-s125-modules",
+        "route": "/modules",
+        "windowSize": "940x740",
+        "zoom": 1.25,
+        "readyMs": 327,
+        "client": {
+          "width": 940,
+          "height": 740
+        },
+        "bytes": 47837
+      },
+      {
+        "name": "940x740-s150-dashboard",
+        "route": "/",
+        "windowSize": "940x740",
+        "zoom": 1.5,
+        "readyMs": 330,
+        "client": {
+          "width": 940,
+          "height": 740
+        },
+        "bytes": 52505
+      },
+      {
+        "name": "940x740-s150-modules",
+        "route": "/modules",
+        "windowSize": "940x740",
+        "zoom": 1.5,
+        "readyMs": 377,
+        "client": {
+          "width": 940,
+          "height": 740
+        },
+        "bytes": 58591
+      },
+      {
+        "name": "1365x768-settings",
+        "route": "/settings",
+        "windowSize": "1365x768",
+        "zoom": 1,
+        "readyMs": 334,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 57129
+      },
+      {
+        "name": "1365x768-diagnostics",
+        "route": "/diagnostics",
+        "windowSize": "1365x768",
+        "zoom": 1,
+        "readyMs": 327,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 49074
+      },
+      {
+        "name": "1365x768-about",
+        "route": "/about",
+        "windowSize": "1365x768",
+        "zoom": 1,
+        "readyMs": 328,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 55707
+      },
+      {
+        "name": "1365x768-module-detail",
+        "route": "/modules/boostRoles",
+        "windowSize": "1365x768",
+        "zoom": 1,
+        "readyMs": 328,
+        "client": {
+          "width": 1365,
+          "height": 768
+        },
+        "bytes": 48862
+      }
+    ],
+    "firstStartReadyMs": 325,
+    "hiddenWindowVisible": false,
+    "engineReachableAfterHiddenSoak": true,
+    "windowVisibleAfterSoak": true,
+    "completed": true
+  },
+  "scenarios": {
+    "uiCrash_engineKeepsRunning": {
+      "uiClosed": true,
+      "engineProcessAlive": true,
+      "statusBefore": 200,
+      "statusAfter": 200,
+      "sameInstance": true,
+      "engineStillRunning": true
+    },
+    "controlledShutdownEngineA": {
+      "httpStatus": 200,
+      "body": {
+        "requestId": "0ec3b8ab-405d-41ed-bee3-7b0631046428",
+        "protocolVersion": 1,
+        "data": {
+          "stopping": true
+        }
+      },
+      "exitCode": 0,
+      "stateFileRemoved": true
+    },
+    "uiWithoutEngineThenReconnect": {
+      "uiReadyWithoutEngine": true,
+      "reconnectRequestObserved": true,
+      "reconnectMs": 1787,
+      "screenshot": "reports/screenshots/phase03-desktop/state-reconnected.png",
+      "uiProcessAlive": true
+    },
+    "engineCrash_uiStaysUsable": {
+      "engineKilled": true,
+      "staleStateFileLeftBehind": true,
+      "uiProcessAlive": true,
+      "windowVisible": true,
+      "screenshot": "reports/screenshots/phase03-desktop/state-engine-crashed.png"
+    },
+    "engineRestart_newInstanceReconnect": {
+      "oldInstanceId": "57370f95-171c-41fa-9dd5-fbcfd282a6b5",
+      "newInstanceId": "44def879-a501-4df6-a675-4b3f5862a2a1",
+      "instanceIdChanged": true,
+      "staleStateFileReplaced": true,
+      "reconnectRequestObserved": true,
+      "reconnectMs": 1599,
+      "uiInstanceAfterReconnect": "44def879-a501-4df6-a675-4b3f5862a2a1",
+      "matchesNewInstance": true,
+      "tokenChanged": true,
+      "screenshot": "reports/screenshots/phase03-desktop/state-reconnected-new-instance.png",
+      "uiProcessAlive": true
+    },
+    "secondUiStart_singleEngine": {
+      "secondUiReady": true,
+      "ownEngineProcessCount": 1,
+      "instanceUnchanged": true,
+      "uiProcessesRunning": 2
+    },
+    "controlledShutdown_uiRemains": {
+      "httpStatus": 200,
+      "body": {
+        "requestId": "c48d88a4-1e95-4591-963d-c1bb90b306dc",
+        "protocolVersion": 1,
+        "data": {
+          "stopping": true
+        }
+      },
+      "exitCode": 0,
+      "stateFileRemoved": true,
+      "uiProcessAlive": true,
+      "windowVisible": true,
+      "screenshot": "reports/screenshots/phase03-desktop/state-engine-stopped-after-ui.png"
+    },
+    "incompatibleEngineProtocol": {
+      "uiReady": true,
+      "uiProcessAlive": true,
+      "screenshot": "reports/screenshots/phase03-desktop/state-incompatible-protocol.png",
+      "note": "Der Harness misst hier nur den UI-Zustand. Dass bei inkompatibler Protokollversion kein Netzwerkaufruf erfolgt, belegt der Rust-Test corrupt_and_incompatible_state_files_are_rejected_before_any_network_call."
+    },
+    "corruptEngineState": {
+      "uiReady": true,
+      "uiProcessAlive": true,
+      "screenshot": "reports/screenshots/phase03-desktop/state-corrupt-state-file.png"
+    },
+    "simulatedErrorState": {
+      "uiProcessAlive": true,
+      "screenshot": "reports/screenshots/phase03-desktop/state-simulated-error.png"
+    },
+    "controlledShutdownEngineD": {
+      "httpStatus": 200,
+      "body": {
+        "requestId": "ff25d4c8-014c-479b-b020-e036e130e92d",
+        "protocolVersion": 1,
+        "data": {
+          "stopping": true
+        }
+      },
+      "exitCode": 0,
+      "stateFileRemoved": true
+    },
+    "controlledShutdownEngineE": {
+      "httpStatus": 200,
+      "body": {
+        "requestId": "df705fe5-a4eb-40c9-a925-3321ca727255",
+        "protocolVersion": 1,
+        "data": {
+          "stopping": true
+        }
+      },
+      "exitCode": 0,
+      "stateFileRemoved": true
+    }
+  },
+  "windowChecks": {
+    "initial": {
+      "visible": true,
+      "client": {
+        "width": 1365,
+        "height": 768
+      },
+      "rect": {
+        "left": 589,
+        "top": 320,
+        "width": 1381,
+        "height": 807
+      }
+    },
+    "minimize": {
+      "iconicAfter": true,
+      "visibleAfter": true
+    },
+    "restore": {
+      "expectedBounds": {
+        "x": 120,
+        "y": 90,
+        "width": 1200,
+        "height": 760,
+        "maximized": false,
+        "fullscreen": false
+      },
+      "restoredRect": {
+        "left": 120,
+        "top": 90,
+        "width": 1200,
+        "height": 760
+      },
+      "restoredVisible": true,
+      "matchesPosition": true,
+      "matchesSize": true,
+      "screenshot": "reports/screenshots/phase03-desktop/state-window-restored.png"
+    },
+    "maximize": {
+      "zoomedAfter": true
+    },
+    "restoreAfterMaximize": {
+      "zoomedAfterRestore": false
+    },
+    "closeToTray": {
+      "visibleAfterClose": false,
+      "uiProcessAliveAfterClose": true,
+      "engineStillRunning": true,
+      "enginePidAlive": true
+    },
+    "trayDetection": {
+      "ok": true,
+      "found": false,
+      "hits": [],
+      "note": "UIA-Automatisierung liefert unter Windows 11 keine Taskleisten-Elemente (XAML-Taskleiste); die sichtbare Tray-Prüfung ist offen und für Phase 04 vorgemerkt."
+    },
+    "showAgain": {
+      "visibleAfterShow": true
+    },
+    "stateFile": {
+      "path": "window-state.json (im isolierten UI-Datenverzeichnis)",
+      "savedAfterHide": {
+        "schemaVersion": 1,
+        "bounds": {
+          "x": 589,
+          "y": 320,
+          "width": 1381,
+          "height": 807,
+          "maximized": false,
+          "fullscreen": false
+        }
+      },
+      "savedAfterMove": {
+        "schemaVersion": 1,
+        "bounds": {
+          "x": 120,
+          "y": 90,
+          "width": 1200,
+          "height": 760,
+          "maximized": false,
+          "fullscreen": false
+        }
+      },
+      "visibleAfterClose": true
+    }
+  },
+  "measurements": {
+    "timing": {
+      "uiStartUntilReadyMs": 314,
+      "engineConnectFirstStatusMs": 286,
+      "note": "Startdauer = Prozessstart bis zur Bereitmeldung der Oberfläche; Verbindungsdauer = Prozessstart bis zur ersten Statusanfrage bei der Test-Engine (aus Engine-Protokoll)."
+    },
+    "visibleIdle": {
+      "logicalProcessors": 16,
+      "samples": 5,
+      "intervalMs": 1000,
+      "perSample": [
+        {
+          "ts": 1797641394444,
+          "processes": 8,
+          "uiMB": 24.85,
+          "webviewMB": 338.6,
+          "engineMB": 57.61,
+          "totalMB": 421.06,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641395659,
+          "processes": 8,
+          "uiMB": 24.85,
+          "webviewMB": 338.78,
+          "engineMB": 57.61,
+          "totalMB": 421.24,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641396744,
+          "processes": 8,
+          "uiMB": 24.85,
+          "webviewMB": 338.9,
+          "engineMB": 57.67,
+          "totalMB": 421.42,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641397819,
+          "processes": 8,
+          "uiMB": 24.85,
+          "webviewMB": 338.65,
+          "engineMB": 57.67,
+          "totalMB": 421.17,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641398896,
+          "processes": 8,
+          "uiMB": 24.85,
+          "webviewMB": 339.73,
+          "engineMB": 57.67,
+          "totalMB": 422.25,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        }
+      ],
+      "ui": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 24.85,
+          "mean": 24.85,
+          "min": 24.85,
+          "max": 24.85
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 5.43,
+          "mean": 5.43,
+          "min": 5.43,
+          "max": 5.43
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "webview": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 338.78,
+          "mean": 338.93,
+          "min": 338.6,
+          "max": 339.73
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 172.47,
+          "mean": 172.63,
+          "min": 171.6,
+          "max": 174.06
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0.74,
+          "mean": 1.09,
+          "min": 0,
+          "max": 2.88
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0.05,
+          "mean": 0.07,
+          "min": 0,
+          "max": 0.18
+        }
+      },
+      "engine": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 57.67,
+          "mean": 57.65,
+          "min": 57.61,
+          "max": 57.67
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 29.3,
+          "mean": 29.3,
+          "min": 29.3,
+          "max": 29.3
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "total": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 421.24,
+          "mean": 421.43,
+          "min": 421.06,
+          "max": 422.25
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 207.2,
+          "mean": 207.36,
+          "min": 206.33,
+          "max": 208.79
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0.74,
+          "mean": 1.09,
+          "min": 0,
+          "max": 2.88
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0.05,
+          "mean": 0.07,
+          "min": 0,
+          "max": 0.18
+        }
+      }
+    },
+    "minimizedIdle": {
+      "logicalProcessors": 16,
+      "samples": 5,
+      "intervalMs": 1000,
+      "perSample": [
+        {
+          "ts": 1797641402487,
+          "processes": 8,
+          "uiMB": 24.89,
+          "webviewMB": 337.52,
+          "engineMB": 57.73,
+          "totalMB": 420.14,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641403701,
+          "processes": 8,
+          "uiMB": 24.89,
+          "webviewMB": 337.53,
+          "engineMB": 57.74,
+          "totalMB": 420.16,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641404778,
+          "processes": 8,
+          "uiMB": 24.89,
+          "webviewMB": 338.15,
+          "engineMB": 57.76,
+          "totalMB": 420.8,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641405850,
+          "processes": 8,
+          "uiMB": 24.89,
+          "webviewMB": 338.3,
+          "engineMB": 57.76,
+          "totalMB": 420.95,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641406928,
+          "processes": 8,
+          "uiMB": 24.89,
+          "webviewMB": 338.5,
+          "engineMB": 57.79,
+          "totalMB": 421.18,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        }
+      ],
+      "ui": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 24.89,
+          "mean": 24.89,
+          "min": 24.89,
+          "max": 24.89
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 5.43,
+          "mean": 5.43,
+          "min": 5.43,
+          "max": 5.43
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "webview": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 338.15,
+          "mean": 338,
+          "min": 337.52,
+          "max": 338.5
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 169.21,
+          "mean": 168.58,
+          "min": 166.31,
+          "max": 169.81
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0.7,
+          "mean": 0.72,
+          "min": 0,
+          "max": 1.49
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0.04,
+          "mean": 0.05,
+          "min": 0,
+          "max": 0.09
+        }
+      },
+      "engine": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 57.76,
+          "mean": 57.76,
+          "min": 57.73,
+          "max": 57.79
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 29.3,
+          "mean": 29.3,
+          "min": 29.3,
+          "max": 29.3
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "total": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 420.8,
+          "mean": 420.65,
+          "min": 420.14,
+          "max": 421.18
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 203.94,
+          "mean": 203.31,
+          "min": 201.04,
+          "max": 204.54
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0.7,
+          "mean": 0.72,
+          "min": 0,
+          "max": 1.49
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0.04,
+          "mean": 0.05,
+          "min": 0,
+          "max": 0.09
+        }
+      }
+    },
+    "hiddenTrayIdle": {
+      "logicalProcessors": 16,
+      "samples": 5,
+      "intervalMs": 1000,
+      "perSample": [
+        {
+          "ts": 1797641413487,
+          "processes": 8,
+          "uiMB": 24.93,
+          "webviewMB": 339.16,
+          "engineMB": 57.93,
+          "totalMB": 422.02,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641414686,
+          "processes": 8,
+          "uiMB": 24.93,
+          "webviewMB": 339.34,
+          "engineMB": 57.99,
+          "totalMB": 422.26,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641415782,
+          "processes": 8,
+          "uiMB": 24.93,
+          "webviewMB": 339.3,
+          "engineMB": 57.99,
+          "totalMB": 422.22,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641416860,
+          "processes": 8,
+          "uiMB": 24.93,
+          "webviewMB": 339.39,
+          "engineMB": 57.99,
+          "totalMB": 422.31,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641417934,
+          "processes": 8,
+          "uiMB": 24.93,
+          "webviewMB": 339.41,
+          "engineMB": 57.99,
+          "totalMB": 422.33,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        }
+      ],
+      "ui": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 24.93,
+          "mean": 24.93,
+          "min": 24.93,
+          "max": 24.93
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 5.43,
+          "mean": 5.43,
+          "min": 5.43,
+          "max": 5.43
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "webview": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 339.34,
+          "mean": 339.32,
+          "min": 339.16,
+          "max": 339.41
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 168.51,
+          "mean": 168.5,
+          "min": 168.48,
+          "max": 168.51
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0.33,
+          "min": 0,
+          "max": 1.33
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0.02,
+          "min": 0,
+          "max": 0.08
+        }
+      },
+      "engine": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 57.99,
+          "mean": 57.98,
+          "min": 57.93,
+          "max": 57.99
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 29.56,
+          "mean": 29.56,
+          "min": 29.56,
+          "max": 29.56
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "total": {
+        "workingSetMB": {
+          "n": 5,
+          "median": 422.26,
+          "mean": 422.23,
+          "min": 422.02,
+          "max": 422.33
+        },
+        "privateMB": {
+          "n": 5,
+          "median": 203.5,
+          "mean": 203.49,
+          "min": 203.47,
+          "max": 203.5
+        },
+        "cpuPercentOneCore": {
+          "n": 4,
+          "median": 0,
+          "mean": 0.33,
+          "min": 0,
+          "max": 1.33
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 4,
+          "median": 0,
+          "mean": 0.02,
+          "min": 0,
+          "max": 0.08
+        }
+      }
+    },
+    "visibleSoak60s": {
+      "logicalProcessors": 16,
+      "samples": 13,
+      "intervalMs": 5000,
+      "perSample": [
+        {
+          "ts": 1797641421138,
+          "processes": 8,
+          "uiMB": 24.9,
+          "webviewMB": 348.5,
+          "engineMB": 58.04,
+          "totalMB": 431.44,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641426345,
+          "processes": 8,
+          "uiMB": 24.9,
+          "webviewMB": 348.89,
+          "engineMB": 58.25,
+          "totalMB": 432.04,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641431438,
+          "processes": 8,
+          "uiMB": 24.9,
+          "webviewMB": 349.64,
+          "engineMB": 58.39,
+          "totalMB": 432.93,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641436523,
+          "processes": 8,
+          "uiMB": 24.9,
+          "webviewMB": 349.97,
+          "engineMB": 58.38,
+          "totalMB": 433.25,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641441605,
+          "processes": 8,
+          "uiMB": 24.9,
+          "webviewMB": 350.52,
+          "engineMB": 58.52,
+          "totalMB": 433.94,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641446695,
+          "processes": 8,
+          "uiMB": 24.9,
+          "webviewMB": 350.9,
+          "engineMB": 58.59,
+          "totalMB": 434.39,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641451767,
+          "processes": 8,
+          "uiMB": 24.87,
+          "webviewMB": 346.43,
+          "engineMB": 58.8,
+          "totalMB": 430.1,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641456845,
+          "processes": 8,
+          "uiMB": 24.87,
+          "webviewMB": 348.25,
+          "engineMB": 58.87,
+          "totalMB": 431.99,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641461926,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 348.38,
+          "engineMB": 58.73,
+          "totalMB": 431.97,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641467014,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 348.38,
+          "engineMB": 58.91,
+          "totalMB": 432.15,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641472093,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 348.76,
+          "engineMB": 58.91,
+          "totalMB": 432.53,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641477174,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 348.43,
+          "engineMB": 59.06,
+          "totalMB": 432.35,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641482250,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 350.21,
+          "engineMB": 59.07,
+          "totalMB": 434.14,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        }
+      ],
+      "ui": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 24.87,
+          "mean": 24.88,
+          "min": 24.86,
+          "max": 24.9
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 5.34,
+          "mean": 5.34,
+          "min": 5.31,
+          "max": 5.37
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0,
+          "mean": 0.1,
+          "min": 0,
+          "max": 0.63
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0,
+          "mean": 0.01,
+          "min": 0,
+          "max": 0.04
+        }
+      },
+      "webview": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 348.76,
+          "mean": 349.02,
+          "min": 346.43,
+          "max": 350.9
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 166.65,
+          "mean": 168.5,
+          "min": 165.01,
+          "max": 179.8
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0.61,
+          "mean": 0.61,
+          "min": 0,
+          "max": 1.5
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0.04,
+          "mean": 0.04,
+          "min": 0,
+          "max": 0.09
+        }
+      },
+      "engine": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 58.73,
+          "mean": 58.66,
+          "min": 58.04,
+          "max": 59.07
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 30.51,
+          "mean": 30.45,
+          "min": 29.56,
+          "max": 30.63
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0,
+          "mean": 0.08,
+          "min": 0,
+          "max": 0.31
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0.02
+        }
+      },
+      "total": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 432.35,
+          "mean": 432.56,
+          "min": 430.1,
+          "max": 434.39
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 202.27,
+          "mean": 204.3,
+          "min": 200.86,
+          "max": 215.68
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0.77,
+          "mean": 0.79,
+          "min": 0,
+          "max": 1.5
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0.05,
+          "mean": 0.05,
+          "min": 0,
+          "max": 0.09
+        }
+      }
+    },
+    "hiddenTraySoak60s": {
+      "logicalProcessors": 16,
+      "samples": 13,
+      "intervalMs": 5000,
+      "perSample": [
+        {
+          "ts": 1797641486293,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 349.2,
+          "engineMB": 59.07,
+          "totalMB": 433.13,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641491487,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 350.4,
+          "engineMB": 59.26,
+          "totalMB": 434.52,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641496585,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 350.42,
+          "engineMB": 59,
+          "totalMB": 434.28,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641501663,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 352.16,
+          "engineMB": 59,
+          "totalMB": 436.02,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641506734,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 352.75,
+          "engineMB": 59,
+          "totalMB": 436.61,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641511820,
+          "processes": 8,
+          "uiMB": 24.86,
+          "webviewMB": 352.11,
+          "engineMB": 59.09,
+          "totalMB": 436.06,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641516902,
+          "processes": 8,
+          "uiMB": 24.85,
+          "webviewMB": 350.96,
+          "engineMB": 59.09,
+          "totalMB": 434.9,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641521978,
+          "processes": 8,
+          "uiMB": 24.85,
+          "webviewMB": 352.09,
+          "engineMB": 59.09,
+          "totalMB": 436.03,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641527077,
+          "processes": 8,
+          "uiMB": 24.83,
+          "webviewMB": 352.13,
+          "engineMB": 59.09,
+          "totalMB": 436.05,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641532163,
+          "processes": 8,
+          "uiMB": 24.83,
+          "webviewMB": 352.66,
+          "engineMB": 59.09,
+          "totalMB": 436.58,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641537239,
+          "processes": 8,
+          "uiMB": 24.83,
+          "webviewMB": 352.78,
+          "engineMB": 59.09,
+          "totalMB": 436.7,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641542321,
+          "processes": 8,
+          "uiMB": 24.83,
+          "webviewMB": 353.23,
+          "engineMB": 59.09,
+          "totalMB": 437.15,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641547404,
+          "processes": 8,
+          "uiMB": 24.83,
+          "webviewMB": 352.93,
+          "engineMB": 59.09,
+          "totalMB": 436.85,
+          "processCounts": {
+            "ui": 1,
+            "webview": 6,
+            "engine": 1
+          }
+        }
+      ],
+      "ui": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 24.85,
+          "mean": 24.85,
+          "min": 24.83,
+          "max": 24.86
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 5.28,
+          "mean": 5.28,
+          "min": 5.25,
+          "max": 5.31
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0,
+          "mean": 0.03,
+          "min": 0,
+          "max": 0.31
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0.02
+        }
+      },
+      "webview": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 352.13,
+          "mean": 351.83,
+          "min": 349.2,
+          "max": 353.23
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 168.18,
+          "mean": 169.11,
+          "min": 164.5,
+          "max": 177.6
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0.9,
+          "mean": 0.72,
+          "min": 0,
+          "max": 1.87
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0.06,
+          "mean": 0.04,
+          "min": 0,
+          "max": 0.12
+        }
+      },
+      "engine": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 59.09,
+          "mean": 59.08,
+          "min": 59,
+          "max": 59.26
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 31.22,
+          "mean": 31.15,
+          "min": 30.59,
+          "max": 31.26
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "total": {
+        "workingSetMB": {
+          "n": 13,
+          "median": 436.05,
+          "mean": 435.76,
+          "min": 433.13,
+          "max": 437.15
+        },
+        "privateMB": {
+          "n": 13,
+          "median": 204.65,
+          "mean": 205.54,
+          "min": 201,
+          "max": 214.07
+        },
+        "cpuPercentOneCore": {
+          "n": 12,
+          "median": 0.9,
+          "mean": 0.74,
+          "min": 0,
+          "max": 1.87
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 12,
+          "median": 0.06,
+          "mean": 0.05,
+          "min": 0,
+          "max": 0.12
+        }
+      }
+    },
+    "engineOnly": {
+      "logicalProcessors": 16,
+      "samples": 4,
+      "intervalMs": 1000,
+      "perSample": [
+        {
+          "ts": 1797641550428,
+          "processes": 1,
+          "uiMB": 0,
+          "webviewMB": 0,
+          "engineMB": 59.19,
+          "totalMB": 59.19,
+          "processCounts": {
+            "ui": 0,
+            "webview": 0,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641551626,
+          "processes": 1,
+          "uiMB": 0,
+          "webviewMB": 0,
+          "engineMB": 59.19,
+          "totalMB": 59.19,
+          "processCounts": {
+            "ui": 0,
+            "webview": 0,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641552689,
+          "processes": 1,
+          "uiMB": 0,
+          "webviewMB": 0,
+          "engineMB": 59.19,
+          "totalMB": 59.19,
+          "processCounts": {
+            "ui": 0,
+            "webview": 0,
+            "engine": 1
+          }
+        },
+        {
+          "ts": 1797641553770,
+          "processes": 1,
+          "uiMB": 0,
+          "webviewMB": 0,
+          "engineMB": 59.19,
+          "totalMB": 59.19,
+          "processCounts": {
+            "ui": 0,
+            "webview": 0,
+            "engine": 1
+          }
+        }
+      ],
+      "ui": {
+        "workingSetMB": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "privateMB": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentOneCore": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "webview": {
+        "workingSetMB": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "privateMB": {
+          "n": 4,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentOneCore": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "engine": {
+        "workingSetMB": {
+          "n": 4,
+          "median": 59.19,
+          "mean": 59.19,
+          "min": 59.19,
+          "max": 59.19
+        },
+        "privateMB": {
+          "n": 4,
+          "median": 31.22,
+          "mean": 31.22,
+          "min": 31.22,
+          "max": 31.22
+        },
+        "cpuPercentOneCore": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "total": {
+        "workingSetMB": {
+          "n": 4,
+          "median": 59.19,
+          "mean": 59.19,
+          "min": 59.19,
+          "max": 59.19
+        },
+        "privateMB": {
+          "n": 4,
+          "median": 31.22,
+          "mean": 31.22,
+          "min": 31.22,
+          "max": 31.22
+        },
+        "cpuPercentOneCore": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cpuPercentTotalNormalized": {
+          "n": 3,
+          "median": 0,
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "name": "1920x1080-s100-dashboard",
+      "file": "reports/screenshots/phase03-desktop/1920x1080-s100-dashboard.png",
+      "bytes": 83033,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "route": "/",
+      "windowSize": "1920x1080",
+      "zoomScale": 1,
+      "view": "dashboard",
+      "scaleName": "s100"
+    },
+    {
+      "name": "1920x1080-s100-modules",
+      "file": "reports/screenshots/phase03-desktop/1920x1080-s100-modules.png",
+      "bytes": 115220,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "route": "/modules",
+      "windowSize": "1920x1080",
+      "zoomScale": 1,
+      "view": "modules",
+      "scaleName": "s100"
+    },
+    {
+      "name": "1920x1080-s125-dashboard",
+      "file": "reports/screenshots/phase03-desktop/1920x1080-s125-dashboard.png",
+      "bytes": 104530,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "route": "/",
+      "windowSize": "1920x1080",
+      "zoomScale": 1.25,
+      "view": "dashboard",
+      "scaleName": "s125"
+    },
+    {
+      "name": "1920x1080-s125-modules",
+      "file": "reports/screenshots/phase03-desktop/1920x1080-s125-modules.png",
+      "bytes": 115070,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "route": "/modules",
+      "windowSize": "1920x1080",
+      "zoomScale": 1.25,
+      "view": "modules",
+      "scaleName": "s125"
+    },
+    {
+      "name": "1920x1080-s150-dashboard",
+      "file": "reports/screenshots/phase03-desktop/1920x1080-s150-dashboard.png",
+      "bytes": 146666,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "route": "/",
+      "windowSize": "1920x1080",
+      "zoomScale": 1.5,
+      "view": "dashboard",
+      "scaleName": "s150"
+    },
+    {
+      "name": "1920x1080-s150-modules",
+      "file": "reports/screenshots/phase03-desktop/1920x1080-s150-modules.png",
+      "bytes": 167349,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "route": "/modules",
+      "windowSize": "1920x1080",
+      "zoomScale": 1.5,
+      "view": "modules",
+      "scaleName": "s150"
+    },
+    {
+      "name": "1365x768-s100-dashboard",
+      "file": "reports/screenshots/phase03-desktop/1365x768-s100-dashboard.png",
+      "bytes": 60815,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "dashboard",
+      "scaleName": "s100"
+    },
+    {
+      "name": "1365x768-s100-modules",
+      "file": "reports/screenshots/phase03-desktop/1365x768-s100-modules.png",
+      "bytes": 72041,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/modules",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "modules",
+      "scaleName": "s100"
+    },
+    {
+      "name": "1365x768-s125-dashboard",
+      "file": "reports/screenshots/phase03-desktop/1365x768-s125-dashboard.png",
+      "bytes": 70650,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/",
+      "windowSize": "1365x768",
+      "zoomScale": 1.25,
+      "view": "dashboard",
+      "scaleName": "s125"
+    },
+    {
+      "name": "1365x768-s125-modules",
+      "file": "reports/screenshots/phase03-desktop/1365x768-s125-modules.png",
+      "bytes": 74769,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/modules",
+      "windowSize": "1365x768",
+      "zoomScale": 1.25,
+      "view": "modules",
+      "scaleName": "s125"
+    },
+    {
+      "name": "1365x768-s150-dashboard",
+      "file": "reports/screenshots/phase03-desktop/1365x768-s150-dashboard.png",
+      "bytes": 102855,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/",
+      "windowSize": "1365x768",
+      "zoomScale": 1.5,
+      "view": "dashboard",
+      "scaleName": "s150"
+    },
+    {
+      "name": "1365x768-s150-modules",
+      "file": "reports/screenshots/phase03-desktop/1365x768-s150-modules.png",
+      "bytes": 87083,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/modules",
+      "windowSize": "1365x768",
+      "zoomScale": 1.5,
+      "view": "modules",
+      "scaleName": "s150"
+    },
+    {
+      "name": "940x740-s100-dashboard",
+      "file": "reports/screenshots/phase03-desktop/940x740-s100-dashboard.png",
+      "bytes": 53782,
+      "clientWidth": 940,
+      "clientHeight": 740,
+      "route": "/",
+      "windowSize": "940x740",
+      "zoomScale": 1,
+      "view": "dashboard",
+      "scaleName": "s100"
+    },
+    {
+      "name": "940x740-s100-modules",
+      "file": "reports/screenshots/phase03-desktop/940x740-s100-modules.png",
+      "bytes": 52643,
+      "clientWidth": 940,
+      "clientHeight": 740,
+      "route": "/modules",
+      "windowSize": "940x740",
+      "zoomScale": 1,
+      "view": "modules",
+      "scaleName": "s100"
+    },
+    {
+      "name": "940x740-s125-dashboard",
+      "file": "reports/screenshots/phase03-desktop/940x740-s125-dashboard.png",
+      "bytes": 50378,
+      "clientWidth": 940,
+      "clientHeight": 740,
+      "route": "/",
+      "windowSize": "940x740",
+      "zoomScale": 1.25,
+      "view": "dashboard",
+      "scaleName": "s125"
+    },
+    {
+      "name": "940x740-s125-modules",
+      "file": "reports/screenshots/phase03-desktop/940x740-s125-modules.png",
+      "bytes": 47837,
+      "clientWidth": 940,
+      "clientHeight": 740,
+      "route": "/modules",
+      "windowSize": "940x740",
+      "zoomScale": 1.25,
+      "view": "modules",
+      "scaleName": "s125"
+    },
+    {
+      "name": "940x740-s150-dashboard",
+      "file": "reports/screenshots/phase03-desktop/940x740-s150-dashboard.png",
+      "bytes": 52505,
+      "clientWidth": 940,
+      "clientHeight": 740,
+      "route": "/",
+      "windowSize": "940x740",
+      "zoomScale": 1.5,
+      "view": "dashboard",
+      "scaleName": "s150"
+    },
+    {
+      "name": "940x740-s150-modules",
+      "file": "reports/screenshots/phase03-desktop/940x740-s150-modules.png",
+      "bytes": 58591,
+      "clientWidth": 940,
+      "clientHeight": 740,
+      "route": "/modules",
+      "windowSize": "940x740",
+      "zoomScale": 1.5,
+      "view": "modules",
+      "scaleName": "s150"
+    },
+    {
+      "name": "1365x768-settings",
+      "file": "reports/screenshots/phase03-desktop/1365x768-settings.png",
+      "bytes": 57129,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/settings",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "settings",
+      "scaleName": "s100"
+    },
+    {
+      "name": "1365x768-diagnostics",
+      "file": "reports/screenshots/phase03-desktop/1365x768-diagnostics.png",
+      "bytes": 49074,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/diagnostics",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "diagnostics",
+      "scaleName": "s100"
+    },
+    {
+      "name": "1365x768-about",
+      "file": "reports/screenshots/phase03-desktop/1365x768-about.png",
+      "bytes": 55707,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/about",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "about",
+      "scaleName": "s100"
+    },
+    {
+      "name": "1365x768-module-detail",
+      "file": "reports/screenshots/phase03-desktop/1365x768-module-detail.png",
+      "bytes": 48862,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/modules/boostRoles",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "module-detail",
+      "scaleName": "s100"
+    },
+    {
+      "name": "state-engine-stopped-dashboard",
+      "file": "reports/screenshots/phase03-desktop/state-engine-stopped-dashboard.png",
+      "bytes": 50691,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "dashboard",
+      "state": "engine_stopped"
+    },
+    {
+      "name": "state-engine-stopped-modules",
+      "file": "reports/screenshots/phase03-desktop/state-engine-stopped-modules.png",
+      "bytes": 60527,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "route": "/modules",
+      "windowSize": "1365x768",
+      "zoomScale": 1,
+      "view": "modules",
+      "state": "engine_stopped"
+    },
+    {
+      "name": "state-reconnected",
+      "file": "reports/screenshots/phase03-desktop/state-reconnected.png",
+      "bytes": 60787,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "view": "dashboard",
+      "state": "reconnected_after_engine_start"
+    },
+    {
+      "name": "state-engine-crashed",
+      "file": "reports/screenshots/phase03-desktop/state-engine-crashed.png",
+      "bytes": 52839,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "view": "dashboard",
+      "state": "engine_crashed_stale_state_file"
+    },
+    {
+      "name": "state-reconnected-new-instance",
+      "file": "reports/screenshots/phase03-desktop/state-reconnected-new-instance.png",
+      "bytes": 60829,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "view": "dashboard",
+      "state": "reconnected_new_engine_instance"
+    },
+    {
+      "name": "state-engine-stopped-after-ui",
+      "file": "reports/screenshots/phase03-desktop/state-engine-stopped-after-ui.png",
+      "bytes": 52280,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "view": "dashboard",
+      "state": "engine_stopped_ui_running"
+    },
+    {
+      "name": "state-incompatible-protocol",
+      "file": "reports/screenshots/phase03-desktop/state-incompatible-protocol.png",
+      "bytes": 51265,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "view": "dashboard",
+      "state": "engine_incompatible_protocol"
+    },
+    {
+      "name": "state-corrupt-state-file",
+      "file": "reports/screenshots/phase03-desktop/state-corrupt-state-file.png",
+      "bytes": 50994,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "view": "dashboard",
+      "state": "engine_state_corrupt"
+    },
+    {
+      "name": "state-simulated-error",
+      "file": "reports/screenshots/phase03-desktop/state-simulated-error.png",
+      "bytes": 60417,
+      "clientWidth": 1365,
+      "clientHeight": 768,
+      "view": "dashboard",
+      "state": "simulated_error_active"
+    },
+    {
+      "name": "state-window-restored",
+      "file": "reports/screenshots/phase03-desktop/state-window-restored.png",
+      "bytes": 56687,
+      "clientWidth": 1184,
+      "clientHeight": 721,
+      "view": "dashboard",
+      "state": "restored_window_bounds"
+    }
+  ],
+  "cleanup": {
+    "leftoverProcessesFound": [],
+    "tempDirRemoved": true,
+    "remainingOwnProcesses": [],
+    "productionProcessesUnchanged": true
+  },
+  "error": null,
+  "finishedAt": "2026-12-19T00:52:35.731Z"
+}

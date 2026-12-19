@@ -14,6 +14,16 @@ sind mit *(Doku, nicht neu geprüft)* markiert. Laufzeitaussagen ohne eigene
 Messung sind ausdrücklich Vermutungen. Es wurden **keine Tests ausgeführt** und
 **keine Dienste gestartet oder gestoppt**.
 
+**Synchronisation Phase 03 (18.12.2026):** Der technische Stand ist in
+[docs/architecture/MODULE-SYSTEM.md](architecture/MODULE-SYSTEM.md) umgesetzt.
+Alle 33 fachlichen Module sind als Metadaten in der zentralen Registry
+registriert (A = 7, B = 19, C = 1, F = 6), in Phase 03 aber **nicht
+implementiert** (`registered_only`; Laufzeitzustände `not_implemented`,
+`not_supported`, `unknown`). `advancedDiscord` bleibt bewusst außerhalb der
+Registry. Die fachliche Klassifizierung A–F dieser Matrix bleibt unverändert
+und wird erst in späteren Phasen (ab Phase 06) umgesetzt. Die Oberfläche ist
+eine schlichte technische Testoberfläche, keine Designfreigabe.
+
 ## 1. Legende
 
 ### 1.1 Klassifizierung (Vorschlag; der Owner entscheidet)

@@ -1,0 +1,26 @@
+{
+  "name": "@fhcc5/configuration",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "FHCC 5.0 – versioniertes Konfigurationsmodell, Validierung und atomare Speicherung",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "dependencies": {
+    "@fhcc5/contracts": "0.3.0",
+    "@fhcc5/shared": "0.3.0",
+    "zod": "^4.1.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --config ../../vitest.config.ts"
+  }
+}

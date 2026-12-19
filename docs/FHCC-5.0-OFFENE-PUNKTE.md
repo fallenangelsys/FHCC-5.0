@@ -1,16 +1,18 @@
 # FHCC 5.0 – Offene Punkte
 
-Stand: 18.12.2026 · Phase 01–02 abgeschlossen · **Keine Technologieentscheidung
-getroffen.** Dieses Dokument listet Owner-Entscheidungen, Grenzen, fehlende
-Prüfungen und Sauberkeitsnachweise.
+Stand: 19.12.2026 · Phase 01–03 technisch abgeschlossen · **Technologie-
+entscheidung des Owners umgesetzt** (Tauri 2 + Rust, React/TypeScript,
+Node.js/Discord.js, SQLite, Ollama/Halo unverändert; ADR-0001). Nach PR #1 sind
+interaktive Entwürfe für Phase 04 freigegeben. Dieses Dokument listet Owner-Entscheidungen,
+Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 
 ## 1. Offene Owner-Entscheidungen
 
 | Nr. | Entscheidung | Optionen | Benötigte Grundlage | Blockiert |
 | --- | --- | --- | --- | --- |
-| O-01 | **Desktop-Technologie** | A: Electron, B: Tauri 2, C: Rust + GPUI, oder begründete Alternative | [Entscheidungsmatrix](FHCC-5.0-ENTSCHEIDUNGSMATRIX.md), [Technologievergleich](FHCC-5.0-TECHNOLOGIEVERGLEICH.md) | Phase 03–12 |
-| O-02 | **Frontend-Framework** (bei Web-Oberfläche) | React, Svelte, Vue oder Vanilla JS/TS | Machbarkeits- und Barrierefreiheitsprüfung in Phase 03 | Phase 04 |
-| O-03 | **Anwendungsarchitektur** | Vorschlag: getrennte Prozesse (Client + Engine) mit lokaler API; Varianten: Dienst vs. Autostart, IPC vs. HTTP | [Architekturvorschlag](FHCC-5.0-ARCHITEKTURVORSCHLAG.md) | Phase 03 |
+| O-01 | **Desktop-Technologie** | **entschieden:** Tauri 2 + Rust (ADR-0001); Phase-02-Prototypen bleiben Vergleichsobjekte | [Architektur](architecture/FHCC-5.0-ARCHITEKTUR.md) | erledigt |
+| O-02 | **Frontend-Framework** | **entschieden:** React 19 + TypeScript strict (ADR-0001) | [FRONTEND](architecture/FRONTEND.md) | erledigt |
+| O-03 | **Anwendungsarchitektur** | **entschieden:** getrennte Benutzerprozesse, authentifiziertes Loopback-HTTP, kein Dienst, kein Autostart (ADR-0002, ADR-0003) | [PROCESS-LIFECYCLE](architecture/PROCESS-LIFECYCLE.md) | erledigt (Feinentscheidungen offen) |
 | O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | Vorschläge aus den Prototypen sind nur Vergleichsobjekte | Phase 04 | Phase 04–06 |
 | O-05 | **Module und Funktionsänderungen** | Jedes der 33 Module einzeln; Klassifizierung F (6 Module) und D (`advancedDiscord`) | [Funktionsmatrix](FHCC-5.0-FUNKTIONSMATRIX.md) | Phase 06 |
 | O-06 | **Inoffizielle Discord-Funktionen** | beibehalten, kapseln, ausbauen oder entfernen (Account-Verwaltung, Advanced Discord: Boost-Abos, Powerups, Insights, Analytics, Invites, `members/supplemental`) | Risiko R-07 in [Migrationsrisiken](FHCC-5.0-MIGRATIONSRISIKEN.md) | Phase 06, 09 |
@@ -20,7 +22,11 @@ Prüfungen und Sauberkeitsnachweise.
 | O-10 | **Neue Abhängigkeiten mit wesentlicher Auswirkung** | z. B. WebView-Einbettung für GPUI, UI-Kit, State-Bibliothek | jeweils separater Vorschlag | Phase 03–06 |
 | O-11 | **Lizenz des Repositories** | noch keine gewählt; bis dahin alle Rechte vorbehalten | Owner | vor Veröffentlichung |
 | O-12 | **Produktive Installation, Migration, Release** | nicht freigegeben | Phase 08–12 | Phase 08–12 |
-| O-13 | **Zielplattformen** | Windows 11 x64 belegt; Windows 10, ARM, Mehrbenutzerbetrieb offen | Testmatrix | Phase 03 |
+| O-13 | **Zielplattformen** | Windows 11 x64 belegt; Windows 10, ARM, Mehrbenutzerbetrieb offen | Testmatrix | Phase 04+ |
+| O-14 | **Tray-Sichtprüfung und echte DPI-Skalierung** | manuelle Prüfung von Tray-Symbol/-Menü sowie echte Windows-Skalierung 125 %/150 % | [Abschlussbericht Phase 03](../reports/PHASE-03-ABSCHLUSS.md) §14/§19 | Phase 04 |
+| O-15 | **Härtung der produktiven Engine** | ACL auf Zustandsdatei, kürzere Token-Lebensdauer, optional Named-Pipe-Transport | [SECURITY](architecture/SECURITY.md) §3 | Phase 05 |
+| O-16 | **Website-Studio-Isolation** | eigener WebView-/Prozesskontext ohne Tauri-IPC; ADR vor Umsetzung | [SECURITY](architecture/SECURITY.md) §2.3 | Phase 06+ |
+| O-17 | **Test-Harness-Flags in der Release-EXE** | entfernen oder hinter Build-Schalter legen | [DESKTOP-CLIENT](architecture/DESKTOP-CLIENT.md) §6 | Phase 04/05 |
 
 ## 2. Offene technische Punkte (keine Entscheidung, nur Befund)
 
@@ -46,15 +52,16 @@ Prüfungen und Sauberkeitsnachweise.
 | Prüfung | Status | Grund |
 | --- | --- | --- |
 | Tests des Altprojekts ausführen | nicht durchgeführt | Schutz des Produktivsystems; nur Inventar |
-| Echte Discord-Integrationstests | nicht durchgeführt | kein Testserver/Tokens in Phase 01–02 |
+| Echte Discord-Integrationstests | nicht durchgeführt | kein Testserver/Tokens; bewusst erst Phase 10 |
 | Support-Artikel „Discord Phoenix“ im Volltext | nicht direkt abrufbar | Cloudflare-Schutz; über Suchindex/Sekundärquelle dokumentiert |
 | X-Post des Discord-CTO und YouTube-Video | nicht direkt abrufbar | Anmeldeschranke; Metadaten/Sekundärquelle |
 | Screenreader-Prüfung | nicht durchgeführt | kein Screenreader-Test in Phase 02 |
 | Installer-Installation auf sauberem System | nicht durchgeführt | nur Build erzeugt, keine systemweite Installation |
 | Windows-Dateicache für Kaltstart leeren | nicht möglich ohne Systemeingriff | Kaltstart leert nur den App-Cache |
-| GPU-Auslastung unter Last (BenchLoad) | nicht messbar | Prozess endet vor GPU-Sample; als `null` markiert |
-| Mehrmonitor, Tray, Snap, Drag-and-drop, Dateidialoge, Zwischenablage | nicht geprüft | in den Prototypen nicht umgesetzt bzw. nicht getestet |
-| DPI-Skalierung nativ (125 %/150 %) | nicht durchgeführt | Systemeinstellung nicht verändert; App-Flag-Skalierung geprüft |
+| GPU-Auslastung unter Last (BenchLoad) | historischer Hauptlauf `not_measured`; Nachmessung `available` (P02-F02) | Lastpfad ohne `-IncludeGpu`; fokussierte Nachmessung in `reports/benchmarks-gpu-load.json` |
+| Mehrmonitor, Snap, Drag-and-drop, Dateidialoge, Zwischenablage | nicht geprüft | in den Prototypen nicht umgesetzt bzw. nicht getestet |
+| Tray-Sichtprüfung (Symbol/Menü) | **offen** (Phase 03) | UIA findet unter Windows 11 keine Taskleisten-Elemente (`trayDetection.found: false`); Schließen in den Tray und Wiederanzeigen sind belegt, manueller Sichtblick für Phase 04 vorgemerkt |
+| DPI-Skalierung nativ (125 %/150 %) | **offen** (Phase 03: WebView-Zoom 100/125/150 % geprüft) | Systemeinstellung nicht verändert; echte OS-DPI-Prüfung für Phase 04 vorgemerkt |
 | Windows 10 / ARM / Mehrbenutzerbetrieb | nicht geprüft | nur Windows 11 x64 vorhanden |
 | Signaturprüfung der Installer | nicht durchgeführt | unsigniert |
 
@@ -105,17 +112,33 @@ System-Install). Keine Energie-, DPI- oder Registry-Änderungen.
 - Temporäre Arbeitsordner unter `%TEMP%` (`fhcc5-work`, `fhcc5-official-bench`,
   `fhcc5-official-shots`, `fhcc5-electron-test`, `fhcc5-tools`) werden nach
   Abschluss entfernt; Nachweise liegen im Repository (`reports/`).
+- Phase 03: Der Praxis-Harness nutzt `%TEMP%/fhcc5-phase03-practical` und
+  entfernt es im `finally`-Block; nach dem Audit wurden eigene Temp-Reste (ein
+  SQLite-Testordner eines abgebrochenen Laufs und temporäre Prüflogs) entfernt.
 - Keine fremden Prozesse beendet, keine unbekannten Ordner gelöscht, keine
   Backups gelöscht, keine produktiven Daten verändert.
 - Geprüfte Testprozesse (Prototypen, Benchmarks) werden über `taskkill /T /F`
   nur für die eigene Prozess-ID beendet.
 
-## 7. Nächste Schritte nach Owner-Freigabe
+## 7. Übergang von Phase 03 zu Phase 04
 
-1. Owner prüft [Abschlussbericht](../reports/PHASE-01-02-ABSCHLUSS.md),
-   [Technologievergleich](FHCC-5.0-TECHNOLOGIEVERGLEICH.md) und
-   [Entscheidungsmatrix](FHCC-5.0-ENTSCHEIDUNGSMATRIX.md).
-2. Owner entscheidet O-01 (Technologie) und O-02 (Frontend, falls Web).
-3. Freigabe für Phase 03: Architektur verbindlich machen, Schnittstellenverträge
-   und Datenmodell ausarbeiten.
-4. Erst danach Phase 04 ff. – jeweils mit Owner-Abnahme.
+Die technische Prüfung ist abgeschlossen. Die Freigabe gilt für den Merge
+von PR #1 nach bestandenen Prüfungen und für die anschließende Entwurfsphase.
+Der [Abschlussbericht](../reports/PHASE-03-ABSCHLUSS.md) trennt in Abschnitt 16
+die nachträgliche Bildsichtung vom ursprünglichen Praxislauf.
+
+- Bei 940 × 740 und 125/150 % Zoom Bezeichnungen lesbar umbrechen und alle
+  Tabellenspalten per Maus und Tastatur erreichbar machen. In der Vorschau
+  darf alternativ eine kompakte Liste sämtliche Angaben enthalten.
+- Simulierte Verbindungen und veraltete Werte direkt an den Daten ausweisen.
+- Den Start eines zweiten Fensters als eigenes Bedienkonzept prüfen. Ein
+  vorhandenes Fenster zu fokussieren bleibt ein Vorschlag. Die Engine läuft
+  davon unabhängig.
+- Vier ungenutzte Variablen in den älteren Werkzeugen und Prototypen sowie
+  Hinweise zur Node-Laufzeit der GitHub Actions separat verfolgen. Die
+  eingefrorenen Vergleichsprototypen bleiben in dieser Dokumentationsänderung
+  unverändert.
+- O-04 erfordert eine Bestätigung je Designabschnitt. O-07 und O-14 bis O-17
+  bleiben offen. Echte Windows-Skalierung und Tray-Menü gesondert prüfen.
+- Phase 05 und die weiteren Phasen erfordern eigene Entscheidungen. Keine
+  produktive Installation, Migration oder Bot-Integration in der Entwurfsphase.

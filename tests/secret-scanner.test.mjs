@@ -49,6 +49,9 @@ test('nur dokumentierte Binärdateien sind erlaubt', () => {
   assert.ok(isAllowedBinary('reports/screenshots/electron/1365x768-dashboard-dark-aurora.png'));
   assert.ok(isAllowedBinary('prototypes/tauri/src-tauri/icons/icon.ico'));
   assert.ok(isAllowedBinary('prototypes/tauri/scripts/icon-source.png'));
+  assert.ok(isAllowedBinary('apps/desktop/src-tauri/icons/icon.ico'));
+  assert.ok(isAllowedBinary('apps/desktop/src-tauri/icons/32x32.png'));
+  assert.equal(isAllowedBinary('apps/desktop/src-tauri/icons/evil.exe'), false);
   assert.equal(isAllowedBinary('prototypes/electron/dist/FHCC5-Electron.exe'), false);
   assert.equal(isAllowedBinary('irgendwas.exe'), false);
 });

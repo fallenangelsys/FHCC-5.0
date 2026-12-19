@@ -1,0 +1,25 @@
+{
+  "name": "@fhcc5/diagnostics",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "FHCC 5.0 – einheitliches Statusmodell, Fehlerkatalog und rotierendes, redigierendes Protokoll",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./logger": {
+      "types": "./dist/logger.d.ts",
+      "default": "./dist/logger.js"
+    }
+  },
+  "dependencies": {
+    "@fhcc5/contracts": "0.3.0",
+    "@fhcc5/shared": "0.3.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --config ../../vitest.config.ts"
+  }
+}

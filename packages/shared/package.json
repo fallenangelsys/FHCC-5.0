@@ -1,0 +1,17 @@
+{
+  "name": "@fhcc5/shared",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "FHCC 5.0 – gemeinsame, plattformunabhängige Hilfsfunktionen (ohne Node- oder Browser-Zwang)",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --config ../../vitest.config.ts"
+  }
+}

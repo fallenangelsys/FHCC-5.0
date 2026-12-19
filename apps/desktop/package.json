@@ -1,0 +1,36 @@
+{
+  "name": "@fhcc5/desktop",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "FHCC 5.0 – Tauri-2-Desktop-Client mit React/TypeScript-Frontend (Phase 03, technische Testoberfläche)",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "rust:check": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "rust:test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "rust:build": "cargo build --release --manifest-path src-tauri/Cargo.toml"
+  },
+  "dependencies": {
+    "@fhcc5/configuration": "0.3.0",
+    "@fhcc5/contracts": "0.3.0",
+    "@fhcc5/diagnostics": "0.3.0",
+    "@fhcc5/shared": "0.3.0",
+    "@tauri-apps/api": "2.13.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "vite": "^7.1.0"
+  }
+}

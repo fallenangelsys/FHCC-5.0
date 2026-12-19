@@ -1,0 +1,36 @@
+[package]
+name = "fhcc5-desktop"
+version = "0.3.0"
+description = "FHCC 5.0 – Tauri-2-Desktop-Client (Phase 03, technische Vorschau)"
+authors = ["Fallen Heaven"]
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+
+[lib]
+name = "fhcc5_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Erforderlich für Produktions-Builds mit eingebettetem Frontend (Tauri-CLI setzt dies bei `tauri build` automatisch).
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+ureq = { version = "2.12", default-features = false }
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

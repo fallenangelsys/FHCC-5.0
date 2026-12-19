@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "types": ["vite/client"],
+    "paths": {
+      "@fhcc5/shared": ["../../packages/shared/src/index.ts"],
+      "@fhcc5/contracts": ["../../packages/contracts/src/index.ts"],
+      "@fhcc5/configuration": ["../../packages/configuration/src/index.ts"],
+      "@fhcc5/diagnostics": ["../../packages/diagnostics/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

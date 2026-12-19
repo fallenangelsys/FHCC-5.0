@@ -1,0 +1,27 @@
+{
+  "name": "@fhcc5/engine",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "FHCC 5.0 – isolierte synthetische Test-Engine (Phase 03, keine Discord-Verbindung)",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/main.js --test-mode",
+    "dev": "tsx src/main.ts --test-mode",
+    "sqlite-check": "node dist/sqlite-check.js",
+    "test": "vitest run --config ../../vitest.config.ts"
+  },
+  "dependencies": {
+    "@fhcc5/configuration": "0.3.0",
+    "@fhcc5/contracts": "0.3.0",
+    "@fhcc5/diagnostics": "0.3.0",
+    "@fhcc5/shared": "0.3.0",
+    "better-sqlite3": "13.0.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "tsx": "^4.20.0"
+  }
+}

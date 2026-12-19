@@ -16,6 +16,24 @@ const warnings = [];
 const fail = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
 
+const ARCH_DOCS = [
+  'docs/architecture/FHCC-5.0-ARCHITEKTUR.md',
+  'docs/architecture/DESKTOP-CLIENT.md',
+  'docs/architecture/FRONTEND.md',
+  'docs/architecture/FHCC-ENGINE.md',
+  'docs/architecture/IPC-API-CONTRACTS.md',
+  'docs/architecture/PROCESS-LIFECYCLE.md',
+  'docs/architecture/SECURITY.md',
+  'docs/architecture/MODULE-SYSTEM.md',
+  'docs/architecture/DATA-LAYER.md',
+  'docs/architecture/CREDENTIALS.md',
+  'docs/architecture/CONFIGURATION.md',
+  'docs/architecture/ERROR-STATUS-MODEL.md',
+  'docs/architecture/MIGRATION-PLAN.md',
+  'docs/architecture/TEST-STRATEGY.md',
+  'docs/architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md',
+];
+
 const REQUIRED = [
   'README.md', 'AGENTS.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', '.gitignore',
   'docs/FHCC-5.0-ENTWICKLUNGSPLAN.md',
@@ -42,6 +60,12 @@ const REQUIRED = [
   '.github/workflows/ci.yml',
   '.github/workflows/prototype-builds.yml',
   '.gitleaks.toml',
+  'reports/PHASE-02-NACHKORREKTUR.md',
+  'reports/PHASE-03-ABSCHLUSS.md',
+  'reports/phase-03/sqlite-compat.json',
+  'reports/phase-03/practical-checks.json',
+  'reports/phase-03/screenshots.json',
+  ...ARCH_DOCS,
 ];
 for (const rel of REQUIRED) {
   const p = join(ROOT, rel);
@@ -177,6 +201,75 @@ try {
   }
 } catch (e) { fail('Screenshot-Manifest nicht lesbar: ' + e.message); }
 
+// Phase 02 – Nachkorrektur
+const p02 = read('reports/PHASE-02-NACHKORREKTUR.md');
+for (let i = 1; i <= 8; i++) {
+  if (!new RegExp('^##\\s*P02-F0' + i + '\\s', 'm').test(p02)) fail(`PHASE-02-NACHKORREKTUR: Abschnitt P02-F0${i} fehlt`);
+}
+if (!/^##\s*Prüfungen dieser Nachkorrektur\s*$/m.test(p02)) fail('PHASE-02-NACHKORREKTUR: Abschnitt „Prüfungen dieser Nachkorrektur“ fehlt');
+
+// Phase 03 – Architekturdokumente, ADRs, Diagramme
+for (const rel of ARCH_DOCS) {
+  if (!existsSync(join(ROOT, rel))) continue; // fehlende Pflichtdatei wurde oben bereits gemeldet
+  const text = read(rel);
+  if (text.length < 1000) fail(`Architekturdokument zu klein (${text.length} Zeichen): ${rel}`);
+  if (!/^#\s/.test(text)) fail(`Architekturdokument ohne Überschrift: ${rel}`);
+}
+const adrDoc = read('docs/architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md');
+const adrCount = (adrDoc.match(/^##\s+ADR-\d{4}\s/gm) || []).length;
+if (adrCount < 10) fail(`ARCHITEKTUR-ENTSCHEIDUNGEN: ${adrCount} ADRs gefunden, erwartet mindestens 10`);
+const archMain = read('docs/architecture/FHCC-5.0-ARCHITEKTUR.md');
+if (!archMain.includes('```mermaid')) fail('FHCC-5.0-ARCHITEKTUR: Mermaid-Diagramm fehlt');
+const lifecycle = read('docs/architecture/PROCESS-LIFECYCLE.md');
+if (!lifecycle.includes('```mermaid')) fail('PROCESS-LIFECYCLE: Mermaid-Diagramm fehlt');
+let mermaidBlocks = 0;
+for (const rel of ARCH_DOCS) {
+  if (existsSync(join(ROOT, rel))) mermaidBlocks += (read(rel).match(/```mermaid/g) || []).length;
+}
+if (mermaidBlocks < 2) fail(`Architekturdokumente: nur ${mermaidBlocks} Mermaid-Diagramme gefunden`);
+
+// Phase 03 – Abschlussbericht mit 23 Pflichtpunkten
+const p03 = read('reports/PHASE-03-ABSCHLUSS.md');
+for (let i = 1; i <= 23; i++) {
+  if (!new RegExp('^##\\s*' + i + '\\.\\s', 'm').test(p03)) fail(`PHASE-03-ABSCHLUSS: Abschnitt ${i}. fehlt`);
+}
+for (const needle of ['github.com/fallenangelsys/FHCC-5.0', 'feature/phase-03-foundation']) {
+  if (!p03.includes(needle)) fail(`PHASE-03-ABSCHLUSS: Pflichtangabe fehlt: ${needle}`);
+}
+
+// Phase 03 – praktische Nachweise
+if (existsSync(join(ROOT, 'reports/phase-03/practical-checks.json'))) {
+  try {
+    const practical = JSON.parse(read('reports/phase-03/practical-checks.json'));
+    if (practical.checks?.completed !== true) fail('practical-checks: Lauf nicht abgeschlossen');
+    if (practical.error) fail('practical-checks: Fehler im Lauf vermerkt');
+    if (practical.cleanup?.tempDirRemoved !== true) fail('practical-checks: Temp-Verzeichnis nicht entfernt');
+    if ((practical.cleanup?.remainingOwnProcesses || []).length !== 0) fail('practical-checks: eigene Restprozesse vorhanden');
+    if (practical.cleanup?.productionProcessesUnchanged !== true) fail('practical-checks: Produktivprozesse nicht unverändert');
+    if (!Array.isArray(practical.checks?.matrix) || practical.checks.matrix.length < 22) fail('practical-checks: Screenshot-Matrix unvollständig');
+    for (const key of ['uiCrash_engineKeepsRunning', 'uiWithoutEngineThenReconnect', 'engineCrash_uiStaysUsable', 'engineRestart_newInstanceReconnect', 'secondUiStart_singleEngine', 'controlledShutdown_uiRemains', 'incompatibleEngineProtocol', 'corruptEngineState', 'simulatedErrorState']) {
+      if (!practical.scenarios?.[key]) fail(`practical-checks: Szenario fehlt: ${key}`);
+    }
+    if (practical.scenarios?.secondUiStart_singleEngine?.ownEngineProcessCount !== 1) fail('practical-checks: Mehrfachstart-Prüfung nicht belegt');
+    if (practical.scenarios?.secondUiStart_singleEngine?.uiProcessesRunning !== 2) fail('practical-checks: zweite Oberfläche nicht belegt');
+    if (practical.windowChecks?.restore?.matchesPosition !== true || practical.windowChecks?.restore?.matchesSize !== true) fail('practical-checks: Fensterwiederherstellung nicht exakt');
+    for (const key of ['visibleIdle', 'minimizedIdle', 'hiddenTrayIdle', 'visibleSoak60s', 'hiddenTraySoak60s', 'engineOnly']) {
+      if (typeof practical.measurements?.[key]?.total?.workingSetMB?.median !== 'number') fail(`practical-checks: Messung fehlt: ${key}`);
+    }
+    const shots = JSON.parse(read('reports/phase-03/screenshots.json')).screenshots || [];
+    if (shots.length !== 32) fail(`phase-03/screenshots.json: ${shots.length} Einträge, erwartet 32`);
+    for (const s of shots) {
+      if (!s.file || !existsSync(join(ROOT, s.file))) fail(`Phase-03-Screenshot fehlt: ${s.file}`);
+    }
+    const sqlite = JSON.parse(read('reports/phase-03/sqlite-compat.json'));
+    if (sqlite.allPassed !== true) fail('sqlite-compat: nicht alle Prüfungen bestanden');
+    const sqliteResults = sqlite.results || [];
+    if (sqliteResults.length !== 8) fail(`sqlite-compat: ${sqliteResults.length} Prüfungen, erwartet 8`);
+    if (sqliteResults.some((r) => r.status !== 'passed')) fail('sqlite-compat: mindestens eine Prüfung nicht bestanden');
+    if (sqlite.environment?.electronUsed !== false) fail('sqlite-compat: Electron-Nutzung nicht ausgeschlossen (electronUsed !== false)');
+  } catch (e) { fail('Phase-03-Nachweise nicht lesbar: ' + e.message); }
+}
+
 // Keine großen Artefakte im Repository (Build-Ausgaben bleiben lokal)
 const big = listRepoFiles().filter((f) => {
   if (f.includes('/node_modules/') || f.includes('/target/') || f.includes('/dist/')) return false;
@@ -189,4 +282,4 @@ if (errors.length) {
   for (const e of errors) console.error(`[docs] FEHLER: ${e}`);
   process.exit(1);
 }
-console.log(`[docs] OK – ${REQUIRED.length} Pflichtdateien, ${mdFiles.length} Markdown-Dateien, ${linkCount} relative Links, ${critRows} Kriterien (Gewichtung ${weightSum}) geprüft.`);
+console.log(`[docs] OK – ${REQUIRED.length} Pflichtdateien, ${mdFiles.length} Markdown-Dateien, ${linkCount} relative Links, ${critRows} Kriterien (Gewichtung ${weightSum}), ${adrCount} ADRs, ${mermaidBlocks} Mermaid-Diagramme, 23 Abschluss-Abschnitte geprüft.`);
