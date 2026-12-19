@@ -30,6 +30,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCssColor, normalizeCssColor } from './lib/design-token-color.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MASTER_REL = 'design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html';
@@ -86,12 +87,11 @@ const expectedLabelScrim = Object.fromEntries(schemeNames.map((name) => {
 }));
 
 // Reine Rechnung für die bekannte Grenze (Gradient-Endpunkte, unabhängig von gerenderten Positionen).
-function parseHexColor(value) {
-  const m = /^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(String(value).trim());
-  if (!m) return null;
-  let h = m[1];
-  if (h.length === 3 || h.length === 4) h = h.split('').map((c) => c + c).join('');
-  return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16), a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1 };
+const colorParseErrors = [];
+function gradientColor(value, where) {
+  const parsed = parseCssColor(value);
+  if (!parsed.ok) { colorParseErrors.push({ where, value: value ?? null, error: parsed.error }); return null; }
+  return parsed;
 }
 function luminance(c) {
   const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
@@ -103,11 +103,11 @@ function contrastRatio(a, b) {
 }
 const gradientEndpoint = schemeNames.map((name) => {
   const vars = tokens.schemes.cssVariables[name];
-  const top = parseHexColor(vars['--spice-sidebar-alt']);
-  const bottom = parseHexColor(vars['--spice-sidebar']);
+  const top = gradientColor(vars['--spice-sidebar-alt'], `${name} --spice-sidebar-alt`);
+  const bottom = gradientColor(vars['--spice-sidebar'], `${name} --spice-sidebar`);
   const checks = [];
   for (const key of ['--fh-page-ink', '--fh-hero-ink', '--fh-hero-muted', '--fh-page-muted', '--fh-footer-ink']) {
-    const fg = parseHexColor(vars[key]);
+    const fg = gradientColor(vars[key], `${name} ${key}`);
     if (!fg || !top || !bottom) continue;
     const topRatio = contrastRatio(fg, top);
     const bottomRatio = contrastRatio(fg, bottom);
@@ -218,6 +218,56 @@ const staticHygiene = {
 check('TOK-07', 'Hygiene', 'Keine Hellmodus-Altregeln, keine Master-Version, keine externen Ressourcen in Token-Artefakten/Vorschau',
   staticHygiene.tokensCssNoLightTheme && staticHygiene.previewNoLightTheme && staticHygiene.noHardcodedMasterVersion && staticHygiene.externalSubresourcesInPreview === 0 && staticHygiene.previewLinksLocalOnly && staticHygiene.tokensCssFontFaces === 2,
   staticHygiene);
+
+// F2-AUD-01: Alle 7 Scrim-Werte erneut direkt aus dem Master lesen und normalisieren.
+const scrimMaster = (() => {
+  const masterLines = masterBytes.toString('utf8').split('\n');
+  const defaultIdx = masterLines.findIndex((l) => l.includes('{--fh-label-scrim:'));
+  const overrideIdx = masterLines.findIndex((l) => l.trim().startsWith('--fh-label-scrim:'));
+  const defaultValue = defaultIdx >= 0 ? (/--fh-label-scrim:([^;}]+)/.exec(masterLines[defaultIdx]) || [])[1] : null;
+  const overrideValue = overrideIdx >= 0 ? (/--fh-label-scrim:\s*([^;]+);/.exec(masterLines[overrideIdx]) || [])[1] : null;
+  let overrideSelector = null;
+  const overrideSchemes = [];
+  if (overrideIdx > 0) {
+    let j = overrideIdx - 1;
+    while (j >= 0 && !masterLines[j].trim()) j--;
+    overrideSelector = j >= 0 ? masterLines[j].trim() : null;
+    if (overrideSelector) for (const m of overrideSelector.matchAll(/\[data-scheme="([^"]+)"\]/g)) overrideSchemes.push(m[1]);
+  }
+  const values = schemeNames.map((name) => {
+    const isOverride = overrideSchemes.includes(name);
+    const raw = isOverride ? overrideValue : defaultValue;
+    const norm = normalizeCssColor(raw == null ? null : raw);
+    const expected = expectedLabelScrim[name];
+    const expectedNorm = normalizeCssColor(expected == null ? null : expected);
+    return {
+      scheme: name,
+      source: isOverride ? 'override' : 'default',
+      line: isOverride ? overrideIdx + 1 : defaultIdx + 1,
+      masterValue: raw == null ? null : raw.trim(),
+      normalized: norm.normalized,
+      error: norm.ok ? null : norm.error,
+      expectedValue: expected,
+      matchesTokensJson: norm.ok && expectedNorm.ok && raw.trim() === expected.trim() && norm.normalized === expectedNorm.normalized,
+    };
+  });
+  return {
+    defaultLine: defaultIdx + 1,
+    defaultRaw: defaultIdx >= 0 ? masterLines[defaultIdx].trim() : null,
+    overrideLine: overrideIdx + 1,
+    overrideSelectorLine: overrideIdx > 0 ? overrideIdx : null,
+    overrideSelector,
+    overrideSchemes,
+    values,
+  };
+})();
+const scrimMasterOk = scrimMaster.values.length === 7
+  && scrimMaster.values.every((v) => v.matchesTokensJson && v.error === null)
+  && scrimMaster.overrideSchemes.join(',') === 'Galaxy,Orange,Sky'
+  && scrimMaster.defaultLine === 482 && scrimMaster.overrideLine === 484
+  && colorParseErrors.length === 0;
+check('TOK-08', 'Scrim', 'Alle 7 Scrim-Werte stimmen mit dem Design-Master überein und normalisieren gültig (58% -> 0,58; NaN/ungültige Werte sind Prüffehler)',
+  scrimMasterOk, { master: scrimMaster, gradientColorErrors: colorParseErrors });
 
 // ---------- Browser-Prüfungen ----------
 function findChrome() {
@@ -347,17 +397,22 @@ try {
       const actual = cs.getPropertyValue(name).trim();
       if (actual !== value) mismatches.push({ name, expected: value, actual });
     }
-    const normalizeColor = (v) => {
-      const text = String(v).trim().toLowerCase().replace(/\\s+/g, ' ');
-      if (text === 'transparent') return 'transparent';
-      const m = text.match(/^rgba?\\(([^)]+)\\)$/);
-      if (!m) return text;
-      const p = m[1].split(/[,\\s/]+/).filter(Boolean).map(Number);
-      return 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + (p.length > 3 ? Math.round(p[3] * 1000) / 1000 : 1) + ')';
-    };
+    const parseCssColor = ${parseCssColor.toString()};
+    const normalizeCssColor = ${normalizeCssColor.toString()};
     const scrimActualRaw = cs.getPropertyValue('--fh-label-scrim').trim();
     const scrimExpected = expectedScrim[scheme] ?? null;
-    const labelScrim = { expected: scrimExpected, actual: scrimActualRaw, normalizedActual: normalizeColor(scrimActualRaw), normalizedExpected: scrimExpected === null ? null : normalizeColor(scrimExpected), matches: scrimExpected !== null && normalizeColor(scrimActualRaw) === normalizeColor(scrimExpected) };
+    const actualNorm = normalizeCssColor(scrimActualRaw);
+    const expectedNorm = scrimExpected === null ? { ok: false, normalized: null, error: 'missing-expected' } : normalizeCssColor(scrimExpected);
+    const labelScrim = {
+      expected: scrimExpected,
+      actual: scrimActualRaw,
+      normalizedActual: actualNorm.normalized,
+      normalizedExpected: expectedNorm.normalized,
+      actualError: actualNorm.error,
+      expectedError: expectedNorm.error,
+      valid: actualNorm.ok && expectedNorm.ok,
+      matches: actualNorm.ok && expectedNorm.ok && actualNorm.normalized === expectedNorm.normalized,
+    };
     return {
       scheme,
       labelScrim,
@@ -374,21 +429,13 @@ try {
     };
   })()`;
   const contrastScript = `(() => {
+    const parseCssColor = ${parseCssColor.toString()};
     const parseColor = (text) => {
-      const m = String(text).match(/rgba?\\(([^)]+)\\)/);
-      if (!m) return null;
-      const p = m[1].split(/[,\\s/]+/).filter(Boolean).map(Number);
-      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+      const c = parseCssColor(text);
+      if (!c.ok) throw new Error('Ungültige Farbe: ' + String(text) + ' (' + c.error + ')');
+      return { r: c.r, g: c.g, b: c.b, a: c.a };
     };
-    const hex = (text) => {
-      const c = String(text).trim();
-      if (c.startsWith('#')) {
-        let h = c.slice(1);
-        if (h.length === 3 || h.length === 4) h = h.split('').map((x) => x + x).join('');
-        return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16), a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1 };
-      }
-      return parseColor(c);
-    };
+    const hex = (text) => parseColor(text);
     const lum = (c) => {
       const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
       return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
@@ -505,8 +552,9 @@ try {
   const externalRequests = [...new Set(requests)].filter((u) => !u.startsWith(baseUrl + '/'));
   const localRequests = [...new Set(requests)].filter((u) => u.startsWith(baseUrl + '/')).map((u) => u.slice(baseUrl.length));
 
-  browserChecks.varsExact = varMismatches.every((s) => s.checked === 52 && s.mismatches.length === 0 && s.labelScrim?.matches === true);
+  browserChecks.varsExact = varMismatches.every((s) => s.checked === 52 && s.mismatches.length === 0 && s.labelScrim?.valid === true && s.labelScrim?.matches === true);
   browserChecks.labelScrimChecks = varMismatches.length;
+  browserChecks.labelScrimInvalid = varMismatches.filter((s) => s.labelScrim?.valid !== true).length;
   browserChecks.varsEvidence = varMismatches;
   browserChecks.fonts = perScheme.map((s) => ({ scheme: s.name, bodyFontFamily: s.varResult.bodyFontFamily, fontsReady400: s.varResult.fontsReady400, fontsReady700: s.varResult.fontsReady700, fonts: s.varResult.fonts }));
   browserChecks.fontsOk = perScheme.every((s) => {
@@ -600,7 +648,7 @@ ${galleryRows}
 // ---------- Befunde und offene Punkte ----------
 finding('F-TOK-01', 'Abgrenzung', 'Token-Vorschau ist keine Komponenten- oder App-Abnahme',
   'Die Vorschau demonstriert ausschließlich Tokens (Farben, Typografie, Skalen, Fokus, Bewegung). Komponenten, Layout und echte App-Positionen entstehen erst ab P04-04 und werden erst nach F5 eingebaut.',
-  'VIS-02 ist für die Token-Vorschau als Teilnachweis belegt; die vollständige VIS-02-Prüfung an allen echten App-Positionen (inkl. Sternenfeld, Dialoge, Flyouts, Module) bleibt offen.');
+  'VIS-02 und ACC-07 sind für die Token-Vorschau nur als Teilnachweis belegt; die vollständige VIS-02- und ACC-07-Prüfung an allen echten App-Positionen (inkl. Sternenfeld, Dialoge, Flyouts, Module) bleibt verpflichtend offen.');
 finding('F-TOK-02', 'Abgrenzung', 'Farb-Literale außerhalb der Scheme-Tokens sind dokumentiert, aber noch nicht semantisch benannt',
   `${tokens.colorLiterals.length} eindeutige Farb-Literale (z. B. feste Overlays/Schatten) stehen mit Quellzeilen in der Matrix. Sie wurden nicht verändert und nicht in neue Schemefarben umgedeutet.`,
   'Bei P04-04 muss jede Verwendung auf Masterquelle und Token-ID zurückgeführt werden; keine stillschweigende Ersetzung.');
@@ -631,6 +679,7 @@ const report = {
     tokenVarMismatches: browserChecks.varsEvidence ? browserChecks.varsEvidence.flatMap((s) => s.mismatches).length : null,
     labelScrimChecks: browserChecks.labelScrimChecks ?? 0,
     labelScrimMismatches: browserChecks.varsEvidence ? browserChecks.varsEvidence.filter((s) => !s.labelScrim?.matches).length : null,
+    labelScrimInvalid: browserChecks.labelScrimInvalid ?? null,
     tokenContrastPairsChecked: contrastResults.tokenPairs.reduce((n, s) => n + s.pairs.length, 0),
     skyPositionsChecked: contrastResults.skyPositions.reduce((n, s) => n + s.samples.length, 0),
     focusChecks: contrastResults.focus.reduce((n, s) => n + s.checks.length, 0),
@@ -638,7 +687,7 @@ const report = {
     screenshotsByteIdentical: screenshots.filter((s) => s.byteIdentical).length,
     contrastFailures: contrastResults.failures.length,
     findings: findings.length,
-    open: ['VIS-02 (vollständige App-Positionen ab P04-04/P04-06)', 'VIS-01..VIS-08 Komponentenvergleich (ab P04-04/P04-11)', 'F5-Einbau in apps/desktop (erst nach F2)', 'P04-03 nicht begonnen (F2 ausstehend)'],
+    open: ['VIS-02 und ACC-07 (vollständige Kontrastprüfung an App-Positionen, verpflichtend offen ab P04-04/P04-06/P04-11)', 'VIS-01..VIS-08 Komponentenvergleich (ab P04-04/P04-11)', 'F5-Einbau in apps/desktop (erst nach F2)', 'P04-03 nicht begonnen (F2 ausstehend)'],
   },
   checks,
   contrast: {
@@ -656,6 +705,8 @@ const report = {
     'Text über dem Himmel: Position aus getBoundingClientRect, Farbe aus computed style, Hintergrund aus dem tatsächlichen linearen --sky-grad-Verlauf an dieser Position (Methode der Master-Baseline KON-02), in Galaxy/Orange/Sky mit dem tatsächlich gerenderten --fh-label-scrim der exponierten Labels komponiert; Position muss im 1440×900-Viewport sichtbar sein.',
     'Fokusring-Kontrast ist eine zusätzliche nicht-textliche Prüfung (3:1); Fokusfarben und Positionen stammen aus den extrahierten Fokusregeln.',
     'Die Token-Vorschau enthält kein Sternenfeld (Canvas-Animation ist nicht Teil der Tokens) und ist keine Komponentenfreigabe.',
+    'F2-AUD-01: Prozentuale Alpha-Werte werden korrekt normalisiert (rgb(0 0 0 / 58%) -> rgba(0,0,0,0.58)); NaN und ungültige Farbwerte werden ausdrücklich als Prüffehler gewertet (kein stilles Überspringen).',
+    'F2-AUD-03: Die vollständige VIS-02- und ACC-07-Prüfung an späteren App-Positionen bleibt verpflichtend offen; keine Farb- oder Designänderung.',
     'Der Master wurde nicht verändert; keine produktiven Daten, keine Discord-Verbindung, keine Systemeinstellungen geändert.',
   ],
 };

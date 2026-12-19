@@ -24,14 +24,15 @@
     "browser": "Chrome/159.0.8154.112"
   },
   "summary": {
-    "checksTotal": 14,
-    "checksPassed": 14,
+    "checksTotal": 15,
+    "checksPassed": 15,
     "checksFailed": [],
     "schemesChecked": 7,
     "tokenValuesCompared": 364,
     "tokenVarMismatches": 0,
     "labelScrimChecks": 7,
     "labelScrimMismatches": 0,
+    "labelScrimInvalid": 0,
     "tokenContrastPairsChecked": 63,
     "skyPositionsChecked": 63,
     "focusChecks": 21,
@@ -40,7 +41,7 @@
     "contrastFailures": 0,
     "findings": 5,
     "open": [
-      "VIS-02 (vollständige App-Positionen ab P04-04/P04-06)",
+      "VIS-02 und ACC-07 (vollständige Kontrastprüfung an App-Positionen, verpflichtend offen ab P04-04/P04-06/P04-11)",
       "VIS-01..VIS-08 Komponentenvergleich (ab P04-04/P04-11)",
       "F5-Einbau in apps/desktop (erst nach F2)",
       "P04-03 nicht begonnen (F2 ausstehend)"
@@ -236,6 +237,99 @@
       }
     },
     {
+      "id": "TOK-08",
+      "area": "Scrim",
+      "title": "Alle 7 Scrim-Werte stimmen mit dem Design-Master überein und normalisieren gültig (58% -> 0,58; NaN/ungültige Werte sind Prüffehler)",
+      "status": "passed",
+      "evidence": {
+        "master": {
+          "defaultLine": 482,
+          "defaultRaw": ":root{--fh-label-scrim:transparent}",
+          "overrideLine": 484,
+          "overrideSelectorLine": 483,
+          "overrideSelector": "html:is([data-scheme=\"Galaxy\"],[data-scheme=\"Orange\"],[data-scheme=\"Sky\"]){",
+          "overrideSchemes": [
+            "Galaxy",
+            "Orange",
+            "Sky"
+          ],
+          "values": [
+            {
+              "scheme": "Base",
+              "source": "default",
+              "line": 482,
+              "masterValue": "transparent",
+              "normalized": "transparent",
+              "error": null,
+              "expectedValue": "transparent",
+              "matchesTokensJson": true
+            },
+            {
+              "scheme": "Cotton-candy",
+              "source": "default",
+              "line": 482,
+              "masterValue": "transparent",
+              "normalized": "transparent",
+              "error": null,
+              "expectedValue": "transparent",
+              "matchesTokensJson": true
+            },
+            {
+              "scheme": "Forest",
+              "source": "default",
+              "line": 482,
+              "masterValue": "transparent",
+              "normalized": "transparent",
+              "error": null,
+              "expectedValue": "transparent",
+              "matchesTokensJson": true
+            },
+            {
+              "scheme": "Galaxy",
+              "source": "override",
+              "line": 484,
+              "masterValue": "rgb(0 0 0 / 58%)",
+              "normalized": "rgba(0,0,0,0.58)",
+              "error": null,
+              "expectedValue": "rgb(0 0 0 / 58%)",
+              "matchesTokensJson": true
+            },
+            {
+              "scheme": "Orange",
+              "source": "override",
+              "line": 484,
+              "masterValue": "rgb(0 0 0 / 58%)",
+              "normalized": "rgba(0,0,0,0.58)",
+              "error": null,
+              "expectedValue": "rgb(0 0 0 / 58%)",
+              "matchesTokensJson": true
+            },
+            {
+              "scheme": "Sky",
+              "source": "override",
+              "line": 484,
+              "masterValue": "rgb(0 0 0 / 58%)",
+              "normalized": "rgba(0,0,0,0.58)",
+              "error": null,
+              "expectedValue": "rgb(0 0 0 / 58%)",
+              "matchesTokensJson": true
+            },
+            {
+              "scheme": "Sunrise",
+              "source": "default",
+              "line": 482,
+              "masterValue": "transparent",
+              "normalized": "transparent",
+              "error": null,
+              "expectedValue": "transparent",
+              "matchesTokensJson": true
+            }
+          ]
+        },
+        "gradientColorErrors": []
+      }
+    },
+    {
       "id": "VIS-TOKEN-01",
       "area": "Token-Gleichheit",
       "title": "52 CSS-Variablen je Scheme (364 Werte) und kontextabhängiges --fh-label-scrim stimmen im gerenderten Dokument exakt mit tokens.json/Master überein (0 Toleranz)",
@@ -253,6 +347,9 @@
               "actual": "transparent",
               "normalizedActual": "transparent",
               "normalizedExpected": "transparent",
+              "actualError": null,
+              "expectedError": null,
+              "valid": true,
               "matches": true
             }
           },
@@ -265,6 +362,9 @@
               "actual": "transparent",
               "normalizedActual": "transparent",
               "normalizedExpected": "transparent",
+              "actualError": null,
+              "expectedError": null,
+              "valid": true,
               "matches": true
             }
           },
@@ -277,6 +377,9 @@
               "actual": "transparent",
               "normalizedActual": "transparent",
               "normalizedExpected": "transparent",
+              "actualError": null,
+              "expectedError": null,
+              "valid": true,
               "matches": true
             }
           },
@@ -287,8 +390,11 @@
             "labelScrim": {
               "expected": "rgb(0 0 0 / 58%)",
               "actual": "rgb(0 0 0 / 58%)",
-              "normalizedActual": "rgba(0,0,0,NaN)",
-              "normalizedExpected": "rgba(0,0,0,NaN)",
+              "normalizedActual": "rgba(0,0,0,0.58)",
+              "normalizedExpected": "rgba(0,0,0,0.58)",
+              "actualError": null,
+              "expectedError": null,
+              "valid": true,
               "matches": true
             }
           },
@@ -299,8 +405,11 @@
             "labelScrim": {
               "expected": "rgb(0 0 0 / 58%)",
               "actual": "rgb(0 0 0 / 58%)",
-              "normalizedActual": "rgba(0,0,0,NaN)",
-              "normalizedExpected": "rgba(0,0,0,NaN)",
+              "normalizedActual": "rgba(0,0,0,0.58)",
+              "normalizedExpected": "rgba(0,0,0,0.58)",
+              "actualError": null,
+              "expectedError": null,
+              "valid": true,
               "matches": true
             }
           },
@@ -311,8 +420,11 @@
             "labelScrim": {
               "expected": "rgb(0 0 0 / 58%)",
               "actual": "rgb(0 0 0 / 58%)",
-              "normalizedActual": "rgba(0,0,0,NaN)",
-              "normalizedExpected": "rgba(0,0,0,NaN)",
+              "normalizedActual": "rgba(0,0,0,0.58)",
+              "normalizedExpected": "rgba(0,0,0,0.58)",
+              "actualError": null,
+              "expectedError": null,
+              "valid": true,
               "matches": true
             }
           },
@@ -325,6 +437,9 @@
               "actual": "transparent",
               "normalizedActual": "transparent",
               "normalizedExpected": "transparent",
+              "actualError": null,
+              "expectedError": null,
+              "valid": true,
               "matches": true
             }
           }
@@ -5706,6 +5821,7 @@
   "browserChecks": {
     "varsExact": true,
     "labelScrimChecks": 7,
+    "labelScrimInvalid": 0,
     "varsEvidence": [
       {
         "scheme": "Base",
@@ -5716,6 +5832,9 @@
           "actual": "transparent",
           "normalizedActual": "transparent",
           "normalizedExpected": "transparent",
+          "actualError": null,
+          "expectedError": null,
+          "valid": true,
           "matches": true
         }
       },
@@ -5728,6 +5847,9 @@
           "actual": "transparent",
           "normalizedActual": "transparent",
           "normalizedExpected": "transparent",
+          "actualError": null,
+          "expectedError": null,
+          "valid": true,
           "matches": true
         }
       },
@@ -5740,6 +5862,9 @@
           "actual": "transparent",
           "normalizedActual": "transparent",
           "normalizedExpected": "transparent",
+          "actualError": null,
+          "expectedError": null,
+          "valid": true,
           "matches": true
         }
       },
@@ -5750,8 +5875,11 @@
         "labelScrim": {
           "expected": "rgb(0 0 0 / 58%)",
           "actual": "rgb(0 0 0 / 58%)",
-          "normalizedActual": "rgba(0,0,0,NaN)",
-          "normalizedExpected": "rgba(0,0,0,NaN)",
+          "normalizedActual": "rgba(0,0,0,0.58)",
+          "normalizedExpected": "rgba(0,0,0,0.58)",
+          "actualError": null,
+          "expectedError": null,
+          "valid": true,
           "matches": true
         }
       },
@@ -5762,8 +5890,11 @@
         "labelScrim": {
           "expected": "rgb(0 0 0 / 58%)",
           "actual": "rgb(0 0 0 / 58%)",
-          "normalizedActual": "rgba(0,0,0,NaN)",
-          "normalizedExpected": "rgba(0,0,0,NaN)",
+          "normalizedActual": "rgba(0,0,0,0.58)",
+          "normalizedExpected": "rgba(0,0,0,0.58)",
+          "actualError": null,
+          "expectedError": null,
+          "valid": true,
           "matches": true
         }
       },
@@ -5774,8 +5905,11 @@
         "labelScrim": {
           "expected": "rgb(0 0 0 / 58%)",
           "actual": "rgb(0 0 0 / 58%)",
-          "normalizedActual": "rgba(0,0,0,NaN)",
-          "normalizedExpected": "rgba(0,0,0,NaN)",
+          "normalizedActual": "rgba(0,0,0,0.58)",
+          "normalizedExpected": "rgba(0,0,0,0.58)",
+          "actualError": null,
+          "expectedError": null,
+          "valid": true,
           "matches": true
         }
       },
@@ -5788,6 +5922,9 @@
           "actual": "transparent",
           "normalizedActual": "transparent",
           "normalizedExpected": "transparent",
+          "actualError": null,
+          "expectedError": null,
+          "valid": true,
           "matches": true
         }
       }
@@ -6140,7 +6277,7 @@
       "area": "Abgrenzung",
       "title": "Token-Vorschau ist keine Komponenten- oder App-Abnahme",
       "evidence": "Die Vorschau demonstriert ausschließlich Tokens (Farben, Typografie, Skalen, Fokus, Bewegung). Komponenten, Layout und echte App-Positionen entstehen erst ab P04-04 und werden erst nach F5 eingebaut.",
-      "consequence": "VIS-02 ist für die Token-Vorschau als Teilnachweis belegt; die vollständige VIS-02-Prüfung an allen echten App-Positionen (inkl. Sternenfeld, Dialoge, Flyouts, Module) bleibt offen."
+      "consequence": "VIS-02 und ACC-07 sind für die Token-Vorschau nur als Teilnachweis belegt; die vollständige VIS-02- und ACC-07-Prüfung an allen echten App-Positionen (inkl. Sternenfeld, Dialoge, Flyouts, Module) bleibt verpflichtend offen."
     },
     {
       "id": "F-TOK-02",
@@ -6240,6 +6377,8 @@
     "Text über dem Himmel: Position aus getBoundingClientRect, Farbe aus computed style, Hintergrund aus dem tatsächlichen linearen --sky-grad-Verlauf an dieser Position (Methode der Master-Baseline KON-02), in Galaxy/Orange/Sky mit dem tatsächlich gerenderten --fh-label-scrim der exponierten Labels komponiert; Position muss im 1440×900-Viewport sichtbar sein.",
     "Fokusring-Kontrast ist eine zusätzliche nicht-textliche Prüfung (3:1); Fokusfarben und Positionen stammen aus den extrahierten Fokusregeln.",
     "Die Token-Vorschau enthält kein Sternenfeld (Canvas-Animation ist nicht Teil der Tokens) und ist keine Komponentenfreigabe.",
+    "F2-AUD-01: Prozentuale Alpha-Werte werden korrekt normalisiert (rgb(0 0 0 / 58%) -> rgba(0,0,0,0.58)); NaN und ungültige Farbwerte werden ausdrücklich als Prüffehler gewertet (kein stilles Überspringen).",
+    "F2-AUD-03: Die vollständige VIS-02- und ACC-07-Prüfung an späteren App-Positionen bleibt verpflichtend offen; keine Farb- oder Designänderung.",
     "Der Master wurde nicht verändert; keine produktiven Daten, keine Discord-Verbindung, keine Systemeinstellungen geändert."
   ]
 }

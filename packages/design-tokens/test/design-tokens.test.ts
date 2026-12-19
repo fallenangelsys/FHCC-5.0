@@ -244,10 +244,10 @@ describe('P04-02 Design-Tokens – Kategorien, Quellen und Matrix', () => {
     expect(matrix).toContain('## 11. Ausgeschlossene Altregeln');
   });
 
-  it('Prüfnachweis ist vollständig: 14/14 Prüfungen, 7 Schemes, 0 Kontrastfehler, 7 byteidentische Screenshots', () => {
+  it('Prüfnachweis ist vollständig: 15/15 Prüfungen, 7 Schemes, 0 Kontrastfehler, 7 byteidentische Screenshots', () => {
     const report = JSON.parse(readFileSync(join(ROOT, 'reports/phase-04/design-token-checks.json'), 'utf8'));
-    expect(report.summary.checksTotal).toBe(14);
-    expect(report.summary.checksPassed).toBe(14);
+    expect(report.summary.checksTotal).toBe(15);
+    expect(report.summary.checksPassed).toBe(15);
     expect(report.summary.checksFailed).toEqual([]);
     expect(report.summary.schemesChecked).toBe(7);
     expect(report.summary.tokenValuesCompared).toBe(364);
@@ -256,7 +256,7 @@ describe('P04-02 Design-Tokens – Kategorien, Quellen und Matrix', () => {
     expect(report.summary.screenshots).toBe(7);
     expect(report.summary.screenshotsByteIdentical).toBe(7);
     expect(report.checks.map((c: { id: string }) => c.id)).toEqual([
-      'TOK-01', 'TOK-02', 'TOK-03', 'TOK-04', 'TOK-05', 'TOK-06', 'TOK-07',
+      'TOK-01', 'TOK-02', 'TOK-03', 'TOK-04', 'TOK-05', 'TOK-06', 'TOK-07', 'TOK-08',
       'VIS-TOKEN-01', 'FONT-BROWSER-01', 'KON-TOK-01', 'KON-TOK-02', 'KON-TOK-03', 'VIS-DET-01', 'NET-TOK-01',
     ]);
     for (const shot of report.screenshots) {
@@ -267,7 +267,18 @@ describe('P04-02 Design-Tokens – Kategorien, Quellen und Matrix', () => {
       expect(shot.width).toBe(1440);
       expect(shot.height).toBe(900);
     }
+    expect(report.summary.labelScrimChecks).toBe(7);
+    expect(report.summary.labelScrimMismatches).toBe(0);
+    expect(report.summary.labelScrimInvalid).toBe(0);
     expect(report.findings.length).toBeGreaterThan(0);
     expect(report.summary.open.some((s: string) => s.includes('VIS-02'))).toBe(true);
+    expect(report.summary.open.some((s: string) => s.includes('ACC-07'))).toBe(true);
+    const scrimCheck = report.checks.find((c: { id: string }) => c.id === 'TOK-08');
+    expect(scrimCheck?.evidence.master.values).toHaveLength(7);
+    expect(scrimCheck?.evidence.master.values.every((v: { matchesTokensJson: boolean; error: null }) => v.matchesTokensJson && v.error === null)).toBe(true);
+    expect(scrimCheck?.evidence.master.values.find((v: { scheme: string }) => v.scheme === 'Galaxy')?.normalized).toBe('rgba(0,0,0,0.58)');
+    const scrimEvidence = report.checks.find((c: { id: string }) => c.id === 'VIS-TOKEN-01')?.evidence.schemes;
+    expect(scrimEvidence.every((s: { labelScrim: { normalizedActual: string | null; normalizedExpected: string | null; valid: boolean } }) => s.labelScrim.valid && s.labelScrim.normalizedActual === s.labelScrim.normalizedExpected)).toBe(true);
+    expect(scrimEvidence.every((s: { labelScrim: { normalizedActual: string | null } }) => !String(s.labelScrim.normalizedActual).includes('NaN'))).toBe(true);
   });
 });
