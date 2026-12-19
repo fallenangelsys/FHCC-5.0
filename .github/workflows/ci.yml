@@ -84,4 +84,4 @@ jobs:
       - name: Rust-Tests (IPC-Client, Fake-Server, echte Test-Engine, DPAPI, Navigation, Fensterzustand)
         run: npm run test:rust
       - name: Tauri-Release-Build (ohne Installer-Bundle)
-        run: cargo build --release --manifest-path apps/desktop/src-tauri/Cargo.toml
+        run: cargo build --release --features custom-protocol --manifest-path apps/desktop/src-tauri/Cargo.toml
