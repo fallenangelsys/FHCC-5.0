@@ -9,6 +9,39 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 5 – F2-Nachbesserungen P04-02 (19.12.2026)
+
+Unabhängige F2-Kontrolle von P04-02; ausschließlich Nachbesserungen innerhalb
+P04-02, **keine F2-Freigabe, kein P04-03**, keine Änderung am Master oder an
+der produktiven Installation.
+
+#### Geändert
+
+- **F2-AUD-01 Farbnormalisierung:** gemeinsame Normalisierung
+  `scripts/lib/design-token-color.mjs`; prozentuale Alpha-Werte werden korrekt
+  umgerechnet (`rgb(0 0 0 / 58%)` → `rgba(0,0,0,0.58)`, zuvor `NaN`). `NaN`,
+  nicht parsebare Werte und Werte außerhalb des gültigen Bereichs sind jetzt
+  ausdrückliche Prüffehler; Kontrast- und Gradient-Rechnung brechen bei
+  ungültigen Farben ab. Regressionstests für 58 %, 10 %, 0,58 und ungültige
+  Eingaben in `tests/design-tokens.test.mjs`. Alle 7 Scrim-Werte werden erneut
+  direkt gegen den Master geprüft (`TOK-08`).
+- **F2-AUD-02 Dokumentationskonsistenz:** kleinster Himmel-Kontrastwert im
+  Prüfbericht mit dem maschinenlesbaren Nachweis abgeglichen (5,09:1 Galaxy,
+  zuvor 5,16:1); Ergebnisübersichten auf 15/15 Prüfungen und 27/27 Node-Tests
+  aktualisiert.
+- **F2-AUD-03 Offene Kontrastprüfung:** vollständige VIS-02- und ACC-07-Prüfung
+  an späteren App-Positionen bleibt verpflichtend offen; keine Farb- oder
+  Designänderung.
+
+#### Prüfungen
+
+- `scripts/check-design-tokens.mjs`: **15/15 bestanden**; 364/364 Variablen
+  exakt, 7/7 Scrim-Werte gegen den Master (`TOK-08`), 7/7 Scrim-Normalisierung
+  gültig (`rgba(0,0,0,0.58)`, 0 ungültige Werte), 63/63 Token-Paare,
+  63/63 Himmelspositionen, 21/21 Fokusprüfungen, 7/7 Screenshots byteidentisch.
+- Vitest **63/63**, Node-Tests **27/27**, `typecheck` grün, Lint 0 Fehler
+  (4 vorbestehende Warnungen), Syntax/JSON/Docs/Secret-Scan/Prototypen grün.
+
 ### Runde 4 – P04-02 Design-Tokens und F0-Bestätigung (19.12.2026)
 
 Der Owner hat F0 nach unabhängiger Kontrolle von PR #13/Merge `d4c8a89`
@@ -59,12 +92,13 @@ produktive Installation oder Datenänderung.
 
 #### Prüfungen
 
-- `scripts/check-design-tokens.mjs`: 14/14 bestanden; 364/364 Variablen exakt,
+- `scripts/check-design-tokens.mjs`: 14/14 bestanden (Stand Runde 4; nach
+  F2-Nachbesserung Runde 5: 15/15); 364/364 Variablen exakt,
   63/63 Token-Paare (4,5:1), 63/63 Himmelspositionen (A-11, VIS-02-Teilnachweis),
   7/7 Scrim-Prüfungen (--fh-label-scrim) bestanden, 21/21 Fokusprüfungen (3:1),
   7/7 Screenshots byteidentisch (Footer im 1440×900-Viewport sichtbar), keine
 externen Netzwerkaufrufe, keine Browserfehler.
-- Vitest 63/63, Node-Tests 26/26, `typecheck` grün, Lint 0 Fehler (4 vorbestehende
+- Vitest 63/63, Node-Tests 26/26 (Stand Runde 4; Runde 5: 27/27), `typecheck` grün, Lint 0 Fehler (4 vorbestehende
   Warnungen), Syntax/JSON/Docs/Secret-Scan/Prototypen grün.
 
 ### Runde 3 – F0-Auflagen und bedingte Freigabe (19.12.2026)

@@ -120,7 +120,7 @@ aus `prototypes/shared/data.json`.
 | [reports/phase-04/design-master-checks.json](reports/phase-04/design-master-checks.json) | Maschinelle Master-Nachweise (51 Prüfungen, Kontrast, Responsive, Determinismus, Befunde) |
 | [reports/phase-04/P04-02-PRUEFBERICHT.md](reports/phase-04/P04-02-PRUEFBERICHT.md) | P04-02 Design-Tokens: Ergebnis, Kontrast A-11, Nachweise, Befunde; F2-Abnahme ausstehend |
 | [reports/phase-04/TOKEN-MATRIX.md](reports/phase-04/TOKEN-MATRIX.md) | Vollständige Token-Matrix mit Quellzeilen (7 Schemes × 52 Farbwerte, Basistokens, Skalen, Typografie, Fokus, Bewegung) |
-| [reports/phase-04/design-token-checks.json](reports/phase-04/design-token-checks.json) | Maschinelle Token-Nachweise (14/14 Prüfungen, Kontrast, 364 Variablen, 7 Screenshots) |
+| [reports/phase-04/design-token-checks.json](reports/phase-04/design-token-checks.json) | Maschinelle Token-Nachweise (15/15 Prüfungen inkl. 7 Scrim-Werte gegen den Master, Kontrast, 364 Variablen, 7 Screenshots) |
 | [reports/phase-04/token-vorschau/index.html](reports/phase-04/token-vorschau/index.html) | Token-Vorschau P04-02 (7 Schemes, keine Komponentenabnahme); Vergleichsgalerie: [reports/screenshots/design-tokens/](reports/screenshots/design-tokens/index.html) |
 | [reports/screenshots/design-master/](reports/screenshots/design-master/index.html) | 25 Referenzaufnahmen des Masters (alle sieben Themes, deterministischer Modus) mit Galerie und Manifest |
 | [reports/screenshots/designvergleich/](reports/screenshots/designvergleich/index.html) | Vergleichsgalerie: überholte Vorschau ↔ Master |

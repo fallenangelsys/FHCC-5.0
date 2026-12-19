@@ -1,6 +1,6 @@
 # P04-02 – Prüfbericht Design-Tokens
 
-**Status:** P04-02 abgeschlossen und zur unabhängigen Kontrolle vorgelegt.
+**Status:** P04-02 abgeschlossen; Nachbesserungen aus der unabhängigen F2-Kontrolle (F2-AUD-01 bis F2-AUD-03) eingearbeitet und erneut zur unabhängigen Kontrolle vorgelegt.
 **F2-Abnahme:** ausstehend. **P04-03 oder spätere Arbeitspakete:** nicht begonnen.
 **Datum:** 19.12.2026
 
@@ -41,10 +41,10 @@ feldspezifischen Abhängigkeiten oder Registerzuordnungen erfunden.
 | Schriften | DM Sans Regular 400 (56.344 B) und Bold 700–900 (56.268 B), bytegenau, im Browser geladen |
 | Token-Kategorien | 23 Basistokens, 1 responsives Basistoken (`--rail`, 2 Varianten), 1 kontextabhängiges Token (`--fh-label-scrim`), 53 Farb-Literale, 37 Abstands- + 6 Fluid-Tokens, 28 Radien, 17 Schatten, 6 Effekte, 35 Schriftgrößen, 9 Gewichte, 13 Zeilenhöhen, 13 Laufweiten, 12 Fokusregeln, 17 Übergänge, 23 Animationen, 10 Keyframes, 21 Dauer-Tokens, 9 JS-Bewegungsparameter, 9 Reduced-Motion-Regeln |
 | Kontrast Token-Paare (4,5:1) | **63/63** Prüfungen bestanden, 0 Fehler |
-| Kontrast Text über Himmel (A-11, VIS-02-Teilnachweis) | **63/63** Positionsprüfungen bestanden, 0 Fehler; kleinster Wert 5,16:1 (Galaxy) |
+| Kontrast Text über Himmel (A-11, VIS-02-Teilnachweis) | **63/63** Positionsprüfungen bestanden, 0 Fehler; kleinster Wert 5,09:1 (Galaxy) |
 | Fokusring-Kontrast (3:1, zusätzlich) | **21/21** Prüfungen bestanden, 0 Fehler |
 | Deterministische Screenshots (AUD-02) | **7/7** bei erneutem Laden byteidentisch, 1440×900 |
-| Automatisierte Prüfungen | `scripts/check-design-tokens.mjs`: **14/14 bestanden**; Vitest **63/63**; Node-Tests **26/26**; Typprüfung grün; Lint 0 Fehler (4 vorbestehende Warnungen); Secret-Scan sauber |
+| Automatisierte Prüfungen | `scripts/check-design-tokens.mjs`: **15/15 bestanden**; Vitest **63/63**; Node-Tests **27/27**; Typprüfung grün; Lint 0 Fehler (4 vorbestehende Warnungen); Secret-Scan sauber |
 | Offene Befunde | 5 dokumentierte Befunde/Abgrenzungen (Abschnitt 10), keine offenen Kontrastfehler |
 
 ## 3. Token-Matrix und Nachweise
@@ -54,7 +54,7 @@ feldspezifischen Abhängigkeiten oder Registerzuordnungen erfunden.
 | [`TOKEN-MATRIX.md`](TOKEN-MATRIX.md) | Vollständige Matrix: alle 52 Farbtokens × 7 Schemes, effektive Basistokens, responsive Basistokens (`--rail`), kontextabhängige Tokens (`--fh-label-scrim`), Farb-Literale, Abstände, Radien, Schatten, Effekte, Typografie, Fokusregeln, Bewegung, ausgeschlossene Altregeln – jeweils mit Quellzeile und Verwendung |
 | [`design-tokens.json`](design-tokens.json) | Maschinenlesbare Nachweiskopie; identisch mit `packages/design-tokens/src/generated/tokens.json` |
 | `packages/design-tokens/styles/tokens.css` | CSS-Variablen: 7 Schemes (`[data-fh-scheme="…"]`), Basistokens, extrahierte Skalen (`--fh5-*`), `@font-face` DM Sans |
-| [`design-token-checks.json`](design-token-checks.json) | Maschinelle Nachweise: 14 Prüfungen, 63 Kontrastpaare, 63 Himmelspositionen, 21 Fokusprüfungen je Scheme, Screenshot-Hashes, Befunde |
+| [`design-token-checks.json`](design-token-checks.json) | Maschinelle Nachweise: 15 Prüfungen, 7 Scrim-Werte gegen den Master, 63 Kontrastpaare, 63 Himmelspositionen, 21 Fokusprüfungen (3 je Scheme), Screenshot-Hashes, Befunde |
 | [`token-vorschau/index.html`](token-vorschau/index.html) | Visuelle Token-Vorschau mit Scheme-Umschaltung (7 Schemes) |
 | [`../screenshots/design-tokens/index.html`](../screenshots/design-tokens/index.html) | Vergleichsgalerie: Master-Referenz und Token-Vorschau je Scheme; `manifest.json` mit Hashes |
 | `packages/design-tokens/THIRD-PARTY-NOTICES.md` | StarryNight/Shooting-Star-MIT-Hinweis und DM-Sans-OFL-1.1-Hinweis mit Volltext |
@@ -171,7 +171,10 @@ sichtbar sein.
   7 Schemes.
 - **7/7 Scrim-Prüfungen:** `--fh-label-scrim` stimmt im gerenderten Dokument
   je Scheme exakt mit dem Master überein (`transparent` bzw.
-  `rgb(0 0 0 / 58%)` in Galaxy/Orange/Sky).
+  `rgb(0 0 0 / 58%)` in Galaxy/Orange/Sky). Die Normalisierung ergibt
+  einheitlich `transparent` bzw. `rgba(0,0,0,0.58)` (kein `NaN`);
+  `TOK-08` liest alle sieben Werte direkt aus dem Master (L482/L484) und prüft
+  sie gegen `tokens.json`.
 - **63/63 Himmelspositionen** (Marke stark/klein, Brotkrume, Vorschau-Label,
   Hero-Überschrift/Status, Seitenüberschrift/-untertitel, Fußzeile) erfüllen
   die WCAG-AA-Schwelle (3:1 groß, 4,5:1 normal) in allen 7 Schemes. Der kleinste
@@ -200,13 +203,13 @@ Lokal ausgeführt am 19.12.2026 (Node 24.22.1, Chrome Headless, Windows):
 | --- | --- |
 | `node scripts/build-design-tokens.mjs --check` | OK – Artefakte stimmen mit dem Master überein |
 | `node scripts/build-token-preview.mjs --check` | OK – Vorschau stimmt mit den Tokens überein |
-| `node scripts/check-design-tokens.mjs` | **14/14 Prüfungen bestanden**; 364 Variablen + 7/7 `--fh-label-scrim` exakt, 63 Kontrastpaare, 63 Himmelspositionen, 21 Fokusprüfungen, 7 Screenshots (7/7 byteidentisch) |
+| `node scripts/check-design-tokens.mjs` | **15/15 Prüfungen bestanden**; 364 Variablen + 7/7 `--fh-label-scrim` exakt normalisiert (`rgba(0,0,0,0.58)`), 7/7 Scrim-Werte gegen den Master (`TOK-08`), 63 Kontrastpaare, 63 Himmelspositionen, 21 Fokusprüfungen, 7 Screenshots (7/7 byteidentisch) |
 | `npm run typecheck` | grün (Paket, Engine, Desktop-Frontend) |
 | `npm run test:unit` (Vitest) | **63/63 Tests bestanden**, inkl. 11 neuer Token-Tests in `packages/design-tokens/test/design-tokens.test.ts` |
-| `npm test` | **26/26 Tests bestanden**, inkl. 3 neuer Node-Tests in `tests/design-tokens.test.mjs` |
+| `npm test` | **27/27 Tests bestanden**, inkl. 4 Node-Tests in `tests/design-tokens.test.mjs` (davon neu: Farbnormalisierungs-Regressionstest F2-AUD-01) |
 | `npm run lint` | 0 Fehler, 4 vorbestehende Warnungen (keine in neuen Dateien) |
-| `npm run check:syntax` | OK – 40 JavaScript-Dateien |
-| `npm run check:json` | OK – 49 JSON-Dateien |
+| `npm run check:syntax` | OK – 41 JavaScript-Dateien |
+| `npm run check:json` | OK – 52 JSON-Dateien |
 | `npm run check:docs` | OK – 50 Pflichtdateien, 58 Markdown-Dateien, 492 relative Links, 21 Kriterien, 12 ADRs, 5 Mermaid-Diagramme |
 | `npm run check:secrets -- --no-gitleaks` | sauber; die zwei DM-Sans-TTFs sind als dokumentierte Binärdateien exakt allowlistet |
 | `npm run check:prototypes` | OK (unverändert) |
@@ -219,7 +222,7 @@ beachtet. Jeder Screenshot wurde nach erneutem Laden byteidentisch reproduziert.
 Die Prüfungen laufen ohne externe Netzwerkanfragen; die Vorschau lädt nur
 lokale Dateien.
 
-**CI:** Der GitHub-PR und die CI-Prüfungen werden nach dem Commit in Abschnitt 12
+**CI:** Der GitHub-PR und die CI-Prüfungen werden nach dem Commit in Abschnitt 13
 nachgetragen (dieser Bericht wird mit dem Nachweis-Commit aktualisiert).
 
 ## 9. Visuelle Vergleichsansichten
@@ -243,7 +246,7 @@ nachgetragen (dieser Bericht wird mit dem Nachweis-Commit aktualisiert).
 
 | ID | Befund | Auswirkung / offener Punkt |
 | --- | --- | --- |
-| F-TOK-01 | Token-Vorschau ist keine Komponenten-/App-Abnahme; kein Sternenfeld | Vollständige VIS-02-Prüfung an allen App-Positionen bleibt bis P04-04/P04-06 offen; Komponentenvergleich VIS-03..VIS-08 später |
+| F-TOK-01 | Token-Vorschau ist keine Komponenten-/App-Abnahme; kein Sternenfeld | Vollständige VIS-02- und ACC-07-Prüfung an allen App-Positionen bleibt **verpflichtend offen** (P04-04/P04-06/P04-11); Komponentenvergleich VIS-03..VIS-08 später |
 | F-TOK-02 | 53 Farb-Literale außerhalb der Scheme-Tokens sind dokumentiert, aber nicht semantisch umbenannt | Bei P04-04 muss jede Verwendung auf Masterquelle und Token-ID zurückgeführt werden; keine stillschweigende Ersetzung |
 | F-TOK-03 | Rechnerisch unterschreiten Gradient-Endpunkte die 3:1-Schwelle (u. a. `page-ink`/`hero-ink`/`hero-muted`/`page-muted` in Orange 2,48:1 und Sky 1,79:1, `footer-ink` Orange oben 1:1, Sky oben 2,41:1; vollständig in `design-token-checks.json` → `contrast.gradientEndpoint`); gerenderte Positionen bestehen, exponierte Labels zusätzlich durch `--fh-label-scrim` | Bekanntes VIS-02-Thema; keine eigenmächtige Farbänderung; künftige Komponenten über dem unteren/oberen Himmel gesondert prüfen; Positionen außerhalb der Scrim-Labels gesondert messen |
 | F-TOK-04 | App-eigene Drittteil-Lizenzdatei noch offen (A-07) | Hinweise liegen vollständig im Token-Paket; Übernahme in die Anwendung mit P04-10 |
@@ -251,7 +254,10 @@ nachgetragen (dieser Bericht wird mit dem Nachweis-Commit aktualisiert).
 
 Weitere offene Punkte außerhalb von P04-02: F2-Freigabe (ausstehend), F5-Einbau
 in `apps/desktop` (nur nach F2 und P04-03 ff.), P04-03 nicht begonnen,
-T-01/T-02, NP-01..NP-06, VIS-01..VIS-08 auf App-Ebene, FLD-09..FLD-11, VER-05.
+T-01/T-02, NP-01..NP-06, VIS-01..VIS-08 und ACC-07 auf App-Ebene,
+FLD-09..FLD-11, VER-05. Die vollständige VIS-02- und ACC-07-Prüfung an
+späteren App-Positionen bleibt **verpflichtend offen**; es wurden keine
+Farb- oder Designänderungen vorgenommen (F2-AUD-03).
 
 ## 11. Unveränderte Schutzgüter
 
@@ -267,7 +273,33 @@ T-01/T-02, NP-01..NP-06, VIS-01..VIS-08 auf App-Ebene, FLD-09..FLD-11, VER-05.
   kein Release.
 - **P04-03 oder spätere Arbeitspakete:** nicht begonnen.
 
-## 12. GitHub-Nachweis
+## 12. Nachbesserungen aus der unabhängigen F2-Kontrolle (F2-AUD-01 bis F2-AUD-03)
+
+- **F2-AUD-01 – Farbnormalisierung:** Prozentuale Alpha-Werte werden korrekt
+  normalisiert (`rgb(0 0 0 / 58%)` → `rgba(0,0,0,0.58)`); zuvor ergab die
+  Normalisierung `NaN`. `NaN`, nicht parsebare Werte und Werte außerhalb des
+  gültigen Bereichs sind jetzt ausdrückliche Prüffehler
+  (`{ ok: false, error }`); Kontrast- und Gradient-Rechnung brechen bei
+  ungültigen Farben mit Fehler ab statt still zu überspringen. Die gemeinsame
+  Normalisierung liegt in `scripts/lib/design-token-color.mjs`. Regressionstests
+  decken 58 %, 10 %, 0,58 (gleich 58 %, ungleich 10 %) und ungültige Eingaben
+  ab (`tests/design-tokens.test.mjs`). Alle sieben Scrim-Werte wurden erneut
+  direkt aus dem Design-Master gelesen und geprüft (`TOK-08`): Base,
+  Cotton-candy, Forest, Sunrise `transparent`; Galaxy, Orange, Sky
+  `rgb(0 0 0 / 58%)` → `rgba(0,0,0,0.58)`; 7/7 ohne Abweichung, 0 ungültige
+  Werte. `design-token-checks.json` wurde neu erzeugt.
+- **F2-AUD-02 – Dokumentationskonsistenz:** Der minimale Kontrastwert im
+  Prüfbericht ist mit dem maschinenlesbaren Nachweis abgeglichen: **5,09:1**
+  (Galaxy, Fußzeile) statt zuvor 5,16:1. Die Ergebnisübersichten (Prüfbericht,
+  CHANGELOG, README, Offene Punkte, Prüfplan) wurden auf widersprüchliche Werte
+  kontrolliert und auf 15/15 Prüfungen bzw. 27/27 Node-Tests aktualisiert.
+- **F2-AUD-03 – Offene Kontrastprüfung:** Die vollständige VIS-02- und
+  ACC-07-Prüfung an späteren App-Positionen bleibt **verpflichtend offen**
+  (P04-04 ff./P04-11) und ist in Prüfbericht, Prüfplan, Offene Punkte und
+  `design-token-checks.json` (`summary.open`) so geführt. Keine eigenmächtigen
+  Farb- oder Designänderungen; der Master ist unverändert.
+
+## 13. GitHub-Nachweis
 
 | Gegenstand | Nachweis |
 | --- | --- |
@@ -284,7 +316,7 @@ Der Design-Master ist in `main` unverändert (`44ee7baa41b8e5fb59b234344b49be999
 produktiver Installation, Discord-Verbindungen, Systemeinstellungen oder Daten.
 P04-03 wurde nicht begonnen.
 
-## 13. Nächster Schritt
+## 14. Nächster Schritt
 
 Anhalten. Die unabhängige Kontrolle prüft diesen Bericht, die Token-Matrix,
 die Vorschau und die Nachweise. Danach entscheidet der Owner über **F2**
