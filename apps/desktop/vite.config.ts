@@ -13,6 +13,8 @@ export default defineConfig({
       '@fhcc5/shared': r('../../packages/shared/src/index.ts'),
       '@fhcc5/contracts': r('../../packages/contracts/src/index.ts'),
       '@fhcc5/configuration': r('../../packages/configuration/src/index.ts'),
+      '@fhcc5/design-tokens/tokens.css': r('../../packages/design-tokens/styles/tokens.css'),
+      '@fhcc5/design-tokens': r('../../packages/design-tokens/src/index.ts'),
       '@fhcc5/diagnostics': r('../../packages/diagnostics/src/index.ts'),
     },
   },

@@ -58,12 +58,13 @@ export function sampleValues(overrides: Partial<ConfigValues> = {}): ConfigValue
   return {
     general: { language: 'de', minimizeToTray: true, startEngineWithUi: false },
     modules: { enabledIds: [] },
+    appearance: { scheme: 'Base', motion: true },
     ...overrides,
   };
 }
 
 export function sampleConfig(revision = 0, values: ConfigValues = sampleValues()): ConfigDocument {
-  return { schemaVersion: 1, revision, updatedAt: '2026-12-18T10:00:00.000Z', values };
+  return { schemaVersion: 2, revision, updatedAt: '2026-12-18T10:00:00.000Z', values };
 }
 
 export function sampleTestEvent(type: TestEventData['type']): TestEventData {

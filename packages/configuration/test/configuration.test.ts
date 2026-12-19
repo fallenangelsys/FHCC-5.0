@@ -14,6 +14,7 @@ let dir: string;
 const validValues = {
   general: { language: 'en' as const, minimizeToTray: false, startEngineWithUi: false as const },
   modules: { enabledIds: ['tickets', 'logging'] },
+  appearance: { scheme: 'Sky' as const, motion: false },
 };
 
 beforeEach(() => {
@@ -29,7 +30,21 @@ describe('configuration validation', () => {
     expect(def.schemaVersion).toBe(CONFIG_SCHEMA_VERSION);
     expect(def.revision).toBe(0);
     expect(def.values.general.startEngineWithUi).toBe(false);
+    expect(def.values.appearance).toEqual({ scheme: 'Base', motion: true });
     expect(validateConfigDocument(def).ok).toBe(true);
+  });
+
+  it('validates appearance strictly (seven schemes, motion boolean, no extra fields)', () => {
+    const missing = validateConfigValues({ general: validValues.general, modules: validValues.modules });
+    expect(missing.ok).toBe(false);
+    const badScheme = validateConfigValues({ ...validValues, appearance: { scheme: 'Light', motion: true } });
+    expect(badScheme.ok).toBe(false);
+    if (!badScheme.ok) expect(badScheme.issues.some((i) => i.path.startsWith('appearance.scheme'))).toBe(true);
+    expect(validateConfigValues({ ...validValues, appearance: { scheme: 'Base', motion: 'yes' } }).ok).toBe(false);
+    expect(validateConfigValues({ ...validValues, appearance: { scheme: 'Base', motion: true, extra: true } }).ok).toBe(false);
+    for (const scheme of ['Base', 'Cotton-candy', 'Forest', 'Galaxy', 'Orange', 'Sky', 'Sunrise']) {
+      expect(validateConfigValues({ ...validValues, appearance: { scheme, motion: true } }).ok).toBe(true);
+    }
   });
 
   it('rejects unknown module IDs, duplicates and wrong types', () => {
@@ -99,6 +114,70 @@ describe('ConfigStore (atomic persistence)', () => {
     expect(recovered.status).toBe('ok');
     if (recovered.status === 'ok') expect(recovered.config.revision).toBe(0);
     expect(store.load().status).toBe('ok');
+  });
+
+  it('migrates a valid schema v1 config explicitly to v2, keeps backup and values, and does not re-migrate', () => {
+    const v1 = {
+      schemaVersion: 1,
+      revision: 3,
+      updatedAt: '2026-12-18T09:00:00.000Z',
+      values: { general: { language: 'en', minimizeToTray: false, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] } },
+    };
+    writeFileSync(join(dir, 'config.json'), JSON.stringify(v1), 'utf8');
+    const store = new ConfigStore(dir);
+    const loaded = store.load();
+    expect(loaded.status).toBe('ok');
+    if (loaded.status === 'ok') {
+      expect(loaded.source).toBe('migrated_v1');
+      expect(loaded.config.schemaVersion).toBe(2);
+      expect(loaded.config.revision).toBe(3);
+      expect(loaded.config.updatedAt).toBe('2026-12-18T09:00:00.000Z');
+      expect(loaded.config.values.general).toEqual({ language: 'en', minimizeToTray: false, startEngineWithUi: false });
+      expect(loaded.config.values.modules.enabledIds).toEqual(['tickets']);
+      expect(loaded.config.values.appearance).toEqual({ scheme: 'Base', motion: true });
+    }
+    const disk = JSON.parse(readFileSync(join(dir, 'config.json'), 'utf8')) as { schemaVersion: number; revision: number };
+    expect(disk.schemaVersion).toBe(2);
+    expect(disk.revision).toBe(3);
+    expect(JSON.parse(readFileSync(join(dir, 'config.json.bak'), 'utf8'))).toEqual(v1);
+    expect(readdirSync(dir).filter((n) => n.includes('.tmp-'))).toEqual([]);
+    const again = store.load();
+    expect(again.status).toBe('ok');
+    if (again.status === 'ok') expect(again.source).toBe('file');
+  });
+
+  it('does not migrate an invalid schema v1 config and leaves the file untouched', () => {
+    const invalid = { schemaVersion: 1, revision: 1, updatedAt: 'x', values: { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: ['doesNotExist'] } } };
+    writeFileSync(join(dir, 'config.json'), JSON.stringify(invalid), 'utf8');
+    const store = new ConfigStore(dir);
+    expect(store.load().status).toBe('corrupt');
+    expect(JSON.parse(readFileSync(join(dir, 'config.json'), 'utf8'))).toEqual(invalid);
+    expect(store.save(validValues, 0).status).toBe('corrupt');
+  });
+
+  it('persists appearance across a new store instance and rejects invalid appearance without touching the file', () => {
+    const store = new ConfigStore(dir);
+    store.load();
+    const saved = store.save({ ...validValues, appearance: { scheme: 'Sunrise', motion: false } }, 0);
+    expect(saved.status).toBe('ok');
+    const before = readFileSync(join(dir, 'config.json'), 'utf8');
+    const invalid = store.save({ ...validValues, appearance: { scheme: 'Neon', motion: false } as never }, 1);
+    expect(invalid.status).toBe('validation_error');
+    expect(readFileSync(join(dir, 'config.json'), 'utf8')).toBe(before);
+    const reopened = new ConfigStore(dir).load();
+    expect(reopened.status).toBe('ok');
+    if (reopened.status === 'ok') {
+      expect(reopened.config.values.appearance).toEqual({ scheme: 'Sunrise', motion: false });
+      expect(reopened.config.revision).toBe(1);
+    }
+  });
+
+  it('reports a storage error when the default config cannot be created', () => {
+    const fileAsDir = join(dir, 'not-a-directory');
+    writeFileSync(fileAsDir, 'blockiert', 'utf8');
+    const store = new ConfigStore(fileAsDir);
+    const loaded = store.load();
+    expect(loaded.status).toBe('storage_error');
   });
 
   it('reports unsupported schema versions without overwriting them', () => {

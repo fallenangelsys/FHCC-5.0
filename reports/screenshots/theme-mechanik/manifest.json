@@ -1,0 +1,75 @@
+{
+  "schema": "fhcc5.p04-03.theme-screenshots/v1",
+  "generatedAt": "2026-12-19T18:51:47.339Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "note": "Gebaute Desktop-Oberfläche mit lokaler Prüf-Bridge; keine echten Engine-/Discord-Daten.",
+  "shots": [
+    {
+      "scheme": "Base",
+      "file": "reports/screenshots/theme-mechanik/base.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 161255,
+      "sha256": "cb5056c6764abb83370b8dc7df7e6754e44d38ea49400903bf2e3b614c1fa542"
+    },
+    {
+      "scheme": "Cotton-candy",
+      "file": "reports/screenshots/theme-mechanik/cotton-candy.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 158936,
+      "sha256": "5110304bafc364077c4e11f8f574fe7e064669ec4617068650a4eeb26820bc53"
+    },
+    {
+      "scheme": "Forest",
+      "file": "reports/screenshots/theme-mechanik/forest.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 159521,
+      "sha256": "a07bb5efb84475077ccade7d613c30957d693121a0fe39732170b02fd89c325f"
+    },
+    {
+      "scheme": "Galaxy",
+      "file": "reports/screenshots/theme-mechanik/galaxy.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 155054,
+      "sha256": "d9dc61aa99b43071792b99904339e0649d0c6bfbf2d103d26d7dc63495c05e18"
+    },
+    {
+      "scheme": "Orange",
+      "file": "reports/screenshots/theme-mechanik/orange.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 155294,
+      "sha256": "b7719e2cf433c83cb9366d825997fdba300b12d94bdc5a95a8e5e1e9d88361e0"
+    },
+    {
+      "scheme": "Sky",
+      "file": "reports/screenshots/theme-mechanik/sky.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 159477,
+      "sha256": "981321b7bdd254e08ebe07e914cce6ba81482c9c46db3ab0b1a279db2bda05c5"
+    },
+    {
+      "scheme": "Sunrise",
+      "file": "reports/screenshots/theme-mechanik/sunrise.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 155666,
+      "sha256": "fffd66f0da40957e26d11d8ab16ad7964de6109f209535c17c2699a4d11c01f9"
+    },
+    {
+      "scheme": "Forest (Einstellungsseite)",
+      "file": "reports/screenshots/theme-mechanik/einstellungen-forest.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 148579,
+      "sha256": "578aa0de9d719709712b2a28002704bcab26cea3de9641e62bb6eca173f6202a"
+    }
+  ]
+}

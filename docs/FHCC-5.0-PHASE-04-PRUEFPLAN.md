@@ -1,6 +1,6 @@
 # FHCC 5.0 – Prüfplan Phase 04
 
-Stand: 19.12.2026 · Phase 04, Entwurfsphase · **keine Implementierung** ·
+Stand: 19.12.2026 · Phase 04 · **P04-02 F2-abgenommen, P04-03 vorgelegt, P04-04 ff. gesperrt** ·
 Bezug: [verbindlicher Design-Master](../design/design-master/README.md),
 [überarbeiteter Phase-04-Plan](FHCC-5.0-PHASE-04-PLAN.md),
 [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md)
@@ -184,8 +184,8 @@ freigegeben, gebaut und geprüft ist. Jede Prüfung erhält einen Nachweis unter
 
 | ID | Prüfung | Vorgehen | Nachweis | Status |
 | --- | --- | --- | --- | --- |
-| VIS-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | **teilweise:** Token-Modul/Vorschau 364/364 Werte exakt (0 Abweichungen, P04-02); App-Ebene offen (ab F5/P04-11) |
-| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); echte App-Positionen inkl. Sternenfeld/Dialoge/Flyouts **verpflichtend offen** (VIS-02 und ACC-07, F2-AUD-03) |
+| VIS-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | **teilweise:** Token-Modul/Vorschau 364/364 Werte exakt (P04-02); P04-03: gebaute Oberfläche spiegelt 364/364 Variablen + `--fh-label-scrim` je Scheme exakt (`theme-mechanik-checks.json`); Pixelvergleich App-Ebene offen (ab F5/P04-11) |
+| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); P04-03 prüft nur Theme-Spiegelung, **keine** Kontrastabnahme der Phase-03-Testoberfläche; echte App-Positionen inkl. Sternenfeld/Dialoge/Flyouts **verpflichtend offen** (VIS-02 und ACC-07, F2-AUD-03) |
 | VIS-03 | Pixelvergleich Standardansichten | App und Master bei identischem Viewport (1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844), DPR 1, frischem Profil, gestoppter Animation, fixierter Uhrzeit und identischen Inhalten aufnehmen; Pixel-/Struktur-Diff mit Toleranz und Begründung je Abweichung | `visual-diff.json`, Screenshot-Paare | offen |
 | VIS-04 | Pixelvergleich Detailansichten | 33 Moduldetails (Stichprobe mindestens 4 Beispielmodule vollständig, alle 33 auf korrekte Registerzahl), Bot-Profil (5 Register), Serververwaltung (9 Register), Halo, Embed, Website, Accounts, System | Screenshot-Paare | offen |
 | VIS-05 | Farb- und Typografievergleich | 7 Schemes im Vollbild, DM Sans geladen (kein Fallback sichtbar), Überschriftengrößen und Radien stichprobenartig messen | Messprotokoll | offen |
@@ -278,8 +278,8 @@ bis F-20 ab; F-21 bis F-24 sind ausschließlich App-Prüfungen.
 | F-20 | Keine Live-Aktionen | keine Discord-, Engine- oder Netzwerkaufrufe in Phase 04; Offline-Kennzeichnung sichtbar | offen |
 | F-21 | Echte Datenquelle (App) | Module/Titel/Kategorien/Felder/Beschreibungen aus Registry/Funktionsmatrix gemäß A-01; alle 521 Felder gemäß Abdeckungsmatrix berücksichtigt | offen |
 | F-22 | Laufzeitzustände (App) | echte Aktiv-/Inaktiv-/Fehlerzustände ehrlich angezeigt (A-02); simulierte Zustände eindeutig gekennzeichnet | offen |
-| F-23 | Persistenz (App) | Speicherung über App-Konfiguration, Schema-Validierung, keine stillen Datenverluste (A-04) | offen |
-| F-24 | Bewegungsschalter (App) | Verhalten gemäß **A-05 Variante B**: Einstellung dauerhaft speichern und nach Neustart wiederherstellen; `prefers-reduced-motion` beachtet | offen |
+| F-23 | Persistenz (App) | Speicherung über App-Konfiguration, Schema-Validierung, keine stillen Datenverluste (A-04) | **teilweise:** P04-03 Theme/Animation über zentrale App-Konfiguration Schema v2 inkl. v1→v2-Übernahme, Neustart-, Fehler- und Konflikttests (`ThemeMechanik.test.tsx`, `engine.test.ts`, `configuration.test.ts`, `theme-mechanik-checks.json`); übrige App-Persistenz ab P04-07 offen |
+| F-24 | Bewegungsschalter (App) | Verhalten gemäß **A-05 Variante B**: Einstellung dauerhaft speichern und nach Neustart wiederherstellen; `prefers-reduced-motion` beachtet | **bestanden für P04-03-Mechanik:** „Animation an/aus“ speichert `appearance.motion` bestätigt, stellt sie nach Neustart wieder her, `data-motion`, `prefers-reduced-motion` sperrt Schalter ohne Speicherung (Vitest 10/10, Browserprüfung 12/12); vollständige StarryNight-Animation und App-weite Prüfung folgen P04-05/P04-11 |
 
 ### 6.4 Responsive Darstellung (R)
 
@@ -321,8 +321,8 @@ wie „A-06“ verweisen auf den Plan.
 | ACC-04 | Dialog-Fokusfalle | permanenter Fokus im `<dialog>`, Escape schließt, Fokus kehrt zum Auslöser zurück | offen |
 | ACC-05 | Fokus nach Neuzeichnen | Favoriten, Filter, Register- und Ansichtswechsel verlieren den Fokus nicht | offen |
 | ACC-06 | Namen, Rollen, Zustände | Schaltflächen benannt, Felder beschriftet, `aria-pressed`/`aria-expanded`/`aria-current` korrekt, keine doppelten IDs | offen |
-| ACC-07 | Kontrast | alle Text-/Hintergrund-Paare ≥ 4,5:1 (groß ≥ 3:1) in allen 7 Schemes an gerenderter Position (VIS-02) | offen, verpflichtend (P04-02 nur Token-Vorschau-Teilnachweis; App-Positionen ab P04-04 ff.) |
-| ACC-08 | Reduzierte Bewegung | `prefers-reduced-motion` stoppt Animationen, Schalter gesperrt, keine Bewegung bei Seiten-/Dialogwechsel | offen |
+| ACC-07 | Kontrast | alle Text-/Hintergrund-Paare ≥ 4,5:1 (groß ≥ 3:1) in allen 7 Schemes an gerenderter Position (VIS-02) | **offen, verpflichtend** (P04-02 nur Token-Vorschau-Teilnachweis; P04-03 prüft Theme-Spiegelung, keine Kontrastabnahme der Phase-03-Testoberfläche; App-Positionen ab P04-04 ff.) |
+| ACC-08 | Reduzierte Bewegung | `prefers-reduced-motion` stoppt Animationen, Schalter gesperrt, keine Bewegung bei Seiten-/Dialogwechsel | **teilweise:** P04-03 Mechanik umgesetzt/getestet (`data-motion=off`, Schalter deaktiviert mit Systemhinweis, keine Speicherung; CSS pausiert Animationen/Transitions); vollständige Animationen und Seiten-/Dialogwechsel folgen P04-05/P04-11 |
 | ACC-09 | Formulare | sichtbare Labels, Fehlermeldungen mit `role="alert"`, Fehlerfokus, Pflichtwerte erklärt | offen |
 | ACC-10 | Screenreader | NVDA oder Windows Narrator: Übersicht, Modulkatalog, Detailansicht, Dialog, Bot-Editor stichprobenartig; Ergebnis protokolliert (NP-04) | offen |
 | ACC-11 | Zoom/Vergrößerung | 200 % Zoom ohne Informationsverlust (siehe R-06) | offen |

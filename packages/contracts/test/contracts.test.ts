@@ -48,19 +48,32 @@ describe('module registry', () => {
 
 describe('API contracts', () => {
   it('validates config values strictly', () => {
-    const valid = { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] } };
+    const valid = {
+      general: { language: 'de', minimizeToTray: true, startEngineWithUi: false },
+      modules: { enabledIds: ['tickets'] },
+      appearance: { scheme: 'Base', motion: true },
+    };
     expect(ConfigValuesSchema.safeParse(valid).success).toBe(true);
     expect(ConfigValuesSchema.safeParse({ ...valid, extra: true }).success).toBe(false);
     expect(ConfigValuesSchema.safeParse({ ...valid, general: { ...valid.general, language: 'fr' } }).success).toBe(false);
     expect(ConfigValuesSchema.safeParse({ ...valid, general: { ...valid.general, startEngineWithUi: true } }).success).toBe(false);
+    const { appearance: _appearance, ...withoutAppearance } = valid;
+    expect(ConfigValuesSchema.safeParse(withoutAppearance).success).toBe(false);
+    expect(ConfigValuesSchema.safeParse({ ...valid, appearance: { scheme: 'Light', motion: true } }).success).toBe(false);
+    expect(ConfigValuesSchema.safeParse({ ...valid, appearance: { scheme: 'Base', motion: 'yes' } }).success).toBe(false);
+    expect(ConfigValuesSchema.safeParse({ ...valid, appearance: { scheme: 'Base', motion: true, extra: 1 } }).success).toBe(false);
+    for (const scheme of ['Base', 'Cotton-candy', 'Forest', 'Galaxy', 'Orange', 'Sky', 'Sunrise']) {
+      expect(ConfigValuesSchema.safeParse({ ...valid, appearance: { scheme, motion: false } }).success).toBe(true);
+    }
     expect(ConfigUpdateRequestSchema.safeParse({ expectedRevision: 0, values: valid }).success).toBe(true);
     expect(ConfigUpdateRequestSchema.safeParse({ expectedRevision: -1, values: valid }).success).toBe(false);
   });
 
   it('validates versioned config documents', () => {
-    const doc = { schemaVersion: 1, revision: 2, updatedAt: '2026-12-18T00:00:00.000Z', values: { general: { language: 'en', minimizeToTray: false, startEngineWithUi: false }, modules: { enabledIds: [] } } };
+    const doc = { schemaVersion: 2, revision: 2, updatedAt: '2026-12-18T00:00:00.000Z', values: { general: { language: 'en', minimizeToTray: false, startEngineWithUi: false }, modules: { enabledIds: [] }, appearance: { scheme: 'Sky', motion: false } } };
     expect(ConfigDocumentSchema.safeParse(doc).success).toBe(true);
-    expect(ConfigDocumentSchema.safeParse({ ...doc, schemaVersion: 2 }).success).toBe(false);
+    expect(ConfigDocumentSchema.safeParse({ ...doc, schemaVersion: 1 }).success).toBe(false);
+    expect(ConfigDocumentSchema.safeParse({ ...doc, schemaVersion: 3 }).success).toBe(false);
   });
 
   it('rejects response envelopes without request ID or with wrong shape', () => {

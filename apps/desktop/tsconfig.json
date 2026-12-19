@@ -14,6 +14,7 @@
       "@fhcc5/shared": ["../../packages/shared/src/index.ts"],
       "@fhcc5/contracts": ["../../packages/contracts/src/index.ts"],
       "@fhcc5/configuration": ["../../packages/configuration/src/index.ts"],
+      "@fhcc5/design-tokens": ["../../packages/design-tokens/src/index.ts"],
       "@fhcc5/diagnostics": ["../../packages/diagnostics/src/index.ts"]
     }
   },

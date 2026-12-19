@@ -179,16 +179,26 @@ describe('authenticated API behavior', () => {
 
     const invalid = await request('PUT', ROUTES.config, {
       requestId: reqId('invalid'),
-      body: JSON.stringify({ expectedRevision: 0, values: { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: ['nope'] } } }),
+      body: JSON.stringify({ expectedRevision: 0, values: { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] } } }),
     });
     expect(invalid.status).toBe(400);
     expect(errorCode(invalid)).toBe('CONFIG_VALIDATION');
 
-    const values = { general: { language: 'en', minimizeToTray: false, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] } };
+    const invalidScheme = await request('PUT', ROUTES.config, {
+      requestId: reqId('invalid-scheme'),
+      body: JSON.stringify({ expectedRevision: 0, values: { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: [] }, appearance: { scheme: 'Light', motion: true } } }),
+    });
+    expect(invalidScheme.status).toBe(400);
+    expect(errorCode(invalidScheme)).toBe('CONFIG_VALIDATION');
+
+    const values = { general: { language: 'en', minimizeToTray: false, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] }, appearance: { scheme: 'Forest', motion: false } };
     const saved = await request('PUT', ROUTES.config, { requestId: reqId('save1'), body: JSON.stringify({ expectedRevision: 0, values }) });
     expect(saved.status).toBe(200);
     expect((saved.json.data as { config: { revision: number } }).config.revision).toBe(1);
-    expect(JSON.parse(readFileSync(join(dir, 'config.json'), 'utf8')).revision).toBe(1);
+    const onDisk = JSON.parse(readFileSync(join(dir, 'config.json'), 'utf8')) as { revision: number; schemaVersion: number; values: { appearance: { scheme: string; motion: boolean } } };
+    expect(onDisk.revision).toBe(1);
+    expect(onDisk.schemaVersion).toBe(2);
+    expect(onDisk.values.appearance).toEqual({ scheme: 'Forest', motion: false });
 
     const conflict = await request('PUT', ROUTES.config, { requestId: reqId('conflict'), body: JSON.stringify({ expectedRevision: 0, values }) });
     expect(conflict.status).toBe(409);
@@ -196,8 +206,35 @@ describe('authenticated API behavior', () => {
     expect((conflict.json.error as { details: { currentRevision: number } }).details.currentRevision).toBe(1);
   });
 
+  it('persists appearance (theme and motion) across a real engine restart', async () => {
+    const initial = await request('GET', ROUTES.config);
+    expect(initial.status).toBe(200);
+    const values = {
+      general: { language: 'de', minimizeToTray: true, startEngineWithUi: false },
+      modules: { enabledIds: ['tickets'] },
+      appearance: { scheme: 'Sky', motion: false },
+    };
+    const saved = await request('PUT', ROUTES.config, { requestId: reqId('restart1'), body: JSON.stringify({ expectedRevision: 0, values }) });
+    expect(saved.status).toBe(200);
+    expect((saved.json.data as { config: { revision: number; values: { appearance: unknown } } }).config.values.appearance).toEqual({ scheme: 'Sky', motion: false });
+
+    await server.close();
+    const logger = new RotatingLogger({ filePath: join(dir, 'logs', 'engine-restart.log'), maxBytes: 64 * 1024, maxFiles: 2, source: 'engine-test' });
+    const engine = new TestEngine({ instanceId: 'test-instance-0002', pid: process.pid, engineVersion: '0.3.0', nodeVersion: process.version, rssProvider: () => 12345678 });
+    server = await startEngineServer({ engine, configStore: new ConfigStore(dir), logger, token: TOKEN, onShutdown: () => { shutdownCalls += 1; }, onCrash: () => { crashCalls += 1; } });
+
+    const after = await request('GET', ROUTES.config);
+    expect(after.status).toBe(200);
+    const doc = (after.json.data as { config: { revision: number; schemaVersion: number; values: { general: { language: string }; modules: { enabledIds: string[] }; appearance: unknown } } }).config;
+    expect(doc.schemaVersion).toBe(2);
+    expect(doc.revision).toBe(1);
+    expect(doc.values.appearance).toEqual({ scheme: 'Sky', motion: false });
+    expect(doc.values.modules.enabledIds).toEqual(['tickets']);
+    expect(doc.values.general.language).toBe('de');
+  });
+
   it('replays duplicate request IDs once and rejects reused IDs with different content', async () => {
-    const values = { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: ['levels'] } };
+    const values = { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: ['levels'] }, appearance: { scheme: 'Base', motion: true } };
     const body = JSON.stringify({ expectedRevision: 0, values });
     const first = await request('PUT', ROUTES.config, { requestId: reqId('dup'), body });
     expect(first.status).toBe(200);

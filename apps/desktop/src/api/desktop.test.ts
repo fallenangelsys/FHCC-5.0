@@ -35,7 +35,7 @@ describe('desktop API bridge', () => {
     });
     await expect(api.saveConfig({ expectedRevision: 0, values: { general: { language: 'fr' } } } as never)).rejects.toMatchObject({ code: 'CONFIG_VALIDATION' });
     expect(calls).toBe(0);
-    const input = { general: { language: 'en' as const, minimizeToTray: true, startEngineWithUi: false as const }, modules: { enabledIds: [] } };
+    const input = { general: { language: 'en' as const, minimizeToTray: true, startEngineWithUi: false as const }, modules: { enabledIds: [] }, appearance: { scheme: 'Galaxy' as const, motion: true } };
     await expect(api.saveConfig({ expectedRevision: 0, values: input })).rejects.toMatchObject({ code: 'ENGINE_BAD_RESPONSE' });
     expect(calls).toBe(1);
   });

@@ -9,6 +9,59 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 6 – F2-Abnahme P04-02 und P04-03 Theme-Mechanik (19.12.2026)
+
+Der Owner hat **F2 für P04-02 auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`
+abgenommen** (F2-AUD-01/02 behoben, F2-AUD-03-Auflage erfüllt; VIS-02/ACC-07
+an App-Positionen bleiben verpflichtend offen) und **ausschließlich P04-03 –
+Theme-Mechanik** freigegeben. Keine Änderung am Design-Master, keine
+produktive Installation, keine Discord-Verbindung, keine Migration,
+keine Systemänderung; **P04-04+ nicht begonnen, F3-Abnahme ausstehend**.
+
+#### Hinzugefügt
+
+- **Zentrale Konfiguration Schema v2:** `appearance: { scheme, motion }` in
+  `@fhcc5/contracts` (7 Schemes, strikt validiert), Defaults `Base`/`an`, in
+  `@fhcc5/configuration` inkl. dokumentierter, getesteter v1→v2-Übernahme
+  (Backup `.bak`, atomarer Write, Werte/Revision erhalten, ungültige v1 bleibt
+  unangetastet); `CONFIG_SCHEMA_VERSION` von 1 auf 2. Interne
+  Schema-Übernahme, **keine** FHCC-4.2-Migration.
+- **Theme-Mechanik in `apps/desktop`:** `ThemeProvider` (einzige Lade-/Speicher-
+  stelle, Validierung, kein `localStorage`), `ThemeControl` in der Kopfleiste
+  (Design-Auswahl mit 7 Schemes, Schalter „Animation an/aus“ mit
+  `aria-pressed`), CSS-Spiegelung `data-fh-scheme`/`data-motion`, Fallback
+  `Base`/`an` bei nicht erreichbarer/ungültiger Konfiguration,
+  `prefers-reduced-motion` mit Vorrang und gesperrtem Schalter, ehrliche
+  Fehler-/Konfliktmeldungen mit „Aktuellen Stand neu laden“; Einstellungsseite
+  nutzt denselben Provider und dieselbe Revision (keine widersprüchlichen
+  Saves).
+- **Token-Einbindung:** `@fhcc5/design-tokens` in Desktop-Abhängigkeiten,
+  Vite-/TS-Alias und `main.tsx`; `apps/desktop/src/styles.css` vollständig auf
+  Token-Variablen umgestellt (keine hartcodierten Farben, keine neuen Farben,
+  keine Änderung am Master); Theme-Wechsel vollständig offline-fähig.
+- **Tests/Nachweise:** `ThemeMechanik.test.tsx` (10 Tests: Erststart, 7
+  Schemes, Neustart, Engine nicht erreichbar, ungültige Werte, alte
+  Schema-Version, Speicherfehler, Revisionskonflikt, reduzierte Bewegung,
+  gemeinsame Konfigurationsschicht); Konfigurations-/Engine-Tests inkl.
+  v1→v2, Speicherfehler und echtem Engine-Neustart;
+  `scripts/check-theme-mechanism.mjs` (12/12, 364 Variablen + Scrim je Scheme,
+  7 Theme- + 1 Einstellungs-Screenshot unter
+  `reports/screenshots/theme-mechanik/`); [P04-03-Prüfbericht](reports/phase-04/P04-03-PRUEFBERICHT.md),
+  [theme-mechanik-checks.json](reports/phase-04/theme-mechanik-checks.json),
+  [CONFIGURATION.md](docs/architecture/CONFIGURATION.md) auf Schema v2/§4a/§6
+  aktualisiert.
+
+#### Prüfungen
+
+- `theme:check`: **12/12 bestanden** (inkl. 0 externe Netzwerkanfragen,
+  0 Browserfehler, `prefers-reduced-motion`, Einstellungs-Spiegelung).
+- Vitest **79/79**, Node-Tests **27/27**, TypeScript/Typprüfung grün, Lint
+  0 Fehler (4 vorbestehende Warnungen), Syntax/JSON/Docs/Secret-Scan/
+  Prototypen grün, Desktop-Build (Vite) grün.
+- **Weiterhin verpflichtend offen:** VIS-02/ACC-07 an späteren App-Positionen,
+  VIS-01 bis VIS-08 auf Komponenten-/App-Ebene, vollständige StarryNight-
+  Animation (P04-05), praktische Tray-/DPI-Prüfungen T-01/T-02.
+
 ### Runde 5 – F2-Nachbesserungen P04-02 (19.12.2026)
 
 Unabhängige F2-Kontrolle von P04-02; ausschließlich Nachbesserungen innerhalb
