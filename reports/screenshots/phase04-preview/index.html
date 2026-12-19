@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>FHCC 5.0 · Phase-04-Vorschau · Screenshots zur Designabnahme F1</title>
+<style>
+  :root {
+    --bg: #070b18; --surface: #101735; --surface-2: #151d40; --text: #e9edff;
+    --muted: #9ba6cc; --faint: #6f7aa3; --border: rgba(160, 175, 255, 0.16);
+    --accent: #a78bfa; --warn: #fbbf24; --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--text); font-size: 15px; line-height: 1.55;
+    background:
+      radial-gradient(1100px 700px at 85% -10%, rgba(124, 92, 255, 0.22), transparent 65%),
+      radial-gradient(900px 600px at 0% 110%, rgba(167, 139, 250, 0.14), transparent 60%),
+      linear-gradient(160deg, #070b18, #0b1126);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 36px 22px 60px; }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.015em; }
+  .lead { color: var(--muted); max-width: 820px; margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: rgba(16, 23, 53, 0.8); color: var(--muted); }
+  .tag.draft { border-color: rgba(251, 191, 36, 0.45); color: var(--text); background: rgba(251, 191, 36, 0.12); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-top: 26px; }
+  figure.shot { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 18px; background: rgba(16, 23, 53, 0.86); overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+  figure.shot.wide { grid-column: 1 / -1; }
+  .frame { display: block; background: #050812; border-bottom: 1px solid var(--border); line-height: 0; }
+  .frame img { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; gap: 12px; padding: 14px 16px 16px; align-items: flex-start; }
+  .num { flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 12.5px; color: #1b1020; background: linear-gradient(140deg, #a78bfa, #e9edff); }
+  figcaption strong { display: block; font-size: 14.5px; }
+  figcaption .meta { display: block; color: var(--faint); font-size: 12px; margin-top: 1px; }
+  figcaption p { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
+  .open { display: inline-block; margin-top: 8px; color: var(--accent); font-size: 12.5px; font-weight: 600; text-decoration: none; }
+  .open:hover { text-decoration: underline; }
+  footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--faint); font-size: 12.5px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 520px) { .wrap { padding: 24px 14px 44px; } .grid { grid-template-columns: 1fr; gap: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">FHCC 5.0 · Phase 04 · Entwurf</p>
+    <h1>Screenshots zur Designabnahme F1</h1>
+    <p class="lead">Acht Aufnahmen der klickbaren Phase-04-Vorschau mit synthetischen Daten.
+      Die Galerie zeigt alle Zustände für die Designrichtung: Übersicht, Modulkatalog in Dunkel und Hell,
+      schmale Ansichten, Favoriten-Leerzustand und Design-Bausteine. Ein Klick auf ein Bild öffnet es in voller Größe.</p>
+    <div class="tags">
+      <span class="tag draft">Entwurf · nicht produktiv</span>
+      <span class="tag">Synthetische Daten</span>
+      <span class="tag">Chrome 159 · Headless · 19.12.2026</span>
+      <span class="tag">Fokus- und Tastaturprüfung: 14/14 bestanden</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <figure class="shot wide">
+      <a class="frame" href="01-uebersicht-dunkel-aurora.png"><img src="01-uebersicht-dunkel-aurora.png" alt="Übersicht der Phase-04-Vorschau im dunklen Farbschema mit Aurora-Akzent" width="1280" height="820"></a>
+      <figcaption>
+        <span class="num">01</span>
+        <div>
+          <strong>Übersicht</strong>
+          <span class="meta">Dunkel · Aurora · 1280 × 820</span>
+          <p>Einstieg mit sechs simulierten Kennzahlen, Hinweis „Simulierte Daten“, Seitenleiste mit Ansichten und Farbwahl.</p>
+          <a class="open" href="01-uebersicht-dunkel-aurora.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a class="frame" href="02-modulkatalog-dunkel-aurora.png"><img src="02-modulkatalog-dunkel-aurora.png" alt="Modulkatalog im dunklen Farbschema mit 33 Modulkarten" width="1280" height="820" loading="lazy"></a>
+      <figcaption>
+        <span class="num">02</span>
+        <div>
+          <strong>Modulkatalog</strong>
+          <span class="meta">Dunkel · Aurora · 1280 × 820</span>
+          <p>33 Module mit Titeln, Kategorien, Felderzahlen und Status aus dem verbindlichen Funktionskatalog; dreispaltiges Raster.</p>
+          <a class="open" href="02-modulkatalog-dunkel-aurora.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a class="frame" href="03-modulkatalog-hell-ember.png"><img src="03-modulkatalog-hell-ember.png" alt="Modulkatalog im hellen Farbschema mit Ember-Akzent" width="1280" height="820" loading="lazy"></a>
+      <figcaption>
+        <span class="num">03</span>
+        <div>
+          <strong>Modulkatalog · Hell</strong>
+          <span class="meta">Hell · Ember · 1280 × 820</span>
+          <p>Gleiches Layout im hellen Farbschema mit warmem Ember-Akzent; Farbwechsel ohne Layoutsprung.</p>
+          <a class="open" href="03-modulkatalog-hell-ember.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a class="frame" href="04-modulkatalog-600-hell-ember.png"><img src="04-modulkatalog-600-hell-ember.png" alt="Modulkatalog bei 600 Pixeln Breite, einspaltig" width="600" height="900" loading="lazy"></a>
+      <figcaption>
+        <span class="num">04</span>
+        <div>
+          <strong>Modulkatalog · 600 px</strong>
+          <span class="meta">Hell · Ember · 600 × 900</span>
+          <p>Schmale Ansicht: Navigation im Kopfbereich, Filter untereinander, eine Spalte, kein waagerechter Überlauf.</p>
+          <a class="open" href="04-modulkatalog-600-hell-ember.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a class="frame" href="05-modulkatalog-390-hell-abyss.png"><img src="05-modulkatalog-390-hell-abyss.png" alt="Modulkatalog bei 390 Pixeln Breite, schmale Ansicht" width="390" height="844" loading="lazy"></a>
+      <figcaption>
+        <span class="num">05</span>
+        <div>
+          <strong>Modulkatalog · 390 px</strong>
+          <span class="meta">Hell · Abyss · 390 × 844</span>
+          <p>Sehr schmale Ansicht mit Abyss-Akzent: Karten und Filter bleiben vollständig lesbar und bedienbar.</p>
+          <a class="open" href="05-modulkatalog-390-hell-abyss.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a class="frame" href="06-favoriten-leer-dunkel-gold.png"><img src="06-favoriten-leer-dunkel-gold.png" alt="Leere Favoritenansicht im dunklen Farbschema mit Gold-Akzent" width="1280" height="820" loading="lazy"></a>
+      <figcaption>
+        <span class="num">06</span>
+        <div>
+          <strong>Favoriten · Leerzustand</strong>
+          <span class="meta">Dunkel · Gold · 1280 × 820</span>
+          <p>Eigene Favoritenansicht mit klarer Erklärung; im frischen Profil ist sie leer, Favoriten bleiben lokal gespeichert.</p>
+          <a class="open" href="06-favoriten-leer-dunkel-gold.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a class="frame" href="07-design-bausteine-dunkel-rose.png"><img src="07-design-bausteine-dunkel-rose.png" alt="Design-Bausteine mit Farbvariablen, Typografie und Komponenten im dunklen Farbschema mit Rose-Akzent" width="1280" height="820" loading="lazy"></a>
+      <figcaption>
+        <span class="num">07</span>
+        <div>
+          <strong>Design-Bausteine</strong>
+          <span class="meta">Dunkel · Rose · 1280 × 820</span>
+          <p>Farbvariablen, Typografie und Komponentenbeispiele als Entwurf für die spätere Tokenfreigabe F2.</p>
+          <a class="open" href="07-design-bausteine-dunkel-rose.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a class="frame" href="08-uebersicht-940x740-dunkel-aurora.png"><img src="08-uebersicht-940x740-dunkel-aurora.png" alt="Übersicht bei 940 mal 740 Pixeln im dunklen Farbschema" width="940" height="740" loading="lazy"></a>
+      <figcaption>
+        <span class="num">08</span>
+        <div>
+          <strong>Übersicht · 940 × 740</strong>
+          <span class="meta">Dunkel · Aurora · 940 × 740</span>
+          <p>Mittlere Fenstergröße: umgebrochene Kopfzeile, kompakte Seitenleiste, kein Überlauf.</p>
+          <a class="open" href="08-uebersicht-940x740-dunkel-aurora.png">Vollbild öffnen</a>
+        </div>
+      </figcaption>
+    </figure>
+  </main>
+
+  <footer>
+    Aufnahmen neu erzeugt nach den Korrekturen P04-F01 bis P04-F04 ·
+    <a href="../../../design/phase-04-preview/index.html">Klickbare Vorschau öffnen</a> ·
+    <a href="../../phase-04/BEFUNDE-VORSCHAU.md">Befundbericht</a> ·
+    <a href="../../phase-04/MODUL-ABGLEICH.md">Modulabgleich</a> ·
+    <a href="../../../docs/FHCC-5.0-PHASE-04-PLAN.md">Phase-04-Plan</a><br>
+    Entwurf mit ausschließlich synthetischen Daten. Keine Verbindung zu Discord, keine Engine, keine produktive Installation.
+  </footer>
+</div>
+</body>
+</html>

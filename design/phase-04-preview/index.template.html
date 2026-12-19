@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>FHCC 5.0 · Phase-04-Vorschau (Entwurf)</title>
 <style>
   :root {
@@ -956,13 +957,41 @@
   function toggleFavorite(id, forceValue) {
     const m = modulesById.get(id);
     if (!m) return;
+    const active = document.activeElement;
+    const fromDialog = !!(dialog.open && active && active.id === "modal-fav");
+    const fromCard = !!(active && active.dataset && active.dataset.fav === id);
+    let focusOrigin = null;
+    if (fromCard) {
+      const grid = active.closest(".module-grid");
+      const buttons = grid ? $$("[data-fav]", grid) : [];
+      focusOrigin = { gridId: grid ? grid.id : null, index: Math.max(0, buttons.indexOf(active)) };
+    }
     const next = typeof forceValue === "boolean" ? forceValue : !state.favorites.has(id);
     if (next) state.favorites.add(id); else state.favorites.delete(id);
     safeSet(STORE.favorites, JSON.stringify(Array.from(state.favorites)));
     renderCatalog();
     renderFavorites();
     if (state.dialogId === id) syncDialogFav();
+    if (fromDialog) {
+      if (document.activeElement !== active) active.focus();
+    } else if (fromCard) {
+      restoreFavoriteFocus(focusOrigin, id);
+    }
     toast(next ? `Favorit hinzugefügt: ${m.title}` : `Aus Favoriten entfernt: ${m.title}`);
+  }
+  function restoreFavoriteFocus(origin, id) {
+    const grid = origin && origin.gridId ? document.getElementById(origin.gridId) : null;
+    if (grid) {
+      const same = $('[data-fav="' + CSS.escape(id) + '"]', grid);
+      if (same) { same.focus(); return; }
+      const buttons = $$("[data-fav]", grid);
+      if (buttons.length) {
+        buttons[Math.min(origin.index, buttons.length - 1)].focus();
+        return;
+      }
+    }
+    const fallback = origin && origin.gridId === "favorites-grid" ? $("#fav-to-catalog") : $("#reset-filter");
+    if (fallback) fallback.focus();
   }
   function resetFilters() {
     state.query = "";
@@ -1064,7 +1093,11 @@
   $("#catalog-filter").addEventListener("submit", (e) => e.preventDefault());
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && dialog.open) { closeModule(); return; }
+    if (dialog.open) {
+      // Bei geöffnetem Dialog nur Escape: keine Hintergrund-Navigation per Tastenkürzel.
+      if (e.key === "Escape") closeModule();
+      return;
+    }
     const ctrl = e.ctrlKey || e.metaKey;
     if (ctrl && ["1", "2", "3", "4"].includes(e.key)) {
       e.preventDefault();
@@ -1072,7 +1105,7 @@
       setView(order[Number(e.key) - 1]);
       return;
     }
-    if (e.key === "/" && state.view === "catalog" && !dialog.open) {
+    if (e.key === "/" && state.view === "catalog") {
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       if (tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") {
         e.preventDefault();

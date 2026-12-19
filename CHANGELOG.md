@@ -19,10 +19,25 @@ Designabnahme, keine produktive Installation, keine Migration.**
 - Phase-04-Umsetzungsplan `docs/FHCC-5.0-PHASE-04-PLAN.md` mit Arbeitspaketen
   P04-01 bis P04-11, Freigabepunkten F1–F7 und den Aufgaben T-01/T-02 für die
   offenen Tray- und DPI-Prüfungen.
-- 8 Vorschau-Aufnahmen unter `reports/screenshots/phase04-preview/`.
+- 8 Vorschau-Aufnahmen unter `reports/screenshots/phase04-preview/` und
+  Abnahmegalerie `reports/screenshots/phase04-preview/index.html`.
+- Befundbericht [reports/phase-04/BEFUNDE-VORSCHAU.md](reports/phase-04/BEFUNDE-VORSCHAU.md)
+  und Modulabgleich [reports/phase-04/MODUL-ABGLEICH.md](reports/phase-04/MODUL-ABGLEICH.md)
+  mit maschinenlesbaren Ergebnissen (`reports/phase-04/*.json`).
+- Prüfskripte `scripts/audit-phase04-modules.mjs` und
+  `scripts/check-phase04-preview.mjs` (14 Prüfungen in Chrome Headless).
+- Leistungsbudget für Animationen (CPU, RAM, GPU, Bildrate) in
+  `docs/FHCC-5.0-PHASE-04-PLAN.md` Abschnitt 5 (P04-F03); Messung steht für
+  P04-05 aus.
 
 ### Geändert
 
+- Befunde der Kontrolle vor F1 korrigiert: Fokus bleibt beim Hinzufügen und
+  Entfernen von Favoriten erhalten (P04-F01); Tastaturkürzel navigieren nicht
+  mehr im Hintergrund, solange der Detail-Dialog offen ist (P04-F02); der
+  Vorschau-Katalog übernimmt Titel, Kategorien, Beschreibungen und
+  Felderzahlen aus Registry und Funktionsmatrix (P04-F04); Screenshots neu
+  erzeugt.
 - PR #1 in `main` gemergt (Merge-Commit `1e1a1d5`); CI und Prototype Release
   Builds für `aa8bbf1` und `1e1a1d5` erfolgreich; Issue #8 geschlossen.
 - Phase-03-Abschlussbericht um den Merge-Abschluss ergänzt.
