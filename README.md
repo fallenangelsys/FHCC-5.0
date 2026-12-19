@@ -19,7 +19,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
 | 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
 | 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **abgeschlossen**, in `main` gemergt (PR #1, Merge-Commit `1e1a1d5`) |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Vorschau und Plan vorgelegt**; Abnahme je Abschnitt vor dem Einbau |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich freigegeben (F1)**; Analyse, Designvergleich, Modulabgleich, Prüfplan und überarbeiteter Plan vorgelegt; **F0 (Planfreigabe) und A-01 bis A-10 ausstehend**; Implementierung gesperrt |
 | 05–12 | Module, Bot-Engine, Migration, Tests, Installer, Abnahme | Gesperrt bis zur jeweiligen Freigabe |
 
 > **Phase-Grenze:** Nach der Architekturprüfung folgen Entwürfe. Verbindliche Technologiewahl:
@@ -31,10 +31,14 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Phase-04-Vorschau und -Plan vorgelegt
+- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), Phase-04-Plan überarbeitet, F0 ausstehend
 - **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
-- **Phase-04-Vorschau:** [design/phase-04-preview/](design/phase-04-preview/README.md)
-- **Phase-04-Plan:** [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md)
+- **Verbindlicher Design-Master:** [design/design-master/](design/design-master/README.md) (Original-HTML, unverändert, klickbare Vorschau)
+- **Analyse des Masters:** [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md)
+- **Designvergleich (alt ↔ Master):** [reports/phase-04/DESIGNVERGLEICH.md](reports/phase-04/DESIGNVERGLEICH.md)
+- **Überarbeiteter Phase-04-Plan:** [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md)
+- **Prüfplan Phase 04:** [docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md](docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md)
+- **Überholte Vorschau (nur Historie):** [design/phase-04-preview/](design/phase-04-preview/README.md)
 - **Abschlussbericht Phase 01–02:** [reports/PHASE-01-02-ABSCHLUSS.md](reports/PHASE-01-02-ABSCHLUSS.md)
 - **Phase-02-Nachkorrektur:** [reports/PHASE-02-NACHKORREKTUR.md](reports/PHASE-02-NACHKORREKTUR.md)
 - **Offene Owner-Entscheidungen:** [docs/FHCC-5.0-OFFENE-PUNKTE.md](docs/FHCC-5.0-OFFENE-PUNKTE.md)
@@ -99,14 +103,21 @@ aus `prototypes/shared/data.json`.
 | [reports/phase-03/](reports/phase-03/) | Rohnachweise: praktische Windows-Prüfung, Screenshots, SQLite-Kompatibilität |
 | [reports/screenshots/phase03-desktop/](reports/screenshots/phase03-desktop/) | 32 Aufnahmen der technischen Testoberfläche (synthetische Daten) |
 
-### Phase 04 – Entwurf (in Arbeit)
+### Phase 04 – Verbindlicher Design-Master und Planung (F0 ausstehend)
 
 | Dokument | Inhalt |
 | --- | --- |
-| [design/phase-04-preview/index.html](design/phase-04-preview/index.html) | Klickbare Vorschau: Navigation, Farbwechsel, Favoriten, responsiver Modulkatalog (synthetische Daten) |
-| [design/phase-04-preview/README.md](design/phase-04-preview/README.md) | Bedienung, Funktionen, Grenzen und Nachweise der Vorschau |
-| [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md) | Arbeitspakete P04-01 bis P04-11, Freigabepunkte, Tray-/DPI-Aufgaben T-01/T-02 |
-| [reports/screenshots/phase04-preview/](reports/screenshots/phase04-preview/) | 8 Aufnahmen der Vorschau (Dunkel/Hell, Akzente, breite und schmale Fenster) |
+| [design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html](design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html) | **Verbindlicher Design-Master** (Original-HTML des Owners, unverändert, SHA-256 `44ee7baa…c202d`); selbst die klickbare Vorschau |
+| [design/design-master/README.md](design/design-master/README.md) | Integrität, Öffnen über `scripts/serve-design-master.mjs`, Inhalt, Befunde, Lizenzen |
+| [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md) | Vollständige Analyse: Layout, Navigation, Farben/Schemes, Typografie, Icons, Modulkarten, Favoriten, 105 Register, Animationen, alle 93 JavaScript-Funktionen, Responsive, Datenschutz |
+| [reports/phase-04/DESIGNVERGLEICH.md](reports/phase-04/DESIGNVERGLEICH.md) | Vollständiger Vergleich überholte Vorschau ↔ Master (V-01 bis V-44), nicht übernommene Alt-Elemente, Abweichungen A-01 bis A-10 |
+| [reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md](reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | Abgleich aller 33 Module mit Registry/Funktionsmatrix: 3 Titel, 31 Gruppen, 31 Felderzahlen (458 statt 521), 33 Beschreibungen weichen ab (A-01) |
+| [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md) | Überarbeiteter Plan: F0 bis F7, A-01 bis A-10, P04-00 bis P04-12, Leistungsbudget, T-01/T-02 |
+| [docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md](docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) | Prüfplan mit Statusregeln: 50/50 Master-Baseline bestanden, 4 Befunde, 6 nicht durchgeführte Prüfungen, App-Prüfungen offen |
+| [reports/phase-04/design-master-checks.json](reports/phase-04/design-master-checks.json) | Maschinelle Master-Nachweise (Prüfungen, Kontrast, Responsive, Befunde) |
+| [reports/screenshots/design-master/](reports/screenshots/design-master/index.html) | 22 Referenzaufnahmen des Masters mit Galerie und Manifest |
+| [reports/screenshots/designvergleich/](reports/screenshots/designvergleich/index.html) | Vergleichsgalerie: überholte Vorschau ↔ Master |
+| [design/phase-04-preview/](design/phase-04-preview/README.md) | **Überholte Vorschau** mit Banner gekennzeichnet, nur historischer Nachweis; keine Implementierungsgrundlage |
 
 ### Planung und Regeln
 
@@ -133,7 +144,8 @@ FHCC-5.0/
 ├── packages/                  shared, contracts, configuration, diagnostics (npm-Workspaces)
 ├── docs/                      Phase-01/02-Dokumentation
 ├── docs/architecture/         Architekturdokumente und ADRs (Phase 03)
-├── design/phase-04-preview/   Klickbare Phase-04-Vorschau (Entwurf, eigenständig)
+├── design/design-master/      Verbindlicher Design-Master (Original-HTML, unverändert)
+├── design/phase-04-preview/   Überholte Phase-04-Vorschau (nur Historie, Banner)
 ├── research/                  Project-Phoenix-Recherche, Quellen, Inventar-JSON
 ├── prototypes/
 │   ├── shared/                data.json, SPEC.md (gemeinsamer Standard)
@@ -194,7 +206,12 @@ node scripts/phase03-practical.mjs   # praktische Windows-Prüfung (isoliertes T
 ```
 
 ```bash
-# Phase-04-Vorschau erzeugen und lokal öffnen (kein Server nötig)
+# Design-Master und Galerien lokal bereitstellen (nur 127.0.0.1:4176)
+node scripts/serve-design-master.mjs      # http://127.0.0.1:4176/ -> Original-Master
+node scripts/check-design-master.mjs      # 50 Prüfungen, 4 Befunde, 22 Referenzaufnahmen
+node scripts/audit-design-master-modules.mjs  # Abgleich der 33 Module mit dem Funktionskatalog
+
+# Überholte Vorschau (nur Historie) erzeugen
 node scripts/build-phase04-preview.mjs
 ```
 
@@ -202,7 +219,7 @@ node scripts/build-phase04-preview.mjs
 > echte Windows-DPI-Skalierung 125/150 % (geprüft wurden WebView-Zoomstufen auf
 > einem 100-%-Display) und der manuelle Sichtblick auf Tray-Symbol und -Menü
 > (die UIA-Automatisierung findet unter Windows 11 keine Taskleisten-Elemente).
-> Siehe [Phase-04-Plan](docs/FHCC-5.0-PHASE-04-PLAN.md) Abschnitt 4.
+> Siehe [Phase-04-Plan](docs/FHCC-5.0-PHASE-04-PLAN.md) Abschnitt 5.
 
 ---
 

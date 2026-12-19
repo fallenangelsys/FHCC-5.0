@@ -1,9 +1,22 @@
-# FHCC 5.0 – Phase-04-Vorschau (Entwurf)
+# FHCC 5.0 – Phase-04-Vorschau (Entwurf) – ÜBERHOLT
 
-Stand: 19.12.2026 · **Entwurf, nicht produktiv, ausschließlich synthetische Daten**
+> **Überholt seit 19.12.2026.** Der Owner hat die ursprüngliche HTML-Datei als
+> verbindlichen Design-Master für Phase 04 freigegeben. Diese Vorschau ist eine
+> eigenständige Neuentwicklung und **keine Grundlage für die Implementierung**.
+> Sie bleibt nur als historischer Nachweis erhalten (Banner in der Vorschau
+> selbst, in der Screenshot-Galerie und in den zugehörigen Berichten). Maßgeblich
+> sind der [Design-Master](../design-master/README.md), der
+> [Designvergleich](../../reports/phase-04/DESIGNVERGLEICH.md) und der
+> [überarbeitete Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md).
+> Das alte Prüfskript `scripts/check-phase04-preview.mjs` und die alten
+> JSON-Nachweise sind historisch und keine Abnahmegrundlage mehr.
 
-Diese Vorschau ist eine eigenständige, klickbare HTML-Datei. Sie zeigt die
-geplante Gestaltung für Phase 04 und ist **nicht** in `apps/desktop` eingebaut.
+Stand: 19.12.2026 · **überholt**, nicht produktiv, ausschließlich synthetische Daten
+
+Diese historische Vorschau ist eine eigenständige, klickbare HTML-Datei. Sie
+zeigte den früheren Gestaltungsentwurf für Phase 04 und ist **nicht** in
+`apps/desktop` eingebaut. Die folgenden Abschnitte beschreiben den damaligen
+Stand als Historie.
 Es besteht keine Verbindung zu Discord, zur Engine oder zu einem Benutzerkonto.
 Kennzahlen, Status, Icons und Versionen sind synthetisch
 (`prototypes/shared/data.json`). **Titel, Kategorien, Beschreibungen und

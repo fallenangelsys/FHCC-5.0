@@ -9,7 +9,63 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
-### Hinzugefügt
+### Runde 2 – Verbindlicher Design-Master (19.12.2026)
+
+Designrichtung F1 durch den Owner erteilt (Original-HTML als Design-Master);
+frühere Vorschau überholt; **keine Phase-04-Implementierung, F0 ausstehend**.
+
+#### Hinzugefügt
+
+- Verbindlicher Design-Master unverändert gesichert:
+  `design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html`
+  (SHA-256 `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+  348.905 Bytes) mit `design/design-master/README.md` (Integrität, Öffnen,
+  Inhalte, Befunde, Lizenzhinweise).
+- Vollständige Analyse `docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md`: Layout,
+  Navigation, Flyouts, Suche, 7 StarryNight-Schemes, DM Sans, 36 SVG-Icons,
+  Modulkarten, Favoriten, 105 Detailregister, Bot-Profil-Editor,
+  Serververwaltung, Halo-Testlabor, Embed/Website Studio, Animationen,
+  Responsive, alle 93 benannten JavaScript-Funktionen und 24 Arrow-Konstanten.
+- Vollständiger Designvergleich `reports/phase-04/DESIGNVERGLEICH.md`
+  (V-01 bis V-44) und Vergleichsgalerie
+  `reports/screenshots/designvergleich/index.html`.
+- Modulabgleich `reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md` und
+  `reports/phase-04/design-master-module-alignment.json`: 33/33 IDs; 3 Titel,
+  31 Gruppen, 31 Felderzahlen (458 statt 521) und 33 Beschreibungen weichen
+  vom verbindlichen Funktionskatalog ab (Abweichung A-01).
+- Prüfplan `docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md` mit Statusregeln,
+  50 bestandenen Master-Baseline-Prüfungen, 4 Befunden, 6 ausdrücklich nicht
+  durchgeführten Prüfungen und offenen App-Prüfungen (visuell, Screenshots,
+  Funktion, Responsive, Windows-DPI, Barrierefreiheit, CPU/RAM/GPU, Sicherheit,
+  Regression).
+- Prüfskripte `scripts/check-design-master.mjs` (50 Prüfungen, 22
+  Referenzaufnahmen unter `reports/screenshots/design-master/`, Nachweise
+  `reports/phase-04/design-master-checks.json`),
+  `scripts/audit-design-master-modules.mjs` und lokaler Vorschau-Server
+  `scripts/serve-design-master.mjs` (nur `127.0.0.1:4176`, freigegebene Pfade).
+
+#### Geändert
+
+- `docs/FHCC-5.0-PHASE-04-PLAN.md` vollständig überarbeitet: F0 bis F7,
+  A-01 bis A-10, P04-00 bis P04-12, Leistungsbudget wortgleich erhalten,
+  T-01/T-02 und frühere Befunde P04-F01 bis P04-F04 übernommen.
+- Überholte Vorschau gekennzeichnet: Banner in
+  `design/phase-04-preview/index.html` (aus `index.template.html` neu erzeugt),
+  `design/phase-04-preview/README.md`, `reports/screenshots/phase04-preview/index.html`,
+  `reports/phase-04/BEFUNDE-VORSCHAU.md` und `reports/phase-04/MODUL-ABGLEICH.md`.
+- README, Entwicklungsplan und offene Punkte aktualisiert; neue offene Punkte
+  O-18 (A-01 bis A-10), O-19 (F0), O-20 (Kontrast an gerenderter Position)
+  aufgenommen; O-04 aktualisiert, O-14 bleibt offen.
+
+#### Überholt / historisch
+
+- Die frühere Phase-04-Vorschau (`design/phase-04-preview/`) ist keine
+  Implementierungs- oder Abnahmegrundlage mehr; ihre Prüfungen und
+  Screenshots bleiben als Historie erhalten.
+
+### Runde 1 – Frühere Vorschau (historisch)
+
+#### Hinzugefügt
 
 - Klickbare Phase-04-Vorschau (`design/phase-04-preview/`): Navigation,
   Farbwechsel (Dunkel/Hell, fünf Akzente), Favoriten, responsiver

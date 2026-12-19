@@ -1,0 +1,5426 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T14:22:06.290Z",
+  "generator": "scripts/check-design-master.mjs",
+  "file": {
+    "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+    "sha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "expectedSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "bytes": 348905,
+    "lines": 1281
+  },
+  "environment": {
+    "browser": "Chrome/159.0.8154.112",
+    "platform": "win32",
+    "node": "v24.22.1",
+    "method": "Chrome Headless (CDP), lokale Datei, frische Profile, Emulation prefers-reduced-motion no-preference/reduce"
+  },
+  "summary": {
+    "total": 50,
+    "passed": 50,
+    "failed": 0,
+    "failedIds": [],
+    "findings": 4
+  },
+  "static": {
+    "starryNightMitInHeader": true,
+    "fontOflInMetadata": true,
+    "headerLicense": true,
+    "fontFaces": 2,
+    "fonts": [
+      "DM Sans Regular (400), SIL Open Font License 1.1",
+      "DM Sans Bold (700–900), SIL Open Font License 1.1"
+    ],
+    "embeddedFontBytes": 112612,
+    "moduleCount": 33,
+    "inactiveCount": 9,
+    "schemeCount": 7,
+    "schemeNames": [
+      "Base",
+      "Cotton-candy",
+      "Forest",
+      "Galaxy",
+      "Orange",
+      "Sky",
+      "Sunrise"
+    ],
+    "uiIconCount": 36,
+    "functionCount": 93,
+    "functionNames": [
+      "loadLocal",
+      "persistLocal",
+      "navigate",
+      "go",
+      "setSub",
+      "notify",
+      "dashboard",
+      "setModuleTab",
+      "field",
+      "check",
+      "markDirty",
+      "moduleSet",
+      "clearModuleFilters",
+      "toggleFavorite",
+      "groupButton",
+      "moduleList",
+      "moduleSelection",
+      "moduleTile",
+      "filterMods",
+      "openModule",
+      "botDefaults",
+      "botImageData",
+      "botStreamValid",
+      "botValidate",
+      "botReadSaved",
+      "botDirty",
+      "botChangedLabels",
+      "botSetText",
+      "botSetOption",
+      "botAddTag",
+      "botRemoveTag",
+      "botCancelImage",
+      "botSetRef",
+      "botClearImage",
+      "botFileError",
+      "botReadImage",
+      "botSave",
+      "botReset",
+      "botSaveStatus",
+      "botRefresh",
+      "botErrorsMarkup",
+      "botScopeForTab",
+      "botActivityText",
+      "botImg",
+      "botInitials",
+      "botProfileCard",
+      "botText",
+      "botSelect",
+      "botAsset",
+      "botSection",
+      "botToggle",
+      "botTags",
+      "botChanges",
+      "botOverviewContent",
+      "botBody",
+      "botSide",
+      "botSavebar",
+      "moduleNav",
+      "detailBody",
+      "moduleDetail",
+      "resetDetail",
+      "saveDetail",
+      "serverPage",
+      "saveRetention",
+      "haloPage",
+      "changeHaloLang",
+      "setHaloEnabled",
+      "chatSend",
+      "embedKey",
+      "embedDefault",
+      "embedLocal",
+      "studio",
+      "embedUpdate",
+      "saveEmbed",
+      "applyTemplate",
+      "applyEmbedLanguage",
+      "accounts",
+      "web",
+      "setViewport",
+      "system",
+      "openSearch",
+      "update",
+      "render",
+      "applyScheme",
+      "initStars",
+      "paintStars",
+      "updateMeteorGlow",
+      "launchMeteor",
+      "initMeteors",
+      "syncMotion",
+      "hideMenu",
+      "showMenu",
+      "closeSoon"
+    ],
+    "arrowFunctionConstCount": 24,
+    "localStorageKeys": [
+      "fhcc.designE.preview.v2",
+      "fhcc.designE.favorites",
+      "fhcc.designE.botProfile.v1",
+      "fhcc.starrynight.scheme"
+    ],
+    "networkPrimitivesInScript": false,
+    "externalSubresources": 0,
+    "moduleGroups": [
+      {
+        "key": "security",
+        "label": "Sicherheit & Moderation",
+        "icon": "✓",
+        "count": 7
+      },
+      {
+        "key": "community",
+        "label": "Community",
+        "icon": "✦",
+        "count": 5
+      },
+      {
+        "key": "roles",
+        "label": "Rollen & Economy",
+        "icon": "◇",
+        "count": 8
+      },
+      {
+        "key": "voice",
+        "label": "Server & Voice",
+        "icon": "◉",
+        "count": 6
+      },
+      {
+        "key": "integration",
+        "label": "Integrationen",
+        "icon": "↗",
+        "count": 4
+      },
+      {
+        "key": "system",
+        "label": "System",
+        "icon": "▤",
+        "count": 3
+      }
+    ]
+  },
+  "tokenContrast": [
+    {
+      "scheme": "Base",
+      "pair": "on-panel / panel",
+      "foreground": "#FFFFFF",
+      "background": "#152238",
+      "ratio": 15.94,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "on-panel-muted / panel",
+      "foreground": "#ADB5BD",
+      "background": "#152238",
+      "ratio": 7.68,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "panel-accent / panel",
+      "foreground": "#85919e",
+      "background": "#152238",
+      "ratio": 4.96,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "panel-green / panel-green-bg",
+      "foreground": "#89ffc8",
+      "background": "#123c28",
+      "ratio": 10.1,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "action-ink / action",
+      "foreground": "#000000",
+      "background": "#85919e",
+      "ratio": 6.54,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "action-ink / action-hover",
+      "foreground": "#000000",
+      "background": "#707a85",
+      "ratio": 4.81,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "on-panel / row",
+      "foreground": "#FFFFFF",
+      "background": "#111c2e",
+      "ratio": 17.08,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "action-soft-ink / action-soft",
+      "foreground": "#FFFFFF",
+      "background": "#303d50",
+      "ratio": 11,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "button-ink / spice-button",
+      "foreground": "#000000",
+      "background": "#FFF3C4",
+      "ratio": 18.87,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "page-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#142B44",
+      "ratio": 14.4,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "hero-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#142B44",
+      "ratio": 14.4,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Base",
+      "pair": "footer-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#ADB5BD",
+      "background": "#142B44",
+      "ratio": 6.94,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "on-panel / panel",
+      "foreground": "#FFFFFF",
+      "background": "#9F45B0",
+      "ratio": 5.31,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "on-panel-muted / panel",
+      "foreground": "#FFF4F4",
+      "background": "#9F45B0",
+      "ratio": 4.93,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "panel-accent / panel",
+      "foreground": "#ffeaf3",
+      "background": "#9F45B0",
+      "ratio": 4.63,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "panel-green / panel-green-bg",
+      "foreground": "#89ffc8",
+      "background": "#123c28",
+      "ratio": 10.1,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "action-ink / action",
+      "foreground": "#000000",
+      "background": "#ff9ac8",
+      "ratio": 10.71,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "action-ink / action-hover",
+      "foreground": "#000000",
+      "background": "#d681a8",
+      "ratio": 7.56,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "on-panel / row",
+      "foreground": "#FFFFFF",
+      "background": "#823990",
+      "ratio": 7.15,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "action-soft-ink / action-soft",
+      "foreground": "#000000",
+      "background": "#b659b6",
+      "ratio": 5.09,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "button-ink / spice-button",
+      "foreground": "#000000",
+      "background": "#D3E9FF",
+      "ratio": 16.87,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "page-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#000000",
+      "background": "#509BE1",
+      "ratio": 7.12,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "hero-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#000000",
+      "background": "#509BE1",
+      "ratio": 7.12,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Cotton-candy",
+      "pair": "footer-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#000000",
+      "background": "#509BE1",
+      "ratio": 7.12,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "on-panel / panel",
+      "foreground": "#FFFFFF",
+      "background": "#011502",
+      "ratio": 18.93,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "on-panel-muted / panel",
+      "foreground": "#ADB5BD",
+      "background": "#011502",
+      "ratio": 9.12,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "panel-accent / panel",
+      "foreground": "#87a093",
+      "background": "#011502",
+      "ratio": 6.74,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "panel-green / panel-green-bg",
+      "foreground": "#89ffc8",
+      "background": "#123c28",
+      "ratio": 10.1,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "action-ink / action",
+      "foreground": "#000000",
+      "background": "#87a093",
+      "ratio": 7.48,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "action-ink / action-hover",
+      "foreground": "#000000",
+      "background": "#71867b",
+      "ratio": 5.4,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "on-panel / row",
+      "foreground": "#FFFFFF",
+      "background": "#011102",
+      "ratio": 19.4,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "action-soft-ink / action-soft",
+      "foreground": "#FFFFFF",
+      "background": "#213625",
+      "ratio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "button-ink / spice-button",
+      "foreground": "#000000",
+      "background": "#C4C6FF",
+      "ratio": 12.87,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "page-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#14442B",
+      "ratio": 11.1,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "hero-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#14442B",
+      "ratio": 11.1,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Forest",
+      "pair": "footer-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#ADB5BD",
+      "background": "#14442B",
+      "ratio": 5.35,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "on-panel / panel",
+      "foreground": "#FFFFFF",
+      "background": "#9F45B0",
+      "ratio": 5.31,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "on-panel-muted / panel",
+      "foreground": "#FFFFFF",
+      "background": "#9F45B0",
+      "ratio": 5.31,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "panel-accent / panel",
+      "foreground": "#f7eafa",
+      "background": "#9F45B0",
+      "ratio": 4.58,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "panel-green / panel-green-bg",
+      "foreground": "#89ffc8",
+      "background": "#123c28",
+      "ratio": 10.1,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "action-ink / action",
+      "foreground": "#000000",
+      "background": "#cf81de",
+      "ratio": 7.85,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "action-ink / action-hover",
+      "foreground": "#000000",
+      "background": "#ae6cba",
+      "ratio": 5.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "on-panel / row",
+      "foreground": "#FFFFFF",
+      "background": "#823990",
+      "ratio": 7.15,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "action-soft-ink / action-soft",
+      "foreground": "#000000",
+      "background": "#ab53bb",
+      "ratio": 4.69,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "button-ink / spice-button",
+      "foreground": "#000000",
+      "background": "#FFF3C4",
+      "ratio": 18.87,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "page-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFE4F2",
+      "background": "#B133C9",
+      "ratio": 4.21,
+      "required": 4.5,
+      "pass": false,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "hero-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFE4F2",
+      "background": "#B133C9",
+      "ratio": 4.21,
+      "required": 4.5,
+      "pass": false,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Galaxy",
+      "pair": "footer-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#B133C9",
+      "ratio": 5.02,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "on-panel / panel",
+      "foreground": "#000000",
+      "background": "#C37728",
+      "ratio": 5.99,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "on-panel-muted / panel",
+      "foreground": "#000000",
+      "background": "#C37728",
+      "ratio": 5.99,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "panel-accent / panel",
+      "foreground": "#271e15",
+      "background": "#C37728",
+      "ratio": 4.67,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "panel-green / panel-green-bg",
+      "foreground": "#0a4729",
+      "background": "#d6fbe5",
+      "ratio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "action-ink / action",
+      "foreground": "#000000",
+      "background": "#efb980",
+      "ratio": 11.92,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "action-ink / action-hover",
+      "foreground": "#000000",
+      "background": "#c99b6c",
+      "ratio": 8.39,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "on-panel / row",
+      "foreground": "#000000",
+      "background": "#ce8f4f",
+      "ratio": 7.67,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "action-soft-ink / action-soft",
+      "foreground": "#000000",
+      "background": "#ce873d",
+      "ratio": 7.16,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "button-ink / spice-button",
+      "foreground": "#000000",
+      "background": "#FBE39B",
+      "ratio": 16.56,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "page-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#E69138",
+      "ratio": 2.48,
+      "required": 4.5,
+      "pass": false,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "hero-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#E69138",
+      "ratio": 2.48,
+      "required": 4.5,
+      "pass": false,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Orange",
+      "pair": "footer-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#000000",
+      "background": "#E69138",
+      "ratio": 8.47,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "on-panel / panel",
+      "foreground": "#000000",
+      "background": "#6B94F5",
+      "ratio": 7.18,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "on-panel-muted / panel",
+      "foreground": "#040A18",
+      "background": "#6B94F5",
+      "ratio": 6.76,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "panel-accent / panel",
+      "foreground": "#202f34",
+      "background": "#6B94F5",
+      "ratio": 4.73,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "panel-green / panel-green-bg",
+      "foreground": "#0a4729",
+      "background": "#d6fbe5",
+      "ratio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "action-ink / action",
+      "foreground": "#000000",
+      "background": "#99e0f8",
+      "ratio": 14.37,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "action-ink / action-hover",
+      "foreground": "#000000",
+      "background": "#81bcd0",
+      "ratio": 10.04,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "on-panel / row",
+      "foreground": "#000000",
+      "background": "#86a7f7",
+      "ratio": 8.88,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "action-soft-ink / action-soft",
+      "foreground": "#000000",
+      "background": "#76a6f6",
+      "ratio": 8.56,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "button-ink / spice-button",
+      "foreground": "#000000",
+      "background": "#FFF3C4",
+      "ratio": 18.87,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "page-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#62CFF4",
+      "ratio": 1.79,
+      "required": 4.5,
+      "pass": false,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "hero-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#FFFFFF",
+      "background": "#62CFF4",
+      "ratio": 1.79,
+      "required": 4.5,
+      "pass": false,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Sky",
+      "pair": "footer-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#040A18",
+      "background": "#62CFF4",
+      "ratio": 11.07,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "on-panel / panel",
+      "foreground": "#000000",
+      "background": "#C49C48",
+      "ratio": 8.2,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "on-panel-muted / panel",
+      "foreground": "#000000",
+      "background": "#C49C48",
+      "ratio": 8.2,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "panel-accent / panel",
+      "foreground": "#452929",
+      "background": "#C49C48",
+      "ratio": 5.12,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "panel-green / panel-green-bg",
+      "foreground": "#0a4729",
+      "background": "#d6fbe5",
+      "ratio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "action-ink / action",
+      "foreground": "#000000",
+      "background": "#fb9698",
+      "ratio": 9.92,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "action-ink / action-hover",
+      "foreground": "#000000",
+      "background": "#d37e80",
+      "ratio": 7.07,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "on-panel / row",
+      "foreground": "#000000",
+      "background": "#cfae69",
+      "ratio": 9.91,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "action-soft-ink / action-soft",
+      "foreground": "#000000",
+      "background": "#d19b5b",
+      "ratio": 8.55,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "button-ink / spice-button",
+      "foreground": "#000000",
+      "background": "#FFF3C4",
+      "ratio": 18.87,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "page-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#000000",
+      "background": "#F83D41",
+      "ratio": 5.74,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "hero-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#000000",
+      "background": "#F83D41",
+      "ratio": 5.74,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    },
+    {
+      "scheme": "Sunrise",
+      "pair": "footer-ink / sidebar (Gradient-Endpunkt) – nur Endpunkt, nicht Position",
+      "foreground": "#000000",
+      "background": "#F83D41",
+      "ratio": 5.74,
+      "required": 4.5,
+      "pass": true,
+      "gradientEndpointOnly": true
+    }
+  ],
+  "renderedContrast": [
+    {
+      "scheme": "Base",
+      "samples": [
+        {
+          "label": "Marke stark",
+          "selector": ".brand strong",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(1, 2, 3)",
+          "ratio": 20.77,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Marke klein",
+          "selector": ".brand small",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(1, 3, 4)",
+          "ratio": 9.96,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 5, 9)",
+          "ratio": 9.83,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 5, 9)",
+          "ratio": 9.83,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Hero-Überschrift",
+          "selector": ".hero h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(5, 10, 16)",
+          "ratio": 19.86,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Hero-Status",
+          "selector": ".hero .status",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(6, 13, 20)",
+          "ratio": 9.41,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Fußzeile",
+          "selector": ".footer span",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(20, 42, 67)",
+          "ratio": 7.02,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Seitenüberschrift",
+          "selector": ".page-head h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(4, 8, 13)",
+          "ratio": 20.08,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Seitenuntertitel",
+          "selector": ".page-head p",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(5, 10, 16)",
+          "ratio": 9.57,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 5, 9)",
+          "ratio": 9.83,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 5, 9)",
+          "ratio": 9.83,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "scheme": "Cotton-candy",
+      "samples": [
+        {
+          "label": "Marke stark",
+          "selector": ".brand strong",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(248, 115, 180)",
+          "ratio": 8.1,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Marke klein",
+          "selector": ".brand small",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(244, 116, 181)",
+          "ratio": 8.01,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(233, 118, 184)",
+          "ratio": 7.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(233, 118, 184)",
+          "ratio": 7.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Hero-Überschrift",
+          "selector": ".hero h1",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(213, 123, 189)",
+          "ratio": 7.4,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Hero-Status",
+          "selector": ".hero .status",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(203, 126, 192)",
+          "ratio": 7.28,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Fußzeile",
+          "selector": ".footer span",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(83, 154, 224)",
+          "ratio": 7.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Seitenüberschrift",
+          "selector": ".page-head h1",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(221, 121, 187)",
+          "ratio": 7.53,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Seitenuntertitel",
+          "selector": ".page-head p",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(214, 123, 189)",
+          "ratio": 7.43,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(233, 118, 184)",
+          "ratio": 7.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(233, 118, 184)",
+          "ratio": 7.75,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "scheme": "Forest",
+      "samples": [
+        {
+          "label": "Marke stark",
+          "selector": ".brand strong",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(1, 3, 2)",
+          "ratio": 20.69,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Marke klein",
+          "selector": ".brand small",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(1, 4, 3)",
+          "ratio": 9.92,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 9, 5)",
+          "ratio": 9.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 9, 5)",
+          "ratio": 9.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Hero-Überschrift",
+          "selector": ".hero h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(5, 16, 10)",
+          "ratio": 19.36,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Hero-Status",
+          "selector": ".hero .status",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(6, 20, 13)",
+          "ratio": 9.09,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Fußzeile",
+          "selector": ".footer span",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(20, 67, 42)",
+          "ratio": 5.42,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Seitenüberschrift",
+          "selector": ".page-head h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(4, 13, 8)",
+          "ratio": 19.7,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Seitenuntertitel",
+          "selector": ".page-head p",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(5, 16, 10)",
+          "ratio": 9.33,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 9, 5)",
+          "ratio": 9.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(173, 181, 189)",
+          "backgroundApprox": "rgb(3, 9, 5)",
+          "ratio": 9.68,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "scheme": "Galaxy",
+      "samples": [
+        {
+          "label": "Marke stark",
+          "selector": ".brand strong",
+          "foreground": "rgb(255, 228, 242)",
+          "backgroundApprox": "rgb(8, 9, 115)",
+          "ratio": 13.59,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Marke klein",
+          "selector": ".brand small",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(12, 10, 117)",
+          "ratio": 15.96,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(24, 13, 123)",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(24, 13, 123)",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Hero-Überschrift",
+          "selector": ".hero h1",
+          "foreground": "rgb(255, 228, 242)",
+          "backgroundApprox": "rgb(44, 18, 134)",
+          "ratio": 11.46,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Hero-Status",
+          "selector": ".hero .status",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(54, 21, 139)",
+          "ratio": 12.83,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Fußzeile",
+          "selector": ".footer span",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(174, 50, 199)",
+          "ratio": 5.15,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Seitenüberschrift",
+          "selector": ".page-head h1",
+          "foreground": "rgb(255, 228, 242)",
+          "backgroundApprox": "rgb(37, 16, 130)",
+          "ratio": 11.95,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Seitenuntertitel",
+          "selector": ".page-head p",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(45, 18, 134)",
+          "ratio": 13.62,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(24, 13, 123)",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(24, 13, 123)",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "scheme": "Orange",
+      "samples": [
+        {
+          "label": "Marke stark",
+          "selector": ".brand strong",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(10, 7, 3)",
+          "ratio": 20.1,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Marke klein",
+          "selector": ".brand small",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(16, 10, 4)",
+          "ratio": 19.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(31, 20, 8)",
+          "ratio": 18.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(31, 20, 8)",
+          "ratio": 18.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Hero-Überschrift",
+          "selector": ".hero h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(58, 36, 14)",
+          "ratio": 14.6,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Hero-Status",
+          "selector": ".hero .status",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(71, 45, 17)",
+          "ratio": 12.72,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Fußzeile",
+          "selector": ".footer span",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(226, 142, 55)",
+          "ratio": 8.16,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Seitenüberschrift",
+          "selector": ".page-head h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(48, 30, 12)",
+          "ratio": 15.95,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Seitenuntertitel",
+          "selector": ".page-head p",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(59, 37, 14)",
+          "ratio": 14.41,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(31, 20, 8)",
+          "ratio": 18.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(31, 20, 8)",
+          "ratio": 18.07,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "scheme": "Sky",
+      "samples": [
+        {
+          "label": "Marke stark",
+          "selector": ".brand strong",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(33, 78, 172)",
+          "ratio": 7.64,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Marke klein",
+          "selector": ".brand small",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(35, 81, 174)",
+          "ratio": 7.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(39, 90, 179)",
+          "ratio": 6.56,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(39, 90, 179)",
+          "ratio": 6.56,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Hero-Überschrift",
+          "selector": ".hero h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(47, 106, 188)",
+          "ratio": 5.37,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Hero-Status",
+          "selector": ".hero .status",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(51, 114, 192)",
+          "ratio": 4.87,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Fußzeile",
+          "selector": ".footer span",
+          "foreground": "rgb(4, 10, 24)",
+          "backgroundApprox": "rgb(97, 204, 243)",
+          "ratio": 10.77,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Seitenüberschrift",
+          "selector": ".page-head h1",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(44, 100, 185)",
+          "ratio": 5.78,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Seitenuntertitel",
+          "selector": ".page-head p",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(47, 106, 188)",
+          "ratio": 5.37,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(39, 90, 179)",
+          "ratio": 6.56,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(255, 255, 255)",
+          "backgroundApprox": "rgb(39, 90, 179)",
+          "ratio": 6.56,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "scheme": "Sunrise",
+      "samples": [
+        {
+          "label": "Marke stark",
+          "selector": ".brand strong",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(255, 169, 65)",
+          "ratio": 11,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Marke klein",
+          "selector": ".brand small",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(255, 167, 65)",
+          "ratio": 10.86,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(254, 160, 65)",
+          "ratio": 10.32,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(254, 160, 65)",
+          "ratio": 10.32,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Hero-Überschrift",
+          "selector": ".hero h1",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(253, 147, 65)",
+          "ratio": 9.43,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Hero-Status",
+          "selector": ".hero .status",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(253, 140, 65)",
+          "ratio": 9,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Fußzeile",
+          "selector": ".footer span",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(248, 63, 65)",
+          "ratio": 5.78,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Seitenüberschrift",
+          "selector": ".page-head h1",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(254, 152, 65)",
+          "ratio": 9.78,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "label": "Seitenuntertitel",
+          "selector": ".page-head p",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(253, 147, 65)",
+          "ratio": 9.43,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Brotkrume",
+          "selector": ".crumb",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(254, 160, 65)",
+          "ratio": 10.32,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "label": "Vorschau-Label",
+          "selector": ".demo",
+          "foreground": "rgb(0, 0, 0)",
+          "backgroundApprox": "rgb(254, 160, 65)",
+          "ratio": 10.32,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "STA-01",
+      "area": "statisch",
+      "title": "Originaldatei unverändert (SHA-256, Größe)",
+      "status": "passed",
+      "evidence": {
+        "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "expectedSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "bytes": 348905,
+        "lines": 1281
+      }
+    },
+    {
+      "id": "STA-02",
+      "area": "statisch",
+      "title": "Keine Netzwerkaufrufe oder externen Teilressourcen im Skript",
+      "status": "passed",
+      "evidence": {
+        "networkPrimitivesInScript": false,
+        "externalSubresources": 0
+      }
+    },
+    {
+      "id": "STA-03",
+      "area": "statisch",
+      "title": "Bestand: 33 Module, 7 StarryNight-Schemes, 36 UI-Icons, 93 Funktionen + 24 Arrow-Consts",
+      "status": "passed",
+      "evidence": {
+        "modules": 33,
+        "schemes": [
+          "Base",
+          "Cotton-candy",
+          "Forest",
+          "Galaxy",
+          "Orange",
+          "Sky",
+          "Sunrise"
+        ],
+        "uiIcons": 36,
+        "functions": 93,
+        "arrowConsts": 24
+      }
+    },
+    {
+      "id": "STA-04",
+      "area": "statisch",
+      "title": "Lizenzhinweise im Original unverändert vorhanden (StarryNight MIT, Shooting Star, DM Sans OFL)",
+      "status": "passed",
+      "evidence": {
+        "starryNightMitInHeader": true,
+        "shootingStarNotice": true,
+        "dmSansOflInFontMetadata": true,
+        "embeddedFonts": [
+          "DM Sans Regular (400), SIL Open Font License 1.1",
+          "DM Sans Bold (700–900), SIL Open Font License 1.1"
+        ],
+        "embeddedFontBytes": 112612
+      }
+    },
+    {
+      "id": "STA-05",
+      "area": "statisch",
+      "title": "Sieben StarryNight-Schemes mit einheitlicher Token-Struktur",
+      "status": "passed",
+      "evidence": {
+        "schemes": [
+          "Base",
+          "Cotton-candy",
+          "Forest",
+          "Galaxy",
+          "Orange",
+          "Sky",
+          "Sunrise"
+        ],
+        "spiceTokensPerScheme": 23,
+        "fhccTokensPerScheme": 29
+      }
+    },
+    {
+      "id": "STA-06",
+      "area": "statisch",
+      "title": "Modulgruppen: 6 Gruppen mit 33 Modulen",
+      "status": "passed",
+      "evidence": [
+        {
+          "key": "security",
+          "label": "Sicherheit & Moderation",
+          "icon": "✓",
+          "count": 7
+        },
+        {
+          "key": "community",
+          "label": "Community",
+          "icon": "✦",
+          "count": 5
+        },
+        {
+          "key": "roles",
+          "label": "Rollen & Economy",
+          "icon": "◇",
+          "count": 8
+        },
+        {
+          "key": "voice",
+          "label": "Server & Voice",
+          "icon": "◉",
+          "count": 6
+        },
+        {
+          "key": "integration",
+          "label": "Integrationen",
+          "icon": "↗",
+          "count": 4
+        },
+        {
+          "key": "system",
+          "label": "System",
+          "icon": "▤",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "KON-01",
+      "area": "Kontrast",
+      "title": "Panel-, Zeilen- und Bedienelement-Tokens erfüllen 4,5:1 in allen 7 Schemes",
+      "status": "passed",
+      "evidence": {
+        "checkedPairs": 63,
+        "schemes": 7,
+        "failures": []
+      }
+    },
+    {
+      "id": "UI-01",
+      "area": "Übersicht",
+      "title": "Titel, Sprache, Marke, Navigation, Kopfzeile und Fußzeile wie im Master",
+      "status": "passed",
+      "evidence": {
+        "title": "Fallen Heaven Control Center – Entwurf E – StarryNight",
+        "lang": "de",
+        "theme": "dark",
+        "h1": "FALLEN HEAVEN.",
+        "summary": [
+          "Mitglieder | 2.097 | Server-Mitglieder",
+          "Boosts | 58 | Bestätigte Einzelboosts",
+          "Booster | 39 | Aktive Unterstützer",
+          "Module | 24 / 33 | Betriebsbereit"
+        ],
+        "nav": [
+          "Übersicht",
+          "Serververwaltung",
+          "Module",
+          "Content Studio",
+          "Accounts",
+          "System"
+        ],
+        "activeNav": [
+          "Übersicht"
+        ],
+        "brand": "FALLEN HEAVEN CONTROL CENTER",
+        "crumb": "Übersicht",
+        "demo": "DESIGNVORSCHAU",
+        "themeOptions": [
+          "Base",
+          "Cotton-candy",
+          "Forest",
+          "Galaxy",
+          "Orange",
+          "Sky",
+          "Sunrise"
+        ],
+        "footer": "FHCC · 4.2.1-test.7 · Offline | Datenstand: 18.12.2026 · keine Live-Verbindung",
+        "motion": {
+          "label": "Animation an",
+          "pressed": "true",
+          "dataMotion": "on",
+          "paused": "false"
+        },
+        "canvas": {
+          "w": 1440,
+          "h": 900
+        },
+        "twinkleLayers": 4,
+        "twinkleGlows": 68,
+        "meteors": 4,
+        "overflow": false,
+        "viewScroll": false
+      }
+    },
+    {
+      "id": "UI-02",
+      "area": "Übersicht",
+      "title": "Sechs Hauptnavigationseinträge, Übersicht aktiv",
+      "status": "passed",
+      "evidence": {
+        "nav": [
+          "Übersicht",
+          "Serververwaltung",
+          "Module",
+          "Content Studio",
+          "Accounts",
+          "System"
+        ],
+        "active": [
+          "Übersicht"
+        ]
+      }
+    },
+    {
+      "id": "UI-03",
+      "area": "Übersicht",
+      "title": "Hero, vier Kennzahlen und Kennzeichnung als Offline-Designvorschau",
+      "status": "passed",
+      "evidence": {
+        "h1": "FALLEN HEAVEN.",
+        "metrics": [
+          "Mitglieder | 2.097 | Server-Mitglieder",
+          "Boosts | 58 | Bestätigte Einzelboosts",
+          "Booster | 39 | Aktive Unterstützer",
+          "Module | 24 / 33 | Betriebsbereit"
+        ]
+      }
+    },
+    {
+      "id": "UI-04",
+      "area": "Animation",
+      "title": "Sternenhimmel standardmäßig aktiv (Canvas, 4 Twinkle-Ebenen, Glows, 4 Sternschnuppen)",
+      "status": "passed",
+      "evidence": {
+        "motion": {
+          "label": "Animation an",
+          "pressed": "true",
+          "dataMotion": "on",
+          "paused": "false"
+        },
+        "canvas": {
+          "w": 1440,
+          "h": 900
+        },
+        "twinkleLayers": 4,
+        "twinkleGlows": 68,
+        "meteors": 4,
+        "expectedStars": 324
+      }
+    },
+    {
+      "id": "UI-05",
+      "area": "Übersicht",
+      "title": "Kein waagerechter Überlauf bei 1440 × 900",
+      "status": "passed",
+      "evidence": {
+        "documentOverflow": false,
+        "viewOverflow": false
+      }
+    },
+    {
+      "id": "ANIM-01",
+      "area": "Animation",
+      "title": "Schalter „Animation“ stoppt und startet Sternschnuppen und Twinkle-Animationen",
+      "status": "passed",
+      "evidence": {
+        "motionOff": {
+          "label": "Animation aus",
+          "pressed": "false",
+          "dataMotion": "off",
+          "paused": "true",
+          "meteors": 0,
+          "twinkleAnim": "none"
+        },
+        "motionOn": {
+          "label": "Animation an",
+          "pressed": "true",
+          "dataMotion": "on",
+          "paused": "false",
+          "meteors": 4
+        }
+      }
+    },
+    {
+      "id": "ANIM-02",
+      "area": "Animation",
+      "title": "Bewegungsumschalter startet nach Neuladen wieder mit Animation an (nicht gespeichert)",
+      "status": "passed",
+      "evidence": {
+        "label": "Animation an",
+        "dataMotion": "on"
+      }
+    },
+    {
+      "id": "ANIM-03",
+      "area": "Animation",
+      "title": "prefers-reduced-motion: reduce deaktiviert Animationen und sperrt den Schalter",
+      "status": "passed",
+      "evidence": {
+        "reduce": true,
+        "label": "Animation aus",
+        "pressed": "false",
+        "disabled": true,
+        "title": "Systemeinstellung: reduzierte Bewegung",
+        "dataMotion": "off",
+        "paused": "true",
+        "meteors": 0,
+        "canvasW": 1440,
+        "twinkleAnim": "none"
+      }
+    },
+    {
+      "id": "THEME-01",
+      "area": "Themes",
+      "title": "Alle 7 StarryNight-Schemes lassen sich über das Design-Auswahlfeld umschalten und setzen die Tokenwerte",
+      "status": "passed",
+      "evidence": [
+        {
+          "name": "Base",
+          "dataset": "Base",
+          "stored": "Base",
+          "panel": "#152238",
+          "action": "#85919e",
+          "pageInk": "#FFFFFF",
+          "star": "#FFFFFF",
+          "bodyBg": "rgb(0, 0, 0)"
+        },
+        {
+          "name": "Cotton-candy",
+          "dataset": "Cotton-candy",
+          "stored": "Cotton-candy",
+          "panel": "#9F45B0",
+          "action": "#ff9ac8",
+          "pageInk": "#000000",
+          "star": "#FFFFFF",
+          "bodyBg": "rgb(0, 0, 0)"
+        },
+        {
+          "name": "Forest",
+          "dataset": "Forest",
+          "stored": "Forest",
+          "panel": "#011502",
+          "action": "#87a093",
+          "pageInk": "#FFFFFF",
+          "star": "#FFFFFF",
+          "bodyBg": "rgb(0, 0, 0)"
+        },
+        {
+          "name": "Galaxy",
+          "dataset": "Galaxy",
+          "stored": "Galaxy",
+          "panel": "#9F45B0",
+          "action": "#cf81de",
+          "pageInk": "#FFE4F2",
+          "star": "#FFFFFF",
+          "bodyBg": "rgb(0, 0, 0)"
+        },
+        {
+          "name": "Orange",
+          "dataset": "Orange",
+          "stored": "Orange",
+          "panel": "#C37728",
+          "action": "#efb980",
+          "pageInk": "#FFFFFF",
+          "star": "#FFE234",
+          "bodyBg": "rgb(0, 0, 0)"
+        },
+        {
+          "name": "Sky",
+          "dataset": "Sky",
+          "stored": "Sky",
+          "panel": "#6B94F5",
+          "action": "#99e0f8",
+          "pageInk": "#FFFFFF",
+          "star": "#FFFFFF",
+          "bodyBg": "rgb(0, 0, 0)"
+        },
+        {
+          "name": "Sunrise",
+          "dataset": "Sunrise",
+          "stored": "Sunrise",
+          "panel": "#C49C48",
+          "action": "#fb9698",
+          "pageInk": "#000000",
+          "star": "#FFFFFF",
+          "bodyBg": "rgb(0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "THEME-02",
+      "area": "Themes",
+      "title": "Schemaauswahl bleibt nach Neuladen erhalten (Sunrise zuletzt gewählt)",
+      "status": "passed",
+      "evidence": {
+        "stored": "Sunrise",
+        "dataset": "Sunrise"
+      }
+    },
+    {
+      "id": "KON-02",
+      "area": "Kontrast",
+      "title": "Gerenderter Text über dem Sternenhimmel erfüllt die WCAG-AA-Schwelle (3:1 groß / 4,5:1 normal) in allen Schemes",
+      "status": "passed",
+      "evidence": {
+        "schemesChecked": 7,
+        "failingSamples": []
+      }
+    },
+    {
+      "id": "NAV-01",
+      "area": "Navigation",
+      "title": "Flyout „Serververwaltung“ öffnet bei Mauszeigerkontakt mit 9 Einträgen und schließt beim Verlassen",
+      "status": "passed",
+      "evidence": {
+        "open": {
+          "open": true,
+          "hidden": "false",
+          "inert": false,
+          "expanded": "true",
+          "title": "Serververwaltung",
+          "links": [
+            "Events",
+            "Kanäle & Rollen",
+            "Mitglieder",
+            "Halo",
+            "Verify",
+            "Server-Boosts",
+            "VIP & Heaven Coins",
+            "Server-Backups",
+            "Systemereignisse"
+          ]
+        },
+        "closed": {
+          "open": false,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "id": "NAV-02",
+      "area": "Navigation",
+      "title": "Flyout „Module“ per Pfeiltaste und Escape bedienbar, Fokus kehrt zum Auslöser zurück",
+      "status": "passed",
+      "evidence": {
+        "arrowDown": {
+          "open": true,
+          "title": "Module",
+          "active": "Alle 33 Module",
+          "links": [
+            "Alle 33 Module",
+            "Booster-Rollen",
+            "Verifizierung",
+            "Kontoschutz",
+            "Economy & VIP",
+            "Server-Backups"
+          ]
+        },
+        "escape": {
+          "open": false,
+          "active": "nav-modules"
+        }
+      }
+    },
+    {
+      "id": "NAV-03",
+      "area": "Navigation",
+      "title": "Klick auf Flyout-Eintrag „Halo“ navigiert, setzt aria-current und Fokus auf die Brotkrume",
+      "status": "passed",
+      "evidence": {
+        "click": {
+          "open": true,
+          "title": "Serververwaltung",
+          "expanded": "true"
+        },
+        "result": {
+          "open": false,
+          "crumb": "Serververwaltung / Halo",
+          "h1": "Halo",
+          "current": [
+            "Serververwaltung"
+          ],
+          "active": "crumb"
+        }
+      }
+    },
+    {
+      "id": "NAV-04",
+      "area": "Navigation",
+      "title": "Flyout „Content Studio“ enthält Embed Studio und Website Studio",
+      "status": "passed",
+      "evidence": [
+        "Embed Studio",
+        "Website Studio"
+      ]
+    },
+    {
+      "id": "KEY-01",
+      "area": "Tastatur",
+      "title": "Alt+1 bis Alt+5 wechseln zu Übersicht, Serververwaltung, Module, Content Studio und System",
+      "status": "passed",
+      "evidence": {
+        "1": {
+          "crumb": "Übersicht",
+          "h1": "FALLEN HEAVEN."
+        },
+        "2": {
+          "crumb": "Serververwaltung / Halo",
+          "h1": "Halo"
+        },
+        "3": {
+          "crumb": "Module",
+          "h1": "Module"
+        },
+        "4": {
+          "crumb": "Embed Studio",
+          "h1": "Embed Studio"
+        },
+        "5": {
+          "crumb": "System & Diagnose",
+          "h1": "System & Diagnose"
+        }
+      }
+    },
+    {
+      "id": "KEY-02",
+      "area": "Tastatur",
+      "title": "Strg+K öffnet die Suche, „Booster“ findet Booster-Rollen, Enter öffnet das Modul, Alt-Kürzel sind im Dialog gesperrt",
+      "status": "passed",
+      "evidence": {
+        "open": {
+          "open": true,
+          "title": "Control Center durchsuchen",
+          "active": "quickSearch",
+          "results": 25,
+          "first": "Übersicht"
+        },
+        "typed": {
+          "count": 1,
+          "results": [
+            "Booster-Rollen"
+          ]
+        },
+        "crumbBeforeSearch": "System & Diagnose",
+        "shortcutBlockedCrumb": "System & Diagnose",
+        "afterEnter": {
+          "open": false,
+          "closing": false,
+          "crumb": "Module / Booster-Rollen",
+          "h1": "Booster-Rollen",
+          "active": "BUTTON"
+        }
+      }
+    },
+    {
+      "id": "KEY-03",
+      "area": "Tastatur",
+      "title": "Escape schließt den Suchdialog nach Animation und gibt den Fokus an den Auslöser zurück",
+      "status": "passed",
+      "evidence": {
+        "open": false,
+        "closing": false,
+        "activeClass": "searchbtn"
+      }
+    },
+    {
+      "id": "KEY-04",
+      "area": "Tastatur",
+      "title": "Der modale Suchdialog hält den Fokus bei Tab im Dialog (16 Tab-Schritte)",
+      "status": "passed",
+      "evidence": {
+        "allInside": true,
+        "stops": [
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line",
+          "BUTTON.line"
+        ]
+      }
+    },
+    {
+      "id": "KEY-05",
+      "area": "Barrierefreiheit",
+      "title": "Sichtbarer Fokus auf den ersten 8 Tab-Stationen (Übersicht)",
+      "status": "passed",
+      "evidence": [
+        {
+          "tag": "BUTTON",
+          "id": "nav-center",
+          "cls": "nav-btn",
+          "label": "Übersicht",
+          "outline": "solid 3px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "nav-community",
+          "cls": "nav-btn",
+          "label": "Serververwaltung",
+          "outline": "solid 3px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "nav-modules",
+          "cls": "nav-btn",
+          "label": "Module",
+          "outline": "solid 3px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "nav-studioGroup",
+          "cls": "nav-btn",
+          "label": "Content Studio",
+          "outline": "solid 3px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "nav-accounts",
+          "cls": "nav-btn",
+          "label": "Accounts",
+          "outline": "solid 3px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "nav-system",
+          "cls": "nav-btn",
+          "label": "System",
+          "outline": "solid 3px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "motion-toggle",
+          "cls": "iconbtn",
+          "label": "Animationen umschalten",
+          "outline": "solid 3px",
+          "outlineColor": "rgb(133, 145, 158)"
+        },
+        {
+          "tag": "SELECT",
+          "id": "theme",
+          "cls": "",
+          "label": "StarryNight-Design auswählen",
+          "outline": "solid 2px",
+          "outlineColor": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    {
+      "id": "MOD-01",
+      "area": "Modulkatalog",
+      "title": "Katalog zeigt 33 Module in 6 Gruppen, 24 aktiv / 9 inaktiv, 8 Kategorie-Schaltflächen",
+      "status": "passed",
+      "evidence": {
+        "summary": [
+          "33 Module gesamt",
+          "24 Aktiv",
+          "9 Inaktiv",
+          "Archivstand · 18.12.2026 Offline-Designvorschau"
+        ],
+        "tiles": 33,
+        "groups": [
+          "Sicherheit & Moderation 7",
+          "Community 5",
+          "Rollen & Economy 8",
+          "Server & Voice 6",
+          "Integrationen 4",
+          "System 3"
+        ],
+        "categories": [
+          {
+            "label": "Alle Module",
+            "count": "33",
+            "pressed": "true"
+          },
+          {
+            "label": "Favoriten",
+            "count": "0",
+            "pressed": "false"
+          },
+          {
+            "label": "Sicherheit & Moderation",
+            "count": "7",
+            "pressed": "false"
+          },
+          {
+            "label": "Community",
+            "count": "5",
+            "pressed": "false"
+          },
+          {
+            "label": "Rollen & Economy",
+            "count": "8",
+            "pressed": "false"
+          },
+          {
+            "label": "Server & Voice",
+            "count": "6",
+            "pressed": "false"
+          },
+          {
+            "label": "Integrationen",
+            "count": "4",
+            "pressed": "false"
+          },
+          {
+            "label": "System",
+            "count": "3",
+            "pressed": "false"
+          }
+        ],
+        "statuses": [
+          "Aktiv",
+          "Aktiv",
+          "Inaktiv",
+          "Inaktiv",
+          "Aktiv",
+          "Inaktiv",
+          "Aktiv",
+          "Aktiv",
+          "Inaktiv",
+          "Inaktiv",
+          "Inaktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Inaktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Inaktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Inaktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv",
+          "Aktiv"
+        ],
+        "first": "Aktiv | Kontoschutz · Auto-Bann | Autobann für junge Konten, Namensverdacht mit mehreren Merkmalen prüfen. | 9 Archivfelder | Konfigurieren",
+        "controls": {
+          "search": "Module durchsuchen",
+          "selects": [
+            {
+              "aria": "Modulstatus",
+              "value": "all",
+              "options": [
+                "all:Alle Status",
+                "active:Aktiv",
+                "inactive:Inaktiv"
+              ]
+            },
+            {
+              "aria": "Sortierung",
+              "value": "default",
+              "options": [
+                "default:Standard",
+                "name:Name A–Z"
+              ]
+            }
+          ],
+          "views": [
+            {
+              "aria": "Kartenansicht",
+              "pressed": "true"
+            },
+            {
+              "aria": "Listenansicht",
+              "pressed": "false"
+            }
+          ]
+        },
+        "overflow": false
+      }
+    },
+    {
+      "id": "MOD-02",
+      "area": "Modulkatalog",
+      "title": "Steuerleiste: Suche, Statusfilter, Sortierung, Karten-/Listenansicht",
+      "status": "passed",
+      "evidence": {
+        "search": "Module durchsuchen",
+        "selects": [
+          {
+            "aria": "Modulstatus",
+            "value": "all",
+            "options": [
+              "all:Alle Status",
+              "active:Aktiv",
+              "inactive:Inaktiv"
+            ]
+          },
+          {
+            "aria": "Sortierung",
+            "value": "default",
+            "options": [
+              "default:Standard",
+              "name:Name A–Z"
+            ]
+          }
+        ],
+        "views": [
+          {
+            "aria": "Kartenansicht",
+            "pressed": "true"
+          },
+          {
+            "aria": "Listenansicht",
+            "pressed": "false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MOD-03",
+      "area": "Favoriten",
+      "title": "Favorit setzen: aria-pressed, aria-label, localStorage und Fokus bleiben erhalten; Auswahl übersteht Neuladen",
+      "status": "passed",
+      "evidence": {
+        "afterClick": {
+          "pressed": "true",
+          "label": "Aus Favoriten entfernen",
+          "stored": "[\"accountGuard\"]",
+          "count": "1",
+          "active": "Aus Favoriten entfernen",
+          "activeTag": "BUTTON"
+        },
+        "afterReload": {
+          "pressed": "true",
+          "count": "1"
+        }
+      }
+    },
+    {
+      "id": "MOD-04",
+      "area": "Favoriten",
+      "title": "Favoritenfilter, Entfernen mit Leerzustand und „Alle Module anzeigen“ funktionieren",
+      "status": "passed",
+      "evidence": {
+        "filter": {
+          "tiles": 1,
+          "names": [
+            "Kontoschutz · Auto-Bann"
+          ],
+          "count": "1 Modul"
+        },
+        "empty": {
+          "tiles": 0,
+          "count": "0 Module",
+          "empty": "Keine passenden Module | Ändere die Suche oder die Filter.",
+          "action": "Alle Module anzeigen",
+          "stored": "[]",
+          "active": "FALLEN HEAVEN\nCONTROL CENTER\nÜbersicht\nSerververwaltung\nModule\nContent Studio\nAccounts\nSystem\nAnimation an\nDesign\nBase\nCotton Candy\nForest\nGalaxy\nOrange\nSky\nSunrise\nModule\nDESIGNVORSCHAU\nSuchen\nStrg K\nModule\n\nFallen Heaven · Modulverwaltung\n\nSystem & Diagnose\n33\nModule gesamt\n24\nAktiv\n9\nInaktiv\nArchivstand · 18.12.2026\nOffline-Designvorschau\nModule entdecken\nAlle Module\n33\nFavoriten\n0\nSicherheit & Moderation\n7\nCommunity\n5\nRollen & Economy\n8\nServer & Voice\n6\nIntegrationen\n4\nSystem\n3\nAlle Status\nAktiv\nInaktiv\nStandard\nName A–Z\n0 Module\nFilter zurücksetzen\nKeine passenden Module\nÄndere die Suche oder die Filter.\nAlle Module anzeigen\nFHCC · 4.2.1-test.7 · Offline\nDatenstand: 18.12.2026 · keine Live-Verbindung"
+        },
+        "afterAction": {
+          "tiles": 33,
+          "category": "Alle Module 33",
+          "count": "33 Module"
+        }
+      }
+    },
+    {
+      "id": "MOD-05",
+      "area": "Modulkatalog",
+      "title": "Suche, Statusfilter, Sortierung A–Z, Listenansicht und Filter zurücksetzen",
+      "status": "passed",
+      "evidence": {
+        "search": {
+          "tiles": 1,
+          "names": [
+            "Mitglieder-Verifizierung"
+          ],
+          "count": "1 Modul"
+        },
+        "status": {
+          "tiles": 9,
+          "names": [
+            "Moderationsassistent",
+            "KI-Bildmoderation",
+            "Raid-Schutz",
+            "Geburtstage",
+            "Auto Responder",
+            "Support-Tickets",
+            "Automatische Beitrittsrollen",
+            "Emoji-Verwaltung",
+            "Bot Profil & Branding"
+          ],
+          "count": "9 Module"
+        },
+        "sort": {
+          "names": [
+            "Auto Responder",
+            "Automatische Beitrittsrollen",
+            "Bot Profil & Branding",
+            "Emoji-Verwaltung",
+            "Geburtstage",
+            "KI-Bildmoderation",
+            "Moderationsassistent",
+            "Raid-Schutz",
+            "Support-Tickets"
+          ],
+          "count": "9 Module"
+        },
+        "listView": {
+          "cols": "1113.62px",
+          "cards": 9,
+          "pressed": [
+            "false",
+            "true"
+          ],
+          "rowDir": "row"
+        },
+        "afterReset": {
+          "tiles": 33,
+          "sort": "name",
+          "status": "all",
+          "layoutPressed": [
+            "false",
+            "true"
+          ],
+          "category": "Alle Module"
+        }
+      }
+    },
+    {
+      "id": "DET-01",
+      "area": "Moduldetail",
+      "title": "Detailansicht Booster-Rollen: Kopf, 4 Register, 3 Schalter (Standard an), Speicherleiste und Seitenkarten",
+      "status": "passed",
+      "evidence": {
+        "crumb": "Module / Booster-Rollen",
+        "h1": "Booster-Rollen",
+        "eyebrow": "Rollen & Economy",
+        "rail": [
+          {
+            "t": "Booster-Rollen",
+            "pressed": "true"
+          },
+          {
+            "t": "Rollen & Stufen",
+            "pressed": "false"
+          },
+          {
+            "t": "Kanäle & Meldungen",
+            "pressed": "false"
+          },
+          {
+            "t": "Top-3-Panel",
+            "pressed": "false"
+          }
+        ],
+        "settings": [
+          {
+            "label": "Abgleich aktivieren",
+            "checked": true
+          },
+          {
+            "label": "Abgelaufene Boosts abgleichen",
+            "checked": true
+          },
+          {
+            "label": "Farbrollen abgleichen",
+            "checked": true
+          }
+        ],
+        "saveState": "Vorschaukonfiguration",
+        "savebar": [
+          "Zurücksetzen",
+          "Vorschau speichern"
+        ],
+        "side": [
+          "Modulstatus",
+          "Boost-Abgleich"
+        ],
+        "fieldsMeta": [
+          "Archivstatus | Aktiv",
+          "24 Felder | Bestehender Modulumfang",
+          "Offline | Nur exemplarische Einstellungen"
+        ]
+      }
+    },
+    {
+      "id": "DET-02",
+      "area": "Moduldetail",
+      "title": "Schalter ändert Entwurf, Registerwechsel behält Fokus, Speichern persistiert lokal und übersteht Neuladen",
+      "status": "passed",
+      "evidence": {
+        "dirty": {
+          "saveState": "Ungespeicherte Vorschauänderungen",
+          "checked": false
+        },
+        "tab": {
+          "pressed": "Rollen & Stufen",
+          "settings": 2,
+          "activeTag": "BUTTON",
+          "activeLabel": "Rollen & Stufen"
+        },
+        "studioLink": {
+          "hasStudio": true
+        },
+        "saved": {
+          "toast": "Modul lokal gespeichert. Keine Live-Konfiguration geändert.",
+          "hidden": false,
+          "saveState": "Lokal gespeichert",
+          "stored": "{\"saved\":{\"boostRoles-0-0\":false},\"studioSaved\":{},\"retentionSaved\":null,\"haloEnabled\":true}"
+        },
+        "afterReload": {
+          "checked": false,
+          "saveState": "Vorschaukonfiguration"
+        },
+        "draftReset": {
+          "toast": "Vorschauänderungen zurückgesetzt.",
+          "draftReset": true,
+          "savedStored": false
+        }
+      }
+    },
+    {
+      "id": "DET-03",
+      "area": "Moduldetail",
+      "title": "Zurücksetzen verwirft nur ungespeicherte Entwürfe, nicht den lokal gespeicherten Stand",
+      "status": "passed",
+      "evidence": {
+        "toast": "Vorschauänderungen zurückgesetzt.",
+        "draftReset": true,
+        "savedStored": false
+      }
+    },
+    {
+      "id": "DET-04",
+      "area": "Moduldetail",
+      "title": "Sonder- und Standardmodule: Register und Einstiegsschalter (Verify 4, Economy 4, Bildmoderation 8, Allgemein 3, Bot-Profil 5)",
+      "status": "passed",
+      "evidence": {
+        "memberVerify": {
+          "h1": "Mitglieder-Verifizierung",
+          "eyebrow": "Sicherheit & Moderation",
+          "tabs": [
+            "Verify V5",
+            "Halo & Fragen",
+            "Team & Rollen",
+            "Protokolle"
+          ],
+          "settings": 2
+        },
+        "heavenEconomy": {
+          "h1": "Heaven Coins & VIP",
+          "eyebrow": "Rollen & Economy",
+          "tabs": [
+            "Economy",
+            "VIP-Stufen",
+            "Belohnungen",
+            "Shop"
+          ],
+          "settings": 2
+        },
+        "imageModeration": {
+          "h1": "KI-Bildmoderation",
+          "eyebrow": "Sicherheit & Moderation",
+          "tabs": [
+            "Übersicht",
+            "Erkennungseinstellungen",
+            "Automatische Aktionen",
+            "Team-Abstimmung",
+            "Channel-Verwaltung",
+            "Moderationshistorie",
+            "Statistiken",
+            "API & Systemstatus"
+          ],
+          "settings": 1
+        },
+        "general": {
+          "h1": "Allgemein",
+          "eyebrow": "System",
+          "tabs": [
+            "Grundlagen",
+            "Verhalten",
+            "Diagnose"
+          ],
+          "settings": 1
+        },
+        "botProfile": {
+          "h1": "Bot Profil & Branding",
+          "eyebrow": "Integrationen",
+          "tabs": [
+            "Bot-Profil",
+            "Anwendungsbranding",
+            "Serverprofil",
+            "Presence",
+            "Anwenden & Vorschau"
+          ],
+          "settings": 0
+        }
+      }
+    },
+    {
+      "id": "BOT-01",
+      "area": "Bot-Profil",
+      "title": "Bot-Profil-Editor: Validierung leerer Benutzername, Bildtyp/Größe, gültiges Bild, Speichern und Neuladen",
+      "status": "passed",
+      "evidence": {
+        "initial": {
+          "username": "Fallen Heaven",
+          "status": "Keine offenen Änderungen",
+          "saveLabel": "Entwurf speichern",
+          "previewName": "Fallen Heaven",
+          "tagCount": 0
+        },
+        "invalid": {
+          "errors": "Bitte korrigieren | Bot-Benutzername: 2–32 Zeichen, keine Rand-Leerzeichen oder Steuerzeichen.",
+          "toast": "Bitte prüfe die aufgeführten Angaben.",
+          "stored": null,
+          "status": "Ungespeicherte Änderungen"
+        },
+        "dirty": {
+          "status": "Ungespeicherte Änderungen",
+          "previewName": "Fallen Heaven QA"
+        },
+        "badType": true,
+        "tooBig": true,
+        "image": {
+          "hasPreviewImg": true,
+          "assetName": "pixel.png",
+          "status": "Ungespeicherte Änderungen",
+          "errors": ""
+        },
+        "saved": {
+          "stored": true,
+          "username": "Fallen Heaven QA",
+          "hasAvatarData": true,
+          "status": "Lokal gespeichert",
+          "toast": "Bot-Profil als lokaler Entwurf gespeichert.",
+          "errors": ""
+        },
+        "afterReload": {
+          "username": "Fallen Heaven QA",
+          "status": "Lokal gespeichert",
+          "hasPreviewImg": true
+        }
+      }
+    },
+    {
+      "id": "SRV-01",
+      "area": "Serververwaltung",
+      "title": "Alle 9 Register der Serververwaltung rendern mit korrektem Titel, Brotkrume und aktivem Register",
+      "status": "passed",
+      "evidence": {
+        "events": {
+          "h1": "Events",
+          "crumb": "Serververwaltung / Events",
+          "len": 384,
+          "active": [
+            "Events"
+          ]
+        },
+        "structure": {
+          "h1": "Kanäle & Rollen",
+          "crumb": "Serververwaltung / Kanäle & Rollen",
+          "len": 286,
+          "active": [
+            "Kanäle & Rollen"
+          ]
+        },
+        "members": {
+          "h1": "Mitglieder",
+          "crumb": "Serververwaltung / Mitglieder",
+          "len": 426,
+          "active": [
+            "Mitglieder"
+          ]
+        },
+        "halo": {
+          "h1": "Halo",
+          "crumb": "Serververwaltung / Halo",
+          "len": 634,
+          "active": [
+            "Halo"
+          ]
+        },
+        "verify": {
+          "h1": "Verify",
+          "crumb": "Serververwaltung / Verify",
+          "len": 667,
+          "active": [
+            "Verify"
+          ]
+        },
+        "boosts": {
+          "h1": "Server-Boosts",
+          "crumb": "Serververwaltung / Server-Boosts",
+          "len": 931,
+          "active": [
+            "Server-Boosts"
+          ]
+        },
+        "vip": {
+          "h1": "VIP & Heaven Coins",
+          "crumb": "Serververwaltung / VIP & Heaven Coins",
+          "len": 288,
+          "active": [
+            "VIP & Heaven Coins"
+          ]
+        },
+        "backups": {
+          "h1": "Server-Backups",
+          "crumb": "Serververwaltung / Server-Backups",
+          "len": 309,
+          "active": [
+            "Server-Backups"
+          ]
+        },
+        "system-events": {
+          "h1": "Systemereignisse",
+          "crumb": "Serververwaltung / Systemereignisse",
+          "len": 365,
+          "active": [
+            "Systemereignisse"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SRV-02",
+      "area": "Serververwaltung",
+      "title": "Aufbewahrung: ungültiger Wert wird abgelehnt, gültiger Wert (30 Tage) lokal gespeichert",
+      "status": "passed",
+      "evidence": {
+        "invalid": {
+          "status": "Bitte eine ganze Zahl zwischen 1 und 3650 eingeben.",
+          "active": "retentionDays"
+        },
+        "saved": {
+          "status": "Lokal gespeichert: 30 Tage",
+          "toast": "Aufbewahrung nur für die Vorschau gespeichert.",
+          "stored": 30
+        }
+      }
+    },
+    {
+      "id": "HALO-01",
+      "area": "Halo",
+      "title": "Halo-Testlabor: Beispielantwort senden, Sprachwechsel DE/EN mit Fokus, Deaktivieren mit Speicherung",
+      "status": "passed",
+      "evidence": {
+        "initial": {
+          "greeting": "Hey, schön, dass du hier bist! 🖤\n\nIch b",
+          "bubbles": 1,
+          "enabled": true,
+          "lang": "de"
+        },
+        "sent": {
+          "bubbles": 3,
+          "last": [
+            {
+              "text": "Hallo Halo",
+              "member": true
+            },
+            {
+              "text": "Offline-Vorschau: keine Modellantwort erzeugt.",
+              "member": false
+            }
+          ],
+          "input": ""
+        },
+        "english": {
+          "greeting": "Hey, glad you’re here! 🖤\n",
+          "inputAria": "Example answer",
+          "placeholder": "Enter an example answer",
+          "active": "chatLang"
+        },
+        "disabled": {
+          "checked": false,
+          "inputDisabled": true,
+          "buttonDisabled": true,
+          "toast": "Halo-Vorschau lokal deaktiviert.",
+          "stored": false
+        },
+        "afterReload": {
+          "checked": false,
+          "inputDisabled": true
+        }
+      }
+    },
+    {
+      "id": "STU-01",
+      "area": "Embed Studio",
+      "title": "Embed Studio: 6 Vorlagen, DE/EN, Live-Vorschau, Entwurf speichern, Vorlagenwechsel mit Fokus",
+      "status": "passed",
+      "evidence": {
+        "initial": {
+          "templates": [
+            "Willkommen",
+            "Regeln",
+            "Ankündigung",
+            "Level Up",
+            "Aktivitäts-Liga",
+            "Steam Workshop"
+          ],
+          "langs": [
+            "Deutsch",
+            "English"
+          ],
+          "title": "Willkommen in Fallen Heaven!",
+          "text": "Schön, dass du hier bist. 🖤",
+          "color": "#9a8cff",
+          "previewTitle": "Willkommen in Fallen Heaven!",
+          "previewText": "Schön, dass du hier bist. 🖤",
+          "status": "Lokale Vorschau"
+        },
+        "live": {
+          "previewTitle": "Testtitel QA",
+          "status": "Ungespeicherter Entwurf"
+        },
+        "saved": {
+          "toast": "Embed-Entwurf nur lokal gespeichert.",
+          "status": "Lokal gespeichert",
+          "stored": {
+            "title": "Testtitel QA",
+            "text": "Schön, dass du hier bist. 🖤",
+            "color": "#9a8cff"
+          }
+        },
+        "rules": {
+          "template": "Regeln",
+          "previewTitle": "Regeln",
+          "active": "template"
+        },
+        "english": {
+          "lang": "en",
+          "previewTitle": "Rules",
+          "active": "embedLanguage"
+        },
+        "savedOnReturn": {
+          "lang": "de",
+          "template": "Willkommen",
+          "previewTitle": "Testtitel QA"
+        }
+      }
+    },
+    {
+      "id": "WEB-01",
+      "area": "Website Studio",
+      "title": "Website Studio: Desktop/Tablet/Mobil (100/75/45 %) schalten Breite und aria-pressed um",
+      "status": "passed",
+      "evidence": {
+        "initial": {
+          "tabs": [
+            {
+              "t": "Desktop",
+              "pressed": "true",
+              "cls": "tab active"
+            },
+            {
+              "t": "Tablet",
+              "pressed": "false",
+              "cls": "tab"
+            },
+            {
+              "t": "Mobil",
+              "pressed": "false",
+              "cls": "tab"
+            }
+          ],
+          "width": 461.9375,
+          "parentContent": 462,
+          "ratio": 1
+        },
+        "tablet": {
+          "tabs": [
+            {
+              "t": "Desktop",
+              "pressed": "false",
+              "cls": "tab"
+            },
+            {
+              "t": "Tablet",
+              "pressed": "true",
+              "cls": "tab active"
+            },
+            {
+              "t": "Mobil",
+              "pressed": "false",
+              "cls": "tab"
+            }
+          ],
+          "width": 346.453125,
+          "parentContent": 462,
+          "ratio": 0.75
+        },
+        "mobile": {
+          "tabs": [
+            {
+              "t": "Desktop",
+              "pressed": "false",
+              "cls": "tab"
+            },
+            {
+              "t": "Tablet",
+              "pressed": "false",
+              "cls": "tab"
+            },
+            {
+              "t": "Mobil",
+              "pressed": "true",
+              "cls": "tab active"
+            }
+          ],
+          "width": 207.859375,
+          "parentContent": 462,
+          "ratio": 0.45
+        }
+      }
+    },
+    {
+      "id": "SYS-01",
+      "area": "Accounts & System",
+      "title": "Account-Verwaltung und System & Diagnose rendern ohne Zugangsdaten und mit Offline-Hinweis",
+      "status": "passed",
+      "evidence": {
+        "accounts": {
+          "h1": "Account-Verwaltung",
+          "text": "Account-Verwaltung | Zugänge und Aufgaben | Accounts | Keine Zugangsdaten geladen | Die Vorschau enthält keine Tokens und verbindet keine Accounts. | Kontotypen | Discord Bot | Serverfunktionen | Halo | Verifizierung und KI | Weitere Zugänge | Verwaltung in produktiver App"
+        },
+        "system": {
+          "h1": "System & Diagnose",
+          "metrics": [
+            "Discord 128 ms Archivstand",
+            "Index 98 % 1.981.125 Einträge",
+            "Warnungen 0 Archivstand",
+            "Version 4.2.1 test.7"
+          ],
+          "text": true
+        }
+      }
+    },
+    {
+      "id": "A11Y-01",
+      "area": "Barrierefreiheit",
+      "title": "Grundprüfung über 11 Ansichten: Schaltflächen benannt, Felder beschriftet, keine doppelten IDs oder ungültigen ARIA-Referenzen, je genau eine h1",
+      "status": "passed",
+      "evidence": {
+        "viewsChecked": 11,
+        "problems": [],
+        "details": {
+          "center": {
+            "buttons": 13,
+            "unnamedButtons": [],
+            "fields": 1,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "modules": {
+            "buttons": 119,
+            "unnamedButtons": [],
+            "fields": 4,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "module:boostRoles": {
+            "buttons": 17,
+            "unnamedButtons": [],
+            "fields": 4,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "module:botProfile": {
+            "buttons": 19,
+            "unnamedButtons": [],
+            "fields": 6,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "community:events": {
+            "buttons": 18,
+            "unnamedButtons": [],
+            "fields": 1,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "community:halo": {
+            "buttons": 19,
+            "unnamedButtons": [],
+            "fields": 4,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "studio": {
+            "buttons": 9,
+            "unnamedButtons": [],
+            "fields": 6,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "web": {
+            "buttons": 11,
+            "unnamedButtons": [],
+            "fields": 1,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "accounts": {
+            "buttons": 8,
+            "unnamedButtons": [],
+            "fields": 1,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "system": {
+            "buttons": 8,
+            "unnamedButtons": [],
+            "fields": 1,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          },
+          "dialog:search": {
+            "buttons": 34,
+            "unnamedButtons": [],
+            "fields": 2,
+            "unlabeled": [],
+            "dupIds": [],
+            "missingAriaRefs": [],
+            "positiveTabindex": 0,
+            "imgsNoAlt": 0,
+            "h1": 1,
+            "lang": "de"
+          }
+        }
+      }
+    },
+    {
+      "id": "A11Y-02",
+      "area": "Barrierefreiheit",
+      "title": "Prüfung auf Skip-Link zum Hauptinhalt (Master: nicht vorhanden)",
+      "status": "passed",
+      "evidence": {
+        "skipLinkPresent": false
+      }
+    },
+    {
+      "id": "RESP-01",
+      "area": "Responsive",
+      "title": "9 Ansichten × 11 Breiten (380–1920 px) ohne waagerechten Überlauf",
+      "status": "passed",
+      "evidence": {
+        "matrix": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              }
+            }
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              }
+            }
+          },
+          {
+            "width": 1280,
+            "height": 820,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              }
+            }
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              }
+            }
+          },
+          {
+            "width": 940,
+            "height": 740,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              }
+            }
+          },
+          {
+            "width": 768,
+            "height": 1024,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": false
+              }
+            }
+          },
+          {
+            "width": 600,
+            "height": 900,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              }
+            }
+          },
+          {
+            "width": 520,
+            "height": 800,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              }
+            }
+          },
+          {
+            "width": 430,
+            "height": 932,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              }
+            }
+          },
+          {
+            "width": 380,
+            "height": 820,
+            "pass": true,
+            "views": {
+              "center": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "modules": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:boostRoles": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "detail:botProfile": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:events": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "community:halo": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "studio": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "web": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              },
+              "system": {
+                "pass": true,
+                "docOverflow": false,
+                "viewOverflow": false,
+                "contentOverflow": false,
+                "offenderCount": 0,
+                "navScrolls": true
+              }
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "id": "RESP-02",
+      "area": "Responsive",
+      "title": "Modulraster wie im Master: 600 px zweispaltig (280 px), 520/390/380 px einspaltig (Container-Query fhcc-view ≤ 520 px)",
+      "status": "passed",
+      "evidence": {
+        "cols600": "280px 280px",
+        "cols520": "492px",
+        "cols390": "362px",
+        "cols380": "352px"
+      }
+    },
+    {
+      "id": "SHOT-01",
+      "area": "Nachweise",
+      "title": "22 Referenzaufnahmen des unveränderten Design-Masters erzeugt",
+      "status": "passed",
+      "evidence": {
+        "count": 22,
+        "dir": "reports/screenshots/design-master"
+      }
+    },
+    {
+      "id": "NET-01",
+      "area": "Sicherheit",
+      "title": "Keine Konsolenfehler, keine Ausnahmen und keine externen Netzwerkanfragen im gesamten Lauf",
+      "status": "passed",
+      "evidence": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "externalRequests": [],
+        "requestSchemes": [
+          "file",
+          "data"
+        ]
+      }
+    },
+    {
+      "id": "NET-02",
+      "area": "Sicherheit",
+      "title": "Keine produktiven Zugangsdaten oder Discord-Aufrufe im Master-Skript",
+      "status": "passed",
+      "evidence": {
+        "networkPrimitives": false,
+        "credentialFields": false
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-ANIM-01",
+      "area": "Animation",
+      "title": "Bewegungsumschalter wird nicht gespeichert",
+      "evidence": "Nach einem Neuladen steht der Schalter wieder auf „Animation an“. Nur das Farbschema wird in localStorage gespeichert.",
+      "consequence": "Bei Übernahme in die App ist zu klären, ob die Bewegungseinstellung persistiert werden soll (Abweichung zum Master wäre freizugeben)."
+    },
+    {
+      "id": "F-THEME-01",
+      "area": "Themes",
+      "title": "Hell/Dunkel-Umschaltung im Master nicht über die Oberfläche erreichbar",
+      "evidence": "Die Datei enthält historische CSS-Regeln für data-theme=light, setzt aber <html data-theme=\"dark\"> fest. Die sichtbare Steuerung ist ausschließlich das Design-Auswahlfeld mit 7 StarryNight-Schemes.",
+      "consequence": "Die alte Dunkel/Hell-Idee der überholten Vorschau entfällt als Referenz. Ein helles Schema wäre eine neue, freizugebende Ergänzung."
+    },
+    {
+      "id": "F-A11Y-02",
+      "area": "Barrierefreiheit",
+      "title": "Kein Skip-Link zum Hauptinhalt im Master",
+      "evidence": "Die Oberfläche beginnt mit der Marke und sechs Navigationsschaltflächen; ein Sprunglink zum Inhalt fehlt. Tastaturnutzer müssen bei jedem Seitenwechsel durch die Navigation.",
+      "consequence": "Ein Skip-Link wäre eine Ergänzung gegenüber dem Master und ist vor der Implementierung freizugeben (barrierefreie Zusatzmaßnahme ohne sichtbare Änderung im Ruhezustand)."
+    },
+    {
+      "id": "F-RESP-01",
+      "area": "Responsive",
+      "title": "Bewegungsunabhängige 390-px-Prüfung nur per Geräte-Emulation",
+      "evidence": "Chrome Headless läuft auf Windows; Breiten unter ca. 500 px werden über CDP-Geräte-Emulation geprüft. Eine echte Windows-DPI-Prüfung (125/150 %) steht weiterhin als T-02 aus.",
+      "consequence": "T-02 bleibt offen; keine Aussage zur echten OS-Skalierung."
+    }
+  ],
+  "responsive": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 1280,
+      "height": 820,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 940,
+      "height": 740,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": false
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 600,
+      "height": 900,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 520,
+      "height": 800,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        }
+      },
+      "allPass": true
+    },
+    {
+      "width": 380,
+      "height": 820,
+      "views": {
+        "center": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "modules": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:boostRoles": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "detail:botProfile": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:events": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "community:halo": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "studio": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "web": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        },
+        "system": {
+          "pass": true,
+          "docOverflow": false,
+          "viewOverflow": false,
+          "contentOverflow": false,
+          "offenderCount": 0,
+          "navScrolls": true
+        }
+      },
+      "allPass": true
+    }
+  ],
+  "screenshots": {
+    "dir": "reports/screenshots/design-master",
+    "manifest": "reports/screenshots/design-master/manifest.json",
+    "gallery": "reports/screenshots/design-master/index.html",
+    "entries": [
+      {
+        "file": "01-uebersicht-base-1440x900.png",
+        "path": "reports/screenshots/design-master/01-uebersicht-base-1440x900.png",
+        "title": "Übersicht (Dashboard), Scheme Base",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "02-module-base-1440x900.png",
+        "path": "reports/screenshots/design-master/02-module-base-1440x900.png",
+        "title": "Modulverwaltung, 33 Module in 6 Gruppen",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "03-modul-booster-rollen-base-1440x900.png",
+        "path": "reports/screenshots/design-master/03-modul-booster-rollen-base-1440x900.png",
+        "title": "Moduldetail Booster-Rollen",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "04-modul-verify-base-1440x900.png",
+        "path": "reports/screenshots/design-master/04-modul-verify-base-1440x900.png",
+        "title": "Moduldetail Mitglieder-Verifizierung",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "05-bot-profil-base-1440x900.png",
+        "path": "reports/screenshots/design-master/05-bot-profil-base-1440x900.png",
+        "title": "Bot-Profil & Branding (Editor mit Vorschau)",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "06-serververwaltung-events-base-1440x900.png",
+        "path": "reports/screenshots/design-master/06-serververwaltung-events-base-1440x900.png",
+        "title": "Serververwaltung / Events",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "07-halo-testlabor-base-1440x900.png",
+        "path": "reports/screenshots/design-master/07-halo-testlabor-base-1440x900.png",
+        "title": "Serververwaltung / Halo-Testlabor",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "08-embed-studio-base-1440x900.png",
+        "path": "reports/screenshots/design-master/08-embed-studio-base-1440x900.png",
+        "title": "Embed Studio",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "09-website-studio-base-1440x900.png",
+        "path": "reports/screenshots/design-master/09-website-studio-base-1440x900.png",
+        "title": "Website Studio",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "10-system-base-1440x900.png",
+        "path": "reports/screenshots/design-master/10-system-base-1440x900.png",
+        "title": "System & Diagnose",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "11-suche-dialog-base-1440x900.png",
+        "path": "reports/screenshots/design-master/11-suche-dialog-base-1440x900.png",
+        "title": "Suchdialog (Strg+K) mit Treffer „Booster-Rollen“",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "12-flyout-serververwaltung-base-1440x900.png",
+        "path": "reports/screenshots/design-master/12-flyout-serververwaltung-base-1440x900.png",
+        "title": "Flyout-Menü Serververwaltung",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "13-uebersicht-sunrise-1440x900.png",
+        "path": "reports/screenshots/design-master/13-uebersicht-sunrise-1440x900.png",
+        "title": "Übersicht, Scheme Sunrise",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Sunrise",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "14-uebersicht-galaxy-1440x900.png",
+        "path": "reports/screenshots/design-master/14-uebersicht-galaxy-1440x900.png",
+        "title": "Übersicht, Scheme Galaxy",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Galaxy",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "15-uebersicht-sky-1440x900.png",
+        "path": "reports/screenshots/design-master/15-uebersicht-sky-1440x900.png",
+        "title": "Übersicht, Scheme Sky",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Sky",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "16-uebersicht-1280x820.png",
+        "path": "reports/screenshots/design-master/16-uebersicht-1280x820.png",
+        "title": "Übersicht, 1280 × 820",
+        "width": 1280,
+        "height": 820,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "17-module-1280x820.png",
+        "path": "reports/screenshots/design-master/17-module-1280x820.png",
+        "title": "Modulverwaltung, 1280 × 820",
+        "width": 1280,
+        "height": 820,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "18-module-940x740.png",
+        "path": "reports/screenshots/design-master/18-module-940x740.png",
+        "title": "Modulverwaltung, 940 × 740",
+        "width": 940,
+        "height": 740,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "19-module-600x900.png",
+        "path": "reports/screenshots/design-master/19-module-600x900.png",
+        "title": "Modulverwaltung, 600 × 900",
+        "width": 600,
+        "height": 900,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "20-uebersicht-390x844.png",
+        "path": "reports/screenshots/design-master/20-uebersicht-390x844.png",
+        "title": "Übersicht, 390 × 844",
+        "width": 390,
+        "height": 844,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "21-module-390x844.png",
+        "path": "reports/screenshots/design-master/21-module-390x844.png",
+        "title": "Modulverwaltung, 390 × 844",
+        "width": 390,
+        "height": 844,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      },
+      {
+        "file": "22-modul-booster-rollen-390x844.png",
+        "path": "reports/screenshots/design-master/22-modul-booster-rollen-390x844.png",
+        "title": "Moduldetail Booster-Rollen, 390 × 844",
+        "width": 390,
+        "height": 844,
+        "scheme": "Base",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot"
+      }
+    ]
+  },
+  "notPerformed": [
+    {
+      "id": "NP-01",
+      "area": "Leistung",
+      "title": "CPU-, RAM- und GPU-Messung",
+      "reason": "Der Master ist eine statische Referenzdatei; die Budgets aus Plan Abschnitt 5 gelten für den Release-Build der Tauri-App (P04-05). Es wurden keine Leistungsmessungen durchgeführt."
+    },
+    {
+      "id": "NP-02",
+      "area": "Windows-DPI",
+      "title": "Echte Windows-DPI-Skalierung 125 % und 150 %",
+      "reason": "Systemeinstellung wird ohne ausdrückliche Owner-Freigabe nicht verändert; bleibt als T-02 offen. Headless-Aufnahmen ersetzen keine OS-DPI-Prüfung."
+    },
+    {
+      "id": "NP-03",
+      "area": "Tray",
+      "title": "Tray-Sichtprüfung (Symbol und Menü)",
+      "reason": "Betrifft die gebaute Desktop-App, nicht die HTML-Referenz; bleibt als T-01 offen."
+    },
+    {
+      "id": "NP-04",
+      "area": "Barrierefreiheit",
+      "title": "Screenreader-Prüfung (NVDA/Windows Narrator)",
+      "reason": "Kein Screenreader im Prüflauf; nur DOM-/Tastatur-Grundprüfung durchgeführt."
+    },
+    {
+      "id": "NP-05",
+      "area": "Pixelvergleich",
+      "title": "Pixelgenauer Screenshot-Vergleich gegen die spätere Implementierung",
+      "reason": "Die Implementierung ist noch nicht freigegeben und nicht begonnen; der Prüfplan definiert das Verfahren, der Vergleich folgt in Phase 04."
+    },
+    {
+      "id": "NP-06",
+      "area": "Sicherheit",
+      "title": "Penetrationstest / WebView2-Härtung der späteren App",
+      "reason": "Nicht Teil der statischen Referenz; Sicherheitsprüfung der Implementierung folgt in Phase 04/05."
+    }
+  ]
+}
