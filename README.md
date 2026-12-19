@@ -18,8 +18,8 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 | --- | --- | --- |
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
 | 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
-| 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **geprüft**, Merge nach bestandenen Prüfungen freigegeben |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Interaktive Entwürfe nach PR #1 freigegeben. Abnahme je Abschnitt vor dem Einbau. |
+| 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **abgeschlossen**, in `main` gemergt (PR #1, Merge-Commit `1e1a1d5`) |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Vorschau und Plan vorgelegt**; Abnahme je Abschnitt vor dem Einbau |
 | 05–12 | Module, Bot-Engine, Migration, Tests, Installer, Abnahme | Gesperrt bis zur jeweiligen Freigabe |
 
 > **Phase-Grenze:** Nach der Architekturprüfung folgen Entwürfe. Verbindliche Technologiewahl:
@@ -31,8 +31,10 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** Phase 03 in [PR #1](https://github.com/fallenangelsys/FHCC-5.0/pull/1)
+- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Phase-04-Vorschau und -Plan vorgelegt
 - **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
+- **Phase-04-Vorschau:** [design/phase-04-preview/](design/phase-04-preview/README.md)
+- **Phase-04-Plan:** [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md)
 - **Abschlussbericht Phase 01–02:** [reports/PHASE-01-02-ABSCHLUSS.md](reports/PHASE-01-02-ABSCHLUSS.md)
 - **Phase-02-Nachkorrektur:** [reports/PHASE-02-NACHKORREKTUR.md](reports/PHASE-02-NACHKORREKTUR.md)
 - **Offene Owner-Entscheidungen:** [docs/FHCC-5.0-OFFENE-PUNKTE.md](docs/FHCC-5.0-OFFENE-PUNKTE.md)
@@ -97,6 +99,15 @@ aus `prototypes/shared/data.json`.
 | [reports/phase-03/](reports/phase-03/) | Rohnachweise: praktische Windows-Prüfung, Screenshots, SQLite-Kompatibilität |
 | [reports/screenshots/phase03-desktop/](reports/screenshots/phase03-desktop/) | 32 Aufnahmen der technischen Testoberfläche (synthetische Daten) |
 
+### Phase 04 – Entwurf (in Arbeit)
+
+| Dokument | Inhalt |
+| --- | --- |
+| [design/phase-04-preview/index.html](design/phase-04-preview/index.html) | Klickbare Vorschau: Navigation, Farbwechsel, Favoriten, responsiver Modulkatalog (synthetische Daten) |
+| [design/phase-04-preview/README.md](design/phase-04-preview/README.md) | Bedienung, Funktionen, Grenzen und Nachweise der Vorschau |
+| [docs/FHCC-5.0-PHASE-04-PLAN.md](docs/FHCC-5.0-PHASE-04-PLAN.md) | Arbeitspakete P04-01 bis P04-11, Freigabepunkte, Tray-/DPI-Aufgaben T-01/T-02 |
+| [reports/screenshots/phase04-preview/](reports/screenshots/phase04-preview/) | 8 Aufnahmen der Vorschau (Dunkel/Hell, Akzente, breite und schmale Fenster) |
+
 ### Planung und Regeln
 
 | Dokument | Inhalt |
@@ -122,6 +133,7 @@ FHCC-5.0/
 ├── packages/                  shared, contracts, configuration, diagnostics (npm-Workspaces)
 ├── docs/                      Phase-01/02-Dokumentation
 ├── docs/architecture/         Architekturdokumente und ADRs (Phase 03)
+├── design/phase-04-preview/   Klickbare Phase-04-Vorschau (Entwurf, eigenständig)
 ├── research/                  Project-Phoenix-Recherche, Quellen, Inventar-JSON
 ├── prototypes/
 │   ├── shared/                data.json, SPEC.md (gemeinsamer Standard)
@@ -181,10 +193,16 @@ npm run build:app                    # Frontend + fhcc5-desktop.exe mit custom-p
 node scripts/phase03-practical.mjs   # praktische Windows-Prüfung (isoliertes Temp-Verzeichnis, synthetische Engine)
 ```
 
-> **Offene praktische Prüfungen (für Phase 04 vorgemerkt):** echte Windows-
-> DPI-Skalierung 125/150 % (geprüft wurden WebView-Zoomstufen auf einem
-> 100-%-Display) und der manuelle Sichtblick auf Tray-Symbol und -Menü
+```bash
+# Phase-04-Vorschau erzeugen und lokal öffnen (kein Server nötig)
+node scripts/build-phase04-preview.mjs
+```
+
+> **Offene praktische Prüfungen (übernommen als T-01/T-02 in Phase 04):**
+> echte Windows-DPI-Skalierung 125/150 % (geprüft wurden WebView-Zoomstufen auf
+> einem 100-%-Display) und der manuelle Sichtblick auf Tray-Symbol und -Menü
 > (die UIA-Automatisierung findet unter Windows 11 keine Taskleisten-Elemente).
+> Siehe [Phase-04-Plan](docs/FHCC-5.0-PHASE-04-PLAN.md) Abschnitt 4.
 
 ---
 

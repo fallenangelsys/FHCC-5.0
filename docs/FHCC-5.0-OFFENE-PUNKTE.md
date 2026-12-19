@@ -1,10 +1,12 @@
 # FHCC 5.0 – Offene Punkte
 
-Stand: 19.12.2026 · Phase 01–03 technisch abgeschlossen · **Technologie-
-entscheidung des Owners umgesetzt** (Tauri 2 + Rust, React/TypeScript,
-Node.js/Discord.js, SQLite, Ollama/Halo unverändert; ADR-0001). Nach PR #1 sind
-interaktive Entwürfe für Phase 04 freigegeben. Dieses Dokument listet Owner-Entscheidungen,
-Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
+Stand: 19.12.2026 · Phase 01–03 abgeschlossen und in `main` gemergt
+(Merge-Commit `1e1a1d5`) · **Technologieentscheidung des Owners umgesetzt**
+(Tauri 2 + Rust, React/TypeScript, Node.js/Discord.js, SQLite, Ollama/Halo
+unverändert; ADR-0001). Phase-04-Vorschau und -Plan liegen vor; die
+Implementierung beginnt nach Abschnittsfreigabe (F1/F2). Dieses Dokument
+listet Owner-Entscheidungen, Grenzen, fehlende Prüfungen und
+Sauberkeitsnachweise.
 
 ## 1. Offene Owner-Entscheidungen
 
@@ -13,7 +15,7 @@ Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 | O-01 | **Desktop-Technologie** | **entschieden:** Tauri 2 + Rust (ADR-0001); Phase-02-Prototypen bleiben Vergleichsobjekte | [Architektur](architecture/FHCC-5.0-ARCHITEKTUR.md) | erledigt |
 | O-02 | **Frontend-Framework** | **entschieden:** React 19 + TypeScript strict (ADR-0001) | [FRONTEND](architecture/FRONTEND.md) | erledigt |
 | O-03 | **Anwendungsarchitektur** | **entschieden:** getrennte Benutzerprozesse, authentifiziertes Loopback-HTTP, kein Dienst, kein Autostart (ADR-0002, ADR-0003) | [PROCESS-LIFECYCLE](architecture/PROCESS-LIFECYCLE.md) | erledigt (Feinentscheidungen offen) |
-| O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | Vorschläge aus den Prototypen sind nur Vergleichsobjekte | Phase 04 | Phase 04–06 |
+| O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | Vorschau in [design/phase-04-preview/](../design/phase-04-preview/README.md), Plan in [PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md); Vorschläge der Prototypen bleiben Vergleichsobjekte | Abnahme je Designabschnitt (F1–F4) | Phase 04–06 |
 | O-05 | **Module und Funktionsänderungen** | Jedes der 33 Module einzeln; Klassifizierung F (6 Module) und D (`advancedDiscord`) | [Funktionsmatrix](FHCC-5.0-FUNKTIONSMATRIX.md) | Phase 06 |
 | O-06 | **Inoffizielle Discord-Funktionen** | beibehalten, kapseln, ausbauen oder entfernen (Account-Verwaltung, Advanced Discord: Boost-Abos, Powerups, Insights, Analytics, Invites, `members/supplemental`) | Risiko R-07 in [Migrationsrisiken](FHCC-5.0-MIGRATIONSRISIKEN.md) | Phase 06, 09 |
 | O-07 | **Engine-Betriebsart** | manuell, Autostart oder Windows-Dienst | Architekturvorschlag §3.2 | Phase 07 |
@@ -23,7 +25,7 @@ Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 | O-11 | **Lizenz des Repositories** | noch keine gewählt; bis dahin alle Rechte vorbehalten | Owner | vor Veröffentlichung |
 | O-12 | **Produktive Installation, Migration, Release** | nicht freigegeben | Phase 08–12 | Phase 08–12 |
 | O-13 | **Zielplattformen** | Windows 11 x64 belegt; Windows 10, ARM, Mehrbenutzerbetrieb offen | Testmatrix | Phase 04+ |
-| O-14 | **Tray-Sichtprüfung und echte DPI-Skalierung** | manuelle Prüfung von Tray-Symbol/-Menü sowie echte Windows-Skalierung 125 %/150 % | [Abschlussbericht Phase 03](../reports/PHASE-03-ABSCHLUSS.md) §14/§19 | Phase 04 |
+| O-14 | **Tray-Sichtprüfung und echte DPI-Skalierung** | **offen**; als Aufgaben T-01 (Tray-Sichtprüfung) und T-02 (echte Windows-Skalierung 125 %/150 %) in [PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md) Abschnitt 4 übernommen | [Abschlussbericht Phase 03](../reports/PHASE-03-ABSCHLUSS.md) §14/§19 | Phase 04, Abnahme P04-09 |
 | O-15 | **Härtung der produktiven Engine** | ACL auf Zustandsdatei, kürzere Token-Lebensdauer, optional Named-Pipe-Transport | [SECURITY](architecture/SECURITY.md) §3 | Phase 05 |
 | O-16 | **Website-Studio-Isolation** | eigener WebView-/Prozesskontext ohne Tauri-IPC; ADR vor Umsetzung | [SECURITY](architecture/SECURITY.md) §2.3 | Phase 06+ |
 | O-17 | **Test-Harness-Flags in der Release-EXE** | entfernen oder hinter Build-Schalter legen | [DESKTOP-CLIENT](architecture/DESKTOP-CLIENT.md) §6 | Phase 04/05 |
@@ -60,8 +62,8 @@ Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 | Windows-Dateicache für Kaltstart leeren | nicht möglich ohne Systemeingriff | Kaltstart leert nur den App-Cache |
 | GPU-Auslastung unter Last (BenchLoad) | historischer Hauptlauf `not_measured`; Nachmessung `available` (P02-F02) | Lastpfad ohne `-IncludeGpu`; fokussierte Nachmessung in `reports/benchmarks-gpu-load.json` |
 | Mehrmonitor, Snap, Drag-and-drop, Dateidialoge, Zwischenablage | nicht geprüft | in den Prototypen nicht umgesetzt bzw. nicht getestet |
-| Tray-Sichtprüfung (Symbol/Menü) | **offen** (Phase 03) | UIA findet unter Windows 11 keine Taskleisten-Elemente (`trayDetection.found: false`); Schließen in den Tray und Wiederanzeigen sind belegt, manueller Sichtblick für Phase 04 vorgemerkt |
-| DPI-Skalierung nativ (125 %/150 %) | **offen** (Phase 03: WebView-Zoom 100/125/150 % geprüft) | Systemeinstellung nicht verändert; echte OS-DPI-Prüfung für Phase 04 vorgemerkt |
+| Tray-Sichtprüfung (Symbol/Menü) | **offen**, Aufgabe T-01 in [PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md) | UIA findet unter Windows 11 keine Taskleisten-Elemente (`trayDetection.found: false`); Schließen in den Tray und Wiederanzeigen sind belegt, manueller Sichtblick für P04-09 übernommen |
+| DPI-Skalierung nativ (125 %/150 %) | **offen**, Aufgabe T-02 in [PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md) | Systemeinstellung nicht verändert; echte OS-DPI-Prüfung für P04-09 übernommen |
 | Windows 10 / ARM / Mehrbenutzerbetrieb | nicht geprüft | nur Windows 11 x64 vorhanden |
 | Signaturprüfung der Installer | nicht durchgeführt | unsigniert |
 
@@ -122,10 +124,20 @@ System-Install). Keine Energie-, DPI- oder Registry-Änderungen.
 
 ## 7. Übergang von Phase 03 zu Phase 04
 
-Die technische Prüfung ist abgeschlossen. Die Freigabe gilt für den Merge
-von PR #1 nach bestandenen Prüfungen und für die anschließende Entwurfsphase.
-Der [Abschlussbericht](../reports/PHASE-03-ABSCHLUSS.md) trennt in Abschnitt 16
+Die technische Prüfung ist abgeschlossen. PR #1 ist in `main` gemergt
+(Merge-Commit `1e1a1d5`, CI und Prototype Release Builds für `aa8bbf1` und
+`1e1a1d5` grün), Issue #8 geschlossen. Der
+[Abschlussbericht](../reports/PHASE-03-ABSCHLUSS.md) trennt in Abschnitt 16
 die nachträgliche Bildsichtung vom ursprünglichen Praxislauf.
+
+Die klickbare Vorschau liegt in
+[design/phase-04-preview/](../design/phase-04-preview/README.md), der
+vollständige Umsetzungsplan in
+[FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md). Die Vorschau enthält
+Navigation, Farbwechsel (Dunkel/Hell und fünf Akzente), Favoriten und einen
+responsiven Modulkatalog mit synthetischen Daten. Sie ist nicht in die
+Anwendung eingebaut. Die manuellen Tray- und DPI-Prüfungen sind als T-01 und
+T-02 übernommen und bleiben offen.
 
 - Bei 940 × 740 und 125/150 % Zoom Bezeichnungen lesbar umbrechen und alle
   Tabellenspalten per Maus und Tastatur erreichbar machen. In der Vorschau
