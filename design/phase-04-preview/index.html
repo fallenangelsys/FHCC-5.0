@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="de" data-theme="dark" data-accent="aurora" data-animations="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FHCC 5.0 · Phase-04-Vorschau (Entwurf)</title>
+<style>
+  :root {
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 20px;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --speed: 180ms;
+    --content-max: 1320px;
+  }
+  [data-theme="dark"] {
+    --bg: #070b18;
+    --bg-2: #0b1126;
+    --surface: #101735;
+    --surface-2: #151d40;
+    --surface-3: #1c2550;
+    --text: #e9edff;
+    --muted: #9ba6cc;
+    --faint: #6f7aa3;
+    --border: rgba(160, 175, 255, 0.16);
+    --border-strong: rgba(160, 175, 255, 0.32);
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --ok: #4ade80;
+    --info: #7dd3fc;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --off: #94a3b8;
+    --star: rgba(210, 220, 255, 0.85);
+    --glass: rgba(14, 20, 45, 0.72);
+  }
+  [data-theme="light"] {
+    --bg: #eef0f8;
+    --bg-2: #e3e7f5;
+    --surface: #ffffff;
+    --surface-2: #f4f6fd;
+    --surface-3: #e9edfb;
+    --text: #131a33;
+    --muted: #525d82;
+    --faint: #7a84a6;
+    --border: rgba(24, 34, 80, 0.14);
+    --border-strong: rgba(24, 34, 80, 0.28);
+    --shadow: 0 16px 40px rgba(30, 40, 90, 0.14);
+    --ok: #15803d;
+    --info: #0369a1;
+    --warn: #b45309;
+    --bad: #b91c1c;
+    --off: #64748b;
+    --star: rgba(90, 110, 200, 0.45);
+    --glass: rgba(255, 255, 255, 0.8);
+  }
+  [data-accent="aurora"] { --accent: #7c5cff; --accent-glow: #a78bfa; --accent-ink: #ffffff; }
+  [data-accent="ember"]  { --accent: #ff7a45; --accent-glow: #fdba74; --accent-ink: #1b0d05; }
+  [data-accent="abyss"]  { --accent: #2dd4bf; --accent-glow: #5eead4; --accent-ink: #04201c; }
+  [data-accent="rose"]   { --accent: #f472b6; --accent-glow: #f9a8d4; --accent-ink: #2a0718; }
+  [data-accent="gold"]   { --accent: #f5b942; --accent-glow: #fde68a; --accent-ink: #241903; }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--accent-glow);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Hintergrund: Sternenfeld ---------- */
+  .sky {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(1100px 700px at 85% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
+      radial-gradient(900px 600px at 0% 110%, color-mix(in srgb, var(--accent-glow) 14%, transparent), transparent 60%),
+      linear-gradient(160deg, var(--bg), var(--bg-2));
+  }
+  .stars { position: absolute; inset: 0; opacity: 0.8; }
+  .stars i {
+    position: absolute; width: 2px; height: 2px; border-radius: 50%;
+    background: var(--star);
+    animation: twinkle 3.6s ease-in-out infinite alternate;
+  }
+  .star-shoot {
+    position: absolute; top: 12%; left: 70%; width: 120px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--star));
+    transform: rotate(-24deg); opacity: 0;
+    animation: shoot 11s ease-in infinite;
+  }
+  @keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+  @keyframes shoot {
+    0%, 88% { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+    90% { opacity: 0.9; }
+    96%, 100% { opacity: 0; transform: translate(-260px, 120px) rotate(-24deg); }
+  }
+  [data-animations="off"] .stars i, [data-animations="off"] .star-shoot { animation: none; }
+  [data-animations="off"] .star-shoot { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .stars i, .star-shoot { animation: none !important; }
+    * { scroll-behavior: auto !important; transition: none !important; }
+  }
+
+  /* ---------- App-Rahmen ---------- */
+  .app {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 252px minmax(0, 1fr);
+    height: 100vh; height: 100dvh;
+  }
+  .sidebar {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 18px 14px 14px;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    overflow-y: auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px 6px; }
+  .brand-mark {
+    width: 36px; height: 36px; flex: none; border-radius: 11px;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--accent), var(--accent-glow));
+    color: var(--accent-ink); font-size: 18px; font-weight: 700;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .brand-name { font-weight: 700; font-size: 15px; letter-spacing: 0.01em; line-height: 1.2; }
+  .brand-sub { color: var(--muted); font-size: 11.5px; }
+  .draft-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 9px; border-radius: 999px;
+    border: 1px dashed var(--border-strong);
+    color: var(--muted); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .draft-tag::before { content: "✎"; color: var(--accent-glow); font-size: 12px; }
+
+  .nav-title { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding: 0 8px; margin: 6px 0 4px; }
+  .nav { display: flex; flex-direction: column; gap: 3px; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 9px 10px;
+    border: 1px solid transparent; border-radius: 10px;
+    background: transparent; color: var(--muted);
+    text-align: left; font-size: 13.5px; font-weight: 500;
+    transition: background var(--speed), color var(--speed), border-color var(--speed);
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn[aria-current="page"] {
+    background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    color: var(--text); font-weight: 600;
+  }
+  .nav-ico { width: 18px; text-align: center; font-size: 15px; color: var(--accent-glow); }
+  .nav-count {
+    margin-left: auto; min-width: 22px; padding: 1px 6px; border-radius: 999px;
+    background: var(--surface-3); color: var(--muted); font-size: 11px; text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .nav-key { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+  .nav-btn.has-count .nav-key { display: none; }
+
+  .side-section { border-top: 1px solid var(--border); padding-top: 12px; }
+  .side-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; padding: 0 4px; }
+  .seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 3px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .seg-btn {
+    padding: 6px 8px; border-radius: 7px; border: 0; background: transparent;
+    color: var(--muted); font-size: 12.5px; font-weight: 600;
+  }
+  .seg-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .swatches { display: flex; gap: 8px; padding: 4px 4px 0; flex-wrap: wrap; }
+  .swatch {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid transparent; padding: 0;
+    box-shadow: 0 0 0 1px var(--border) inset;
+    position: relative;
+  }
+  .swatch[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .swatch-label { display: block; font-size: 11px; color: var(--muted); padding: 7px 4px 0; }
+  .side-foot { margin-top: auto; padding: 10px 6px 2px; border-top: 1px solid var(--border); color: var(--faint); font-size: 11.5px; line-height: 1.45; }
+
+  /* ---------- Hauptbereich ---------- */
+  .main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 22px; border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 65%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-title { font-weight: 650; font-size: 14px; }
+  .topbar-crumb { color: var(--faint); font-size: 12.5px; margin-left: 2px; }
+  .topbar-spacer { flex: 1; }
+  .sim-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: color-mix(in srgb, var(--warn) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warn) 42%, transparent);
+    color: var(--text);
+  }
+  .sim-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+  .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); padding: 4px 6px; border-radius: 8px; border: 1px solid transparent; background: transparent; }
+  .switch-track { width: 34px; height: 19px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--border); position: relative; transition: background var(--speed); flex: none; }
+  .switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--muted); transition: transform var(--speed), background var(--speed); }
+  .switch[aria-checked="true"] .switch-track { background: var(--accent); }
+  .switch[aria-checked="true"] .switch-track::after { transform: translateX(15px); background: var(--accent-ink); }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); display: grid; place-items: center; font-size: 15px;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+
+  .content { flex: 1; overflow-y: auto; padding: 26px 26px 44px; }
+  .content-inner { max-width: var(--content-max); margin: 0 auto; }
+  .view[hidden] { display: none; }
+
+  .view-head { margin-bottom: 20px; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-glow); margin-bottom: 6px; }
+  h1 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.015em; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0; max-width: 760px; }
+  .notice {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 11px 14px; border-radius: var(--radius-m);
+    border: 1px solid color-mix(in srgb, var(--warn) 38%, var(--border));
+    background: color-mix(in srgb, var(--warn) 10%, var(--surface));
+    color: var(--text); font-size: 12.5px; margin-top: 14px;
+  }
+  .notice strong { font-weight: 650; }
+
+  .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 18px; }
+  .stat {
+    padding: 14px 16px; border-radius: var(--radius-m);
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .stat-label { color: var(--muted); font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .stat-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .stat-delta { font-size: 11.5px; color: var(--faint); }
+  .sim-mark { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border-strong); border-radius: 5px; padding: 1px 5px; }
+
+  .panel {
+    margin-top: 18px; padding: 18px;
+    border-radius: var(--radius-l); border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: var(--shadow);
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .quick-card {
+    text-align: left; padding: 14px; border-radius: var(--radius-m);
+    border: 1px solid var(--border); background: var(--surface-2);
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color var(--speed), transform var(--speed);
+  }
+  .quick-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .quick-card strong { font-size: 13.5px; }
+  .quick-card span { color: var(--muted); font-size: 12.5px; }
+  .quick-ico { font-size: 17px; color: var(--accent-glow); }
+
+  /* ---------- Modulkatalog ---------- */
+  .toolbar {
+    display: grid; grid-template-columns: minmax(200px, 1fr) auto auto auto; gap: 10px; align-items: end;
+    margin: 18px 0 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field label { font-size: 11.5px; font-weight: 650; color: var(--muted); }
+  .input, .select {
+    width: 100%; height: 38px; padding: 0 11px;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+  }
+  .input::placeholder { color: var(--faint); }
+  .input:focus, .select:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; border-color: transparent; }
+  .search-wrap { position: relative; }
+  .search-wrap .input { padding-left: 34px; }
+  .search-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+  .check-btn {
+    height: 38px; padding: 0 12px; border-radius: 10px; white-space: nowrap;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-weight: 600; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .check-btn[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--text); }
+
+  .result-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; color: var(--muted); font-size: 12.5px; }
+  .result-count strong { color: var(--text); }
+  .reset-link { background: transparent; border: 0; color: var(--accent-glow); font-weight: 600; padding: 2px 4px; border-radius: 6px; }
+
+  .module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+  .module-card {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 14px; border-radius: var(--radius-m);
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    transition: border-color var(--speed), box-shadow var(--speed), transform var(--speed);
+    min-width: 0;
+  }
+  .module-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .mc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .mc-icon {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface-2));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+    color: var(--accent-glow); font-size: 16px; flex: none;
+  }
+  .fav-btn {
+    width: 32px; height: 32px; border-radius: 9px;
+    border: 1px solid transparent; background: transparent;
+    color: var(--faint); font-size: 17px; line-height: 1;
+    display: grid; place-items: center; flex: none;
+  }
+  .fav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .fav-btn[aria-pressed="true"] { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+  .module-card h3 { font-size: 14px; margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+  .mc-desc { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .mc-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 650; white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge-ready { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+  .badge-running { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); border-color: color-mix(in srgb, var(--info) 35%, transparent); }
+  .badge-attention { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+  .badge-blocked { color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+  .badge-disabled { color: var(--off); background: color-mix(in srgb, var(--off) 12%, transparent); border-color: color-mix(in srgb, var(--off) 35%, transparent); }
+  .mc-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--faint); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    transition: border-color var(--speed), background var(--speed);
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: var(--accent-glow); border-color: var(--accent-glow); }
+  .btn-ghost { background: transparent; color: var(--accent-glow); }
+  .empty {
+    text-align: center; padding: 42px 18px; border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-l); color: var(--muted);
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+  }
+  .empty .empty-ico { font-size: 28px; display: block; margin-bottom: 8px; color: var(--accent-glow); }
+  .empty strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+  /* ---------- Design-Tokens ---------- */
+  .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .token-card { padding: 14px; border-radius: var(--radius-m); border: 1px solid var(--border); background: var(--surface-2); }
+  .token-card h3 { margin: 0 0 8px; font-size: 13px; }
+  .sw-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .sw-dot { width: 22px; height: 22px; border-radius: 7px; border: 1px solid var(--border); flex: none; }
+  .sw-row code { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--text); }
+  .type-sample { margin: 0 0 6px; }
+  .type-display { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .type-h { font-size: 16px; font-weight: 650; }
+  .type-body { font-size: 13.5px; }
+  .type-small { font-size: 11.5px; color: var(--muted); }
+  .comp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .accent-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .accent-card { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; }
+  .accent-card i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+
+  /* ---------- Dialog ---------- */
+  dialog.modal {
+    width: min(560px, calc(100vw - 28px));
+    max-height: calc(100vh - 48px);
+    padding: 0; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-l); background: var(--surface);
+    color: var(--text); box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  dialog.modal::backdrop { background: rgba(3, 6, 18, 0.62); backdrop-filter: blur(3px); }
+  .modal-head { display: flex; align-items: flex-start; gap: 12px; padding: 18px 18px 12px; border-bottom: 1px solid var(--border); }
+  .modal-head .mc-icon { width: 40px; height: 40px; font-size: 18px; }
+  .modal-title { margin: 0; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+  .modal-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .modal-close { margin-left: auto; flex: none; }
+  .modal-body { padding: 16px 18px; overflow-y: auto; max-height: 58vh; display: flex; flex-direction: column; gap: 14px; }
+  .modal-body p { margin: 0; color: var(--muted); }
+  .meta-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .meta-item { padding: 10px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); min-width: 0; }
+  .meta-item dt { font-size: 11px; color: var(--faint); font-weight: 650; margin-bottom: 2px; }
+  .meta-item dd { margin: 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+  .modal-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px 16px; border-top: 1px solid var(--border); }
+  .modal-note { color: var(--faint); font-size: 11.5px; flex: 1; min-width: 180px; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; z-index: 20; left: 50%; bottom: 22px; transform: translate(-50%, 14px);
+    padding: 10px 16px; border-radius: 12px;
+    background: var(--surface-3); color: var(--text);
+    border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: opacity var(--speed), transform var(--speed); max-width: calc(100vw - 32px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Responsiv ---------- */
+  @media (max-width: 1040px) {
+    .toolbar { grid-template-columns: minmax(180px, 1fr) 1fr 1fr; }
+    .toolbar .check-btn { grid-column: 1 / -1; justify-self: start; height: 34px; }
+  }
+  @media (max-width: 920px) {
+    .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .sidebar {
+      display: grid; grid-template-columns: minmax(0, 1fr); align-content: start;
+      gap: 8px; padding: 10px 14px 8px;
+      border-right: 0; border-bottom: 1px solid var(--border);
+      overflow: visible;
+    }
+    .brand { padding: 0; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 15px; }
+    .brand-sub, .nav-title { display: none; }
+    .draft-tag { justify-self: start; padding: 3px 8px; font-size: 10px; }
+    .nav { flex-direction: row; width: 100%; overflow-x: auto; gap: 4px; padding-bottom: 2px; min-width: 0; }
+    .nav-btn { width: auto; flex: none; padding: 7px 10px; }
+    .nav-key { display: none; }
+    .side-section { border-top: 0; padding-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+    .side-label, .swatch-label { display: none; }
+    .swatches { padding: 0; gap: 5px; flex-wrap: nowrap; }
+    .swatch { width: 22px; height: 22px; }
+    .seg { padding: 2px; }
+    .seg-btn { padding: 4px 8px; font-size: 12px; }
+    .side-foot { display: none; }
+    .content { padding: 20px 16px 38px; }
+    .topbar { padding: 10px 16px; }
+  }
+  @media (max-width: 620px) {
+    .nav { flex-wrap: wrap; overflow-x: visible; }
+    .nav-btn { flex: 0 1 auto; }
+    .toolbar { grid-template-columns: 1fr 1fr; }
+    .toolbar .field-search { grid-column: 1 / -1; }
+    .toolbar .check-btn { grid-column: 1 / -1; }
+    .module-grid { grid-template-columns: 1fr; }
+    .topbar-crumb { display: none; }
+    .content { padding: 16px 12px 34px; }
+    .topbar { padding: 9px 12px; gap: 8px; }
+    .sim-chip { font-size: 11px; padding: 4px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="stars" id="stars"></div>
+  <div class="star-shoot"></div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" aria-label="Seitennavigation">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <div class="brand-name">FHCC 5.0</div>
+        <div class="brand-sub">Phase-04-Vorschau</div>
+      </div>
+    </div>
+    <span class="draft-tag" title="Nicht produktiv. Alle Daten sind synthetisch.">Entwurf · synthetische Daten</span>
+
+    <div class="nav-title" id="nav-title">Ansichten</div>
+    <nav class="nav" aria-labelledby="nav-title">
+      <button class="nav-btn" type="button" data-nav="overview">
+        <span class="nav-ico" aria-hidden="true">◈</span><span>Übersicht</span><span class="nav-key">Strg+1</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="catalog">
+        <span class="nav-ico" aria-hidden="true">⬡</span><span>Modulkatalog</span><span class="nav-count" id="catalog-count">33</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="favorites">
+        <span class="nav-ico" aria-hidden="true">★</span><span>Favoriten</span><span class="nav-count" id="fav-count">0</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="tokens">
+        <span class="nav-ico" aria-hidden="true">◐</span><span>Design-Bausteine</span><span class="nav-key">Strg+4</span>
+      </button>
+    </nav>
+
+    <div class="side-section">
+      <div class="side-label">Darstellung</div>
+      <div class="seg" role="group" aria-label="Farbschema">
+        <button class="seg-btn" type="button" data-theme-btn="dark" aria-pressed="true">Dunkel</button>
+        <button class="seg-btn" type="button" data-theme-btn="light" aria-pressed="false">Hell</button>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label" id="accent-label">Akzentfarbe</div>
+      <div class="swatches" role="group" aria-labelledby="accent-label" id="swatches"></div>
+      <span class="swatch-label" id="accent-name">Aurora</span>
+    </div>
+
+    <div class="side-foot">
+      Freigegebener Entwurf für Phase 04. Keine Verbindung zu Discord, keine
+      Engine, keine produktiven Daten, keine Installation.
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <span class="topbar-title" id="view-label">Übersicht</span>
+        <span class="topbar-crumb">/ Phase-04-Vorschau (Entwurf)</span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="sim-chip" title="Alle angezeigten Werte sind synthetisch."><span class="dot" aria-hidden="true"></span>Simulierte Daten</span>
+      <button class="switch" type="button" role="switch" aria-checked="true" id="anim-toggle" aria-label="Animationen">
+        <span class="switch-track" aria-hidden="true"></span><span>Animationen</span>
+      </button>
+      <button class="icon-btn" type="button" id="quick-theme" aria-label="Farbschema wechseln" title="Farbschema wechseln">◑</button>
+    </header>
+
+    <main class="content" id="content">
+      <div class="content-inner">
+
+        <!-- Übersicht -->
+        <section class="view" id="view-overview" data-view="overview" aria-labelledby="overview-title">
+          <div class="view-head">
+            <div class="eyebrow">Phase 04 · Entwurf</div>
+            <h1 id="overview-title">Ruhiger Überblick, klare Zustände.</h1>
+            <p class="lead">Diese Vorschau zeigt die künftige Gestaltung mit denselben synthetischen
+              Daten wie die Phase-02-Prototypen. Sie ist ein Entwurf zur Abnahme und noch
+              nicht in die Anwendung eingebaut.</p>
+            <div class="notice" role="note">
+              <span aria-hidden="true">⚠</span>
+              <span><strong>Keine produktive Umgebung.</strong> „Bot-Engine“ und „Halo AI“ sind hier
+                Bezeichnungen aus den Testdaten. Es besteht keine Verbindung zu Discord oder zu lokalen Diensten.</span>
+            </div>
+          </div>
+
+          <div class="grid-stats" id="stat-grid"></div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Direkt ansehen</h2>
+              <span class="sim-mark">nur Vorschau</span>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-card" type="button" data-goto="catalog">
+                <span class="quick-ico" aria-hidden="true">⬡</span>
+                <strong>Modulkatalog</strong>
+                <span>33 Module mit Suche, Filtern und Detailansicht. Das Raster passt sich jeder Fensterbreite an.</span>
+              </button>
+              <button class="quick-card" type="button" data-goto="favorites">
+                <span class="quick-ico" aria-hidden="true">★</span>
+                <strong>Favoriten</strong>
+                <span>Module als Favoriten merken. Die Auswahl bleibt in diesem Browser gespeichert.</span>
+              </button>
+              <button class="quick-card" type="button" data-goto="tokens">
+                <span class="quick-ico" aria-hidden="true">◐</span>
+                <strong>Design-Bausteine</strong>
+                <span>Farben, Typografie und Komponenten. Jeder Abschnitt wird einzeln freigegeben.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Was der Entwurf beantwortet</h2>
+              <span class="sim-mark">Phase-03-Befunde</span>
+            </div>
+            <div class="quick-grid">
+              <div class="quick-card" style="cursor:default">
+                <strong>Lesbarkeit bei wenig Platz</strong>
+                <span>Das Modulraster zeigt Text umbrochen statt abgeschnitten. Bei schmalem Fenster wird daraus eine einzelne Spalte.</span>
+              </div>
+              <div class="quick-card" style="cursor:default">
+                <strong>Ehrliche Zustände</strong>
+                <span>Der Hinweis „Simulierte Daten“ steht dauerhaft sichtbar am Rand. Werte werden nie als echte Verbindung ausgegeben.</span>
+              </div>
+              <div class="quick-card" style="cursor:default">
+                <strong>Ruhige Farbwechsel</strong>
+                <span>Zwei Farbschemata und fünf Akzentfarben wirken nur über Farbvariablen. Das Layout bleibt dabei unverändert.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modulkatalog -->
+        <section class="view" id="view-catalog" data-view="catalog" aria-labelledby="catalog-title" hidden>
+          <div class="view-head">
+            <div class="eyebrow">Phase 04 · Modulkatalog</div>
+            <h1 id="catalog-title">Modulkatalog</h1>
+            <p class="lead">Alle 33 Module aus den synthetischen Testdaten. Die Karten ordnen sich
+              responsiv an: mehrere Spalten bei breitem Fenster, eine Spalte auf schmalen Ansichten.</p>
+          </div>
+
+          <form class="toolbar" id="catalog-filter" role="search" aria-label="Modulkatalog filtern" onsubmit="return false">
+            <div class="field field-search">
+              <label for="module-search">Suche</label>
+              <div class="search-wrap">
+                <span class="search-ico" aria-hidden="true">⌕</span>
+                <input class="input" id="module-search" type="search" placeholder="Titel oder Beschreibung …" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="module-category">Kategorie</label>
+              <select class="select" id="module-category"></select>
+            </div>
+            <div class="field">
+              <label for="module-status">Status</label>
+              <select class="select" id="module-status">
+                <option value="alle">Alle Status</option>
+                <option value="ready">Bereit</option>
+                <option value="running">Läuft</option>
+                <option value="attention">Prüfen</option>
+                <option value="blocked">Blockiert</option>
+                <option value="disabled">Deaktiviert</option>
+              </select>
+            </div>
+            <button class="check-btn" type="button" id="only-favs" aria-pressed="false">★ Nur Favoriten</button>
+          </form>
+
+          <div class="result-bar">
+            <span class="result-count" id="result-count" aria-live="polite"></span>
+            <button class="reset-link" type="button" id="reset-filter">Filter zurücksetzen</button>
+          </div>
+          <div class="module-grid" id="module-grid"></div>
+        </section>
+
+        <!-- Favoriten -->
+        <section class="view" id="view-favorites" data-view="favorites" aria-labelledby="favorites-title" hidden>
+          <div class="view-head">
+            <div class="eyebrow">Phase 04 · Favoriten</div>
+            <h1 id="favorites-title">Favoriten</h1>
+            <p class="lead">Favoriten werden lokal in diesem Browser gespeichert. Sie sind ein
+              Bedienentwurf und noch nicht an ein Benutzerkonto gebunden.</p>
+          </div>
+          <div class="result-bar">
+            <span class="result-count" id="fav-result" aria-live="polite"></span>
+            <button class="reset-link" type="button" id="fav-to-catalog">Zum Modulkatalog</button>
+          </div>
+          <div class="module-grid" id="favorites-grid"></div>
+        </section>
+
+        <!-- Design-Bausteine -->
+        <section class="view" id="view-tokens" data-view="tokens" aria-labelledby="tokens-title" hidden>
+          <div class="view-head">
+            <div class="eyebrow">Phase 04 · Design-Bausteine</div>
+            <h1 id="tokens-title">Design-Bausteine</h1>
+            <p class="lead">Farben, Typografie und Komponenten als Vorschau. Die endgültige
+              Festlegung erfolgt abschnittsweise durch den Owner.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Aktive Farbvariablen</h2><span class="sim-mark" id="token-context">Dunkel · Aurora</span></div>
+            <div class="token-grid" id="token-swatches"></div>
+            <div class="accent-row" id="accent-row"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Typografie</h2><span class="sim-mark">Systemschrift</span></div>
+            <p class="type-sample type-display">Nachtobservatorium</p>
+            <p class="type-sample type-h">Überschrift einer Karte</p>
+            <p class="type-sample type-body">Fließtext für Beschreibungen mit ruhigem Zeilenabstand und klarer Gliederung.</p>
+            <p class="type-sample type-small">Hinweis- und Metatext, 11,5 px, gedämpfte Farbe.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Komponenten</h2><span class="sim-mark">nur Vorschau</span></div>
+            <div class="comp-row">
+              <button class="btn btn-primary" type="button" data-toast="Primärer Button – Entwurf, ohne Funktion">Primär</button>
+              <button class="btn" type="button" data-toast="Sekundärer Button – Entwurf, ohne Funktion">Sekundär</button>
+              <button class="btn btn-ghost" type="button" data-toast="Geister-Button – Entwurf, ohne Funktion">Leise</button>
+              <span class="badge badge-ready">Bereit</span>
+              <span class="badge badge-running">Läuft</span>
+              <span class="badge badge-attention">Prüfen</span>
+              <span class="badge badge-blocked">Blockiert</span>
+              <span class="badge badge-disabled">Deaktiviert</span>
+              <span class="chip">Kategorie</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="modal" id="module-dialog" aria-labelledby="modal-title">
+  <div class="modal-head">
+    <span class="mc-icon" id="modal-icon" aria-hidden="true">◆</span>
+    <div>
+      <h2 class="modal-title" id="modal-title">Modul</h2>
+      <div class="modal-sub" id="modal-sub"></div>
+    </div>
+    <button class="btn modal-close" type="button" id="modal-close" aria-label="Dialog schließen">Esc</button>
+  </div>
+  <div class="modal-body">
+    <p id="modal-desc"></p>
+    <dl class="meta-list">
+      <div class="meta-item"><dt>Kategorie</dt><dd id="modal-category"></dd></div>
+      <div class="meta-item"><dt>Status</dt><dd id="modal-status"></dd></div>
+      <div class="meta-item"><dt>Konfigurationsfelder</dt><dd id="modal-fields"></dd></div>
+      <div class="meta-item"><dt>Version</dt><dd id="modal-version"></dd></div>
+    </dl>
+    <div class="notice" role="note" style="margin-top:0">
+      <span aria-hidden="true">ℹ</span>
+      <span>Vorschau mit synthetischen Daten. Schalter und Favoriten ändern keine echte Konfiguration.</span>
+    </div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn" type="button" id="modal-fav" aria-pressed="false">☆ Favorit</button>
+    <span class="modal-note">Detailansicht als Entwurf für Phase 04.</span>
+    <button class="btn btn-primary" type="button" id="modal-ok">Schließen</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const DATA = {"meta":{"name":"FHCC 5.0 Synthetic Comparison Dataset","synthetic":true,"version":"1.0.0","generated":"2026-12-18","notice":"Alle Personen, IDs, Rollen, Beträge und Ereignisse sind erfunden. Keine produktiven Daten.","tableRows":500},"themes":[{"id":"dark","label":"Dunkel"},{"id":"light","label":"Hell"}],"accents":[{"id":"aurora","name":"Aurora","color":"#7C5CFF","glow":"#A78BFA"},{"id":"ember","name":"Ember","color":"#FF7A45","glow":"#FDBA74"},{"id":"abyss","name":"Abyss","color":"#2DD4BF","glow":"#5EEAD4"},{"id":"rose","name":"Rose","color":"#F472B6","glow":"#F9A8D4"},{"id":"gold","name":"Gold","color":"#F5B942","glow":"#FDE68A"}],"categories":["Alle","Moderation","Server","Community","System","Economy"],"dashboard":{"stats":[{"id":"members","label":"Mitglieder","value":"1.284","delta":"+12 diese Woche","tone":"up"},{"id":"boosts","label":"Aktive Boosts","value":"42","delta":"8 Stufen aktiv","tone":"up"},{"id":"coins","label":"Coins im Umlauf","value":"1.284.500","delta":"24 Transaktionen heute","tone":"neutral"},{"id":"vip","label":"VIP-Mitglieder","value":"87","delta":"+4 im Monat","tone":"up"},{"id":"verify","label":"Verify offen","value":"6","delta":"2 in Prüfung","tone":"warning"},{"id":"tickets","label":"Offene Tickets","value":"3","delta":"Ältestes: 4 h","tone":"warning"}]},"modules":[{"id":"accountGuard","title":"Kontoschutz · Auto-Bann","category":"Moderation","description":"Prüft neue Beitritte auf junge Konten und mehrere Verdachtsmerkmale.","enabled":true,"status":"ready","fields":3,"icon":"◆","version":"1.0.0"},{"id":"botProfile","title":"Bot-Profil & Branding","category":"Server","description":"Name, Avatar, Banner, App-Tags und Präsenz des Bots.","enabled":true,"status":"running","fields":10,"icon":"✦","version":"1.1.1"},{"id":"customRichPresence","title":"Custom Rich Presence","category":"Server","description":"Eigene Live-Präsenz mit Vorlagen und Mindestabstand.","enabled":true,"status":"attention","fields":17,"icon":"✧","version":"1.2.2"},{"id":"instantBanWords","title":"Instant Wort-Ban","category":"Moderation","description":"Entfernt Mitglieder bei verbotenen Begriffen mit Team-Ausnahmen.","enabled":true,"status":"blocked","fields":24,"icon":"❖","version":"1.3.0"},{"id":"general","title":"Allgemein","category":"Server","description":"Basiseinstellungen, Sprache, Präfix und Standardkanäle.","enabled":true,"status":"ready","fields":31,"icon":"▲","version":"1.4.1"},{"id":"moderation","title":"Moderationsassistent","category":"Moderation","description":"Verwarnungen, Timeouts und Incidents mit Rollenprüfung.","enabled":false,"status":"disabled","fields":38,"icon":"●","version":"1.0.2"},{"id":"imageModeration","title":"KI-Bildmoderation","category":"Moderation","description":"Lokale Bildprüfung mit Prüfliste und Teamentscheidung.","enabled":true,"status":"attention","fields":8,"icon":"◇","version":"1.1.0"},{"id":"welcomeFarewell","title":"Welcome / Farewell","category":"Server","description":"Begrüßung und Verabschiedung mit Rollen und Embeds.","enabled":true,"status":"ready","fields":15,"icon":"⬢","version":"1.2.1"},{"id":"birthdays","title":"Geburtstage","category":"Server","description":"Tägliche Glückwünsche, Geburtstagsrolle und Schaltjahr-Regel.","enabled":true,"status":"running","fields":22,"icon":"☾","version":"1.3.2"},{"id":"autoresponder","title":"Auto Responder","category":"Server","description":"Regelbasierte Antworten mit Cooldown und Doppelpost-Schutz.","enabled":true,"status":"attention","fields":29,"icon":"★","version":"1.4.0"},{"id":"levels","title":"Leveling","category":"Community","description":"Erfahrung für Chat und Sprache mit Levelrollen und Panels.","enabled":true,"status":"blocked","fields":36,"icon":"✶","version":"1.0.1"},{"id":"activityRace","title":"Aktivitäts-Liga","category":"Community","description":"Tägliche, wöchentliche und monatliche Ranglisten mit Abschluss-Threads.","enabled":true,"status":"ready","fields":6,"icon":"⬣","version":"1.1.2"},{"id":"tickets","title":"Support-Tickets","category":"Community","description":"Ticket-Panel, Modal, Kanal und gesperrter Lebenszyklus.","enabled":false,"status":"disabled","fields":13,"icon":"◆","version":"1.2.0"},{"id":"logging","title":"Serverprotokoll","category":"Server","description":"Spiegelt Änderungen als Embeds in Team-Logkanäle.","enabled":true,"status":"attention","fields":20,"icon":"✦","version":"1.3.1"},{"id":"forumCleaner","title":"Forum-Cleaner","category":"Server","description":"Bereinigt ausgewählte Foren nach Regeln und Prüfung.","enabled":true,"status":"ready","fields":27,"icon":"✧","version":"1.4.2"},{"id":"steamWorkshop","title":"Steam Workshop","category":"Community","description":"Veröffentlicht Workshop-Mods als geprüftes Katalog-Embed.","enabled":true,"status":"running","fields":34,"icon":"❖","version":"1.0.0"},{"id":"emojiManager","title":"Emoji-Verwaltung","category":"Server","description":"Importiert, benennt um und zeigt Emojis mit Historie.","enabled":true,"status":"attention","fields":4,"icon":"▲","version":"1.1.1"},{"id":"voiceChatCleaner","title":"Voice-Chat-Cleaner","category":"Community","description":"Räumt leere oder verwaiste Sprachkanäle auf.","enabled":true,"status":"blocked","fields":11,"icon":"●","version":"1.2.2"},{"id":"tempVoice","title":"TempVoice","category":"Community","description":"Temporäre Sprachkanäle mit Panel, Rechten und Profilen.","enabled":true,"status":"ready","fields":18,"icon":"◇","version":"1.3.0"},{"id":"publicCallVote","title":"Public-Call-Moderation","category":"Community","description":"Abstimmung über öffentliche Sprachrunden mit Sperren.","enabled":false,"status":"disabled","fields":25,"icon":"⬢","version":"1.4.1"},{"id":"serverBackup","title":"Server-Backup","category":"System","description":"Sichert und vergleicht die Serverstruktur mit Wiederherstellungsvorschau.","enabled":true,"status":"attention","fields":32,"icon":"☾","version":"1.0.2"},{"id":"memberManagement","title":"Member Management","category":"Server","description":"Mitgliedersuche, Rollen, Voice-Aktivität und Mitgliederakte.","enabled":true,"status":"ready","fields":39,"icon":"★","version":"1.1.0"},{"id":"autoRole","title":"Automatische Beitrittsrollen","category":"Server","description":"Vergibt Rollen nach Regeln bei Beitritt und über Scan-Jobs.","enabled":true,"status":"running","fields":9,"icon":"✶","version":"1.2.1"},{"id":"roleSwap","title":"Rollen-Tausch","category":"Server","description":"Tauscht Rollen zeitlich begrenzt nach Regelwerk.","enabled":true,"status":"attention","fields":16,"icon":"⬣","version":"1.3.2"},{"id":"counting","title":"Zähl-Kanal","category":"Community","description":"Zählspiel mit Regeln, Sperren und Reset.","enabled":true,"status":"blocked","fields":23,"icon":"◆","version":"1.4.0"},{"id":"serverTagTracker","title":"Server-Tag-Tracker","category":"Server","description":"Koppelt eine Rolle an den Server-Tag und gleicht ab.","enabled":true,"status":"ready","fields":30,"icon":"✦","version":"1.0.1"},{"id":"boostRoles","title":"Booster-Rollen","category":"Server","description":"Staffelrollen, Farbrollen, Rollentrenner und Boost-Abgleich.","enabled":false,"status":"disabled","fields":37,"icon":"✧","version":"1.1.2"},{"id":"heavenEconomy","title":"Heaven Coins & VIP","category":"Economy","description":"Coins, Konten, Transaktionen, VIP-Panels und Boost-Meilensteine.","enabled":true,"status":"attention","fields":7,"icon":"❖","version":"1.2.0"},{"id":"antiraid","title":"Raid-Schutz","category":"Moderation","description":"Erkennt Massenbeitritte und Spam und greift schwellenbasiert ein.","enabled":true,"status":"ready","fields":14,"icon":"▲","version":"1.3.1"},{"id":"memberVerify","title":"Mitglieder-Verifizierung","category":"Server","description":"Verify V5: Interaktion, Gespräch, Prüfung, Entscheidung, Journal.","enabled":true,"status":"running","fields":21,"icon":"●","version":"1.4.2"},{"id":"botUpdates","title":"Bot-Updates","category":"System","description":"Update-Hinweise und Changelog als Discord-Panel.","enabled":true,"status":"attention","fields":28,"icon":"◇","version":"1.0.0"},{"id":"roleSaver","title":"Rollen-Saver","category":"Server","description":"Sichert Rollen und stellt sie nach einem Rejoin wieder her.","enabled":true,"status":"blocked","fields":35,"icon":"⬢","version":"1.1.1"},{"id":"inactiveReminder","title":"Inaktivitäts-Erinnerung","category":"Community","description":"Ermittelt inaktive Mitglieder anhand belegter Voice-Abdeckung.","enabled":true,"status":"ready","fields":5,"icon":"☾","version":"1.2.2"}]};
+  const STORE = {
+    favorites: "fhcc5-phase04-preview-favorites",
+    theme: "fhcc5-phase04-preview-theme",
+    accent: "fhcc5-phase04-preview-accent",
+    animations: "fhcc5-phase04-preview-animations"
+  };
+  const STATUS_LABEL = { ready: "Bereit", running: "Läuft", attention: "Prüfen", blocked: "Blockiert", disabled: "Deaktiviert" };
+  const VIEW_LABEL = { overview: "Übersicht", catalog: "Modulkatalog", favorites: "Favoriten", tokens: "Design-Bausteine" };
+  const STATUS = ["ready", "running", "attention", "blocked", "disabled"];
+
+  function safeGet(key, fallback) {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+  }
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Vorschau läuft auch ohne Speicher */ }
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const modulesById = new Map(DATA.modules.map((m) => [m.id, m]));
+  const state = {
+    view: "overview",
+    query: "",
+    category: "Alle",
+    status: "alle",
+    onlyFavorites: false,
+    favorites: new Set(),
+    theme: safeGet(STORE.theme, "dark"),
+    accent: safeGet(STORE.accent, "aurora"),
+    animations: safeGet(STORE.animations, "on"),
+    dialogId: null
+  };
+  try {
+    const saved = JSON.parse(safeGet(STORE.favorites, "[]"));
+    if (Array.isArray(saved)) saved.forEach((id) => { if (modulesById.has(id)) state.favorites.add(id); });
+  } catch { /* alte oder kaputte Auswahl ignorieren */ }
+  if (!DATA.themes.some((t) => t.id === state.theme)) state.theme = "dark";
+  if (!DATA.accents.some((a) => a.id === state.accent)) state.accent = "aurora";
+  if (state.animations !== "on" && state.animations !== "off") state.animations = "on";
+  const params = new URLSearchParams(location.search);
+  if (VIEW_LABEL[params.get("view")]) state.view = params.get("view");
+  if (DATA.themes.some((t) => t.id === params.get("theme"))) state.theme = params.get("theme");
+  if (DATA.accents.some((a) => a.id === params.get("accent"))) state.accent = params.get("accent");
+  if (params.get("animations") === "off" || params.get("animations") === "on") state.animations = params.get("animations");
+
+  /* ---------- Sterne ---------- */
+  (function buildStars() {
+    const host = $("#stars");
+    let seed = 20261219;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 90; i++) {
+      const star = document.createElement("i");
+      const size = rnd() < 0.2 ? 3 : 2;
+      star.style.left = (rnd() * 100).toFixed(2) + "%";
+      star.style.top = (rnd() * 100).toFixed(2) + "%";
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.opacity = (0.25 + rnd() * 0.65).toFixed(2);
+      star.style.animationDelay = (rnd() * 4).toFixed(2) + "s";
+      star.style.animationDuration = (2.6 + rnd() * 3.4).toFixed(2) + "s";
+      frag.appendChild(star);
+    }
+    host.appendChild(frag);
+  })();
+
+  /* ---------- Darstellung ---------- */
+  function applyAppearance() {
+    const root = document.documentElement;
+    root.dataset.theme = state.theme;
+    root.dataset.accent = state.accent;
+    root.dataset.animations = state.animations;
+    $$("[data-theme-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === state.theme)));
+    $$(".swatch").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.accentBtn === state.accent)));
+    const accent = DATA.accents.find((a) => a.id === state.accent);
+    $("#accent-name").textContent = accent ? accent.name : "";
+    const theme = DATA.themes.find((t) => t.id === state.theme);
+    $("#token-context").textContent = (theme ? theme.label : state.theme) + " · " + (accent ? accent.name : state.accent);
+    $("#anim-toggle").setAttribute("aria-checked", String(state.animations === "on"));
+    $("#quick-theme").textContent = state.theme === "dark" ? "◐" : "◑";
+    renderTokens();
+  }
+  function setTheme(theme, announce = true) {
+    if (!DATA.themes.some((t) => t.id === theme)) return;
+    state.theme = theme;
+    safeSet(STORE.theme, theme);
+    applyAppearance();
+    if (announce) toast("Farbschema: " + (theme === "dark" ? "Dunkel" : "Hell"));
+  }
+  function setAccent(accent, announce = true) {
+    if (!DATA.accents.some((a) => a.id === accent)) return;
+    state.accent = accent;
+    safeSet(STORE.accent, accent);
+    applyAppearance();
+    if (announce) toast("Akzentfarbe: " + DATA.accents.find((a) => a.id === accent).name);
+  }
+
+  function buildSwatches() {
+    const host = $("#swatches");
+    host.innerHTML = DATA.accents.map((a) =>
+      `<button class="swatch" type="button" data-accent-btn="${esc(a.id)}" aria-pressed="false" aria-label="Akzentfarbe ${esc(a.name)}" title="${esc(a.name)}" style="background:${esc(a.color)}"></button>`
+    ).join("");
+    host.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-accent-btn]");
+      if (btn) setAccent(btn.dataset.accentBtn);
+    });
+    $("#accent-row").innerHTML = DATA.accents.map((a) =>
+      `<span class="accent-card"><i style="background:${esc(a.color)}"></i>${esc(a.name)} <code style="font-family:var(--mono);font-size:11px;color:var(--muted)">${esc(a.color)}</code></span>`
+    ).join("");
+  }
+
+  /* ---------- Toast ---------- */
+  let toastTimer = null;
+  function toast(message) {
+    const el = $("#toast");
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  /* ---------- Navigation ---------- */
+  function setView(view, { focus = false } = {}) {
+    if (!VIEW_LABEL[view]) view = "overview";
+    state.view = view;
+    $$("[data-view]").forEach((sec) => { sec.hidden = sec.dataset.view !== view; });
+    $$("[data-nav]").forEach((btn) => {
+      if (btn.dataset.nav === view) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    $("#view-label").textContent = VIEW_LABEL[view];
+    if (view === "favorites") renderFavorites();
+    if (view === "catalog") {
+      renderCatalog();
+      if (focus) $("#module-search").focus();
+    }
+    if (view === "tokens") renderTokens();
+    const content = $("#content");
+    if (content) content.scrollTop = 0;
+  }
+
+  /* ---------- Übersicht ---------- */
+  function renderStats() {
+    $("#stat-grid").innerHTML = DATA.dashboard.stats.map((s) =>
+      `<div class="stat">
+        <div class="stat-label"><span>${esc(s.label)}</span><span class="sim-mark" title="Simulierter Wert">Simuliert</span></div>
+        <div class="stat-value">${esc(s.value)}</div>
+        <div class="stat-delta">${esc(s.delta)}</div>
+      </div>`
+    ).join("");
+  }
+
+  /* ---------- Modulkatalog ---------- */
+  function buildCategorySelect() {
+    const sel = $("#module-category");
+    sel.innerHTML = DATA.categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    sel.value = state.category;
+  }
+  function filteredModules() {
+    const q = state.query.trim().toLowerCase();
+    return DATA.modules.filter((m) => {
+      if (state.category !== "Alle" && m.category !== state.category) return false;
+      if (state.status !== "alle" && m.status !== state.status) return false;
+      if (state.onlyFavorites && !state.favorites.has(m.id)) return false;
+      if (q && !(m.title + " " + m.description + " " + m.category + " " + m.id).toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+  function cardHtml(m) {
+    const fav = state.favorites.has(m.id);
+    const statusLabel = STATUS_LABEL[m.status] || m.status;
+    return `<article class="module-card" data-id="${esc(m.id)}">
+      <div class="mc-top">
+        <span class="mc-icon" aria-hidden="true">${esc(m.icon || "◆")}</span>
+        <button class="fav-btn" type="button" data-fav="${esc(m.id)}" aria-pressed="${fav}" aria-label="${esc(m.title)} ${fav ? "aus Favoriten entfernen" : "zu Favoriten hinzufügen"}" title="${fav ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen"}">${fav ? "★" : "☆"}</button>
+      </div>
+      <h3>${esc(m.title)}</h3>
+      <p class="mc-desc">${esc(m.description)}</p>
+      <div class="mc-meta">
+        <span class="chip">${esc(m.category)}</span>
+        <span class="badge badge-${esc(m.status)}">${esc(statusLabel)}</span>
+      </div>
+      <div class="mc-foot">
+        <span>${esc(m.fields)} Felder · v${esc(m.version || "1.0.0")}</span>
+        <button class="btn btn-ghost" type="button" data-open="${esc(m.id)}">Details</button>
+      </div>
+    </article>`;
+  }
+  function renderCatalog() {
+    const list = filteredModules();
+    const grid = $("#module-grid");
+    grid.innerHTML = list.length
+      ? list.map(cardHtml).join("")
+      : `<div class="empty" style="grid-column:1/-1">
+          <span class="empty-ico" aria-hidden="true">⌕</span>
+          <strong>Keine Module gefunden</strong>
+          Ändere Suche, Kategorie oder Status, um wieder Module zu sehen.
+        </div>`;
+    const favFilter = state.onlyFavorites ? " · nur Favoriten" : "";
+    $("#result-count").innerHTML = `<strong>${list.length} von ${DATA.modules.length} Modulen</strong> angezeigt${favFilter}`;
+    $("#only-favs").setAttribute("aria-pressed", String(state.onlyFavorites));
+    $("#catalog-count").textContent = String(DATA.modules.length);
+    $("#fav-count").textContent = String(state.favorites.size);
+  }
+  function renderFavorites() {
+    const list = DATA.modules.filter((m) => state.favorites.has(m.id));
+    const grid = $("#favorites-grid");
+    grid.innerHTML = list.length
+      ? list.map(cardHtml).join("")
+      : `<div class="empty" style="grid-column:1/-1">
+          <span class="empty-ico" aria-hidden="true">★</span>
+          <strong>Noch keine Favoriten</strong>
+          Markiere ein Modul im Katalog mit dem Stern. Die Auswahl bleibt lokal gespeichert.
+        </div>`;
+    $("#fav-result").innerHTML = `<strong>${list.length} Favorit${list.length === 1 ? "" : "en"}</strong> gespeichert`;
+    $("#fav-count").textContent = String(state.favorites.size);
+    const catalogFavs = $("#only-favs");
+    if (catalogFavs) catalogFavs.setAttribute("aria-pressed", String(state.onlyFavorites));
+  }
+  function toggleFavorite(id, forceValue) {
+    const m = modulesById.get(id);
+    if (!m) return;
+    const next = typeof forceValue === "boolean" ? forceValue : !state.favorites.has(id);
+    if (next) state.favorites.add(id); else state.favorites.delete(id);
+    safeSet(STORE.favorites, JSON.stringify(Array.from(state.favorites)));
+    renderCatalog();
+    renderFavorites();
+    if (state.dialogId === id) syncDialogFav();
+    toast(next ? `Favorit hinzugefügt: ${m.title}` : `Aus Favoriten entfernt: ${m.title}`);
+  }
+  function resetFilters() {
+    state.query = "";
+    state.category = "Alle";
+    state.status = "alle";
+    state.onlyFavorites = false;
+    $("#module-search").value = "";
+    $("#module-category").value = "Alle";
+    $("#module-status").value = "alle";
+    renderCatalog();
+  }
+
+  /* ---------- Dialog ---------- */
+  const dialog = $("#module-dialog");
+  function openModule(id) {
+    const m = modulesById.get(id);
+    if (!m) return;
+    state.dialogId = id;
+    $("#modal-icon").textContent = m.icon || "◆";
+    $("#modal-title").textContent = m.title;
+    $("#modal-sub").textContent = `Modul-ID: ${m.id}`;
+    $("#modal-desc").textContent = m.description;
+    $("#modal-category").textContent = m.category;
+    $("#modal-status").textContent = STATUS_LABEL[m.status] || m.status;
+    $("#modal-fields").textContent = `${m.fields} Felder`;
+    $("#modal-version").textContent = `v${m.version || "1.0.0"}`;
+    syncDialogFav();
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  }
+  function syncDialogFav() {
+    const fav = state.favorites.has(state.dialogId);
+    const btn = $("#modal-fav");
+    btn.setAttribute("aria-pressed", String(fav));
+    btn.textContent = fav ? "★ Favorit" : "☆ Favorit";
+  }
+  function closeModule() {
+    if (dialog.open && typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+    state.dialogId = null;
+  }
+  dialog.addEventListener("close", () => { state.dialogId = null; });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) closeModule(); });
+  $("#modal-close").addEventListener("click", closeModule);
+  $("#modal-ok").addEventListener("click", closeModule);
+  $("#modal-fav").addEventListener("click", () => { if (state.dialogId) toggleFavorite(state.dialogId); });
+
+  /* ---------- Design-Bausteine ---------- */
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function renderTokens() {
+    const host = $("#token-swatches");
+    if (!host) return;
+    const rows = [
+      ["Hintergrund", "--bg"], ["Fläche", "--surface"], ["Fläche erhöht", "--surface-2"],
+      ["Text", "--text"], ["Gedämpfter Text", "--muted"], ["Akzent", "--accent"], ["Akzent hell", "--accent-glow"]
+    ];
+    host.innerHTML = rows.map(([label, v]) =>
+      `<div class="token-card">
+        <h3>${esc(label)}</h3>
+        <div class="sw-row"><span class="sw-dot" style="background:var(${v})"></span><span>${esc(label)}</span><code>${esc(v)}</code></div>
+        <div class="sw-row"><span class="sw-dot" style="background:var(${v})"></span><span>Wert</span><code>${esc(cssVar(v))}</code></div>
+      </div>`
+    ).join("");
+  }
+
+  /* ---------- Ereignisse ---------- */
+  $$("[data-nav]").forEach((btn) => btn.addEventListener("click", () => setView(btn.dataset.nav)));
+  document.addEventListener("click", (e) => {
+    const goto = e.target.closest("[data-goto]");
+    if (goto) { setView(goto.dataset.goto); return; }
+    const open = e.target.closest("[data-open]");
+    if (open) { openModule(open.dataset.open); return; }
+    const fav = e.target.closest("[data-fav]");
+    if (fav) { toggleFavorite(fav.dataset.fav); return; }
+    const tst = e.target.closest("[data-toast]");
+    if (tst) { toast(tst.dataset.toast); }
+  });
+
+  $$("[data-theme-btn]").forEach((btn) => btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn)));
+  $("#quick-theme").addEventListener("click", () => setTheme(state.theme === "dark" ? "light" : "dark"));
+  $("#anim-toggle").addEventListener("click", () => {
+    state.animations = state.animations === "on" ? "off" : "on";
+    safeSet(STORE.animations, state.animations);
+    applyAppearance();
+    toast("Animationen: " + (state.animations === "on" ? "An" : "Aus"));
+  });
+
+  $("#module-search").addEventListener("input", (e) => { state.query = e.target.value; renderCatalog(); });
+  $("#module-category").addEventListener("change", (e) => { state.category = e.target.value; renderCatalog(); });
+  $("#module-status").addEventListener("change", (e) => { state.status = e.target.value; renderCatalog(); });
+  $("#only-favs").addEventListener("click", () => { state.onlyFavorites = !state.onlyFavorites; renderCatalog(); });
+  $("#reset-filter").addEventListener("click", resetFilters);
+  $("#fav-to-catalog").addEventListener("click", () => setView("catalog"));
+  $("#catalog-filter").addEventListener("submit", (e) => e.preventDefault());
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && dialog.open) { closeModule(); return; }
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && ["1", "2", "3", "4"].includes(e.key)) {
+      e.preventDefault();
+      const order = ["overview", "catalog", "favorites", "tokens"];
+      setView(order[Number(e.key) - 1]);
+      return;
+    }
+    if (e.key === "/" && state.view === "catalog" && !dialog.open) {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        $("#module-search").focus();
+      }
+    }
+  });
+
+  /* ---------- Start ---------- */
+  buildSwatches();
+  buildCategorySelect();
+  renderStats();
+  applyAppearance();
+  renderCatalog();
+  renderFavorites();
+  setView(state.view);
+})();
+</script>
+</body>
+</html>
