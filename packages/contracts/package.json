@@ -1,0 +1,21 @@
+{
+  "name": "@fhcc5/contracts",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "FHCC 5.0 – versionierte API-Verträge, Fehlercodes, Status- und Moduldefinitionen",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@fhcc5/shared": "0.3.0",
+    "zod": "^4.1.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --config ../../vitest.config.ts"
+  }
+}

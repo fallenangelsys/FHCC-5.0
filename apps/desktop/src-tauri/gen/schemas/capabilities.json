@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Minimale Berechtigungen für das technische FHCC-5.0-Hauptfenster. Nur Kern-Standardberechtigungen; keine Dateisystem-, Shell-, HTTP- oder Dialog-Plugins. Alle privilegierten Aktionen laufen über explizit freigegebene, validierte Rust-Kommandos.","local":true,"windows":["main"],"permissions":["core:default"]}}

@@ -1,13 +1,17 @@
 {
   "name": "fhcc-5.0",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Fallen Heaven Control Center 5.0 – Phase 01–02: Bestandsaufnahme und Technologievergleich (keine produktive App)",
+  "description": "Fallen Heaven Control Center 5.0 – Phase 03: Anwendungsarchitektur und technisches Fundament (Tauri 2, Rust, React, TypeScript, Node.js)",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=24"
   },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "lint": "eslint .",
@@ -20,11 +24,28 @@
     "bench": "node scripts/benchmarks.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "hooks:install": "node scripts/install-hooks.mjs",
-    "verify": "npm run check:syntax && npm run check:json && npm run lint && npm run check:docs && npm test && npm run check:prototypes && npm run check:secrets"
+    "build:node": "tsc -b packages/shared packages/contracts packages/configuration packages/diagnostics apps/engine",
+    "build:web": "npm run build:node && npm run build -w @fhcc5/desktop",
+    "build:rust": "npm run build -w @fhcc5/desktop && cargo build --features custom-protocol --manifest-path apps/desktop/src-tauri/Cargo.toml",
+    "build:app": "npm run build -w @fhcc5/desktop && cargo build --release --features custom-protocol --manifest-path apps/desktop/src-tauri/Cargo.toml",
+    "typecheck": "npm run build:node && tsc -p apps/desktop/tsconfig.json --noEmit",
+    "test:unit": "vitest run",
+    "test:process": "node --test tests/phase03/*.test.mjs",
+    "test:rust": "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml",
+    "phase03:sqlite": "npm run build:node && node apps/engine/dist/sqlite-check.js --out reports/phase-03/sqlite-compat.json",
+    "phase03:test": "npm run build:node && npm run typecheck && npm run test:unit && npm run test:process && npm run test:rust",
+    "verify": "npm run check:syntax && npm run check:json && npm run lint && npm run check:docs && npm test && npm run check:prototypes && npm run check:secrets",
+    "verify:phase03": "npm run check:syntax && npm run check:json && npm run lint && npm run check:docs && npm test && npm run phase03:test"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
     "eslint": "10.17.0",
-    "globals": "17.15.0"
+    "globals": "17.15.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
