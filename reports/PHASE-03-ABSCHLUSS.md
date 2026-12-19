@@ -1,6 +1,7 @@
 # FHCC 5.0 – Phase-03-Abschlussbericht
 
 Stand: 19.12.2026 · Technische Vorschau `0.3.0` · Branch `feature/phase-03-foundation`
+· **in `main` gemergt** (Merge-Commit `1e1a1d5`, siehe „Merge-Abschluss“ am Ende)
 
 **Grenze:** Phase 03 ist technisch abgeschlossen und endet hier. Es wurde
 **keine** Phase 04 begonnen, **kein** endgültiges Design festgelegt, **keine**
@@ -608,3 +609,21 @@ Vollständig in
   #1 bereit zur Prüfung, Issues #2–#9, Milestone 3.
 - **Grenze gewahrt:** keine Phase 04 begonnen, keine Migration, keine
   produktive Installation, kein Release.
+
+### Merge-Abschluss
+
+- **Merge von PR #1 nach `main`:** 19.12.2026, Merge-Commit
+  `1e1a1d5c7843570ce5cd570ec21127e1af96e922` (Branchspitze vor dem Merge:
+  `aa8bbf1a7a43d92d51f415e91ddd957482134325`).
+- **Erforderliche Prüfungen vor dem Merge:** alle 9 Check-Läufe für `aa8bbf1`
+  erfolgreich; Workflow `CI` (Push 50481324817, Pull Request 50481328359) und
+  `Prototype Release Builds` (Pull Request 50481328340) erfolgreich.
+- **Prüfungen nach dem Merge auf `main`:** Workflow `CI` (50483590477) und
+  `Prototype Release Builds` (50483590514) für `1e1a1d5` erfolgreich.
+- **Issue #8:** mit diesem Abschluss geschlossen.
+- **Übergabe an Phase 04:** klickbare Vorschau unter
+  [design/phase-04-preview/](../design/phase-04-preview/README.md),
+  Umsetzungsplan unter [FHCC-5.0-PHASE-04-PLAN.md](../docs/FHCC-5.0-PHASE-04-PLAN.md).
+  Die offenen Tray- und DPI-Prüfungen sind als T-01/T-02 übernommen und
+  bleiben offen. Keine produktive Installation, keine Migration, keine
+  Bot-Integration, kein Release.

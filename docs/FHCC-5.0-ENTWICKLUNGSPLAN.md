@@ -1,7 +1,8 @@
 # FHCC 5.0 – Entwicklungsplan
 
-Stand 19.12.2026 · Phase 01–03 technisch abgeschlossen · Phase 04 als
-Entwurfsphase nach dem Merge von PR #1 freigegeben.
+Stand 19.12.2026 · Phase 01–03 abgeschlossen und in `main` gemergt
+(Merge-Commit `1e1a1d5`) · Phase-04-Vorschau und -Plan vorgelegt ·
+Implementierung von Phase 04 bis zur Abschnittsfreigabe gesperrt.
 
 ## 1. Ziel
 
@@ -18,8 +19,8 @@ technische Altlasten.
 | --- | --- | --- | --- | --- |
 | 01 | Bestandsaufnahme und Architekturplanung | Quellcode-Inventar, Funktionsmatrix, Architektur IST, technische Schulden, GitHub-Grundlage | Owner (Phase 01–02 erteilt) | **abgeschlossen** |
 | 02 | Technologievergleich: Electron, Tauri und GPUI | Recherche, drei Prototypen, Messungen, Screenshots, Entscheidungsmatrix, Empfehlung | Owner (Phase 01–02 erteilt) | **abgeschlossen**, Entscheidung offen |
-| 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | **geprüft**, Merge nach bestandenen Prüfungen freigegeben |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix | Owner | Entwürfe nach PR #1, Einzelabnahme vor Einbau |
+| 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | **abgeschlossen**, in `main` gemergt (`1e1a1d5`) |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix | Owner je Abschnitt | **Vorschau und Plan vorgelegt**; Einzelabnahme vor Einbau |
 | 05 | Navigation und Dashboard | Hauptnavigation, Command-Palette, Dashboard, Benachrichtigungen | Owner | gesperrt |
 | 06 | Vollständige Modul-Neugestaltung | 33 Module einzeln mit Owner besprechen und umsetzen | Owner je Modul | gesperrt |
 | 07 | Integration der Bot-Engine | Engine-Anbindung, Prozessaufsicht, Einzelinstanz, Health, Start/Stopp | Owner | gesperrt |
@@ -29,8 +30,10 @@ technische Altlasten.
 | 11 | Installer, Updates und Wiederherstellung | Signatur, Update-Kanal, Rollback, Backup/Restore, Erststart-Sicherheit | Owner | gesperrt |
 | 12 | Finale Produktivabnahme | Abnahmekatalog, Sichtprüfung, Owner-Freigabe, kontrollierte Installation | Owner | gesperrt |
 
-Die Milestones sind im Repository angelegt. Phase 01–03 sind umgesetzt;
-Die Freigabe von Phase 04 gilt für Vorschauen. Phase 05–12 bleiben gesperrt.
+Die Milestones sind im Repository angelegt. Phase 01–03 sind umgesetzt und in
+`main` gemergt. Die Freigabe von Phase 04 gilt für Vorschauen und die
+Abschnittsabnahme; die Implementierung beginnt nach Freigabe F1/F2 aus
+[PHASE-04-PLAN](FHCC-5.0-PHASE-04-PLAN.md). Phase 05–12 bleiben gesperrt.
 
 ## 3. Git-Strategie
 
@@ -124,11 +127,17 @@ Die vollständige Risikoliste steht in
 
 ## 8. Nächster Schritt
 
-Nach dem Merge von PR #1 folgt eine interaktive Vorschau. Die offenen
-[Bildbefunde aus Phase 03](../reports/PHASE-03-ABSCHLUSS.md) in Abschnitt 16
-sind in die Prüfung aufzunehmen. Jede größere Gestaltung wird dem Owner
-vor dem Einbau gezeigt. Die Freigabe eines Entwurfs umfasst ausschließlich
-den vorgestellten Abschnitt.
+PR #1 ist in `main` gemergt. Die interaktive Vorschau liegt in
+[design/phase-04-preview/](../design/phase-04-preview/README.md), der
+vollständige Umsetzungsplan in [FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md).
+Der Owner prüft die Vorschau (Freigabepunkt F1) und gibt danach die
+Designrichtung und die ersten Tokens frei (F2). Die offenen Bildbefunde aus
+Phase 03 (Abschnitt 16 des Abschlussberichts) sind eingearbeitet. Die offenen
+praktischen Prüfungen Tray-Sichtprüfung und echte Windows-DPI-Skalierung
+125 %/150 % sind als Aufgaben T-01 und T-02 in Abschnitt 4 des Phase-04-Plans
+erfasst und bleiben bis zur Durchführung offen (O-14). Jede größere
+Gestaltung wird dem Owner vor dem Einbau gezeigt. Die Freigabe eines Entwurfs
+umfasst ausschließlich den vorgestellten Abschnitt.
 
 ## 9. Phase 03 – Umfang und Ergebnis
 
@@ -156,6 +165,21 @@ den vorgestellten Abschnitt.
 - Praktische Prüfung echter Windows-DPI-Skalierung 125/150 % (Phase 03 prüfte
   WebView-Zoomstufen bei 100-%-Systemskalierung) und manueller Sichtblick auf
   Tray-Symbol und -Menü (UIA-Automatisierung unter Windows 11 ohne Treffer).
+  Beide sind als T-01/T-02 im [Phase-04-Plan](FHCC-5.0-PHASE-04-PLAN.md)
+  Abschnitt 4 übernommen und bleiben bis zur Durchführung offen.
+
+## 10. Phase 04 – Vorschau und Plan
+
+- **Vorschau:** [design/phase-04-preview/](../design/phase-04-preview/README.md)
+  ist eine eigenständige, klickbare HTML-Datei mit Navigation, Farbwechsel
+  (Dunkel/Hell, fünf Akzente), Favoriten und responsivem Modulkatalog. Sie
+  nutzt ausschließlich synthetische Daten und ist nicht in `apps/desktop`
+  eingebaut.
+- **Plan:** [FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md) beschreibt
+  die Arbeitspakete P04-01 bis P04-11, die Freigabepunkte F1 bis F7 und die
+  offenen praktischen Prüfungen T-01/T-02.
+- **Status:** Entwurf abgeschlossen; die Implementierung beginnt erst nach
+  Freigabe der Vorschau und der einzelnen Designabschnitte.
 - Offene Owner-Entscheidungen siehe
   [ARCHITEKTUR-ENTSCHEIDUNGEN.md](architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md)
   und [FHCC-5.0-OFFENE-PUNKTE.md](FHCC-5.0-OFFENE-PUNKTE.md).

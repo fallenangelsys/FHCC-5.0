@@ -4,6 +4,31 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
 *Keep a Changelog*; Versionen vor der Technologieentscheidung sind
 Vorabstände ohne Produktrelease.
 
+## [Unveröffentlicht] – 2026-12-19
+
+Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
+Designabnahme, keine produktive Installation, keine Migration.**
+
+### Hinzugefügt
+
+- Klickbare Phase-04-Vorschau (`design/phase-04-preview/`): Navigation,
+  Farbwechsel (Dunkel/Hell, fünf Akzente), Favoriten, responsiver
+  Modulkatalog mit 33 synthetischen Modulen, Detail-Dialog,
+  Design-Bausteine, Sternenhimmel abschaltbar; eigenständige HTML-Datei,
+  erzeugt mit `scripts/build-phase04-preview.mjs`.
+- Phase-04-Umsetzungsplan `docs/FHCC-5.0-PHASE-04-PLAN.md` mit Arbeitspaketen
+  P04-01 bis P04-11, Freigabepunkten F1–F7 und den Aufgaben T-01/T-02 für die
+  offenen Tray- und DPI-Prüfungen.
+- 8 Vorschau-Aufnahmen unter `reports/screenshots/phase04-preview/`.
+
+### Geändert
+
+- PR #1 in `main` gemergt (Merge-Commit `1e1a1d5`); CI und Prototype Release
+  Builds für `aa8bbf1` und `1e1a1d5` erfolgreich; Issue #8 geschlossen.
+- Phase-03-Abschlussbericht um den Merge-Abschluss ergänzt.
+- README, Entwicklungsplan und offene Punkte auf den Stand nach dem Merge und
+  die Phase-04-Vorschau synchronisiert; O-14 bleibt mit T-01/T-02 offen.
+
 ## [0.3.0-phase03] – 2026-12-18
 
 Phase 03: Anwendungsarchitektur und technisches Fundament.
