@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-18T22:14:20.416Z",
+  "environment": {
+    "runtime": "Node.js v24.22.1 (ohne Electron)",
+    "platform": "win32",
+    "arch": "x64",
+    "nativeModule": "better-sqlite3 13.0.2",
+    "electronUsed": false,
+    "database": "isolierte synthetische Testdatenbanken im temporären Verzeichnis"
+  },
+  "results": [
+    {
+      "name": "open-read-write",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 15.42
+    },
+    {
+      "name": "transaction-commit",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 7.37
+    },
+    {
+      "name": "transaction-rollback",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 2.71
+    },
+    {
+      "name": "integrity-check",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 3.98
+    },
+    {
+      "name": "backup",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 13.37
+    },
+    {
+      "name": "restore",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 4.6
+    },
+    {
+      "name": "locked-database",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 173.81
+    },
+    {
+      "name": "corrupted-database",
+      "status": "passed",
+      "detail": "ok",
+      "durationMs": 1.05
+    }
+  ],
+  "allPassed": true,
+  "sizeBytes": null,
+  "note": "Keine produktiven Datenbanken geöffnet oder verändert. Testdatenbanken wurden nach dem Lauf gelöscht."
+}

@@ -1,0 +1,492 @@
+# FHCC 5.0 – Phase-03-Abschlussbericht
+
+Stand: 18.12.2026 · Technische Vorschau `0.3.0` · Branch `feature/phase-03-foundation`
+
+**Grenze:** Phase 03 ist technisch abgeschlossen und endet hier. Es wurde
+**keine** Phase 04 begonnen, **kein** endgültiges Design festgelegt, **keine**
+fachliche Modulimplementierung und **keine** produktive Bot-Integration
+erstellt, **keine** Daten migriert, **keine** produktive Installation
+durchgeführt und **kein** Release veröffentlicht. Die produktive
+FHCC-4.2-Installation blieb unverändert. Die unabhängige Prüfung und die
+Owner-Freigabe stehen aus.
+
+Die Nachweise sind auf GitHub im Branch `feature/phase-03-foundation` und in
+Pull Request #1 abgelegt. Alle Nachweise verwenden ausschließlich synthetische
+Daten und isolierte Testverzeichnisse.
+
+## 1. Repository-URL
+
+<https://github.com/fallenangelsys/FHCC-5.0> (öffentlich; Phase-01/02-Stand
+auf `main`, Phase-03-Stand auf dem Feature-Branch).
+
+## 2. Entwicklungsbranch
+
+`feature/phase-03-foundation` (von `develop`/`main` abgezweigt), Pull Request
+**#1** gegen `main`. Die bisherigen Phase-01/02-Nachweise auf `main` sind
+erhalten und wurden nicht verändert.
+
+## 3. Commit-Hash
+
+- Implementierungs- und Doku-Commit: _(wird nach dem Commit und den
+  CI-Läufen hier eingetragen)_
+- Finale Branchspitze: _(wird nach Abschluss von Prüfung, Audit und
+  Doku-Abschluss hier eingetragen; siehe auch Pull Request #1)_
+
+## 4. Architekturübersicht
+
+Verbindliche Technologiewahl des Owners: **Tauri 2 + Rust** (Desktop-Client),
+**React + TypeScript** (Frontend), **Node.js/Discord.js** (Engine-Grundlage),
+**SQLite**, **Ollama/Halo unverändert**, **Git/GitHub**. Electron ist nicht
+mehr Grundlage.
+
+Sieben Schichten mit klarer Verantwortung ([FHCC-5.0-ARCHITEKTUR.md](../docs/architecture/FHCC-5.0-ARCHITEKTUR.md),
+mit Mermaid-Fluss- und Sequenzdiagramm):
+
+| Schicht | Inhalt in Phase 03 |
+| --- | --- |
+| A – Desktop-Client | `fhcc5-desktop.exe` (Tauri 2, Rust): Fenster, Tray, Fensterzustand, Engine-Client, DPAPI-Grundfunktion, gehärtete Capability/CSP/Navigation |
+| B – Frontend | React 19 + TypeScript strict, HashRouter, Seiten Dashboard/Module/Detail/Diagnose/Einstellungen/Über, zentrale Engine-Statusquelle |
+| C – FHCC Engine | synthetische Test-Engine (Node.js 24, nur `--test-mode`), keine Discord-Verbindung |
+| D – Halo AI | unverändert, nicht eingebunden |
+| E – Data Layer | SQLite-Nachweis (`better-sqlite3`), versionierte Konfiguration (atomar, `.bak`), JSONL-Logs, `engine.json` |
+| F – Security Layer | Loopback-Token, Request-IDs, Protokollversion, Rust-Allowlists, CSP, Capability `core:default`, Secret-Scan |
+| G – Diagnostics Layer | Statusmodell, strukturierte Fehler, `/api/v1/diagnostics`, rotierende redigierte Logs |
+
+Kommunikationsweg: Frontend → Tauri-Kommandos (16 Allowlist-Kommandos, kein
+Shell-/Datei-/SQL-Zugriff) → Rust-`EngineClient` (liest `engine.json` pro
+Anfrage neu, prüft Schema/Protokoll/Testmodus) → authentifiziertes
+Loopback-HTTP an die Engine. Der Token verlässt die native Schicht nie; das
+Frontend spricht nie direkt mit der Engine.
+
+Repository: npm-Workspaces-Monorepo mit `apps/{desktop,engine}` und
+`packages/{shared,contracts,configuration,diagnostics}`; Abhängigkeiten streng
+azyklisch (ADR-0004).
+
+## 5. Umgesetzte Komponenten
+
+| Komponente | Ort | Inhalt |
+| --- | --- | --- |
+| Desktop-Client | `apps/desktop/src-tauri/src/{main,lib,engine_client,window_state,dpapi,error}.rs` | Start mit Fehlerbehandlung, Fenster/Tray, Schließen in Tray, App-Beenden ≠ Engine-Stopp, Fensterzustand mit Rahmenkompensation, 16 Kommandos, Navigations-Allowlist |
+| Frontend | `apps/desktop/src/{api,state,components,pages}` | API-Brücke mit Zod, `EngineProvider` (2-s-Poll, Backoff ×1,5 bis max. 10 s, Generationszähler), `useResource` mit Stale-Schutz, Entwurf vs. bestätigte Konfiguration, Fehlergrenze, Tastaturgrundlage |
+| Test-Engine | `apps/engine/src/{main,args,http-server,state-file,instance-lock,config-service,logger,sqlite-check}.ts` | Testmodus-Zwang (Exit 2), Einzelinstanz-Lock (Exit 3), Crash-Simulation (Exit 70), sauberer Shutdown (Exit 0), 7 Routen unter `/api/v1`, Idempotenz, Größenlimits |
+| Verträge | `packages/contracts/src/` | `PROTOCOL_VERSION=1`, 8 Endpunkte, Zod-Schemas (`.strict()`), Fehlercodes, 33er-Modulregistry |
+| Konfiguration | `packages/configuration/src/` | Schema v1, Defaults, Validierung, Revision/`expectedRevision` (409), atomare Speicherung, `.bak`, nie automatisches Überschreiben beschädigter Stände |
+| Diagnose | `packages/diagnostics/src/` | Statusableitung (unbekannt ≠ 0/aktiv), Fehlertexte, Redaktion, rotierender JSONL-Logger |
+| Praxis-Harness | `scripts/phase03-practical.mjs`, `phase03-window.ps1`, `phase03-samples.ps1` | startet Release-EXE und echte Engine in isoliertem Temp-Verzeichnis, 32 Screenshots, Szenarien A–J, Fenster-/Tray-Prüfungen, RAM/CPU-Messungen, Bereinigung |
+| Dokumentation | `docs/architecture/*.md` (15), `reports/PHASE-02-NACHKORREKTUR.md`, dieser Bericht | Architektur, ADR-0001..0012, Diagramme, Teststrategie, Migrationsplan |
+
+## 6. Geänderte Dateien
+
+Vollständige dateigenaue Liste: Pull Request #1 bzw.
+`git diff --stat main...feature/phase-03-foundation`. Gruppen:
+
+- **Neu:** `apps/desktop/**`, `apps/engine/**`, `packages/**`,
+  `docs/architecture/**` (15 Dateien), `tests/phase03/engine-process.test.mjs`,
+  `scripts/phase03-*.{mjs,ps1}`, `tsconfig.base.json`, `vitest.config.ts`,
+  `reports/phase-03/*.json`, `reports/screenshots/phase03-desktop/*.png`
+  (32), dieser Bericht.
+- **Geändert:** `package.json`, `package-lock.json`,
+  `.github/workflows/ci.yml`, `README.md`, `CHANGELOG.md`,
+  `docs/FHCC-5.0-ENTWICKLUNGSPLAN.md`, `docs/FHCC-5.0-FUNKTIONSMATRIX.md`,
+  `scripts/check-docs.mjs`, `scripts/screenshots.mjs`,
+  `reports/PHASE-02-NACHKORREKTUR.md` (in den Phase-03-Commits),
+  `docs/architecture/TEST-STRATEGY.md` (Testanzahl).
+- **Nicht committet (lokal, per `.gitignore` ausgeschlossen):**
+  `node_modules/`, `dist/`, `target/`, `*.tsbuildinfo`, Release-EXE
+  `apps/desktop/src-tauri/target/release/fhcc5-desktop.exe`. Keine großen
+  Build-Dateien im Repository (Prüfung in `check-docs`).
+
+## 7. Ergebnisse der Phase-02-Nachkorrektur
+
+Alle acht Befunde P02-F01 bis P02-F08 sind umgesetzt und in
+[PHASE-02-NACHKORREKTUR.md](PHASE-02-NACHKORREKTUR.md) belegt:
+
+| Befund | Ergebnis |
+| --- | --- |
+| P02-F01 Statistik | Echte Median-/Mittel-/Min-/Max-/P95-Werte aus Rohwerten; fehlende Werte `null` mit Status; CSV-Spalten korrekt; Rohdaten bytegleich |
+| P02-F02 GPU unter Last | Lastpfad mit `-IncludeGpu`; vier Zustände (`not_measured`, `not_measurable`, `measurement_failed`, `available`); Nachmessung: Electron 101,54 MB / 7,54 %, Tauri 409,34 MB / 20,82 %, GPUI 33,98 MB / 1,06 % |
+| P02-F03 CPU | Zusätzlich normierte Gesamt-CPU (`cpuPercentTotal`) je Probe/Statistik/CSV; Werte je Kern erhalten; 16 logische Prozessoren |
+| P02-F04 GPUI-Tabelle | Virtualisierungsunterschied dokumentiert, Vergleichsgrenzen in TECHVERGLEICH/Matrix |
+| P02-F05 Tabellenüberlauf | Tauri-Prototyp korrigiert, 15 Tauri-Screenshots neu erzeugt, visuell geprüft, Manifest 45 Einträge |
+| P02-F06 Aggregation | Alle gültigen Wiederholungen berücksichtigt; Median der Laufwerte/P95 als Maximum dokumentiert |
+| P02-F07 Größenvergleich | Installer, ausgelieferte Dateien, installierte Größe, System-Runtime und spätere Engine-Größe getrennt; keine Behauptung zur Gesamtgröße |
+| P02-F08 GitHub Actions | Ursache: Repository-Ereigniszustellung an Actions-Dispatcher; Neu-Registrierung über Actions-Berechtigung; automatische Push-/PR-Läufe entstanden (u. a. CI 50404836638, CI-PR 50404843020, Prototype-PR 50404842990); CI für Phase 03 erweitert |
+
+Die Phase-03-CI-Läufe sind in Abschnitt 13 aufgeführt.
+
+## 8. Auswahl des IPC-Verfahrens und Begründung
+
+**Gewählt:** authentifiziertes **Loopback-HTTP** an `127.0.0.1:<zufälliger
+Port>` mit pro Start neuem 32-Byte-Bearer-Token (base64url), Request-ID
+(`x-fhcc-request-id`, 8–64 Zeichen), Protokollversion
+(`x-fhcc-protocol-version: 1`) und versionierten JSON-Envelopes
+(`{requestId, protocolVersion, data|error}`). Der **Windows-Named-Pipe** wird
+ausschließlich als benutzergebundener **Einzelinstanz-Lock** der Engine
+verwendet. Das Frontend sieht nur Tauri-Kommandos; der Rust-Client ist die
+einzige Stelle mit Port und Token. Details:
+[IPC-API-CONTRACTS.md](../docs/architecture/IPC-API-CONTRACTS.md),
+ADR-0002.
+
+**Begründung:** Request/Response mit Authentifizierung, typisierten Verträgen,
+Timeouts, Größenlimits, Idempotenz und guter Testbarkeit (Fake-Server, echte
+Node-Engine, Rust-Integrationstest) ist vollständig und transparent abbildbar;
+keine Plattformabhängigkeit im Datenweg; der Token bleibt nativ. WebSocket
+(bidirektional, aber ohne Vorteil in Phase 03), stdio-Pipes (koppeln den
+Engine-Lebenszyklus an die UI) und gRPC/COM/Shared Memory (unverhältnismäßig)
+wurden verworfen. Schutz: Bindung nur `127.0.0.1`, `Host` exakt
+`127.0.0.1:<port>`, `Origin`/`Sec-Fetch-Site` verboten (403), Token-Pflicht
+(401), Protokollversion (426), 64-KiB-Anfrage-/512-KiB-Antwort-/8-KiB-
+Konfigurationslimit, Idempotenz-Fingerabdruck 10 Minuten.
+
+## 9. Gewähltes Prozessmodell und Begründung
+
+**Gewählt:** eigener **Benutzerprozess** für die Engine (Node.js), vollständig
+getrennt von der Tauri-Oberfläche. Kein Windows-Dienst, kein Autostart, keine
+Registrierung, kein Start/Stopp der Engine durch die Oberfläche. Die
+Tauri-App startet nie eine Engine; die Test-Engine startet nur mit
+`--test-mode --data-dir <isoliert>`.
+
+| Aktion | Wirkung auf die Engine |
+| --- | --- |
+| Fenster schließen (Titelleisten-X oder `window_close`) | keine; Fenster wird in den Tray ausgeblendet, Fensterzustand gespeichert |
+| Oberfläche beenden (`app_quit`/Tray) | keine; nur die Oberfläche endet |
+| Engine stoppen (`engine_stop_test` mit `STOP_TEST_ENGINE`) | kontrollierter Shutdown: Exit 0, `engine.json` und Lock entfernt |
+
+**Begründung:** Der Bot-Dienst soll unabhängig von der Oberfläche laufen und
+einen UI-Absturz überleben; DPAPI-`CurrentUser` und `%LOCALAPPDATA%` bleiben
+später direkt nutzbar; keine Adminrechte, keine Systemänderung. Ein
+Windows-Dienst (Session 0/Dienstkonto) würde die Benutzerbindung der
+Credentials brechen und Adminrechte verlangen; ein Kindprozess der UI oder ein
+kombinierter Prozess würde die geforderte Isolierung verletzen. Details:
+[PROCESS-LIFECYCLE.md](../docs/architecture/PROCESS-LIFECYCLE.md), ADR-0003.
+Exit-Codes: 0 sauber, 2 ohne `--test-mode`/Argfehler, 3 bereits belegt
+(Mehrfachstart), 70 simulierter Absturz (stale `engine.json` bleibt liegen).
+
+## 10. Ergebnis der SQLite-Kompatibilitätsprüfung
+
+**Bestanden: 8 von 8 Prüfungen** (`reports/phase-03/sqlite-compat.json`,
+`npm run phase03:sqlite`). Umgebung: Node.js `v24.22.1` (Windows x64),
+`better-sqlite3 13.0.2` (natives Modul, Prebuild für Node 24), **ohne
+Electron** (`electronUsed: false`), isolierte synthetische Testdatenbanken im
+Temp-Verzeichnis, danach gelöscht. Keine produktive Datenbank geöffnet oder
+verändert; kein Wechsel der SQLite-Lösung (ADR-0007).
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `open-read-write` (WAL) | bestanden |
+| `transaction-commit` | bestanden |
+| `transaction-rollback` | bestanden |
+| `integrity-check` | bestanden (`ok`) |
+| `backup` (Online-Backup, schreibgeschützt geprüft) | bestanden |
+| `restore` | bestanden |
+| `locked-database` (`SQLITE_BUSY` bei zweitem Schreiber) | bestanden |
+| `corrupted-database` (Fehler statt gültiger Daten) | bestanden |
+
+**Grenzen:** kleine synthetische Datenmengen, keine Mehrmonats-/Multi-Prozess-
+Dauerlast; WAL/Backup werden in der späteren Engine-/Migrationsphase mit
+realistischen Datenmengen erneut geprüft
+([DATA-LAYER.md](../docs/architecture/DATA-LAYER.md)).
+
+## 11. Credential-Architektur
+
+- Bestehende FHCC-4.2-Lösung (DPAPI) nur lesend untersucht; keine produktiven
+  Credentials exportiert, rotiert oder veröffentlicht.
+- **DPAPI `CurrentUser`** über eine native Rust-Schicht (`dpapi.rs`,
+  `CRYPTPROTECT_UI_FORBIDDEN`, App-Entropie) ist als Grundlage implementiert
+  und mit **synthetischen** Geheimnissen getestet: Roundtrip,
+  Tamper-Erkennung, Ablehnung fremder Blobs (3 Tests).
+- Das **Frontend erhält niemals** Zugangsdaten, Tokens oder
+  Entschlüsselungsfunktionen; Credential-Nutzung findet ausschließlich in der
+  Engine im Benutzerkontext statt.
+- Geplant: getrennte Ablage je Zweck, Versionierung/`keyId` für Rotation,
+  Fehlerzustände „fehlt/beschädigt/nicht entschlüsselbar“ ohne Secret-Inhalt,
+  spätere Migration mit synthetischen Tests und Owner-Freigabe.
+- Grenze: DPAPI schützt nicht gegen Schadsoftware mit denselben
+  Benutzerrechten. Details und offene Entscheidungen (ACL/Transport,
+  Schlüsselrotation, Dienstkonto-Frage):
+  [CREDENTIALS.md](../docs/architecture/CREDENTIALS.md), ADR-0008.
+
+## 12. Sicherheitskonzept
+
+- **Tauri-Härtung:** Capability nur für Fenster `main` mit `core:default`;
+  keine Plugins für `fs`, `shell`, `http`, `dialog`, `opener`, `process`,
+  `updater`; `withGlobalTauri: false`; strikte Produktions-CSP
+  (`default-src 'self'`, `object-src 'none'`, `frame-src 'none'`, `connect-src
+  'self' ipc: http://ipc.localhost`); Navigations-Allowlist (nur App-Origin und
+  `about:blank`; externe/`file:`/`javascript:`-URLs blockiert, per Test).
+- **IPC nach außen:** 16 explizit registrierte Kommandos; keine Shell-, Datei-,
+  SQL- oder URL-Freiheit; Eingabevalidierung in Rust (Konfiguration ≤ 8 KiB,
+  7er-Testereignis-Allowlist, Shutdown-Bestätigung) und im Frontend (Zod);
+  `CmdError` enthält nie Token, Header oder vollständige Antwortkörper.
+- **Engine-Schnittstelle:** nur `127.0.0.1`, Token-Pflicht, Host-/Origin-Prüfung,
+  Request-ID-Pflicht, Idempotenz, Größenlimits, Protokollversion,
+  Zustandsdatei-Prüfung (Schema, Tokenlänge, `testMode`, Protokollversion)
+  **vor jedem Netzwerkaufruf**, kein Caching der Zustandsdatei.
+- **Logs:** JSONL, rotierend, redigiert, nur Metadaten; keine Tokens.
+- **Repository:** Secret-Scan (eigene Regeln + Gitleaks in CI), Binär-
+  Allowlist, keine privaten Pfade/Benutzernamen/produktiven Daten; Report- und
+  JSON-Prüfung in `check-docs`.
+- **Website Studio (später):** nicht vertrauenswürdige Webinhalte kommen nie
+  ins privilegierte WebView; Isolations-ADR folgt vor Umsetzung (Phase 06+).
+- Details: [SECURITY.md](../docs/architecture/SECURITY.md), ADR-0010.
+
+## 13. Tests und tatsächliche Ergebnisse
+
+| Prüfung | Befehl | Ergebnis |
+| --- | --- | --- |
+| Syntax / JSON / Lint | `npm run check:syntax`, `check:json`, `lint` | bestanden (Ergebnis siehe Abschnitt 22/„Prüfungen“ unten) |
+| Dokumentation | `npm run check:docs` | bestanden (15 Architekturdokumente, 12 ADRs, ≥ 2 Mermaid-Diagramme, 23 Abschlussabschnitte, 32 Screenshots) |
+| Repository-Tests | `npm test` | bestanden |
+| Typprüfung | `npm run typecheck` (TypeScript strict) | bestanden |
+| Vitest | `npm run test:unit` | **52 Tests bestanden** (Shared 4, Contracts 7, Diagnostics 6, Configuration 8, Engine 8, Desktop 19) |
+| Rust | `npm run test:rust` | **20 Tests bestanden** |
+| Prozess/IPC | `npm run test:process` | **5 Tests bestanden** gegen den echten Engine-Prozess `apps/engine/dist/main.js` |
+| SQLite | `npm run phase03:sqlite` | **8 von 8 bestanden** |
+| Secret-Scan | `npm run check:secrets -- --no-gitleaks` | bestanden (Gitleaks zusätzlich in der CI) |
+| Praktische Windows-Prüfung | `node scripts/phase03-practical.mjs` | bestanden, `checks.completed: true`, `error: null` (Details Abschnitt 14) |
+
+**Test der realen Einstiegspunkte (Schwerpunkt der Prüfung):**
+
+- **Echter Tauri-Einstieg:** Das Praxis-Harness startet die gebaute
+  Release-EXE `apps/desktop/src-tauri/target/release/fhcc5-desktop.exe`
+  (Tauri 2, `--features custom-protocol`, eingebettetes Frontend) mit den
+  Harness-Flags. Alle Szenarien, Fensteraktionen, Screenshots und Messungen
+  laufen über diese EXE, nicht über einen Mock. Der Reconnect wird im echten
+  Engine-Log (`Anfrage verarbeitet /api/v1/status`) nachgewiesen; die
+  Oberfläche bezieht ihre Daten über die echten Tauri-Kommandos und den echten
+  Rust-`EngineClient`.
+- **Echter Engine-Einstieg:** `tests/phase03/engine-process.test.mjs` startet
+  `apps/engine/dist/main.js --test-mode --data-dir …` als eigenen OS-Prozess
+  und prüft: Verweigerung ohne `--test-mode` (Exit 2), Einzelinstanz-Lock
+  (zweiter Start Exit 3), sauberes Beenden (Exit 0, Zustandsdatei entfernt),
+  Crash (Exit 70, stale `engine.json`, neuer Token, alter Token → 401),
+  **IPC-Schutz am realen Prozess** (fehlender/falscher Token → 401, `Origin`
+  und `Sec-Fetch-Site` → 403, falscher `Host` → 400, gültige Anfrage → 200)
+  und Protokollmismatch → 426.
+- **Rust-Integrationstest:** `connects_to_the_real_synthetic_engine_process`
+  startet die echte Engine als Kindprozess und führt über den echten
+  Rust-`EngineClient` Status, 33 Module, Konfiguration speichern/Konflikt,
+  Testereignis und kontrollierten Shutdown aus. Weitere Rust-Tests prüfen den
+  Client gegen einen Fake-HTTP-Server (Auth-Header, Request-ID-Abgleich,
+  Timeout, Protokollmismatch, Zustandsdatei-Manipulation vor jedem
+  Netzwerkaufruf, lokale Eingabe-Allowlists).
+- **Mehrfachstart real:** zweite Tauri-EXE parallel gestartet
+  (`uiProcessesRunning: 2`), weiterhin genau **ein** eigener Engine-Prozess
+  (`ownEngineProcessCount: 1`), Instanz-ID unverändert; zusätzlich zweiter
+  Engine-Start → Exit 3. Die Oberfläche selbst ist bewusst nicht
+  Single-Instance (offen dokumentiert).
+- **Grenze der Abdeckung (ehrlich):** Die zusätzlichen negativen
+  IPC-Fälle Größenlimit, Idempotenzkonflikt und falscher Content-Type werden
+  gegen die echte HTTP-Server-Implementierung in Vitest geprüft, nicht gegen
+  einen separaten OS-Prozess; die genannten Authentifizierungs-, Origin-,
+  Host- und Protokollfälle laufen gegen den echten gestarteten Engine-Prozess.
+  Der Tauri-Kommandopuffer wird über die reale EXE (gültige Aufrufe) und die
+  Rust-Tests (inkl. Fehlerfälle) geprüft; ein automatisiertes Frontend-Tool
+  gibt es nicht.
+
+**CI-Läufe:** _(werden nach dem Commit und den automatischen Läufen mit
+Lauf-IDs hier eingetragen; Jobs: Secret-Scan, Checks auf Ubuntu,
+Tauri-Desktop auf Windows mit Rust-Tests und Release-Build)._
+
+## 14. Windows-Nachweise
+
+Umgebung: Windows 11 Pro Build 26300 x64, 16 logische CPUs (AMD Ryzen 9 PRO
+8945HS), 61,8 GB RAM, 2560×1440 bei 100 % Skalierung; produktive Prozesse
+liefen weiter (Störfaktor, nur beobachtet). Release-EXE: **3.676.672 Bytes**.
+Alle Werte aus `reports/phase-03/practical-checks.json` (Lauf ohne Fehler;
+Temp-Verzeichnis entfernt).
+
+| Nachweis | Ergebnis |
+| --- | --- |
+| Anwendungsstart bis Bereitmeldung | **453 ms** (erster Matrix-Start 458 ms) |
+| Erste Statusanfrage an Engine | **392 ms** nach UI-Start |
+| Oberfläche ohne Engine | startet und bleibt bedienbar, Status „Engine gestoppt“; Screenshots `state-engine-stopped-*.png` |
+| Wiederverbindung nach Engine-Start | **1771 ms** (aus Engine-Log beobachtet) |
+| Engine-Neustart nach Crash | neue `instanceId`, neuer Token, **1155 ms** bis erste Statusanfrage, `matchesNewInstance: true`, `instanceIdChanged: true`, `tokenChanged: true` |
+| UI-Abbruch, Engine läuft weiter | UI hart beendet (`taskkill`), Engine-PID lebt, `/api/v1/status` vorher/nachher 200, gleiche Instanz |
+| Engine-Absturz (harter Kill) | stale `engine.json` bleibt liegen, UI-Prozess und Fenster leben, Screenshot `state-engine-crashed.png` |
+| Zweiter UI-Start | 2 UI-Prozesse, 1 Engine-Prozess, Instanz unverändert |
+| Kontrolliertes Beenden | Exit 0, `engine.json` entfernt, UI bleibt sichtbar und bedienbar (Screenshots) |
+| Inkompatible Protokollversion (`protocolVersion: 99`) | UI startet, lebt, zeigt klaren Fehlerzustand; kein Netzwerkzugriff (Rust-Test) |
+| Beschädigte `engine.json` | UI startet, lebt, zeigt Fehlerzustand |
+| Simulierter Fehler (`error.raise`) | UI zeigt Fehlerzustand, lebt |
+| Fenster minimieren/maximieren/wiederherstellen | `iconic: true`, `zoomed: true`, danach `zoomed: false` |
+| Schließen in Tray | Fenster unsichtbar, UI-Prozess lebt, Engine läuft (Status 200, PID lebt) |
+| Wiederanzeigen | Fenster sichtbar |
+| Fensterzustand speichern/wiederherstellen | gespeicherte Bounds (120, 90, 1200, 760) nach Neustart exakt wiederhergestellt (`matchesPosition: true`, `matchesSize: true`), Screenshot `state-window-restored.png` |
+| **Tray-Sichtprüfung — OFFEN** | UIA-Automatisierung findet unter Windows 11 keine Taskleisten-Elemente (`trayDetection.found: false`, `hits: []`). Belegt sind nur Tray-Aufbau ohne Fehler, Schließen in den Tray und Wiederanzeigen. Der manuelle Sichtblick auf Symbol und Menü (Anzeigen/Ausblenden/Beenden) ist **nicht durchgeführt** und für Phase 04 vorgemerkt. |
+| **Echte DPI-Skalierung — OFFEN** | Die Testmatrix nutzt **WebView-Zoom** 100/125/150 % (18 Aufnahmen) auf einem Display mit 100 % Systemskalierung. Eine praktische Prüfung mit echter Windows-Anzeigeskalierung 125 %/150 % wurde **nicht** durchgeführt und ist für Phase 04 vorgemerkt. |
+
+Fensterprüfung: 22 Matrix-/Zusatzaufnahmen (3 Größen × 3 Zoomstufen ×
+Dashboard/Module plus Einstellungen, Diagnose, Über, Moduldetail) und 10
+Zustandsaufnahmen.
+
+## 15. Ressourcenmessungen
+
+Gemessen mit `scripts/phase03-samples.ps1` (Prozessbaum ab UI-PID, getrennt
+nach UI, WebView2, Engine, Gesamt; Working Set und Private Bytes; CPU je Kern
+und normiert auf 16 logische Prozessoren). Mediane (n = 5 Proben à 1 s; Soak
+n = 13 à 5 s; Engine allein n = 4):
+
+| Zustand | Gesamt Working Set | UI | WebView2 | Engine | CPU gesamt (normiert) |
+| --- | --- | --- | --- | --- | --- |
+| Sichtbar, Leerlauf | **421,74 MB** | 24,86 MB | 338,38 MB | 58,50 MB | Median 0 % (Mittel 0,07 %) |
+| Minimiert | **421,01 MB** | 24,90 MB | 337,54 MB | 58,57 MB | Median 0,08 % |
+| In Tray geschlossen | **422,24 MB** | 24,95 MB | 338,54 MB | 58,75 MB | Median 0,08 % |
+| 60-s-Soak sichtbar | **432,74 MB** | 24,80 MB | 348,63 MB | 59,06 MB | Median 0,04 % |
+| 60-s-Soak geschlossen/Tray | **436,04 MB** | 24,79 MB | 351,47 MB | 59,79 MB | Median 0,08 % |
+| Engine allein (UI beendet) | **59,79 MB** | – | – | 59,79 MB | – |
+
+Ehrliche Einordnung:
+
+- Der Verbund besteht aus 8 Prozessen (1 UI, 6 WebView2, 1 Engine); die
+  Engine allein belegt 59,79 MB.
+- Zwischen sichtbarem und verborgenem Betrieb zeigte sich **keine messbare
+  Einsparung**: RAM blieb nahezu gleich (im 60-s-Soak sogar leicht höher,
+  436,04 vs. 432,74 MB), die WebView2-CPU lag verborgen bei Median 0,08 %
+  (sichtbar 0,04 %) der Gesamt-CPU – beides im Rauschbereich. Die Forderung
+  „keine unnötigen UI-Animationen im Hintergrund“ ist in der technischen
+  Oberfläche nur insoweit belegt, als keine Animationen implementiert sind;
+  eine gezielte Hintergrund-Drosselung wurde nicht nachgewiesen.
+- Die Werte sind nicht mit der vollständigen FHCC-4.2-App vergleichbar (leere
+  technische Testoberfläche, keine Modullogik, keine Discord-Verbindung).
+- CPU-Werte je Kern (Median, Mittel): WebView2 sichtbar 0 % (0,72 %),
+  Engine 0 % (0,34 %); Details in `practical-checks.json`.
+
+## 16. Screenshots
+
+- **32 Aufnahmen** in `reports/screenshots/phase03-desktop/`, Manifest
+  `reports/phase-03/screenshots.json` (32 Einträge, alle Dateien vorhanden).
+- Matrix: 3 Fenstergrößen (1920×1080, 1365×768, 940×740) × 3 Zoomstufen
+  (100/125/150 %) × Dashboard/Module = 18; zusätzlich Einstellungen, Diagnose,
+  Über, Moduldetail `boostRoles` = 4; Zustandsaufnahmen = 10
+  (Engine gestoppt ×2, wiederverbunden, Engine abgestürzt, neue Instanz,
+  Engine gestoppt bei laufender UI, Protokollkonflikt, beschädigte
+  Zustandsdatei, simulierter Fehler, Fenster wiederhergestellt).
+- Alle Aufnahmen zeigen die schlichte technische Testoberfläche mit
+  synthetischen Daten; keine produktiven Inhalte, keine Tokens. Sichtprüfung
+  durchgeführt (Darstellung, Zustände, keine abgeschnittenen Tabellen; bei
+  940 px bzw. Zoom ist die Tabelle horizontal scrollbar – für die technische
+  Oberfläche akzeptiert). Keine endgültige Designabnahme.
+
+## 17. Auditbefunde
+
+_(Unabhängige Prüfung wird nach Abschluss der Prüfläufe und des Commits
+durchgeführt; Befunde und Ergebnis werden in diesem Abschnitt ergänzt.)_
+
+## 18. Behobene Fehler
+
+| Fehler | Ursache | Behebung / Nachweis |
+| --- | --- | --- |
+| Leeres Fenster im Release-Build (`about:blank`) | `cargo build --release` ohne Cargo-Feature `custom-protocol` lädt Dev-URL statt eingebettetem Frontend | Feature `custom-protocol` in `Cargo.toml`, Build-Skripte/CI nutzen `--features custom-protocol`; praktisch mit Release-EXE belegt, ADR-0010 |
+| Fensterwiederherstellung um Titel-/Rahmenmaß zu groß | Wiederherstellung nutzte Außenmaße als Innenmaße | `inner_size_for_outer()` in `window_state.rs` + Test `inner_size_compensates_window_frame`; Praxis: Bounds exakt (120, 90, 1200, 760) |
+| Praxis-Harness: Wartefunktion brach bei `0`/`false` ab | Falsy-Prüfung statt `null`/`undefined`/`false` | `waitFor` akzeptiert `0`; Lauf erfolgreich |
+| Praxis-Harness: Start las veraltete `engine.json` | Zustandsdatei-Rennen beim Neustart | Warten auf `pid === child.pid` |
+| PowerShell-Sampling bei nur einer PID | HashSet-Unroll-Problem bei Rückgabe | `return ,$set` + `List[int]` in `phase03-samples.ps1` |
+| Secret-Scan blockierte App-Icons | Binärdatei-Allowlist zu eng | Icon-Ausnahme in `.gitleaks.toml`/Scanner + Test |
+| P02-F01..F08 | siehe Abschnitt 7 | siehe `PHASE-02-NACHKORREKTUR.md` |
+| `scripts/screenshots.mjs --only` überschrieb das Manifest | Manifest wurde nur mit dem gewählten Prototyp neu geschrieben | Bestehende Einträge anderer Prototypen werden übernommen und sortiert; 45-Einträge-Prüfung in `check-docs` |
+
+## 19. Bekannte Einschränkungen
+
+- **Offen und nicht als bestanden gemeldet:** praktische Tray-Sichtprüfung
+  (Symbol/Menü) und praktische Prüfung echter Windows-DPI-Skalierung
+  125 %/150 % (geprüft wurde WebView-Zoom bei 100-%-Systemskalierung).
+- Keine echte Discord-Verbindung, keine produktive Bot-Integration, keine
+  produktiven Daten, keine Datenmigration, kein Installer, kein Code-Signing,
+  kein Update-Kanal, kein Windows-Dienst, kein Autostart (bewusste
+  Phase-03-Grenze).
+- 60-s-Soak sichtbar/verborgen statt Stundenmessung; keine
+  Hintergrund-Drosselung nachgewiesen (Abschnitt 15).
+- SQLite: kleine synthetische Datenmengen, keine Mehrmonats-/Multi-Prozess-
+  Dauerlast.
+- Oberfläche ist nicht Single-Instance (zweites Fenster möglich und getestet);
+  die Engine ist über Named-Pipe-Lock eindeutig.
+- Test-Harness-Flags `--fhcc-test-*` sind in der Release-EXE der technischen
+  Vorschau enthalten; für Phase 04/05 zur Entfernung/Build-Schalter vorgemerkt.
+- Kein UI-eigener rotierender Logger in Phase 03.
+- Negative IPC-Tests zu Größenlimit/Idempotenz/Content-Type laufen gegen den
+  echten HTTP-Server im Testprozess, nicht als separater OS-Prozess
+  (Authentifizierung/Origin/Host/Protokoll gegen den echten Engine-Prozess).
+- Website-Studio-Isolation nur konzeptionell (ADR folgt in Phase 06+).
+- Gitleaks-Binary lokal nicht installiert; lokaler Scan über eigene Regeln,
+  Gitleaks in der CI.
+- Keine Lizenz festgelegt (Owner-Entscheidung); alle Rechte vorbehalten.
+
+## 20. Offene Owner-Entscheidungen
+
+Vollständig in
+[ARCHITEKTUR-ENTSCHEIDUNGEN.md](../docs/architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md)
+(„Offene Architekturentscheidungen“) und
+[FHCC-5.0-OFFENE-PUNKTE.md](../docs/FHCC-5.0-OFFENE-PUNKTE.md); u. a.:
+
+1. **Phase 04 starten und Designsystem freigeben** (Navigation, Dashboard,
+   Typografie, Farben, StarryNight, Themes, Komponenten, Fensterleiste).
+2. **Engine-Autostart/-Dienst:** manueller Start, geplanter Task im
+   Benutzerkontext oder Dienst (nur mit eigener Credential-Architektur)?
+   Phase 03 implementiert keinen Autostart; `startEngineWithUi` bleibt `false`.
+3. **„Engine starten“-Knopf in der UI** (in Phase 03 bewusst nein).
+4. **Single-Instance der Oberfläche** (Fokus auf vorhandenes Fenster) ja/nein.
+5. **Härtung der produktiven Engine:** ACL auf Zustandsdatei, kürzere
+   Token-Lebensdauer, optionaler Named-Pipe-Transport (Phase 05).
+6. **Website-Studio-Isolations-ADR** vor Umsetzung (Phase 06+).
+7. **Migrationsdetails** (Backup-Aufbewahrung, Rückrollfenster, Reihenfolge)
+   vor Phase 08; keine Migration in Phase 03.
+8. **Lizenz** des Projekts weiterhin offen.
+9. **Tray-Sichtprüfung und echte DPI-Prüfung** als Bestandteil der
+   Phase-04-Abnahme durch den Owner.
+
+## 21. Nachweis der unveränderten Produktivinstallation
+
+- Prozess-Snapshot vor und nach dem Praxis-Lauf (nur beobachtet):
+  `FHCC` 7 Prozesse, `DiscordBotClient` 7 Prozesse, `ollama` 1 Prozess –
+  **PIDs und Anzahl identisch** (`productionProcessesUnchanged: true`), siehe
+  `practical-checks.json` → `baseline`.
+- Keine produktiven Datenbanken, Backups, Konfigurationen, Tokens oder Logs
+  geöffnet, verändert oder ins Repository übernommen; alle Testdaten lagen in
+  `%TEMP%/fhcc5-phase03-practical` bzw. isolierten Temp-Verzeichnissen.
+- Keine Installation, Deinstallation, Deaktivierung oder Neustarts von
+  FHCC 4.2 / DiscordBotClient / Ollama; keine Windows-Dienste, Autostart-
+  Einträge, Registry- oder Firewall-Änderungen.
+- Keine produktive Bot-Instanz gestartet; die Test-Engine lief ausschließlich
+  mit `--test-mode` und ohne Discord-Verbindung.
+
+## 22. Bereinigungsnachweis
+
+- Eigene Testprozesse: vor dem Lauf keine verwaisten eigenen Prozesse
+  (`leftoverProcessesFound: []`); nach dem Lauf keine übrig
+  (`remainingOwnProcesses: []`); alle gestarteten UI-/Engine-Prozesse beendet.
+- Temp-Verzeichnis `%TEMP%/fhcc5-phase03-practical` entfernt
+  (`tempDirRemoved: true`); Testdatenbanken und SQLite-Temp-Dateien gelöscht.
+- Keine fremden Temp-Verzeichnisse oder Prozesse angefasst (u. a.
+  `fhcc-advanced-discord-*`, `fhcc-birthdays-*`, `FHCC-Updates` unberührt).
+- Speicherbelegung: Laufwerk C: **208,36 GB belegt** vor und nach dem
+  Lauf (744,38 GB frei); freier RAM 42.221,3 MB vorher / 42.154,3 MB nachher
+  (normales Systemrauschen, Testprozesse beendet).
+- Repository: keine großen Build-Artefakte eingecheckt (`node_modules/`,
+  `dist/`, `target/`, EXE lokal und ignoriert); keine Installer/ZIP-Archive
+  erzeugt oder aufbewahrt; Nachweise (JSON, Screenshots, Berichte) erhalten.
+- Secret-Scan und `check-docs` (inkl. Prüfung auf private Pfade/Benutzernamen
+  in `.md/.json/.csv/.yml/.txt/.svg`) bestanden.
+
+## 23. Vorbereitung für Phase 04
+
+- **Verfügbare Grundlagen:** lauffähige Tauri-2-App mit technischem Frontend
+  (React/TS strict), zentrale Modulregistry, typisierte API-Brücke, Engine-
+  Statusmodell mit ehrlichen Offline-/Fehler-/Unbekannt-Zuständen, 16
+  Kommandos, Testpyramide und Praxis-Harness, CI auf Ubuntu/Windows.
+- **Vor Phase 04 zu klären:** Freigabe durch Owner und unabhängige Prüfung;
+  Design-Richtung (StarryNight, Themes, Typografie, Komponenten,
+  Barrierefreiheit) – in Phase 03 bewusst **nicht** festgelegt; Entscheidung
+  über Tray-Sichtprüfung/DPI-Prüfung als Abnahmeteil; Umgang mit den
+  Test-Harness-Flags; ob die Engine-Startentscheidung (offen) Einfluss auf die
+  UI-Navigation bekommt.
+- **Nicht begonnen:** Designsystem, finale Navigation, Dashboard im
+  Enddesign, Modulumsetzung, Bot-Integration, Migration, Installer/Release.
+  Phase 03 endet mit diesem Bericht; Phase 04 ist gesperrt bis zur
+  ausdrücklichen Owner-Freigabe.
+
+## Prüfungen dieses Abschlusses
+
+_(Ergebnisse der Abschlussprüfungen, CI-Läufe und des Audits werden nach dem
+Commit und den Läufen hier ergänzt.)_

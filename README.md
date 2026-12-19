@@ -6,7 +6,7 @@
 
 **Next-generation Discord community management and administration platform.**
 
-Phase 01–02 · Bestandsaufnahme, GitHub-Grundlage, Technologievergleich
+Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 
 </div>
 
@@ -17,17 +17,23 @@ Phase 01–02 · Bestandsaufnahme, GitHub-Grundlage, Technologievergleich
 | Phase | Inhalt | Status |
 | --- | --- | --- |
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
-| 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen** (Owner-Entscheidung ausstehend) |
-| 03–12 | Architektur, Designsystem, Module, Bot-Engine, Migration, Tests, Installer, Abnahme | **nicht begonnen** – gesperrt bis Owner-Entscheidung |
+| 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
+| 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **technisch abgeschlossen** (unabhängige Prüfung und Owner-Freigabe ausstehend) |
+| 04–12 | Designsystem, Module, Bot-Engine, Migration, Tests, Installer, Abnahme | **nicht begonnen** – gesperrt bis Owner-Freigabe |
 
-> **Phase-Grenze:** Nach Phase 01–02 wird gestoppt. Es wurde **keine** Technologie
-> ausgewählt, **keine** FHCC-5.0-App installiert und **keine** produktive Daten
-> verändert. Die endgültige Entscheidung trifft ausschließlich der Owner.
+> **Phase-Grenze:** Nach Phase 03 wird gestoppt. Verbindliche Technologiewahl:
+> Tauri 2 + Rust, React/TypeScript, Node.js/Discord.js, SQLite, Ollama/Halo
+> unverändert. Es wurde **keine** FHCC-5.0-App produktiv installiert, **keine**
+> Daten migriert, **kein** produktiver Bot angebunden und **kein** Release
+> veröffentlicht. Die bestehende FHCC-4.2-Installation blieb unverändert.
+> Phase 04 beginnt erst nach unabhängiger Prüfung und Owner-Freigabe.
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** Branch `main` (freigegebener Phase-01/02-Stand), Integration auf `develop`
-- **Abschlussbericht:** [reports/PHASE-01-02-ABSCHLUSS.md](reports/PHASE-01-02-ABSCHLUSS.md)
+- **Arbeitsstand:** Branch `feature/phase-03-foundation` (Phase 03), Phase-01/02-Stand auf `main`
+- **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
+- **Abschlussbericht Phase 01–02:** [reports/PHASE-01-02-ABSCHLUSS.md](reports/PHASE-01-02-ABSCHLUSS.md)
+- **Phase-02-Nachkorrektur:** [reports/PHASE-02-NACHKORREKTUR.md](reports/PHASE-02-NACHKORREKTUR.md)
 - **Offene Owner-Entscheidungen:** [docs/FHCC-5.0-OFFENE-PUNKTE.md](docs/FHCC-5.0-OFFENE-PUNKTE.md)
 
 Die bisherige FHCC-Installation bleibt vollständig unangetastet. Dieses
@@ -67,6 +73,29 @@ aus `prototypes/shared/data.json`.
 | [reports/screenshots/](reports/screenshots/) | Screenshot-Matrix (3 Größen, 2 Themes, 5 Akzente, 3 Skalierungen) |
 | [reports/SCREENSHOT-PRUEFPROTOKOLL.md](reports/SCREENSHOT-PRUEFPROTOKOLL.md) | Sichtprüfung aller 45 Screenshots mit Befunden |
 
+### Phase 03 – Anwendungsarchitektur und technisches Fundament
+
+| Dokument | Inhalt |
+| --- | --- |
+| [docs/architecture/FHCC-5.0-ARCHITEKTUR.md](docs/architecture/FHCC-5.0-ARCHITEKTUR.md) | Gesamtarchitektur, Schichten A–G, Kommunikationsweg, Repository-Struktur (mit Diagrammen) |
+| [docs/architecture/DESKTOP-CLIENT.md](docs/architecture/DESKTOP-CLIENT.md) | Tauri-2/Rust-Client: Start, Fenster, Tray, Kommandos, Sicherheit, Build |
+| [docs/architecture/FRONTEND.md](docs/architecture/FRONTEND.md) | React/TypeScript-Frontend, Zustandsmodell, Seiten, Grenzen |
+| [docs/architecture/FHCC-ENGINE.md](docs/architecture/FHCC-ENGINE.md) | Synthetische Test-Engine: Start, Lebenszyklus, Endpunkte, spätere Produktiv-Engine |
+| [docs/architecture/IPC-API-CONTRACTS.md](docs/architecture/IPC-API-CONTRACTS.md) | Verfahrensvergleich, Protokoll v1, Endpunkte, Fehlercodes, Verbindungsdaten |
+| [docs/architecture/PROCESS-LIFECYCLE.md](docs/architecture/PROCESS-LIFECYCLE.md) | Prozessmodelle, Zustandsmaschine, Szenarien A–J (mit Diagramm) |
+| [docs/architecture/SECURITY.md](docs/architecture/SECURITY.md) | Tauri-Härtung, CSP, Navigation, IPC-Schutz, Credential-Schutz, Lieferkette |
+| [docs/architecture/MODULE-SYSTEM.md](docs/architecture/MODULE-SYSTEM.md) | Zentrale Registrierung der 33 fachlichen Module, Deskriptorvertrag |
+| [docs/architecture/DATA-LAYER.md](docs/architecture/DATA-LAYER.md) | SQLite-Nachweis, Konfigurationsspeicher, Protokolle, Datenverzeichnisse |
+| [docs/architecture/CREDENTIALS.md](docs/architecture/CREDENTIALS.md) | DPAPI-Konzept, Benutzerbindung, spätere Migration und Rotation |
+| [docs/architecture/CONFIGURATION.md](docs/architecture/CONFIGURATION.md) | Versioniertes Konfigurationsmodell, Atomik, Entwurf vs. bestätigt |
+| [docs/architecture/ERROR-STATUS-MODEL.md](docs/architecture/ERROR-STATUS-MODEL.md) | Statusdimensionen, Fehlerobjekte, Retry-Regeln, Benutzertexte |
+| [docs/architecture/MIGRATION-PLAN.md](docs/architecture/MIGRATION-PLAN.md) | Technischer Plan der späteren Datenübernahme (keine Migration in Phase 03) |
+| [docs/architecture/TEST-STRATEGY.md](docs/architecture/TEST-STRATEGY.md) | Testpyramide, Nachweise, bekannte Testgrenzen |
+| [docs/architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md](docs/architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md) | ADR-0001 bis ADR-0012 und offene Architekturentscheidungen |
+| [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md) | Abschlussbericht mit allen 23 Pflichtpunkten |
+| [reports/phase-03/](reports/phase-03/) | Rohnachweise: praktische Windows-Prüfung, Screenshots, SQLite-Kompatibilität |
+| [reports/screenshots/phase03-desktop/](reports/screenshots/phase03-desktop/) | 32 Aufnahmen der technischen Testoberfläche (synthetische Daten) |
+
 ### Planung und Regeln
 
 | Dokument | Inhalt |
@@ -86,7 +115,12 @@ FHCC-5.0/
 ├── README.md · AGENTS.md · SECURITY.md · CONTRIBUTING.md · CHANGELOG.md
 ├── .github/workflows/         CI: Syntax, Lint, Tests, Secret-Scan, Docs, Builds
 ├── .githooks/                 pre-commit und pre-push (Secret-Scan)
+├── apps/
+│   ├── desktop/               Tauri-2-App: React-Frontend (src/) + Rust (src-tauri/)
+│   └── engine/                synthetische Node.js-Test-Engine (Phase 03, nur Testmodus)
+├── packages/                  shared, contracts, configuration, diagnostics (npm-Workspaces)
 ├── docs/                      Phase-01/02-Dokumentation
+├── docs/architecture/         Architekturdokumente und ADRs (Phase 03)
 ├── research/                  Project-Phoenix-Recherche, Quellen, Inventar-JSON
 ├── prototypes/
 │   ├── shared/                data.json, SPEC.md (gemeinsamer Standard)
@@ -94,7 +128,7 @@ FHCC-5.0/
 │   ├── tauri/                 Kandidat B: Tauri 2.13.1
 │   └── gpui/                  Kandidat C: Rust + GPUI 0.3.0
 ├── scripts/                   Secret-Scan, Prüfungen, Benchmarks, Screenshots
-├── tests/                     Repository-Tests (Struktur, Parität, Scanner, Doku)
+├── tests/                     Repository-Tests (Struktur, Parität, Scanner, Doku), tests/phase03/
 ├── reports/                   Abschlussbericht, Messwerte, Screenshots
 └── assets/                    Eigenes synthetisches Projektzeichen
 ```
@@ -129,7 +163,8 @@ Sternenhimmel, Tastaturnavigation, Größenänderung.
 ```bash
 # Repository-Prüfungen (Node 24, npm 11)
 npm ci
-npm run verify            # Syntax, JSON, Doku, Tests, Secret-Scan
+npm run verify            # Syntax, JSON, Lint, Doku, Tests, Secret-Scan
+npm run verify:phase03    # zusätzlich Typprüfung, Vitest, Prozess-/IPC-Tests, Rust-Tests
 
 # Prototypen (Release; Build-Ausgaben bleiben lokal)
 cd prototypes/electron && npm ci && npm run build
@@ -139,7 +174,16 @@ cd prototypes/gpui     && cargo build --release       # benötigt Rust >= 1.100
 # Messungen und Screenshots (nur gebaute Release-Artefakte)
 node scripts/benchmarks.mjs
 node scripts/screenshots.mjs
+
+# Phase-03-Anwendung (Release-EXE ohne Installer, bleibt lokal)
+npm run build:app                    # Frontend + fhcc5-desktop.exe mit custom-protocol
+node scripts/phase03-practical.mjs   # praktische Windows-Prüfung (isoliertes Temp-Verzeichnis, synthetische Engine)
 ```
+
+> **Offene praktische Prüfungen (für Phase 04 vorgemerkt):** echte Windows-
+> DPI-Skalierung 125/150 % (geprüft wurden WebView-Zoomstufen auf einem
+> 100-%-Display) und der manuelle Sichtblick auf Tray-Symbol und -Menü
+> (die UIA-Automatisierung findet unter Windows 11 keine Taskleisten-Elemente).
 
 ---
 
@@ -166,6 +210,11 @@ und [docs/FHCC-5.0-TECHNOLOGIEVERGLEICH.md](docs/FHCC-5.0-TECHNOLOGIEVERGLEICH.m
 - Vor jedem Commit und Push läuft `scripts/secret-scan.mjs` (Gitleaks, falls
   installiert, plus eigene Regeln). Ein Treffer blockiert.
 - Die Git-Historie wird geprüft; die CI führt denselben Scan aus.
+- Phase 03: Die lokale Test-Engine bindet nur an `127.0.0.1`, verlangt pro
+  Start einen zufälligen Bearer-Token sowie Request-ID und Protokollversion;
+  das Frontend erhält den Token nie und hat keine direkte Engine-Verbindung.
+- Phase 03 enthält keine produktiven Tokens, keine Discord-Verbindung und
+  keine produktive Datenbank; alle Nachweise nutzen synthetische Daten.
 - Meldung von Sicherheitsbefunden: siehe [SECURITY.md](SECURITY.md).
 
 ## Lizenz

@@ -1,7 +1,7 @@
 # FHCC 5.0 – Entwicklungsplan
 
-Stand: 18.12.2026 · Phase 01–02 abgeschlossen · **Phase 03 gesperrt bis
-Owner-Entscheidung.**
+Stand: 18.12.2026 · Phase 01–03 technisch abgeschlossen · **Phase 04 gesperrt
+bis Owner-Freigabe.**
 
 ## 1. Ziel
 
@@ -18,7 +18,7 @@ technische Altlasten.
 | --- | --- | --- | --- | --- |
 | 01 | Bestandsaufnahme und Architekturplanung | Quellcode-Inventar, Funktionsmatrix, Architektur IST, technische Schulden, GitHub-Grundlage | Owner (Phase 01–02 erteilt) | **abgeschlossen** |
 | 02 | Technologievergleich: Electron, Tauri und GPUI | Recherche, drei Prototypen, Messungen, Screenshots, Entscheidungsmatrix, Empfehlung | Owner (Phase 01–02 erteilt) | **abgeschlossen**, Entscheidung offen |
-| 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | gesperrt |
+| 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | **technisch abgeschlossen**, unabhängige Prüfung und Freigabe ausstehend |
 | 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix | Owner | gesperrt |
 | 05 | Navigation und Dashboard | Hauptnavigation, Command-Palette, Dashboard, Benachrichtigungen | Owner | gesperrt |
 | 06 | Vollständige Modul-Neugestaltung | 33 Module einzeln mit Owner besprechen und umsetzen | Owner je Modul | gesperrt |
@@ -29,8 +29,8 @@ technische Altlasten.
 | 11 | Installer, Updates und Wiederherstellung | Signatur, Update-Kanal, Rollback, Backup/Restore, Erststart-Sicherheit | Owner | gesperrt |
 | 12 | Finale Produktivabnahme | Abnahmekatalog, Sichtprüfung, Owner-Freigabe, kontrollierte Installation | Owner | gesperrt |
 
-Die Milestones sind im Repository angelegt. Phase 01 und 02 sind die einzigen
-freigegebenen Phasen.
+Die Milestones sind im Repository angelegt. Phase 01–03 sind umgesetzt;
+Phase 04–12 bleiben bis zur ausdrücklichen Owner-Freigabe gesperrt.
 
 ## 3. Git-Strategie
 
@@ -44,8 +44,8 @@ freigegebenen Phasen.
 | `release/*` | Veröffentlichungsvorbereitung | nur nach Owner-Freigabe |
 
 Commit-Präfixe: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `perf:`,
-`security:`, `build:`, `chore:`, `research:`. Jeder Commit und Push läuft durch
-den Secret-Scan (`.githooks/pre-commit`, `.githooks/pre-push`).
+`security:`, `build:`, `ci:`, `chore:`, `research:`. Jeder Commit und Push läuft
+durch den Secret-Scan (`.githooks/pre-commit`, `.githooks/pre-push`).
 
 ## 4. Freigabegates
 
@@ -124,7 +124,38 @@ Die vollständige Risikoliste steht in
 
 ## 8. Nächster Schritt
 
-Der Owner prüft den Abschlussbericht
-([reports/PHASE-01-02-ABSCHLUSS.md](../reports/PHASE-01-02-ABSCHLUSS.md)) und
-die [Entscheidungsmatrix](FHCC-5.0-ENTSCHEIDUNGSMATRIX.md) und trifft die
-Technologieentscheidung. Erst danach beginnt Phase 03.
+Der Owner und die unabhängige Prüfung (ChatGPT) prüfen den Phase-03-Stand
+([reports/PHASE-03-ABSCHLUSS.md](../reports/PHASE-03-ABSCHLUSS.md),
+PR #1 auf `feature/phase-03-foundation`) und geben Phase 04 ausdrücklich frei.
+Bis dahin bleibt Phase 04 gesperrt; es beginnt keine Design- oder
+Modulumsetzung.
+
+## 9. Phase 03 – Umfang und Ergebnis
+
+**Umgesetzt (technisches Fundament, Version `0.3.0`):**
+- Monorepo `apps/{desktop,engine}` und `packages/{shared,contracts,configuration,diagnostics}`.
+- Tauri-2-Desktop-Client (Rust) mit Fensterverwaltung, Tray, Fensterzustand,
+  DPAPI-Grundfunktion, gehärteter Capability/CSP/Navigation und 16 Kommandos.
+- React-/TypeScript-Frontend mit Router, Engine-Statusquelle, Offline- und
+  Fehlerzuständen, Entwurf vs. bestätigter Konfiguration, Fehlergrenze.
+- Synthetische Test-Engine (nur `--test-mode`) mit gesichertem Loopback-HTTP
+  (Protokoll v1), Einzelinstanz-Lock, rotierenden Logs und SQLite-Nachweis.
+- 33 Module als Metadaten registriert (nicht implementiert), versioniertes
+  Konfigurationsmodell, Fehler-/Statusmodell, Credential-Konzept,
+  Migrationsplan.
+- 15 Architekturdokumente + ADR-0001 bis ADR-0012, Diagramme,
+  Phase-02-Nachkorrektur, Phase-03-Abschlussbericht.
+- Nachweise: 52 Vitest-, 20 Rust-, 5 Prozess-/IPC-Tests, 8 SQLite-Prüfungen,
+  praktische Windows-Prüfung mit Release-EXE und synthetischer Engine,
+  32 Screenshots, Ressourcenmessungen, CI auf Ubuntu und Windows.
+
+**Ausdrücklich offen (Phase 04+):**
+- Endgültiges Design, Designsystem, Navigation, Themes, Animationen.
+- Fachliche Umsetzung der 33 Module und produktive Bot-Integration.
+- Datenmigration, Installer/Release, Windows-Dienst/Autostart.
+- Praktische Prüfung echter Windows-DPI-Skalierung 125/150 % (Phase 03 prüfte
+  WebView-Zoomstufen bei 100-%-Systemskalierung) und manueller Sichtblick auf
+  Tray-Symbol und -Menü (UIA-Automatisierung unter Windows 11 ohne Treffer).
+- Offene Owner-Entscheidungen siehe
+  [ARCHITEKTUR-ENTSCHEIDUNGEN.md](architecture/ARCHITEKTUR-ENTSCHEIDUNGEN.md)
+  und [FHCC-5.0-OFFENE-PUNKTE.md](FHCC-5.0-OFFENE-PUNKTE.md).

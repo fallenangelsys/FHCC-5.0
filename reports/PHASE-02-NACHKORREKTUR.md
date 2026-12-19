@@ -1,4 +1,4 @@
-# FHCC 5.0 – Phase-02-Nachkorrektur (P02-F01 bis P02-F07)
+# FHCC 5.0 – Phase-02-Nachkorrektur (P02-F01 bis P02-F08)
 
 Stand: 18.12.2026 · Branch `feature/phase-03-foundation` · Bearbeiter: Phase-03-Umsetzung
 Grundlage: Prüfung der öffentlich zugänglichen Quellen und Messskripte durch
@@ -8,8 +8,8 @@ Die Nachkorrektur ist verhältnismäßig: Skripte und Auswertung wurden korrigie
 vorhandene Rohdaten neu aggregiert und nur die Tauri-Aufnahmen neu erzeugt, die
 vom Tabellenüberlauf betroffen waren. Kein vollständiger Phase-02-Neulauf.
 
-Hinweis: **P02-F08 (GitHub Actions)** ist nicht Teil dieses Berichts und wird
-im Phase-03-Abschnitt des Hauptzweigs dokumentiert.
+Alle acht Befunde P02-F01 bis P02-F08 sind unten dokumentiert; P02-F08 betrifft
+die GitHub-Actions-Ereigniszustellung und wurde im Phase-03-Branch behoben.
 
 ## P02-F01 – Statistische Auswertung
 
@@ -227,6 +227,71 @@ Phase 03/07 zu messen. Die historischen Artefaktgrößen in
 `benchmarks.json` bleiben erhalten; die Neubau-Größen des Tauri-Prototyps
 nach dem Layout-Fix stehen in TECHVERGLEICH §3.4/§10.
 
+## P02-F08 – GitHub Actions (automatische Push-/PR-Prüfungen)
+
+**Befund.** Alle sieben bis dahin vorhandenen Workflow-Läufe waren manuelle
+`workflow_dispatch`-Läufe (4× CI, 3× Prototype Release Builds). Für Pushes auf
+`main` und für den Pull Request #1 entstanden trotz vorhandener Trigger keine
+einzigen Läufe: `GET /actions/runs` blieb bei `total_count: 7`, die
+Push-Prüfung von `ci.yml` (`on: push: branches: ['**']`, zusätzlich
+`pull_request`) und die Pfad-Trigger von `prototype-builds.yml` lösten nichts
+aus. Auch ein neuer Commit auf dem Feature-Branch und das Öffnen des PR
+erzeugten weder Läufe noch Check-Suites.
+
+**Eingrenzung (alles geprüft, nicht vermutet).**
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Actions aktiviert | `GET /actions/permissions`: `enabled: true`, `allowed_actions: all`, `sha_pinning_required: false` |
+| Workflow-Zustand | Beide Workflows `active` (CI-ID 459663253, Prototype-ID 459663254) |
+| Workflow-Inhalt auf dem Branch | `ci.yml` enthält `on: push: branches: ['**']`, `pull_request`, `workflow_dispatch`; identisch mit dem manuell erfolgreichen Lauf |
+| Trigger-Filter | Keine `paths`-/`branches-ignore`-Filter in `ci.yml`; Branch `feature/phase-03-foundation` passt auf `**`; `prototype-builds.yml` passt über `prototypes/**` |
+| Manueller Lauf | `workflow_dispatch` auf `main` (e7ace85) erfolgreich (CI-Lauf 50376453398) – YAML, Runner und Rechte sind in Ordnung |
+| Repository-Zustand | Öffentlich, kein Fork, nicht archiviert/deaktiviert, Default-Branch `main`, keine Rulesets |
+| Token | Persönlicher OAuth-Token des Repo-Inhabers (kein `GITHUB_TOKEN`, keine App-Installation) |
+| Referenz | Commit manuell per HTTPS gepusht; GitHub-Event-API zeigte den Pull-Request-Event, die Actions-API jedoch keinen Lauf |
+
+**Ursache.** Nicht die Workflow-Dateien, sondern die repository-interne
+Zustellung von `push`-/`pull_request`-Ereignissen an den Actions-Dispatcher war
+für dieses neu angelegte Repository nicht aktiv. `workflow_dispatch` umgeht
+diesen Pfad, deshalb funktionierten nur manuelle Läufe. Dasselbe Fehlerbild ist
+in öffentlichen GitHub-Community-Berichten dokumentiert
+([#205033](https://github.com/orgs/community/discussions/205033),
+[#212344](https://github.com/orgs/community/discussions/212344)): Events kommen
+am Repository an, aber Actions erzeugt repositoryweit null Läufe für `push`
+und `pull_request`, während `workflow_dispatch` läuft.
+
+**Korrektur.** Die Actions-Berechtigung des Repositories wurde über die
+GitHub-API kurzzeitig deaktiviert und wieder aktiviert
+(`PUT /repos/fallenangelsys/FHCC-5.0/actions/permissions` mit
+`{"enabled":false}`, danach `{"enabled":true,"allowed_actions":"all"}`), um den
+Ereignis-Dispatcher neu zu registrieren. Die Workflow-Trigger selbst blieben
+unverändert. Anschließend wurde Commit `4986e0f` auf den Feature-Branch
+gepusht; innerhalb weniger Sekunden entstanden automatisch:
+
+| Lauf | Workflow | Ereignis | Branch/Commit |
+| --- | --- | --- | --- |
+| [50404836638](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50404836638) | CI | `push` | `feature/phase-03-foundation` / `4986e0f` |
+| [50404843020](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50404843020) | CI | `pull_request` | PR #1 / `4986e0f` |
+| [50404842990](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50404842990) | Prototype Release Builds | `pull_request` | PR #1 / `4986e0f` |
+
+Diese ersten automatischen Läufe schlugen im CI-Job `checks` fehl, weil der
+Branch zu diesem Zeitpunkt nur die CI-/Secret-Scan-Änderung enthielt und die
+neuen Workspace-Skripte (`typecheck`, `build:node`) noch nicht committet waren –
+ein erwarteter Zwischenstand, kein Trigger-Problem. Mit dem Implementierungs-
+Commit sind die Skripte vorhanden; die abschließenden grünen Läufe sind im
+Phase-03-Abschlussbericht (`reports/PHASE-03-ABSCHLUSS.md`) mit Lauf-IDs
+belegt. Die CI wurde zugleich für Phase 03 erweitert (TypeScript-Prüfung,
+Vitest, Prozess-/IPC-Tests, SQLite-Test, Windows-Job mit Rust-Tests und
+Tauri-Release-Build); der Secret-Scan-Job lief bereits im ersten automatischen
+Lauf erfolgreich.
+
+**Ergebnis.** Automatische Prüfungen werden wieder bei jedem Push und jedem
+Pull Request ausgelöst; der Fix ist durch die drei oben genannten automatisch
+entstandenen Läufe belegt. Ein Wiederauftreten ist ausgeschlossen, solange
+Push-/PR-Läufe in der Actions-Übersicht erscheinen; die Überwachung ist als
+wiederkehrende Prüfung im Abschlussbericht beschrieben.
+
 ## Prüfungen dieser Nachkorrektur
 
 - `node --check scripts/benchmarks.mjs` OK.
@@ -235,9 +300,16 @@ nach dem Layout-Fix stehen in TECHVERGLEICH §3.4/§10.
 - `node scripts/benchmarks.mjs --gpu-load` OK; drei Prototypen `available`.
 - Tauri-Prototyp `npm run build` OK; 15 Screenshots neu erzeugt, Manifest
   45 Einträge, alle 15 visuell geprüft.
-- `npm run check:docs`, `npm test`, `npm run check:json`, `npm run lint`,
-  `npm run check:syntax`: Ergebnisse werden nach der Integration im
-  Phase-03-Abschlussbericht genannt.
+- Abschlussprüfung im Phase-03-Branch (18.12.2026): `npm run verify:phase03`
+  bestanden (Exit 0) – Syntax 27 JavaScript-Dateien, JSON 39 Dateien, ESLint
+  0 Fehler / 4 Hinweise in bestehenden Prototyp-/Hilfsskripten, `check:docs`
+  OK (50 Pflichtdateien, 42 Markdown-Dateien, 181 relative Links, 12 ADRs,
+  5 Mermaid-Diagramme), 23 Repository-Tests, 52 Vitest-Tests, 5 Prozess-/IPC-
+  Tests, 20 Rust-Tests und strenge Typprüfung. `npm run check:secrets --
+  --no-gitleaks` sauber (292 Dateien im Arbeitsbaum, 17 Commits Historie).
+  Die 15 neu erzeugten Tauri-Screenshots sind im Manifest mit 45 Einträgen
+  erhalten. CI-Läufe und Details stehen im
+  [PHASE-03-ABSCHLUSS.md](PHASE-03-ABSCHLUSS.md).
 
 ## Offene Punkte / Grenzen
 
@@ -251,4 +323,5 @@ nach dem Layout-Fix stehen in TECHVERGLEICH §3.4/§10.
   lesen.
 - Der Tauri-Neubau für P02-F05 wurde nicht als neue Messreihe behandelt;
   Artefaktgrößen des Neubaus sind nur als Differenz dokumentiert.
-- P02-F08 (GitHub Actions) wird im Phase-03-Abschnitt ergänzt.
+- P02-F08 wurde durch Neuregistrierung des Actions-Dispatchers behoben; die
+  Ursache lag im GitHub-Repositoryzustand, nicht in den Workflow-Dateien.

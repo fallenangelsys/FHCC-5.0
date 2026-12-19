@@ -9,7 +9,7 @@
  * Aufruf: node scripts/screenshots.mjs [--only electron|tauri|gpui]
  */
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
@@ -101,7 +101,17 @@ async function captureWindow(protoKey, shot, outFile) {
 async function main() {
   mkdirSync(TMP, { recursive: true });
   const keys = Object.keys(PROTOCOLS).filter((k) => !ONLY || k === ONLY);
+  const manifestPath = join(OUT_ROOT, 'manifest.json');
   const manifest = { generatedAt: new Date().toISOString(), note: 'Aufnahmen der Release-Prototypen mit synthetischen Daten; keine produktiven Inhalte.', screenshots: [] };
+  // Bei --only die Einträge der anderen Prototypen aus dem bestehenden Manifest erhalten.
+  if (ONLY && existsSync(manifestPath)) {
+    try {
+      const existing = JSON.parse(readFileSync(manifestPath, 'utf8'));
+      if (Array.isArray(existing.screenshots)) {
+        manifest.screenshots = existing.screenshots.filter((s) => !keys.includes(s.prototype));
+      }
+    } catch { /* beschädigtes Manifest wird neu aufgebaut */ }
+  }
   for (const key of keys) {
     const p = PROTOCOLS[key];
     if (!existsSync(p.exe)) throw new Error(`Release-Artefakt fehlt: ${p.exe}`);
@@ -117,7 +127,10 @@ async function main() {
       manifest.screenshots.push({ prototype: key, file: `reports/screenshots/${key}/${shot.name}.png`, bytes: statSync(outFile).size, ...shot });
     }
   }
-  writeFileSync(join(OUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  const protoOrder = Object.keys(PROTOCOLS);
+  const shotOrder = new Map(SHOTS.map((s, i) => [s.name, i]));
+  manifest.screenshots.sort((a, b) => protoOrder.indexOf(a.prototype) - protoOrder.indexOf(b.prototype) || (shotOrder.get(a.name) ?? 99) - (shotOrder.get(b.name) ?? 99));
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
   console.log(`Fertig: ${manifest.screenshots.length} Screenshots.`);
 }
 

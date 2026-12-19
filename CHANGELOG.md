@@ -4,6 +4,79 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
 *Keep a Changelog*; Versionen vor der Technologieentscheidung sind
 Vorabstände ohne Produktrelease.
 
+## [0.3.0-phase03] – 2026-12-18
+
+Phase 03: Anwendungsarchitektur und technisches Fundament.
+**Technische Vorschau. Kein Produktrelease, keine Designabnahme, keine
+produktive Installation, keine Migration.**
+
+### Hinzugefügt
+
+- npm-Workspaces-Monorepo mit `packages/{shared,contracts,configuration,diagnostics}`
+  und `apps/{desktop,engine}`; strenge TypeScript-Typprüfung.
+- Tauri-2-Desktop-Client (`apps/desktop/src-tauri/`, Rust): Fensterverwaltung,
+  System-Tray, Schließen in den Tray, „Anwendung beenden“ getrennt von
+  „Engine stoppen“, Fensterzustand mit Rahmenkompensation, native
+  DPAPI-Grundfunktion, gehärtete Konfiguration (nur `core:default`, strikte
+  CSP, Navigations-Allowlist, `withGlobalTauri: false`), 16 allowlistete
+  Tauri-Kommandos.
+- React-19-/TypeScript-Frontend (`apps/desktop/src/`): HashRouter, Seiten
+  Dashboard, Module, Detail, Diagnose, Einstellungen, Über; zentrale
+  Engine-Statusquelle mit begrenztem Backoff, Generationszähler gegen
+  verspätete Antworten, Entwurf vs. bestätigte Konfiguration, ehrliche
+  Offline-/Fehler-/Unbekannt-Zustände, Fehlergrenze, Tastaturgrundlage.
+- Synthetische Node.js-Test-Engine (`apps/engine/`, nur mit `--test-mode`):
+  authentifiziertes Loopback-HTTP (`127.0.0.1`, zufälliger Port, 32-Byte-Token
+  pro Start), Protokoll v1, Request-IDs, Idempotenz, Größenlimits,
+  Protokollversion, rotierende redigierte JSONL-Logs, Named-Pipe-Lock gegen
+  Mehrfachinstanzen, definierte Exit-Codes.
+- Verträge (`@fhcc5/contracts`): Zod-Schemas, Fehlercodes, 33er-Modulregistry
+  (Klassen A=7, B=19, C=1, F=6; ohne `advancedDiscord`).
+- Konfigurationsmodell (`@fhcc5/configuration`): Schema v1, Defaults,
+  Validierung, optimistische Revision, atomare Speicherung, `.bak`-Sicherung,
+  beschädigte/inkompatible Stände werden nie automatisch überschrieben.
+- Diagnose (`@fhcc5/diagnostics`): Statusmodell, strukturierte Fehler,
+  Benutzertexte, Rotation.
+- Praktische Windows-Nachweise: `scripts/phase03-practical.mjs`,
+  `phase03-window.ps1`, `phase03-samples.ps1`; 32 Screenshots der technischen
+  Testoberfläche (`reports/screenshots/phase03-desktop/`),
+  `reports/phase-03/{practical-checks,screenshots,sqlite-compat}.json`.
+- 15 Architekturdokumente in `docs/architecture/` mit Mermaid-Diagrammen und
+  ADR-0001 bis ADR-0012; `reports/PHASE-02-NACHKORREKTUR.md`,
+  `reports/PHASE-03-ABSCHLUSS.md`.
+- Tests: 52 Vitest-Tests, 20 Rust-Tests, 5 Prozess-/IPC-Tests gegen die echte
+  Engine, 8 SQLite-Prüfungen; CI erweitert (Typprüfung, Vitest, Prozess-/IPC,
+  SQLite, Windows-Job mit Rust-Tests und Release-Build mit `custom-protocol`).
+
+### Geändert
+
+- CI-Workflow um Phase-03-Jobs erweitert; Secret-Scan-Icon-Ausnahme
+  dokumentiert und getestet.
+- Funktionsmatrix und Entwicklungsplan mit dem Phase-03-Stand synchronisiert.
+- `scripts/screenshots.mjs`: `--only` erhält jetzt die Manifest-Einträge der
+  anderen Prototypen.
+
+### Behoben
+
+- Leeres Fenster bei `cargo build --release` ohne `--features custom-protocol`
+  (Build-Feature ergänzt und dokumentiert).
+- Fensterwiederherstellung stellte Außenmaße statt Innenmaße wieder her
+  (Rahmenkompensation in `window_state.rs`, Test ergänzt).
+- Harness: Wartefunktion akzeptierte `0`/`false` nicht, Start wartete auf
+  veraltete `engine.json`, PowerShell-HashSet-Unroll-Problem bei einer PID.
+- Phase-02-Befunde P02-F01 bis P02-F08 (Statistik, GPU unter Last,
+  CPU-Normierung, GPUI-Vergleichbarkeit, Tabellenüberlauf, Aggregation,
+  Größenvergleich, GitHub-Actions-Ereigniszustellung).
+
+### Nicht enthalten / offen
+
+- Kein endgültiges Design (Phase 04), keine fachliche Implementierung der
+  33 Module, keine Discord-Verbindung, keine Datenmigration, kein Installer,
+  kein Release, kein Windows-Dienst, kein Autostart.
+- Offene praktische Prüfungen: echte OS-DPI-Skalierung 125/150 % (geprüft:
+  WebView-Zoom) und manueller Sichtblick auf Tray-Symbol/-Menü (UIA findet
+  unter Windows 11 keine Taskleisten-Elemente).
+
 ## [0.1.0-phase01-02] – 2026-12-18
 
 Phase 01–02: Bestandsaufnahme, GitHub-Grundlage, Technologievergleich.
