@@ -1,7 +1,7 @@
 # FHCC 5.0 – Entwicklungsplan
 
-Stand: 18.12.2026 · Phase 01–03 technisch abgeschlossen · **Phase 04 gesperrt
-bis Owner-Freigabe.**
+Stand 19.12.2026 · Phase 01–03 technisch abgeschlossen · Phase 04 als
+Entwurfsphase nach dem Merge von PR #1 freigegeben.
 
 ## 1. Ziel
 
@@ -18,8 +18,8 @@ technische Altlasten.
 | --- | --- | --- | --- | --- |
 | 01 | Bestandsaufnahme und Architekturplanung | Quellcode-Inventar, Funktionsmatrix, Architektur IST, technische Schulden, GitHub-Grundlage | Owner (Phase 01–02 erteilt) | **abgeschlossen** |
 | 02 | Technologievergleich: Electron, Tauri und GPUI | Recherche, drei Prototypen, Messungen, Screenshots, Entscheidungsmatrix, Empfehlung | Owner (Phase 01–02 erteilt) | **abgeschlossen**, Entscheidung offen |
-| 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | **technisch abgeschlossen**, unabhängige Prüfung und Freigabe ausstehend |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix | Owner | gesperrt |
+| 03 | Neue Anwendungsarchitektur | Verbindliche Architektur, Prozessgrenzen, Schnittstellenverträge, Datenmodell, Sicherheitskonzept | Owner | **geprüft**, Merge nach bestandenen Prüfungen freigegeben |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Tokens, Komponenten, Barrierefreiheit, StarryNight-Motive, Theme-Matrix | Owner | Entwürfe nach PR #1, Einzelabnahme vor Einbau |
 | 05 | Navigation und Dashboard | Hauptnavigation, Command-Palette, Dashboard, Benachrichtigungen | Owner | gesperrt |
 | 06 | Vollständige Modul-Neugestaltung | 33 Module einzeln mit Owner besprechen und umsetzen | Owner je Modul | gesperrt |
 | 07 | Integration der Bot-Engine | Engine-Anbindung, Prozessaufsicht, Einzelinstanz, Health, Start/Stopp | Owner | gesperrt |
@@ -30,7 +30,7 @@ technische Altlasten.
 | 12 | Finale Produktivabnahme | Abnahmekatalog, Sichtprüfung, Owner-Freigabe, kontrollierte Installation | Owner | gesperrt |
 
 Die Milestones sind im Repository angelegt. Phase 01–03 sind umgesetzt;
-Phase 04–12 bleiben bis zur ausdrücklichen Owner-Freigabe gesperrt.
+Die Freigabe von Phase 04 gilt für Vorschauen. Phase 05–12 bleiben gesperrt.
 
 ## 3. Git-Strategie
 
@@ -124,11 +124,11 @@ Die vollständige Risikoliste steht in
 
 ## 8. Nächster Schritt
 
-Der Owner und die unabhängige Prüfung (ChatGPT) prüfen den Phase-03-Stand
-([reports/PHASE-03-ABSCHLUSS.md](../reports/PHASE-03-ABSCHLUSS.md),
-PR #1 auf `feature/phase-03-foundation`) und geben Phase 04 ausdrücklich frei.
-Bis dahin bleibt Phase 04 gesperrt; es beginnt keine Design- oder
-Modulumsetzung.
+Nach dem Merge von PR #1 folgt eine interaktive Vorschau. Die offenen
+[Bildbefunde aus Phase 03](../reports/PHASE-03-ABSCHLUSS.md) in Abschnitt 16
+sind in die Prüfung aufzunehmen. Jede größere Gestaltung wird dem Owner
+vor dem Einbau gezeigt. Die Freigabe eines Entwurfs umfasst ausschließlich
+den vorgestellten Abschnitt.
 
 ## 9. Phase 03 – Umfang und Ergebnis
 

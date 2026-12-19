@@ -9,7 +9,8 @@ erstellt, **keine** Daten migriert, **keine** produktive Installation
 durchgeführt und **kein** Release veröffentlicht. Die produktive
 FHCC-4.2-Installation blieb unverändert. Die unabhängige Prüfung ist
 durchgeführt und ihre Befunde sind umgesetzt (Abschnitt 17); die
-Owner-Freigabe steht aus.
+Owner-Freigabe für den Merge von PR #1 nach Prüfung und die folgende
+Entwurfsphase liegt vor. Die Abnahme des Designs bleibt offen.
 
 Die Nachweise sind auf GitHub im Branch `feature/phase-03-foundation` und in
 Pull Request #1 abgelegt. Alle Nachweise verwenden ausschließlich synthetische
@@ -17,8 +18,8 @@ Daten und isolierte Testverzeichnisse.
 
 ## 1. Repository-URL
 
-<https://github.com/fallenangelsys/FHCC-5.0> (öffentlich; Phase-01/02-Stand
-auf `main`, Phase-03-Stand auf dem Feature-Branch).
+<https://github.com/fallenangelsys/FHCC-5.0> (öffentlich, historischer
+Ausgangspunkt von PR #1 auf `main` bei `e7ace85`).
 
 ## 2. Entwicklungsbranch
 
@@ -391,11 +392,32 @@ Ehrliche Einordnung:
   (Engine gestoppt ×2, wiederverbunden, Engine abgestürzt, neue Instanz,
   Engine gestoppt bei laufender UI, Protokollkonflikt, beschädigte
   Zustandsdatei, simulierter Fehler, Fenster wiederhergestellt).
-- Alle Aufnahmen zeigen die schlichte technische Testoberfläche mit
-  synthetischen Daten; keine produktiven Inhalte, keine Tokens. Sichtprüfung
-  durchgeführt (Darstellung, Zustände, keine abgeschnittenen Tabellen; bei
-  940 px bzw. Zoom ist die Tabelle horizontal scrollbar – für die technische
-  Oberfläche akzeptiert). Keine endgültige Designabnahme.
+- Der ursprüngliche Praxislauf und die nachträgliche Sichtprüfung sind
+  getrennte Nachweise. Für den letzten Praxislauf lag zunächst keine erneute
+  Sichtprüfung vor.
+
+### Sichtprüfung der finalen Aufnahmen vom 19.12.2026
+
+Geprüfter Stand ist `19f5f00`. Alle 32 unterschiedlichen Dateipfade des
+Manifests sind im Git-Baum vorhanden. Die 32 Dateigrößen stimmen überein.
+Die verkleinerten GitHub-Vorschauen wurden einzeln auf sichtbare Überlagerungen,
+Umbrüche und Plausibilität der Anzeigen durchgesehen. Der Vergleich umfasst
+keine Bedienung der EXE, keine pixelgenaue Prüfung und keinen neuen Audit.
+
+| Dateien im Screenshot-Ordner | Anzahl | Sichtbefund und Folgerung |
+| --- | ---: | --- |
+| `1365x768-s*` und `1920x1080-s*` | 12 | Dashboard und Modulliste sind in den sichtbaren Ausschnitten gegliedert. Für die Bereiche unterhalb des Bildrands ist ein Scrolltest erforderlich. |
+| `940x740-s100-*` | 2 | Kompakte Darstellung. Für längere Tabellen bleibt die Erreichbarkeit aller Spalten zu prüfen. |
+| `940x740-s125-*` | 2 | Der Name der Testumgebung bricht mitten im Wort um. Die Spalte „Aktivierung“ ist im ersten Ausschnitt nur teilweise sichtbar. |
+| `940x740-s150-*` | 2 | Das Dashboard wechselt zu einer Spalte. Die rechten Tabellenspalten liegen außerhalb des sichtbaren Ausschnitts. Ein Standbild belegt weder die Bedienbarkeit noch einen Datenverlust. |
+| `1365x768-about`, `-diagnostics`, `-settings`, `-module-detail` | 4 | Technische Ansichten einschließlich der Metadaten von `boostRoles`. Die Schalter und fachlichen Funktionen wurden hier nicht betätigt. |
+| `state-engine-stopped-*`, `state-engine-crashed` | 4 | Fehlende Serverdaten sind erkennbar. Nach Ausfall bleiben einzelne ältere Engine-Werte sichtbar. Die Kennzeichnung als veraltet gehört in die Nähe der Werte. |
+| `state-corrupt-state-file`, `state-incompatible-protocol` | 2 | Beide Fehler sind voneinander unterscheidbar. |
+| `state-reconnected`, `state-reconnected-new-instance`, `state-window-restored` | 3 | Verbindungszustände und das wiederhergestellte Fenster sind sichtbar. Das Tray-Menü ist auf keinem dieser Bilder zu sehen. |
+| `state-simulated-error` | 1 | „Discord verbunden“ steht neben dem Hinweis auf die synthetische Umgebung. Künftig die Simulation direkt am Wert kenntlich machen. Das Bild belegt keine echte Discord-Verbindung. |
+
+Die Befunde werden in Phase 04 aufgegriffen. Die manuellen Windows-Prüfungen
+in Abschnitt 14 und die Designabnahme bleiben offen.
 
 ## 17. Auditbefunde
 
@@ -490,7 +512,7 @@ Vollständig in
 („Offene Architekturentscheidungen“) und
 [FHCC-5.0-OFFENE-PUNKTE.md](../docs/FHCC-5.0-OFFENE-PUNKTE.md); u. a.:
 
-1. **Phase 04 starten und Designsystem freigeben** (Navigation, Dashboard,
+1. **Entwürfe von Phase 04 einzeln freigeben** (Navigation, Dashboard,
    Typografie, Farben, StarryNight, Themes, Komponenten, Fensterleiste).
 2. **Engine-Autostart/-Dienst:** manueller Start, geplanter Task im
    Benutzerkontext oder Dienst (nur mit eigener Credential-Architektur)?
@@ -551,16 +573,14 @@ Vollständig in
   (React/TS strict), zentrale Modulregistry, typisierte API-Brücke, Engine-
   Statusmodell mit ehrlichen Offline-/Fehler-/Unbekannt-Zuständen, 16
   Kommandos, Testpyramide und Praxis-Harness, CI auf Ubuntu/Windows.
-- **Vor Phase 04 zu klären:** Freigabe durch Owner und unabhängige Prüfung;
-  Design-Richtung (StarryNight, Themes, Typografie, Komponenten,
-  Barrierefreiheit) – in Phase 03 bewusst **nicht** festgelegt; Entscheidung
-  über Tray-Sichtprüfung/DPI-Prüfung als Abnahmeteil; Umgang mit den
-  Test-Harness-Flags; ob die Engine-Startentscheidung (offen) Einfluss auf die
-  UI-Navigation bekommt.
+- **Übergang nach PR #1.** Für Phase 04 sind interaktive Entwürfe mit
+  synthetischen Daten freigegeben. Vor der Übernahme jedes größeren
+  Designabschnitts entscheidet der Owner anhand der Vorschau. Die manuellen
+  Tray- und DPI-Tests bleiben Teil der Abnahme. Engine-Start und Testflags
+  sind separate Entscheidungen.
 - **Nicht begonnen:** Designsystem, finale Navigation, Dashboard im
   Enddesign, Modulumsetzung, Bot-Integration, Migration, Installer/Release.
-  Phase 03 endet mit diesem Bericht; Phase 04 ist gesperrt bis zur
-  ausdrücklichen Owner-Freigabe.
+  Die Freigabe zur Gestaltung umfasst weder Installation noch Produktivbetrieb.
 
 ## Prüfungen dieses Abschlusses
 

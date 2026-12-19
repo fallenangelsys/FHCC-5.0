@@ -18,19 +18,20 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 | --- | --- | --- |
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
 | 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
-| 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **technisch abgeschlossen** (unabhängige Prüfung und Owner-Freigabe ausstehend) |
-| 04–12 | Designsystem, Module, Bot-Engine, Migration, Tests, Installer, Abnahme | **nicht begonnen** – gesperrt bis Owner-Freigabe |
+| 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **geprüft**, Merge nach bestandenen Prüfungen freigegeben |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | Interaktive Entwürfe nach PR #1 freigegeben. Abnahme je Abschnitt vor dem Einbau. |
+| 05–12 | Module, Bot-Engine, Migration, Tests, Installer, Abnahme | Gesperrt bis zur jeweiligen Freigabe |
 
-> **Phase-Grenze:** Nach Phase 03 wird gestoppt. Verbindliche Technologiewahl:
+> **Phase-Grenze:** Nach der Architekturprüfung folgen Entwürfe. Verbindliche Technologiewahl:
 > Tauri 2 + Rust, React/TypeScript, Node.js/Discord.js, SQLite, Ollama/Halo
 > unverändert. Es wurde **keine** FHCC-5.0-App produktiv installiert, **keine**
 > Daten migriert, **kein** produktiver Bot angebunden und **kein** Release
 > veröffentlicht. Die bestehende FHCC-4.2-Installation blieb unverändert.
-> Phase 04 beginnt erst nach unabhängiger Prüfung und Owner-Freigabe.
+> Die Designabnahme und alle produktiven Schritte bleiben offen.
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** Branch `feature/phase-03-foundation` (Phase 03), Phase-01/02-Stand auf `main`
+- **Arbeitsstand:** Phase 03 in [PR #1](https://github.com/fallenangelsys/FHCC-5.0/pull/1)
 - **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
 - **Abschlussbericht Phase 01–02:** [reports/PHASE-01-02-ABSCHLUSS.md](reports/PHASE-01-02-ABSCHLUSS.md)
 - **Phase-02-Nachkorrektur:** [reports/PHASE-02-NACHKORREKTUR.md](reports/PHASE-02-NACHKORREKTUR.md)

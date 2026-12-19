@@ -1,9 +1,9 @@
 # FHCC 5.0 – Offene Punkte
 
-Stand: 18.12.2026 · Phase 01–03 technisch abgeschlossen · **Technologie-
+Stand: 19.12.2026 · Phase 01–03 technisch abgeschlossen · **Technologie-
 entscheidung des Owners umgesetzt** (Tauri 2 + Rust, React/TypeScript,
-Node.js/Discord.js, SQLite, Ollama/Halo unverändert; ADR-0001). Phase 04 ist
-bis zur Owner-Freigabe gesperrt. Dieses Dokument listet Owner-Entscheidungen,
+Node.js/Discord.js, SQLite, Ollama/Halo unverändert; ADR-0001). Nach PR #1 sind
+interaktive Entwürfe für Phase 04 freigegeben. Dieses Dokument listet Owner-Entscheidungen,
 Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 
 ## 1. Offene Owner-Entscheidungen
@@ -120,14 +120,25 @@ System-Install). Keine Energie-, DPI- oder Registry-Änderungen.
 - Geprüfte Testprozesse (Prototypen, Benchmarks) werden über `taskkill /T /F`
   nur für die eigene Prozess-ID beendet.
 
-## 7. Nächste Schritte nach Owner-Freigabe
+## 7. Übergang von Phase 03 zu Phase 04
 
-1. Unabhängige Prüfung (ChatGPT) und Owner prüfen den
-   [Abschlussbericht Phase 03](../reports/PHASE-03-ABSCHLUSS.md) und Pull
-   Request #1 auf `feature/phase-03-foundation`.
-2. Owner entscheidet die verbleibenden Punkte, insbesondere O-04 (Design),
-   O-07 (Engine-Betriebsart) und O-14 bis O-17.
-3. Erst nach ausdrücklicher Freigabe beginnt Phase 04 (Designsystem, Themes,
-   Navigation); Phase 05 ff. folgen mit jeweiliger Abnahme.
-4. Keine produktive Installation, Migration oder Bot-Integration vor den
-   dafür vorgesehenen Phasen (08, 10, 12).
+Die technische Prüfung ist abgeschlossen. Die Freigabe gilt für den Merge
+von PR #1 nach bestandenen Prüfungen und für die anschließende Entwurfsphase.
+Der [Abschlussbericht](../reports/PHASE-03-ABSCHLUSS.md) trennt in Abschnitt 16
+die nachträgliche Bildsichtung vom ursprünglichen Praxislauf.
+
+- Bei 940 × 740 und 125/150 % Zoom Bezeichnungen lesbar umbrechen und alle
+  Tabellenspalten per Maus und Tastatur erreichbar machen. In der Vorschau
+  darf alternativ eine kompakte Liste sämtliche Angaben enthalten.
+- Simulierte Verbindungen und veraltete Werte direkt an den Daten ausweisen.
+- Den Start eines zweiten Fensters als eigenes Bedienkonzept prüfen. Ein
+  vorhandenes Fenster zu fokussieren bleibt ein Vorschlag. Die Engine läuft
+  davon unabhängig.
+- Vier ungenutzte Variablen in den älteren Werkzeugen und Prototypen sowie
+  Hinweise zur Node-Laufzeit der GitHub Actions separat verfolgen. Die
+  eingefrorenen Vergleichsprototypen bleiben in dieser Dokumentationsänderung
+  unverändert.
+- O-04 erfordert eine Bestätigung je Designabschnitt. O-07 und O-14 bis O-17
+  bleiben offen. Echte Windows-Skalierung und Tray-Menü gesondert prüfen.
+- Phase 05 und die weiteren Phasen erfordern eigene Entscheidungen. Keine
+  produktive Installation, Migration oder Bot-Integration in der Entwurfsphase.
