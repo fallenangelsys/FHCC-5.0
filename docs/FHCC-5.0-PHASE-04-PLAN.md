@@ -170,7 +170,9 @@ erteilt.
 - **P04-03 vorgelegt:** [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md),
   [`theme-mechanik-checks.json`](../reports/phase-04/theme-mechanik-checks.json),
   Screenshots unter `reports/screenshots/theme-mechanik/`; **F3-Abnahme
-  ausstehend**.
+  ausstehend**. GitHub-Nachweis: PR #18, Implementierungs-Commit `979ec05`,
+  Merge-Commit `d0d9ae9`; CI-Runs 50526659794 (PR) und 50527608074 (`main`)
+  jeweils 3/3 erfolgreich.
 - Die F2-Abnahme ist **keine** vollständige Design-, Komponenten- oder
   Barrierefreiheitsabnahme. VIS-02/ACC-07 an späteren App-Positionen sowie
   VIS-01 bis VIS-08 auf Komponenten-/App-Ebene bleiben verpflichtend offen.
