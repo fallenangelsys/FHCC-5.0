@@ -94,7 +94,7 @@ Daraus folgt:
 | F0 | **Bedingte Freigabe des überarbeiteten Plans, Designvergleichs, Modulabgleichs, Prüfplans und der Abweichungen A-01 bis A-11 unter Auflagen AUD-01 bis AUD-05** (unabhängige Prüfung + Owner) | dieses Dokument, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md), [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | **bestätigt am 19.12.2026 durch Owner nach unabhängiger Kontrolle von PR #13/Merge `d4c8a89`; ergänzende Auflage AUD-01; Entwicklungsfreigabe ausschließlich P04-02** (§3.3) |
 | F1 | Designrichtung annehmen | Original-HTML als Design-Master | **erteilt am 19.12.2026** (nur Designrichtung) |
 | F2 | Tokens (7 Schemes, DM Sans, Abstände, Radien, Fokus, Bewegung) freigeben | Token-Übersicht, Kontrastwerte inkl. VIS-02 (A-11) | **abgenommen am 19.12.2026 durch Owner** auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`; F2-AUD-01..03 erledigt, VIS-02/ACC-07 an App-Positionen bleiben verpflichtend offen (§3.4) |
-| F3 | Komponenten einzeln freigeben | Komponentenübersicht in der App | ausstehend – P04-03 Theme-Mechanik vorgelegt ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)); P04-04 ff. gesperrt |
+| F3 | Komponenten einzeln freigeben | Komponentenübersicht in der App | ausstehend – P04-03 Theme-Mechanik vorgelegt ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)); Nachbesserungen F3-AUD-01..04 umgesetzt, unabhängige Nachkontrolle ausstehend; P04-04 ff. gesperrt |
 | F4 | Rahmen, Navigation, Suche, Modulverwaltung, Detailseiten, Editoren, Studios, Serververwaltung, Accounts, System freigeben | Screenshot-Vergleich (S-01 bis S-06), Funktionsprüfungen | ausstehend |
 | F5 | Einbau in `apps/desktop` freigeben | P04-02 bis P04-09 geprüft | ausstehend |
 | F6 | Tray- und DPI-Prüfungen abnehmen (T-01, T-02) | Prüfprotokoll | ausstehend |
@@ -173,6 +173,15 @@ erteilt.
   ausstehend**. GitHub-Nachweis: PR #18, Implementierungs-Commit `979ec05`,
   Merge-Commit `d0d9ae9`; CI-Runs 50526659794 (PR) und 50527608074 (`main`)
   jeweils 3/3 erfolgreich.
+- **Unabhängige Kontrolle P04-03 (Stand `8152b86`):** PR #18/#19,
+  CI-Läufe, unveränderter Design-Master und Implementierungsumfang bestätigt;
+  **F3 vorläufig nicht freigegeben**. Autorisierte Nachbesserungen innerhalb
+  P04-03: **F3-AUD-01** sichere Backup-Wiederherstellung, **F3-AUD-02**
+  revisionssichere Einstellungsentwürfe, **F3-AUD-03** asynchrone
+  Zustandskonsistenz, **F3-AUD-04** ehrliche Offline-Anzeige. Umsetzung und
+  Nachweise im [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)
+  §7; **unabhängige Nachkontrolle und F3-Freigabe ausstehend, P04-04 ff.
+  weiter gesperrt**.
 - Die F2-Abnahme ist **keine** vollständige Design-, Komponenten- oder
   Barrierefreiheitsabnahme. VIS-02/ACC-07 an späteren App-Positionen sowie
   VIS-01 bis VIS-08 auf Komponenten-/App-Ebene bleiben verpflichtend offen.
@@ -189,7 +198,7 @@ erteilt.
 | P04-00 | Sicherung, Analyse und Dokumentation des Masters | Original sichern, SHA-256, Analyse, Vergleich, Modulabgleich, überholte Vorschau kennzeichnen, Vorschau-Server, Galerien, Prüfplan; **F0-Auflagen:** Feldabdeckungsmatrix (AUD-01), deterministischer Testmodus (AUD-02), Versions-Guard (AUD-03), sieben Theme-Referenzen (AUD-04), ID-Namensräume (AUD-05) | Dokumentation und Nachweise dieses Stands | **abgeschlossen** (Dokumentation, keine Implementierung) |
 | P04-01 | Planprüfung und Freigabe F0 | unabhängige Prüfung dieses Plans; Owner entscheidet F0 und A-01 bis A-11; Auflagen AUD-01 bis AUD-05 vorbereiten; unabhängige Kontrolle bestätigt F0-Erfüllung | Freigabevermerk | **abgeschlossen** – F0 am 19.12.2026 bestätigt, P04-02 freigegeben (§3.3) |
 | P04-02 | Design-Tokens aus dem Master | 7 StarryNight-Schemes (je 23 `--spice-*`, 29 `--fh-*`), DM Sans Regular/Bold inkl. Lizenzhinweis, Abstände, Radien, Schatten, Fokus, Bewegungsstufen; Kontrastprüfung an tatsächlich gerenderten Positionen in allen 7 Themes (A-11, VIS-01, VIS-02) | Token-Modul `packages/design-tokens`, Token-Matrix, Vorschau, Screenshots, Prüfbericht | **abgeschlossen; F2 am 19.12.2026 durch Owner abgenommen** (Grundlage `9d6dd58`; F2-AUD-01..03 erledigt, VIS-02/ACC-07 App-Ebene verpflichtend offen) |
-| P04-03 | Scheme- und Bewegungsmechanik | Theme-Auswahlfeld „Design“ mit 7 Schemes, Persistenz, CSS-Spiegelung/Fallback, „Animation an/aus“ inkl. **Persistenz gemäß A-05 Variante B** (dauerhaft speichern und nach Neustart wiederherstellen) über die bestehende Konfigurationsschicht mit Validierung (A-04), `prefers-reduced-motion`, Verhalten gemäß A-09 | Theme-Steuerung mit Tests (F-24, VIS-01) | **umgesetzt und vorgelegt am 19.12.2026; F3-Abnahme ausstehend; P04-04 ff. gesperrt** ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)) |
+| P04-03 | Scheme- und Bewegungsmechanik | Theme-Auswahlfeld „Design“ mit 7 Schemes, Persistenz, CSS-Spiegelung/Fallback, „Animation an/aus“ inkl. **Persistenz gemäß A-05 Variante B** (dauerhaft speichern und nach Neustart wiederherstellen) über die bestehende Konfigurationsschicht mit Validierung (A-04), `prefers-reduced-motion`, Verhalten gemäß A-09 | Theme-Steuerung mit Tests (F-24, VIS-01) | **umgesetzt und vorgelegt; Nachbesserungen F3-AUD-01..04 umgesetzt; unabhängige Nachkontrolle und F3-Abnahme ausstehend; P04-04 ff. gesperrt** ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)) |
 | P04-04 | Komponentenbibliothek | Button (primär/sekundär/klein/Icon/Suche/Text), Eingabefelder, Auswahl, Schalter, Status-Chip, Pill, Favoritenstern, Karten, Kacheln, Kategorie-/Register-Schaltfläche, Flyout, Dialog, Toast, Hinweisbox, Leerzustand, Kennzahlen, Listen/Tabellen, Ansichtsumschalter, Datei-Upload | wiederverwendbare Komponenten inkl. Tests | Owner je Komponente (F3) |
 | P04-05 | StarryNight und Animationen | Himmelverlauf, Canvas-Sterne (`ceil(w×h/4000)`, DPR), 4 Twinkle-Ebenen, Glows, 4 WAAPI-Sternschnuppen, Pause bei verborgenem Tab, ResizeObserver, Schalter, reduzierte Bewegung; Leistungsmessung nach §6; **deterministischer Testmodus AUD-02** (Seed, Animationen bei definierter Zeit eingefroren, keine Änderung am regulären Erscheinungsbild) für Screenshot-Vergleiche | Animationsbausteine, `reports/phase-04/animation-budget.json`, deterministischer Screenshot-Nachweis | Owner (F4) |
 | P04-06 | Rahmen, Navigation und Suche | Horizontale Kopfleiste mit Marke, 6 Hauptnavigationseinträge, 3 Flyouts (9/6/2 Einträge, Hover/Klick/Pfeiltaste/Escape/Schleier), Brotkrume, Kopfzeile „DESIGNVORSCHAU“ + „Suchen Strg K“, Fußzeile **mit dynamischer Version (AUD-03)**, Globalsuche (49 Ziele, max. 25 Treffer), Alt+1…Alt+5, Fokusführung, barrierefreier Skip-Link nach A-06 (ohne Änderung des regulären Erscheinungsbilds) | Navigationsrahmen mit Tests (VER-01 bis VER-05) | Owner (F4) |
@@ -368,7 +377,8 @@ Der vollständige Prüfplan mit IDs, Status und Nachweisen steht in
 
 ## 11. Nächster Schritt
 
-1. Die unabhängige Kontrolle prüft **P04-03 – Theme-Mechanik** anhand des
+1. Die unabhängige Nachkontrolle prüft die Nachbesserungen **F3-AUD-01..04**
+   an P04-03 anhand des
    [P04-03-Prüfberichts](../reports/phase-04/P04-03-PRUEFBERICHT.md), der
    Nachweise und der CI; der Owner entscheidet über **F3**.
 2. **Bis zu dieser Freigabe bleibt P04-04 und alles Weitere gesperrt.**

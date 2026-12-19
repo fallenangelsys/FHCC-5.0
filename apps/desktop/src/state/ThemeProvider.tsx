@@ -31,7 +31,7 @@ export interface ThemeContextValue {
   configError: StructuredError | null;
   reloadConfig: () => void;
   saving: boolean;
-  saveValues: (values: ConfigValues) => Promise<ConfigDocument>;
+  saveValues: (values: ConfigValues, expectedRevision?: number) => Promise<ConfigDocument>;
   saveAppearance: (next: Appearance) => Promise<ConfigDocument>;
   scheme: ThemeScheme;
   motionPreference: boolean;
@@ -96,22 +96,37 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const savingRef = useRef(false);
   const configRef = useRef<ConfigDocument | null>(null);
+  // F3-AUD-03: Generationsschutz für Lade- und Speicheroperationen.
+  // Jede neue Validierung, jeder Verbindungswechsel und jeder Instanzwechsel
+  // erhöht die Generation; Antworten älterer Generationen werden verworfen.
+  const operationGen = useRef(0);
+  const epochRef = useRef(instanceEpoch);
+  epochRef.current = instanceEpoch;
+  const reachableRef = useRef(reachable);
+  reachableRef.current = reachable;
+  const statusRef = useRef<ConfigStatus>(configStatus);
+  statusRef.current = configStatus;
 
   const reloadConfig = useCallback(() => setReloadNonce((n) => n + 1), []);
 
   // Erststart/Neustart/Wiederverbindung: Konfiguration laden, sobald die lokale Engine erreichbar ist.
   useEffect(() => {
+    const myGen = ++operationGen.current;
     if (!reachable) {
+      // F3-AUD-04: Zuletzt bestätigtes Design bleibt in der laufenden Sitzung sichtbar,
+      // gilt aber als nicht aktuell überprüfbar; Speichern ist gesperrt.
       setConfigStatus('unavailable');
-      return;
+      setConfigError(null);
+      return undefined;
     }
     let cancelled = false;
-    setConfigStatus((prev) => (prev === 'ready' ? prev : 'loading'));
+    // Jede (Neu-)Validierung blockiert das Speichern, bis sie bestätigt abgeschlossen ist.
+    setConfigStatus('loading');
     setConfigError(null);
     void (async () => {
       try {
         const doc = await api.getConfig();
-        if (cancelled) return;
+        if (cancelled || operationGen.current !== myGen || !reachableRef.current) return;
         if (doc.schemaVersion !== CONFIG_SCHEMA_VERSION) {
           throw makeError('CONFIG_UNSUPPORTED_VERSION', `Nicht unterstützte Schema-Version: ${String(doc.schemaVersion)}`, { source: 'engine' });
         }
@@ -124,7 +139,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         setConfigDoc(doc);
         setConfigStatus('ready');
       } catch (error) {
-        if (cancelled) return;
+        if (cancelled || operationGen.current !== myGen || !reachableRef.current) return;
         setConfigError(normalizeUnknownError(error, 'ENGINE_BAD_RESPONSE'));
         setConfigStatus('error');
       }
@@ -169,10 +184,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     };
   }, [scheme, effectiveMotion]);
 
-  const saveValues = useCallback(async (values: ConfigValues): Promise<ConfigDocument> => {
+  const saveValues = useCallback(async (values: ConfigValues, expectedRevision?: number): Promise<ConfigDocument> => {
     const current = configRef.current;
-    if (!current) {
-      throw makeError('ENGINE_UNAVAILABLE', 'Konfiguration ist nicht geladen; Speichern nicht möglich.', { source: 'ui' });
+    if (!current || statusRef.current !== 'ready' || !reachableRef.current) {
+      throw makeError('ENGINE_UNAVAILABLE', 'Konfiguration ist nicht bestätigt geladen; Speichern nicht möglich.', { source: 'ui' });
     }
     if (savingRef.current) {
       throw makeError('CONFIG_CONFLICT', 'Ein Speichervorgang läuft bereits.', { source: 'ui' });
@@ -181,10 +196,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (!validation.ok) {
       throw makeError('CONFIG_VALIDATION', 'Konfigurationswerte sind ungültig.', { source: 'ui', details: validation.issues });
     }
+    // F3-AUD-02: Entwürfe sind an ihre Ausgangsrevision gebunden; eine veraltete
+    // Basis wird ausdrücklich als Konflikt abgewiesen und nie stillschweigend ersetzt.
+    const targetRevision = expectedRevision ?? current.revision;
+    if (targetRevision !== current.revision) {
+      throw makeError('CONFIG_CONFLICT', `Der Entwurf basiert auf Revision ${targetRevision}, aktuell ist Revision ${current.revision}.`, {
+        source: 'ui',
+        details: { currentRevision: current.revision },
+      });
+    }
     savingRef.current = true;
     setSaving(true);
+    const myGen = operationGen.current;
+    const myEpoch = epochRef.current;
     try {
-      const saved = await api.saveConfig({ expectedRevision: current.revision, values: validation.value });
+      const saved = await api.saveConfig({ expectedRevision: targetRevision, values: validation.value });
+      // F3-AUD-03: Verspätete Antworten überholter Instanzen/Verbindungen dürfen
+      // keinen aktuelleren Zustand überschreiben.
+      if (operationGen.current !== myGen || epochRef.current !== myEpoch || !reachableRef.current) {
+        throw makeError('ENGINE_UNAVAILABLE', 'Die Speicherantwort gehört zu einer überholten Engine-Instanz oder Verbindung und wurde verworfen.', { source: 'engine' });
+      }
       configRef.current = saved;
       setConfigDoc(saved);
       setConfigStatus('ready');

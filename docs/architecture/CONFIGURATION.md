@@ -86,12 +86,17 @@ beschädigten oder ungültigen Stands.
   wird die Temp-Datei entfernt; die alte Datei bleibt unverändert. Ein
   Absturz mittendrin hinterlässt höchstens eine Temp-Datei, nie eine halb
   geschriebene `config.json`.
-- **Sicherung:** Vor jedem Überschreiben wird der bisherige Stand nach
-  `config.json.bak` kopiert. `recoverFromBackup()` liest und validiert die
-  Sicherung zuerst und schreibt sie erst dann atomar zurück; sie überschreibt
-  also nie eine Datei mit ungültigem Inhalt. Die automatische Wiederherstellung
-  wird nicht automatisch ausgelöst, um beschädigte Dateien nicht ungefragt zu
-  ersetzen.
+- **Sicherung (F3-AUD-01):** Lesende Prüfung (`inspectFile`) und schreibende
+  Schritte sind getrennt. `inspectFile` verändert keine Datei. Eine Sicherung
+  nach `config.json.bak` wird nur aus einem lesend als gültig bestätigten
+  Inhalt atomar geschrieben; eine beschädigte Hauptdatei ersetzt nie ein
+  gültiges Backup. `recoverFromBackup()` prüft die Sicherung rein lesend und
+  schreibt erst danach atomar in die Hauptdatei. Eine gültige
+  Schema-v1-Sicherung wird dabei im Speicher auf Schema v2 übernommen, in die
+  Hauptdatei geschrieben und die Sicherung selbst bleibt byte-identisch
+  erhalten. Schlägt der Schreibvorgang fehl, bleibt die Sicherung unverändert.
+  Die automatische Wiederherstellung wird nicht automatisch ausgelöst, um
+  beschädigte Dateien nicht ungefragt zu ersetzen.
 - **Nebenläufigkeit:** `save(values, expectedRevision)` lädt den aktuellen
   Stand, vergleicht `revision` mit `expectedRevision` und schreibt nur bei
   Gleichheit mit `revision + 1`. Abweichung → `conflict` mit
@@ -107,7 +112,19 @@ beschädigten oder ungültigen Stands.
 | Zustand | Quelle | Verhalten |
 | --- | --- | --- |
 | **Bestätigter Stand** (`confirmed`) | Serverantwort `GET /config` bzw. erfolgreiches `PUT /config` | einzige Quelle für „gespeichert“, Design und Animation; Anzeige von Revision und Zeitpunkt |
-| **Entwurf** (`draft`) | lokale Bearbeitung im Formular | wird erst nach erfolgreicher, bestätigter Serverantwort ersetzt; übernimmt die Darstellung aus dem bestätigten Stand |
+| **Entwurf** (`draft`) | lokale Bearbeitung im Formular, gebunden an `baseRevision`/`baseValues` | wird erst nach erfolgreicher, bestätigter Serverantwort ersetzt; übernimmt die Darstellung aus dem bestätigten Stand |
+
+**Revisionssichere Entwürfe (F3-AUD-02):** Trifft eine neuere bestätigte
+Konfiguration ein, wird der Entwurf feldbezogen abgeglichen: Vom Nutzer
+unveränderte Felder übernehmen den neuen bestätigten Wert; vom Nutzer
+geänderte Felder bleiben erhalten, solange der Server sie nicht ebenfalls
+geändert hat; haben beide Seiten dasselbe Feld geändert, wird ein Konflikt
+markiert und das Speichern ausdrücklich gesperrt (kein stilles Überschreiben).
+Gespeichert wird ausschließlich mit `expectedRevision = baseRevision`; weicht
+die bestätigte Revision ab, lehnt `saveValues` mit `CONFIG_CONFLICT` ab.
+Ein Theme-Wechsel in der Kopfleiste bleibt mit einem offenen Entwurf
+kombinierbar: die Darstellung wird gespiegelt, die Entwurfsbasis auf die neue
+Revision gesetzt, Nutzeränderungen an Sprache/Tray/Modulen bleiben erhalten.
 
 Ablauf beim Speichern:
 
@@ -135,9 +152,22 @@ automatische Wiederholung von Speichervorgängen durch.
   `ConfigValuesSchema`. Kein `localStorage`, keine zweite Theme-Ablage.
 - `appearance.scheme` wird als `data-fh-scheme` auf `<html>` gespiegelt
   (Token-Paket `@fhcc5/design-tokens`), `appearance.motion` als
-  `data-motion="on"|"off"`. Fehlt die Konfiguration oder ist sie ungültig/
-  nicht erreichbar, gilt das dokumentierte Standarddesign `Base`/`an`, und
-  die Steuerung ist ehrlich deaktiviert.
+  `data-motion="on"|"off"`. Beim **Erststart** ohne erreichbare oder gültige
+  Konfiguration gilt das dokumentierte Standarddesign `Base`/`an`, und die
+  Steuerung ist ehrlich deaktiviert.
+- **Ehrliche Offline-Anzeige (F3-AUD-04):** Nach zuvor erfolgreich geladener
+  Konfiguration bleibt bei Engine-Ausfall das zuletzt bestätigte Design
+  innerhalb der laufenden App-Sitzung sichtbar, wird aber ausdrücklich als
+  „derzeit nicht überprüfbar“ gekennzeichnet; Speichern bleibt gesperrt.
+  Eine Wiederverbindung bzw. ein Engine-Neustart (`instanceEpoch`) lädt die
+  Konfiguration neu. Es gibt keine zusätzliche persistente Theme-Ablage.
+- **Asynchrone Zustandskonsistenz (F3-AUD-03):** Lade- und Speichervorgänge
+  tragen eine Generation sowie die Engine-Instanz (`instanceEpoch`). Jede
+  Neuvalidierung, jeder Verbindungswechsel und jeder Instanzwechsel erhöht die
+  Generation; verspätete Antworten oder Speicherantworten überholter
+  Instanzen/Verbindungen werden verworfen und überschreiben keinen neueren
+  Zustand. Jede neue (Neu-)Validierung setzt den Status auf `loading` und
+  sperrt das Speichern, bis sie bestätigt abgeschlossen ist.
 - Das Auswahlfeld „Design“ und der Schalter „Animation an/aus“ (Kopfleiste,
   `ThemeControl`) sowie die Einstellungsseite nutzen denselben Provider und
   speichern ausschließlich über `saveValues`/`saveAppearance` mit
@@ -153,21 +183,28 @@ automatische Wiederholung von Speichervorgängen durch.
 
 ## 5. Tests und Nachweise
 
-- `packages/configuration/test/configuration.test.ts` (13 Tests): Defaults,
+- `packages/configuration/test/configuration.test.ts` (17 Tests): Defaults,
   gültige/ungültige Werte inkl. `appearance` (7 Schemes, ungültiges Scheme,
   Motion-Typ, unbekannte Felder), Modul-IDs, Dokumentversion, Laden/Anlegen,
   Speichern mit Revision, Konflikt, beschädigte Datei (bleibt unverändert),
   v1→v2-Übernahme mit Backup und Werten, ungültige v1-Datei (bleibt
   unverändert), Persistenz über neue `ConfigStore`-Instanz, Speicherfehler,
-  Atomik (keine Temp-Reste), nicht unterstützte Version.
+  Atomik (keine Temp-Reste), nicht unterstützte Version; **F3-AUD-01:**
+  beschädigte Hauptdatei ersetzt nie ein gültiges v1-Backup, Wiederherstellung
+  bei beschädigter/fehlender Hauptdatei mit unverändertem Backup, Schreibfehler
+  bei Wiederherstellung und v1-Übernahme lassen Hauptdatei/Backup unverändert.
 - `apps/engine/test/engine.test.ts` (9 Tests): GET/PUT-Konfiguration,
   ungültiges Scheme → `CONFIG_VALIDATION`, Konflikt (409), Persistenz von
   Theme und Animation über einen echten Engine-Neustart mit derselben Datei.
-- Frontend-Tests (`ThemeMechanik.test.tsx`, 10 Tests): Erststart, alle sieben
+- Frontend-Tests (`ThemeMechanik.test.tsx`, 15 Tests): Erststart, alle sieben
   Schemes, Neustart-Wiederherstellung, Engine nicht erreichbar, ungültige
   Konfigurationswerte, alte Schema-Version, Speicherfehler, Revisionskonflikt,
   `prefers-reduced-motion`, gemeinsame Konfigurationsschicht für
-  Einstellungen/Kopfleiste.
+  Einstellungen/Kopfleiste; **F3-AUD-02:** feldbezogene Übernahme ohne
+  Überschreiben, Modul-Konflikt blockiert Speichern; **F3-AUD-03:** verspätete
+  Speicher-/Ladeantworten überholter Instanzen, Speichersperre während
+  Neuvalidierung; **F3-AUD-04:** Offline-Anzeige des zuletzt bestätigten
+  Designs mit Sperre und Neuladen bei Neustart.
 - `apps/desktop/src/App.test.tsx`: Entwurf/Bestätigt-Anzeige, kein Erfolg bei
   Fehler, Konflikt mit Neuladen, Erfolg erst nach Bestätigung.
 - `scripts/check-theme-mechanism.mjs`: 12/12 Prüfungen (Statik + Chrome-
@@ -195,10 +232,13 @@ Ablauf beim Laden einer Datei mit `schemaVersion: 1`:
 2. Werte bleiben erhalten (`general`, `modules.enabledIds`, `revision`,
    `updatedAt`); `appearance` erhält die dokumentierten Standardwerte
    `{ scheme: "Base", motion: true }`; `schemaVersion` wird `2`.
-3. Die ursprüngliche v1-Datei wird zuerst nach `config.json.bak` gesichert,
-   danach wird die v2-Datei atomar geschrieben (`source: migrated_v1`).
-   Schlägt das Schreiben fehl, bleibt die v1-Datei unverändert und `load()`
-   liefert `storage_error`.
+3. Die ursprüngliche v1-Datei wird zuerst geprüft und als gültiger Inhalt
+   atomar nach `config.json.bak` gesichert, danach wird die v2-Datei atomar
+   geschrieben (`source: migrated_v1`). Schlägt das Schreiben fehl, bleibt die
+   v1-Datei unverändert und `load()` liefert `storage_error`; eine gültige
+   Sicherung wird nie aus einem ungültigen Inhalt geschrieben. Eine gültige
+   v1-Sicherung kann über `recoverFromBackup()` wiederhergestellt werden,
+   ohne dass die Sicherung selbst verändert wird (F3-AUD-01).
 4. Beim nächsten Laden ist die Datei eine normale v2-Datei (`source: file`);
    eine erneute Übernahme findet nicht statt.
 

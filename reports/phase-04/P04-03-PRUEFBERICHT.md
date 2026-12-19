@@ -1,7 +1,8 @@
 # FHCC 5.0 – Prüfbericht P04-03 Theme-Mechanik
 
-Stand: 19.12.2026 · Phase 04 · **P04-03 umgesetzt und zur unabhängigen
-Kontrolle vorgelegt** · **F3-Abnahme ausstehend** · **P04-04 ff. gesperrt**
+Stand: 19.12.2026 · Phase 04 · **P04-03 umgesetzt; Nachbesserungen F3-AUD-01..04
+umgesetzt und zur unabhängigen Nachkontrolle vorgelegt** · **F3-Abnahme
+ausstehend** · **P04-04 ff. gesperrt**
 
 Bezug: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §3.4/§4,
 [Prüfplan](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) (VIS-01, VIS-02, F-23,
@@ -106,7 +107,7 @@ IAM-/Core-Engine-/Module-Konzepte, kein P04-04+.
 | Prüfung | Ergebnis | Inhalt |
 | --- | --- | --- |
 | `npm run theme:check` | **12/12 bestanden** | 5 statische + 7 Browserprüfungen (Details §3.2) |
-| `npm run test:unit` (Vitest) | **79/79 bestanden**, 10 Dateien | inkl. 10 neue Tests `ThemeMechanik.test.tsx`, 13 Konfigurationstests, 9 Engine-Tests |
+| `npm run test:unit` (Vitest) | **88/88 bestanden**, 10 Dateien | inkl. 15 Tests `ThemeMechanik.test.tsx`, 17 Konfigurationstests, 9 Engine-Tests; Details §7 |
 | `npm test` (Node) | **27/27 bestanden** | u. a. Design-Token-Artefakte, Docs, Prototypen, Secret-Muster |
 | `npm run test:process` | **5/5 bestanden** | Phase-03-Prozess-/IPC-Tests (unverändert) |
 | `npm run typecheck` | grün | Pakete, Engine, Desktop-Frontend strict |
@@ -228,4 +229,123 @@ StarryNight-Himmels (P04-05) oder der Kontrastwerte an App-Positionen.
 - Die GitHub-/CI-Referenzen wurden anschließend über einen separaten
   Nachweis-Commit/PR ergänzt; Inhalt und Nachweise von P04-03 bleiben
   unverändert.
-- **Status:** P04-03 vorgelegt; **F3-Abnahme ausstehend; P04-04+ gesperrt**.
+- **Status:** P04-03 vorgelegt; Nachbesserungen F3-AUD-01..04 umgesetzt (§7); **unabhängige Nachkontrolle und F3-Abnahme ausstehend; P04-04+ gesperrt**.
+
+## 7. Nachbesserungen nach unabhängiger Kontrolle (F3-AUD-01..04)
+
+Die unabhängige Kontrolle von P04-03 auf Stand `8152b86` hat PR #18/#19,
+CI-Läufe, unveränderten Design-Master und Implementierungsumfang bestätigt,
+**F3 jedoch vorläufig nicht freigegeben** und ausschließlich die folgenden
+Nachbesserungen innerhalb P04-03 autorisiert. Sie sind umgesetzt; eine
+unabhängige Nachkontrolle und F3-Freigabe stehen aus.
+
+### 7.1 F3-AUD-01 – Sichere Backup-Wiederherstellung
+
+- `packages/configuration/src/node.ts`: Lesende Prüfung (`inspectFile`) und
+  schreibende Schritte sind getrennt. `inspectFile` verändert keine Datei;
+  eine gültige Schema-v1-Datei wird nur im Speicher auf v2 übernommen und als
+  `legacyV1` markiert. `load()` schreibt die Übernahme erst danach atomar
+  (`commitMigration`), `recoverFromBackup()` prüft die Sicherung rein lesend
+  und schreibt erst dann atomar in die Hauptdatei.
+- Eine Sicherung (`.bak`) wird ausschließlich aus lesend als gültig geprüftem
+  Rohinhalt atomar geschrieben; eine beschädigte Hauptdatei ersetzt nie ein
+  gültiges Backup. Eine gültige Schema-v1-Sicherung wird beim Wiederherstellen
+  im Speicher auf v2 übernommen und in die Hauptdatei geschrieben; die
+  Sicherung selbst bleibt byte-identisch erhalten. Schreibfehler lassen
+  Hauptdatei und Sicherung unverändert und melden `storage_error`.
+- **Regressionstests** (`configuration.test.ts`, 4 neue): beschädigte
+  Hauptdatei + gültiges v1-Backup (Laden/Speichern ändern das Backup nicht,
+  Wiederherstellung erzeugt v2 mit erhaltenen Werten/Revision, Backup bleibt
+  byte-identisch, erneutes Laden `source: file`); fehlende Hauptdatei +
+  gültiges v1-Backup; Schreibfehler bei der Wiederherstellung (Hauptpfad ist
+  Verzeichnis, Backup unverändert, keine Temp-Reste); Schreibfehler bei der
+  v1-Übernahme (Sicherungspfad ist Verzeichnis, v1-Hauptdatei unverändert).
+
+### 7.2 F3-AUD-02 – Revisionssichere Einstellungsentwürfe
+
+- `apps/desktop/src/pages/SettingsPage.tsx`: Der Entwurf enthält nun seine
+  tatsächliche Ausgangsrevision (`baseRevision`) und Ausgangswerte
+  (`baseValues`). Bei einer neuen bestätigten Konfiguration werden Felder
+  einzeln abgeglichen: unveränderte Felder übernehmen den neuen bestätigten
+  Wert; eigene Änderungen bleiben erhalten, solange der Server dasselbe Feld
+  nicht ebenfalls geändert hat; ändern beide Seiten dasselbe Feld, wird ein
+  Konflikt markiert und das Speichern gesperrt (Meldung, „Entwurf verwerfen“
+  oder „Neu laden“). Die Darstellung wird weiterhin aus der zentralen
+  Konfiguration gespiegelt.
+- `apps/desktop/src/state/ThemeProvider.tsx`: `saveValues(values,
+  expectedRevision)` speichert ausschließlich mit der übergebenen
+  Ausgangsrevision; eine abweichende Revision wird mit `CONFIG_CONFLICT`
+  abgewiesen. Das Zusammenspiel Theme-Wechsel in der Kopfleiste + offener
+  Entwurf bleibt erhalten (Entwurfsbasis wird auf die neue Revision gesetzt,
+  Nutzeränderungen bleiben, gemeinsame Speicherung mit fortlaufender Revision).
+- **Regressionstests** (`ThemeMechanik.test.tsx`, 2 neue): zwischenzeitlich
+  geänderte allgemeine Einstellungen (Sprache) werden feldbezogen übernommen,
+  während die eigene Tray-Änderung erhalten bleibt und mit erwarteter Revision
+  1 bestätigt gespeichert wird; zwischenzeitlich geänderte Modul-Metadaten
+  mit eigener Moduländerung erzeugen einen ausdrücklichen Konflikt, sperren
+  den Speichern-Knopf, senden keinen Request und lassen sich durch „Entwurf
+  verwerfen“ auflösen. Der bestehende Test zu Theme-Wechsel + offenem Entwurf
+  bleibt unverändert grün.
+
+### 7.3 F3-AUD-03 – Asynchrone Zustandskonsistenz
+
+- `apps/desktop/src/state/ThemeProvider.tsx`: Generationszähler
+  (`operationGen`) und Engine-Instanz (`epochRef`) schützen Lade- und
+  Speichervorgänge. Jede Neuvalidierung, jeder Verbindungswechsel und jeder
+  Instanzwechsel erhöht die Generation; Antworten älterer Generationen sowie
+  Speicherantworten überholter Instanzen/Verbindungen werden verworfen und
+  überschreiben keinen neueren Zustand. Jede (Neu-)Validierung setzt den
+  Status auf `loading`; Speichern ist nur bei bestätigtem Status `ready` und
+  erreichbarer Engine möglich und damit während ungeklärter Neuvalidierung
+  gesperrt.
+- **Regressionstests** (`ThemeMechanik.test.tsx`, 2 neue): gezielt verzögerte
+  Speicherantwort einer alten Engine-Instanz nach Neustart überschreibt den
+  neueren Stand (`Forest`) nicht; Speichern ist während einer offenen
+  Neuvalidierung gesperrt, eine verspätete Ladeantwort einer überholten
+  Instanz überschreibt den neueren Stand (`Galaxy`) nicht. Verbindungsabbruch
+  und Neustart sind im Offline-/Neustarttest (§7.4) und im bestehenden
+  Engine-Neustarttest (`engine.test.ts`) abgedeckt.
+
+### 7.4 F3-AUD-04 – Ehrliche Offline-Anzeige
+
+- Verhalten: Nach zuvor erfolgreich geladener Konfiguration bleibt das zuletzt
+  bestätigte Design innerhalb der laufenden App-Sitzung sichtbar und wird in
+  der Kopfleiste ausdrücklich als „Zuletzt bestätigtes Design – derzeit nicht
+  überprüfbar (Konfiguration nicht erreichbar). Speichern gesperrt.“
+  gekennzeichnet. Speichern ist gesperrt. Beim Erststart ohne erreichbare
+  Konfiguration gilt `Base`/`an` als Rückfalllösung. Eine Wiederverbindung/
+  ein Neustart lädt die Konfiguration neu. Keine zusätzliche persistente
+  Theme-Ablage.
+- Dokumentiert in [CONFIGURATION.md](../../docs/architecture/CONFIGURATION.md)
+  §4a; `ThemeControl.tsx` zeigt die Offline- und Ladehinweise.
+- **Regressionstest** (`ThemeMechanik.test.tsx`, 1 neuer): nach erfolgreichem
+  Laden (`Sky`/`aus`) folgt Engine-Ausfall; Design und Animation bleiben
+  sichtbar, Hinweis „nicht überprüfbar“ erscheint, Steuerung/Speichern sind
+  gesperrt, kein Save-Aufruf; Wiederverbindung mit neuer Instanz lädt
+  `Forest`/`an` und hebt den Hinweis auf. Der bestehende Erststart-Test
+  (Engine nicht erreichbar → `Base`/`an`, deaktiviert) bleibt unverändert.
+
+### 7.5 Prüfungen und Abgrenzung der Nachbesserung
+
+- `npm run test:unit` (Vitest): **88/88 bestanden** (10 Dateien), davon
+  `ThemeMechanik.test.tsx` 15/15, `configuration.test.ts` 17/17,
+  `engine.test.ts` 9/9.
+- `npm run theme:check`: **12/12 bestanden** (erneut ausgeführt, Nachweise
+  [`theme-mechanik-checks.json`](theme-mechanik-checks.json) und Screenshots
+  aktualisiert).
+- Node-Tests, Prozess-Tests, Typecheck, Vite-Build, Lint (0 Fehler,
+  4 vorbestehende Warnungen), Syntax/JSON/Doku/Prototypen/Secret-Scan: grün
+  (Ergebnisse in §7.6 nachgetragen).
+- Unverändert: Design-Master (SHA-256
+  `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+  348.905 Bytes), Farben/Schriften/Animationen/Token-Werte, keine produktiven
+  Daten, keine Discord-Verbindung, keine Systemänderung, keine
+  FHCC-4.2-Migration/Datenbankoptimierung, kein P04-04+.
+- **Weiter verpflichtend offen:** VIS-02/ACC-07 an App-Positionen,
+  VIS-01..VIS-08 auf Komponenten-/App-Ebene, StarryNight-Animation (P04-05),
+  T-01/T-02; keine vorzeitige Abnahme.
+- **GitHub/CI der Nachbesserung:** wird nach Commit/PR/CI in §7.6 ergänzt.
+
+### 7.6 Nachweise der Nachbesserung (GitHub/CI)
+
+- ausstehend – wird nach Push, PR, CI und Merge ergänzt.

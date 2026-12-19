@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
@@ -193,6 +193,105 @@ describe('ConfigStore (atomic persistence)', () => {
     atomicWriteJson(target, { ok: true });
     atomicWriteJson(target, { ok: false });
     expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual({ ok: false });
+    expect(readdirSync(dir).filter((n) => n.includes('.tmp-'))).toEqual([]);
+  });
+
+  it('F3-AUD-01: lädt eine beschädigte Hauptdatei nie über ein gültiges v1-Backup; Wiederherstellung lässt das Backup intakt', () => {
+    const v1 = {
+      schemaVersion: 1,
+      revision: 3,
+      updatedAt: '2026-12-18T09:00:00.000Z',
+      values: { general: { language: 'en', minimizeToTray: false, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] } },
+    };
+    const backupRaw = `${JSON.stringify(v1)}\n`;
+    writeFileSync(join(dir, 'config.json.bak'), backupRaw, 'utf8');
+    writeFileSync(join(dir, 'config.json'), '{ kaputt', 'utf8');
+    const store = new ConfigStore(dir);
+
+    expect(store.load().status).toBe('corrupt');
+    expect(store.save(validValues, 3).status).toBe('corrupt');
+    expect(readFileSync(join(dir, 'config.json.bak'), 'utf8')).toBe(backupRaw);
+    expect(readFileSync(join(dir, 'config.json'), 'utf8')).toBe('{ kaputt');
+
+    const recovered = store.recoverFromBackup();
+    expect(recovered.status).toBe('ok');
+    if (recovered.status === 'ok') {
+      expect(recovered.config.schemaVersion).toBe(2);
+      expect(recovered.config.revision).toBe(3);
+      expect(recovered.config.updatedAt).toBe('2026-12-18T09:00:00.000Z');
+      expect(recovered.config.values.general).toEqual(v1.values.general);
+      expect(recovered.config.values.modules.enabledIds).toEqual(['tickets']);
+      expect(recovered.config.values.appearance).toEqual({ scheme: 'Base', motion: true });
+    }
+    // Backup bleibt unverändert (Integrität nach der Wiederherstellung).
+    expect(readFileSync(join(dir, 'config.json.bak'), 'utf8')).toBe(backupRaw);
+    const main = JSON.parse(readFileSync(join(dir, 'config.json'), 'utf8')) as { schemaVersion: number; revision: number };
+    expect(main.schemaVersion).toBe(2);
+    expect(main.revision).toBe(3);
+    const loaded = store.load();
+    expect(loaded.status).toBe('ok');
+    if (loaded.status === 'ok') {
+      expect(loaded.source).toBe('file');
+      expect(loaded.config.revision).toBe(3);
+    }
+    expect(readdirSync(dir).filter((n) => n.includes('.tmp-'))).toEqual([]);
+  });
+
+  it('F3-AUD-01: stellt ein gültiges v1-Backup auch bei fehlender Hauptdatei wieder her und lässt das Backup unverändert', () => {
+    const v1 = {
+      schemaVersion: 1,
+      revision: 5,
+      updatedAt: '2026-12-18T09:30:00.000Z',
+      values: { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: [] } },
+    };
+    const backupRaw = JSON.stringify(v1);
+    writeFileSync(join(dir, 'config.json.bak'), backupRaw, 'utf8');
+    const store = new ConfigStore(dir);
+    expect(store.recoverFromBackup().status).toBe('ok');
+    expect(readFileSync(join(dir, 'config.json.bak'), 'utf8')).toBe(backupRaw);
+    const loaded = store.load();
+    expect(loaded.status).toBe('ok');
+    if (loaded.status === 'ok') {
+      expect(loaded.source).toBe('file');
+      expect(loaded.config.revision).toBe(5);
+      expect(loaded.config.values.appearance).toEqual({ scheme: 'Base', motion: true });
+    }
+    expect(readdirSync(dir).filter((n) => n.includes('.tmp-'))).toEqual([]);
+  });
+
+  it('F3-AUD-01: Schreibfehler bei der Wiederherstellung lässt das v1-Backup unverändert', () => {
+    const v1 = {
+      schemaVersion: 1,
+      revision: 2,
+      updatedAt: '2026-12-18T09:45:00.000Z',
+      values: { general: { language: 'de', minimizeToTray: true, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] } },
+    };
+    const backupRaw = JSON.stringify(v1);
+    writeFileSync(join(dir, 'config.json.bak'), backupRaw, 'utf8');
+    // Hauptpfad ist ein Verzeichnis: atomares Umbenennen muss fehlschlagen.
+    mkdirSync(join(dir, 'config.json'));
+    const store = new ConfigStore(dir);
+    const recovered = store.recoverFromBackup();
+    expect(recovered.status).toBe('storage_error');
+    expect(readFileSync(join(dir, 'config.json.bak'), 'utf8')).toBe(backupRaw);
+    expect(readdirSync(dir).filter((n) => n.includes('.tmp-'))).toEqual([]);
+  });
+
+  it('F3-AUD-01: Schreibfehler bei der v1-Übernahme lässt die v1-Hauptdatei unverändert', () => {
+    const v1 = {
+      schemaVersion: 1,
+      revision: 4,
+      updatedAt: '2026-12-18T09:50:00.000Z',
+      values: { general: { language: 'en', minimizeToTray: false, startEngineWithUi: false }, modules: { enabledIds: ['tickets'] } },
+    };
+    const mainRaw = JSON.stringify(v1);
+    writeFileSync(join(dir, 'config.json'), mainRaw, 'utf8');
+    // Sicherungspfad ist ein Verzeichnis: Schreiben der Sicherung schlägt fehl.
+    mkdirSync(join(dir, 'config.json.bak'));
+    const store = new ConfigStore(dir);
+    const loaded = store.load();
+    expect(loaded.status).toBe('storage_error');
+    expect(readFileSync(join(dir, 'config.json'), 'utf8')).toBe(mainRaw);
     expect(readdirSync(dir).filter((n) => n.includes('.tmp-'))).toEqual([]);
   });
 });

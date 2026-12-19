@@ -6,7 +6,7 @@ import { THEME_SCHEMES, type ConfigDocument } from '@fhcc5/contracts';
 import { AppContent } from './App.js';
 import { ApiContext } from './state/context.js';
 import { EngineProvider } from './state/EngineProvider.js';
-import { createMockApi, sampleConfig, sampleValues } from './test/mockApi.js';
+import { createMockApi, sampleConfig, sampleStatus, sampleValues } from './test/mockApi.js';
 import type { DesktopApi } from './api/desktop.js';
 
 afterEach(() => {
@@ -16,16 +16,23 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function renderApp(api: DesktopApi, initialRoute = '/') {
+function renderApp(api: DesktopApi, initialRoute = '/', pollIntervalMs = 60_000) {
   return render(
     <ApiContext.Provider value={{ api }}>
-      <EngineProvider api={api} pollIntervalMs={60_000} maxPollIntervalMs={60_000}>
+      <EngineProvider api={api} pollIntervalMs={pollIntervalMs} maxPollIntervalMs={pollIntervalMs}>
         <MemoryRouter initialEntries={[initialRoute]}>
           <AppContent />
         </MemoryRouter>
       </EngineProvider>
     </ApiContext.Provider>,
   );
+}
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason: unknown) => void;
+  const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
 }
 
 /** Simuliert die zentrale Engine-Konfiguration im Speicher (Revision, Persistenz). */
@@ -287,5 +294,163 @@ describe('P04-03 Theme-Mechanik', () => {
     // Kein zweiter paralleler Save: Revisionen sind streng fortlaufend.
     expect(backend.getStored().revision).toBe(2);
     expect(document.documentElement.dataset.fhScheme).toBe('Forest');
+  });
+
+  it('F3-AUD-02: zwischenzeitlich geänderte allgemeine Einstellungen werden feldbezogen übernommen, Nutzeränderung bleibt erhalten', async () => {
+    const backend = configBackend(sampleConfig(0, sampleValues()));
+    let instance = 'instance-1';
+    const api = createMockApi({
+      getStatus: async () => sampleStatus({ instanceId: instance }),
+      getConfig: async () => backend.getStored(),
+      saveConfig: backend.api.saveConfig,
+    });
+    renderApp(api, '/settings', 25);
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Gespeicherter Stand' })).toBeTruthy());
+    const tray = screen.getByLabelText(/Fenster schließen blendet in den System-Tray aus/) as HTMLInputElement;
+    expect(tray.checked).toBe(true);
+    // Nutzer ändert nur das Tray-Verhalten im Entwurf.
+    fireEvent.click(tray);
+    expect(tray.checked).toBe(false);
+    // Zwischenzeitlich ändert eine andere Quelle die Sprache (Revision 1) und die Engine startet neu.
+    backend.setStored(sampleConfig(1, sampleValues({ general: { language: 'en', minimizeToTray: true, startEngineWithUi: false } })));
+    instance = 'instance-2';
+    await waitFor(() => expect(screen.getByText('Revision').nextElementSibling?.textContent).toBe('1'));
+    // Unverändertes Feld (Sprache) übernimmt den neuen bestätigten Wert; die Nutzeränderung (Tray) bleibt.
+    await waitFor(() => expect((screen.getByLabelText('Sprache der Oberfläche (Metadaten)') as HTMLSelectElement).value).toBe('en'));
+    expect((screen.getByLabelText(/Fenster schließen blendet in den System-Tray aus/) as HTMLInputElement).checked).toBe(false);
+    expect(screen.queryByText(/Änderungskonflikt im Entwurf/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Konfiguration speichern' }));
+    await waitFor(() => expect(screen.getByText('Konfiguration bestätigt gespeichert (Revision 2).')).toBeTruthy());
+    expect(backend.getStored().values.general).toEqual({ language: 'en', minimizeToTray: false, startEngineWithUi: false });
+    expect(backend.savedRequests.map((r) => r.expectedRevision)).toEqual([1]);
+  });
+
+  it('F3-AUD-02: zwischenzeitlich geänderte Modul-Metadaten mit eigener Moduländerung blockieren das Speichern ausdrücklich', async () => {
+    const backend = configBackend(sampleConfig(0, sampleValues()));
+    let instance = 'instance-1';
+    const api = createMockApi({
+      getStatus: async () => sampleStatus({ instanceId: instance }),
+      getConfig: async () => backend.getStored(),
+      saveConfig: backend.api.saveConfig,
+    });
+    renderApp(api, '/settings', 25);
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Gespeicherter Stand' })).toBeTruthy());
+    // Nutzer ändert Modul-Metadaten im Entwurf.
+    fireEvent.click(screen.getByLabelText(/Support-Tickets/));
+    expect(screen.getByText('Ungespeicherte Änderungen im Entwurf')).toBeTruthy();
+    // Zwischenzeitlich ändert eine andere Quelle dieselben Modul-Metadaten.
+    backend.setStored(sampleConfig(1, sampleValues({ modules: { enabledIds: ['logging'] } })));
+    instance = 'instance-2';
+    await waitFor(() => expect(screen.getByText('Revision').nextElementSibling?.textContent).toBe('1'));
+    await waitFor(() => expect(screen.getByText(/Änderungskonflikt im Entwurf/)).toBeTruthy());
+    expect(screen.getByText('Konflikt – Speichern gesperrt')).toBeTruthy();
+    const saveButton = screen.getByRole('button', { name: 'Konfiguration speichern' }) as HTMLButtonElement;
+    expect(saveButton.disabled).toBe(true);
+    // Eigene Änderung bleibt sichtbar; nichts wurde gespeichert.
+    expect((screen.getByLabelText(/Support-Tickets/) as HTMLInputElement).checked).toBe(true);
+    expect(backend.getSaveCalls()).toBe(0);
+    fireEvent.click(saveButton);
+    expect(backend.getSaveCalls()).toBe(0);
+    // Entwurf verwerfen löst den Konflikt auf und übernimmt den bestätigten Stand.
+    fireEvent.click(screen.getByRole('button', { name: 'Entwurf verwerfen' }));
+    await waitFor(() => expect(screen.queryByText(/Änderungskonflikt im Entwurf/)).toBeNull());
+    expect((screen.getByLabelText(/Support-Tickets/) as HTMLInputElement).checked).toBe(false);
+    expect((screen.getByLabelText(/Serverprotokoll/) as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('F3-AUD-03: verspätete Speicherantwort einer überholten Engine-Instanz überschreibt keinen neueren Zustand', async () => {
+    let stored = sampleConfig(0, sampleValues());
+    let instance = 'instance-1';
+    const pendingSave = deferred<ConfigDocument>();
+    let saveCalls = 0;
+    const api = createMockApi({
+      getStatus: async () => sampleStatus({ instanceId: instance }),
+      getConfig: async () => stored,
+      saveConfig: async () => { saveCalls += 1; return pendingSave.promise; },
+    });
+    renderApp(api, '/', 25);
+    const select = screen.getByLabelText('StarryNight-Design auswählen') as HTMLSelectElement;
+    await waitFor(() => expect(select.disabled).toBe(false));
+    fireEvent.change(select, { target: { value: 'Sky' } });
+    await waitFor(() => expect(saveCalls).toBe(1));
+    // Engine-Neustart mit neuerer Konfiguration, während der alte Save noch aussteht.
+    stored = sampleConfig(4, sampleValues({ appearance: { scheme: 'Forest', motion: true } }));
+    instance = 'instance-2';
+    await waitFor(() => expect(document.documentElement.dataset.fhScheme).toBe('Forest'));
+    // Verspätete Antwort der alten Instanz (Revision 1, Sky) darf nichts überschreiben.
+    pendingSave.resolve(sampleConfig(1, sampleValues({ appearance: { scheme: 'Sky', motion: true } })));
+    await waitFor(() => expect(screen.getByLabelText('StarryNight-Design auswählen').hasAttribute('disabled')).toBe(false));
+    expect(document.documentElement.dataset.fhScheme).toBe('Forest');
+    expect((screen.getByLabelText('StarryNight-Design auswählen') as HTMLSelectElement).value).toBe('Forest');
+  });
+
+  it('F3-AUD-03: Speichern ist während ungeklärter Neuvalidierung gesperrt; verspätete Ladeantwort überschreibt keinen neueren Stand', async () => {
+    const stored = sampleConfig(0, sampleValues({ appearance: { scheme: 'Base', motion: true } }));
+    let instance = 'instance-1';
+    let getCalls = 0;
+    const slowLoad = deferred<ConfigDocument>();
+    const api = createMockApi({
+      getStatus: async () => sampleStatus({ instanceId: instance }),
+      getConfig: async () => {
+        getCalls += 1;
+        if (getCalls === 1) return stored;
+        if (instance === 'instance-2') return slowLoad.promise;
+        return sampleConfig(5, sampleValues({ appearance: { scheme: 'Galaxy', motion: true } }));
+      },
+      saveConfig: async () => { throw new Error('darf während der Neuvalidierung nicht aufgerufen werden'); },
+    });
+    renderApp(api, '/', 25);
+    const select = () => screen.getByLabelText('StarryNight-Design auswählen') as HTMLSelectElement;
+    await waitFor(() => expect(select().disabled).toBe(false));
+    // Neue Engine-Instanz: Neuvalidierung läuft und bleibt offen.
+    instance = 'instance-2';
+    await waitFor(() => expect(getCalls).toBe(2));
+    await waitFor(() => expect(select().disabled).toBe(true));
+    expect(screen.getByText(/Konfiguration wird überprüft – Speichern gesperrt/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Animation an' }).hasAttribute('disabled')).toBe(true);
+    // Nochmalige neue Instanz: zweite Antwort ist schneller und neuer.
+    instance = 'instance-3';
+    await waitFor(() => expect(document.documentElement.dataset.fhScheme).toBe('Galaxy'));
+    await waitFor(() => expect(select().disabled).toBe(false));
+    // Die verspätete alte Antwort (Base) wird verworfen.
+    slowLoad.resolve(stored);
+    await new Promise((r) => setTimeout(r, 60));
+    expect(document.documentElement.dataset.fhScheme).toBe('Galaxy');
+    expect(select().value).toBe('Galaxy');
+  });
+
+  it('F3-AUD-04: nach Engine-Ausfall bleibt das zuletzt bestätigte Design als nicht überprüfbar sichtbar; Speichern gesperrt, Neustart lädt neu', async () => {
+    let stored = sampleConfig(2, sampleValues({ appearance: { scheme: 'Sky', motion: false } }));
+    let online = true;
+    let instance = 'instance-1';
+    let saveCalls = 0;
+    const api = createMockApi({
+      getStatus: async () => {
+        if (!online) throw { code: 'ENGINE_STATE_MISSING', message: 'keine Engine' };
+        return sampleStatus({ instanceId: instance });
+      },
+      getConfig: async () => stored,
+      saveConfig: async () => { saveCalls += 1; return stored; },
+    });
+    renderApp(api, '/', 25);
+    await waitFor(() => expect(document.documentElement.dataset.fhScheme).toBe('Sky'));
+    expect(document.documentElement.dataset.motion).toBe('off');
+    await waitFor(() => expect((screen.getByLabelText('StarryNight-Design auswählen') as HTMLSelectElement).disabled).toBe(false));
+    // Engine-Ausfall nach erfolgreichem Laden.
+    online = false;
+    await waitFor(() => expect(screen.getByText(/Zuletzt bestätigtes Design – derzeit nicht überprüfbar/)).toBeTruthy());
+    expect(document.documentElement.dataset.fhScheme).toBe('Sky');
+    expect(document.documentElement.dataset.motion).toBe('off');
+    expect((screen.getByLabelText('StarryNight-Design auswählen') as HTMLSelectElement).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: 'Animation aus' }).hasAttribute('disabled')).toBe(true);
+    expect(saveCalls).toBe(0);
+    // Neustart/Wiederverbindung mit neuer Instanz und neuer gespeicherter Konfiguration.
+    stored = sampleConfig(3, sampleValues({ appearance: { scheme: 'Forest', motion: true } }));
+    instance = 'instance-2';
+    online = true;
+    await waitFor(() => expect(document.documentElement.dataset.fhScheme).toBe('Forest'), { timeout: 4000 });
+    await waitFor(() => expect((screen.getByLabelText('StarryNight-Design auswählen') as HTMLSelectElement).disabled).toBe(false));
+    expect(document.documentElement.dataset.motion).toBe('on');
+    expect(screen.queryByText(/nicht überprüfbar/)).toBeNull();
   });
 });

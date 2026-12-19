@@ -9,6 +9,49 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 7 – Nachbesserungen F3-AUD-01..04 zu P04-03 (19.12.2026)
+
+Unabhängige Kontrolle von P04-03 auf Stand `8152b86`: PR #18/#19, CI-Läufe,
+unveränderter Design-Master und Implementierungsumfang bestätigt; **F3
+vorläufig nicht freigegeben**. Ausschließlich die autorisierten Nachbesserungen
+innerhalb P04-03 wurden umgesetzt; keine Änderung am Design-Master, keine
+produktiven Daten/Discord-/Systemänderungen, keine FHCC-4.2-Migration oder
+Datenbankoptimierung, **P04-04+ gesperrt**.
+
+#### Behoben
+
+- **F3-AUD-01 Sichere Backup-Wiederherstellung:** `ConfigStore` trennt lesende
+  Prüfung (`inspectFile`) und schreibende Schritte; Sicherungen werden nur aus
+  gültigem Inhalt geschrieben; eine beschädigte Hauptdatei ersetzt nie ein
+  gültiges Backup; eine gültige Schema-v1-Sicherung wird sicher in die
+  Hauptdatei übernommen (v2) und bleibt selbst byte-identisch erhalten;
+  Schreibfehler lassen Hauptdatei/Backup unverändert. 4 neue Konfigurationstests.
+- **F3-AUD-02 Revisionssichere Entwürfe:** Entwürfe in `SettingsPage` sind an
+  `baseRevision`/`baseValues` gebunden; Feldabgleich übernimmt unveränderte
+  Felder, erhält eigene Änderungen und sperrt bei beidseitiger Änderung
+  desselben Felds das Speichern (Konfliktmeldung). `saveValues` speichert nur
+  mit der Ausgangsrevision. 2 neue Theme-Mechanik-Tests; Theme-Wechsel +
+  offener Entwurf bleiben kombiniert.
+- **F3-AUD-03 Asynchrone Zustandskonsistenz:** Generations-/Instanzschutz für
+  Lade- und Speichervorgänge; verspätete Antworten überholter Instanzen oder
+  Verbindungen werden verworfen; Speichern ist während ungeklärter
+  Neuvalidierung gesperrt. 2 neue Tests mit verzögerten Antworten, Neustart
+  und Verspätungen.
+- **F3-AUD-04 Ehrliche Offline-Anzeige:** Nach Engine-Ausfall bleibt das zuletzt
+  bestätigte Design in der Sitzung sichtbar, wird als „derzeit nicht
+  überprüfbar“ gekennzeichnet und Speichern bleibt gesperrt; Erststart ohne
+  Konfiguration fällt auf `Base`/`an` zurück; Neustart lädt neu. Keine
+  zusätzliche persistente Ablage. 1 neuer Test; dokumentiert in
+  [CONFIGURATION.md](docs/architecture/CONFIGURATION.md) §4a.
+
+#### Prüfungen
+
+- Vitest **88/88** (ThemeMechanik 15, Konfiguration 17), `theme:check` 12/12,
+  Node-/Prozess-Tests, Typecheck, Vite-Build, Lint 0 Fehler; Details und
+  GitHub-/CI-Referenzen im [P04-03-Prüfbericht](reports/phase-04/P04-03-PRUEFBERICHT.md) §7.
+- **Weiterhin offen:** unabhängige Nachkontrolle/F3, VIS-02/ACC-07,
+  VIS-01..VIS-08, StarryNight-Animation, T-01/T-02.
+
 ### Runde 6 – F2-Abnahme P04-02 und P04-03 Theme-Mechanik (19.12.2026)
 
 Der Owner hat **F2 für P04-02 auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`
