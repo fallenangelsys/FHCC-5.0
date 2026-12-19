@@ -38,7 +38,10 @@ function rebaseDraft(
   draft: DraftState,
   confirmed: ConfigDocument,
 ): DraftState {
-  if (confirmed.revision === draft.baseRevision) return draft;
+  // F3-NK-01: Nicht nur die Revisionsnummer vergleichen. Nach Engine-Neustart,
+  // Wiederherstellung oder Neuerzeugung kann dieselbe Revision einen anderen
+  // bestätigten Inhalt tragen; dieser muss wie eine neue Bestätigung abgeglichen werden.
+  if (confirmed.revision === draft.baseRevision && sameValues(draft.baseValues, confirmed.values)) return draft;
   const oldBase = draft.baseValues;
   const server = confirmed.values;
   const next = cloneConfigValues(draft.values);
@@ -116,7 +119,7 @@ export function SettingsPage() {
 
   const values = draft?.values ?? null;
   const conflict = Boolean(draft?.conflict);
-  const staleBase = Boolean(draft && confirmed && draft.baseRevision !== confirmed.revision);
+  const staleBase = Boolean(draft && confirmed && (draft.baseRevision !== confirmed.revision || !sameValues(draft.baseValues, confirmed.values)));
   const dirty = Boolean(values && confirmed && !sameValues(values, confirmed.values));
 
   function updateDraft(next: ConfigValues) {
@@ -127,8 +130,9 @@ export function SettingsPage() {
   }
 
   async function save() {
-    if (!draft || !values || !confirmed || saving) return;
-    if (draft.conflict || draft.baseRevision !== confirmed.revision) return;
+    // F3-NK-02: Speichern ist nur bei bestätigtem, erreichbarem Stand erlaubt.
+    if (!draft || !values || !confirmed || saving || !reachable || configStatus !== 'ready') return;
+    if (draft.conflict || draft.baseRevision !== confirmed.revision || !sameValues(draft.baseValues, confirmed.values)) return;
     setSaveError(null);
     setSuccess(null);
     setIssues([]);
@@ -226,7 +230,7 @@ export function SettingsPage() {
               <dt>Zuletzt gespeichert</dt><dd>{formatDateTime(confirmed.updatedAt)}</dd>
               <dt>Design</dt><dd>{SCHEME_LABELS[scheme]}</dd>
               <dt>Animation</dt><dd>{motionPreference ? 'an' : 'aus'}{reducedMotion ? ' (Systemeinstellung: reduzierte Bewegung aktiv)' : ''}</dd>
-              <dt>Status</dt><dd>{conflict ? 'Konflikt – Speichern gesperrt' : staleBase ? 'Entwurfsbasis veraltet – Speichern gesperrt' : dirty ? 'Ungespeicherte Änderungen im Entwurf' : 'Entwurf entspricht dem gespeicherten Stand'}</dd>
+              <dt>Status</dt><dd>{conflict ? 'Konflikt – Speichern gesperrt' : staleBase ? 'Entwurfsbasis veraltet – Speichern gesperrt' : configStatus === 'loading' ? 'Neuvalidierung läuft – Speichern gesperrt' : dirty ? 'Ungespeicherte Änderungen im Entwurf' : 'Entwurf entspricht dem gespeicherten Stand'}</dd>
             </dl>
             <p className="hint">Design und Animation werden über die Kopfleiste geändert und dauerhaft in dieser zentralen Konfiguration gespeichert (Schema v2). Dieser Entwurf ändert Sprache, Tray-Verhalten und Modul-Metadaten und ist an Revision {draft.baseRevision} gebunden.</p>
           </section>
@@ -287,7 +291,7 @@ export function SettingsPage() {
             </fieldset>
 
             <div className="button-row">
-              <button type="submit" disabled={saving || !dirty || conflict || staleBase}>{saving ? 'Speichern läuft …' : 'Konfiguration speichern'}</button>
+              <button type="submit" disabled={saving || !dirty || conflict || staleBase || !reachable || configStatus !== 'ready'}>{saving ? 'Speichern läuft …' : 'Konfiguration speichern'}</button>
               <button type="button" disabled={saving || !dirty} onClick={discardDraft}>Entwurf verwerfen</button>
               <button type="button" disabled={saving} onClick={reloadConfirmed}>Neu laden</button>
             </div>

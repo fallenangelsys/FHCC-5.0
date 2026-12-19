@@ -19,7 +19,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 | 01 | Bestandsaufnahme, Architekturplanung, GitHub-Grundlage | **abgeschlossen** (Owner-Prüfung ausstehend) |
 | 02 | Technologievergleich Electron / Tauri 2 / Rust + GPUI mit Prototypen und Messungen | **abgeschlossen**; Nachkorrektur P02-F01–F08 umgesetzt |
 | 03 | Neue Anwendungsarchitektur: Tauri-2-Grundgerüst, React/TypeScript-Frontend, synthetische Test-Engine, Verträge, Sicherheits- und Prozessnachweise | **abgeschlossen**, in `main` gemergt (PR #1, Merge-Commit `1e1a1d5`) |
-| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich (F1)**; **F0 am 19.12.2026 durch Owner bestätigt**; **P04-02 Design-Tokens am 19.12.2026 F2-abgenommen**; **P04-03 Theme-Mechanik umgesetzt, Nachbesserungen F3-AUD-01..04 umgesetzt, unabhängige Nachkontrolle/F3-Abnahme ausstehend**; **P04-04 und später gesperrt** |
+| 04 | Designsystem, Themes, Animationen und UI-Komponenten | **Design-Master verbindlich (F1)**; **F0 am 19.12.2026 durch Owner bestätigt**; **P04-02 Design-Tokens am 19.12.2026 F2-abgenommen**; **P04-03 Theme-Mechanik umgesetzt, Nachbesserungen F3-AUD-01..04 und Nachkontrollen F3-NK-01/02 umgesetzt, unabhängige Nachkontrolle/F3-Abnahme ausstehend**; **P04-04 und später gesperrt** |
 | 05–12 | Module, Bot-Engine, Migration, Tests, Installer, Abnahme | Gesperrt bis zur jeweiligen Freigabe |
 
 > **Phase-Grenze:** Nach der Architekturprüfung folgen Entwürfe. Verbindliche Technologiewahl:
@@ -31,7 +31,7 @@ Phase 01–03 · Bestandsaufnahme, Technologievergleich, Anwendungsarchitektur
 
 - **Bestandsversion:** FHCC 4.2.1-test.7 (installierte App aus `app.asar` verifiziert)
 - **Neues Repository:** <https://github.com/fallenangelsys/FHCC-5.0> (öffentlich)
-- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), F0 am 19.12.2026 bestätigt, P04-02 Design-Tokens F2-abgenommen (19.12.2026, Grundlage `9d6dd58`), P04-03 Theme-Mechanik mit Nachbesserungen F3-AUD-01..04 zur unabhängigen Nachkontrolle vorgelegt (F3-Abnahme ausstehend), P04-04+ gesperrt
+- **Arbeitsstand:** `main` mit Phase 01–03 (Merge-Commit `1e1a1d5`); Design-Master verbindlich (F1), F0 am 19.12.2026 bestätigt, P04-02 Design-Tokens F2-abgenommen (19.12.2026, Grundlage `9d6dd58`), P04-03 Theme-Mechanik mit Nachbesserungen F3-AUD-01..04 und Nachkontrollen F3-NK-01/02 zur unabhängigen Nachkontrolle vorgelegt (F3-Abnahme ausstehend), P04-04+ gesperrt
 - **Abschlussbericht Phase 03:** [reports/PHASE-03-ABSCHLUSS.md](reports/PHASE-03-ABSCHLUSS.md)
 - **Verbindlicher Design-Master:** [design/design-master/](design/design-master/README.md) (Original-HTML, unverändert, klickbare Vorschau)
 - **Analyse des Masters:** [docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md](docs/FHCC-5.0-DESIGN-MASTER-ANALYSE.md)
@@ -120,8 +120,8 @@ aus `prototypes/shared/data.json`.
 | [reports/phase-04/design-master-checks.json](reports/phase-04/design-master-checks.json) | Maschinelle Master-Nachweise (51 Prüfungen, Kontrast, Responsive, Determinismus, Befunde) |
 | [reports/phase-04/P04-02-PRUEFBERICHT.md](reports/phase-04/P04-02-PRUEFBERICHT.md) | P04-02 Design-Tokens: Ergebnis, Kontrast A-11, Nachweise, Befunde; **F2 am 19.12.2026 abgenommen** |
 | [reports/phase-04/P04-03-PRUEFBERICHT.md](reports/phase-04/P04-03-PRUEFBERICHT.md) | P04-03 Theme-Mechanik: Änderungen, Tests, Risiken, Screenshots, GitHub-/CI-Nachweise; **F3-Abnahme ausstehend** |
-| [reports/phase-04/theme-mechanik-checks.json](reports/phase-04/theme-mechanik-checks.json) | Maschinelle Theme-Nachweise: 12/12 Prüfungen, 7 Schemes × 52 Variablen + Scrim, Bewegungs-/Reduced-Motion-/Einstellungs-/Netzwerkprüfung |
-| [reports/screenshots/theme-mechanik/](reports/screenshots/theme-mechanik/index.html) | 7 Theme-Screenshots der gebauten Oberfläche + Einstellungsseite (1440 × 900, lokale Prüf-Bridge, Manifest mit SHA-256) |
+| [reports/phase-04/theme-mechanik-checks.json](reports/phase-04/theme-mechanik-checks.json) | Maschinelle Theme-Nachweise: 13/13 Prüfungen, 7 Schemes × 52 Variablen + Scrim, Bewegungs-/Reduced-Motion-/Einstellungs-/Offline-/Lade-/Netzwerkprüfung |
+| [reports/screenshots/theme-mechanik/](reports/screenshots/theme-mechanik/index.html) | 7 Theme-Screenshots der gebauten Oberfläche + Einstellungsseite + Offline-/Ladeanzeige (1440 × 900, lokale Prüf-Bridge, Manifest mit SHA-256) |
 | [reports/phase-04/TOKEN-MATRIX.md](reports/phase-04/TOKEN-MATRIX.md) | Vollständige Token-Matrix mit Quellzeilen (7 Schemes × 52 Farbwerte, Basistokens, Skalen, Typografie, Fokus, Bewegung) |
 | [reports/phase-04/design-token-checks.json](reports/phase-04/design-token-checks.json) | Maschinelle Token-Nachweise (15/15 Prüfungen inkl. 7 Scrim-Werte gegen den Master, Kontrast, 364 Variablen, 7 Screenshots) |
 | [reports/phase-04/token-vorschau/index.html](reports/phase-04/token-vorschau/index.html) | Token-Vorschau P04-02 (7 Schemes, keine Komponentenabnahme); Vergleichsgalerie: [reports/screenshots/design-tokens/](reports/screenshots/design-tokens/index.html) |

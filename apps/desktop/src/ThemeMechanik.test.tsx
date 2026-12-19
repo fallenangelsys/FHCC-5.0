@@ -419,6 +419,94 @@ describe('P04-03 Theme-Mechanik', () => {
     expect(select().value).toBe('Galaxy');
   });
 
+  it('F3-NK-01: gleiche Revisionsnummer mit abweichendem bestätigtem Inhalt erkennt Serveränderung und überschreibt sie nicht', async () => {
+    const backend = configBackend(sampleConfig(0, sampleValues()));
+    let instance = 'instance-1';
+    const api = createMockApi({
+      getStatus: async () => sampleStatus({ instanceId: instance }),
+      getConfig: async () => backend.getStored(),
+      saveConfig: backend.api.saveConfig,
+    });
+    renderApp(api, '/settings', 25);
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Gespeicherter Stand' })).toBeTruthy());
+    // Nutzer ändert nur die Sprache im Entwurf.
+    fireEvent.change(screen.getByLabelText('Sprache der Oberfläche (Metadaten)'), { target: { value: 'en' } });
+    // Engine-Neustart mit derselben Revisionsnummer 0, aber abweichendem bestätigtem Inhalt (Tray aus).
+    backend.setStored(sampleConfig(0, sampleValues({ general: { language: 'de', minimizeToTray: false, startEngineWithUi: false } })));
+    instance = 'instance-2';
+    const tray = () => screen.getByLabelText(/Fenster schließen blendet in den System-Tray aus/) as HTMLInputElement;
+    await waitFor(() => expect(tray().checked).toBe(false));
+    // Eigene Sprachänderung bleibt erhalten, unveränderte Felder spiegeln den neuen bestätigten Stand.
+    expect((screen.getByLabelText('Sprache der Oberfläche (Metadaten)') as HTMLSelectElement).value).toBe('en');
+    expect(screen.queryByText(/Änderungskonflikt im Entwurf/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Konfiguration speichern' }));
+    await waitFor(() => expect(screen.getByText('Konfiguration bestätigt gespeichert (Revision 1).')).toBeTruthy());
+    // Alte Entwurfswerte (Tray an) überschreiben die zwischenzeitliche Serveränderung (Tray aus) nicht.
+    expect(backend.getStored().values.general).toEqual({ language: 'en', minimizeToTray: false, startEngineWithUi: false });
+    expect(backend.savedRequests.at(-1)?.expectedRevision).toBe(0);
+  });
+
+  it('F3-NK-01: gleiche Revisionsnummer mit abweichendem bestätigtem Inhalt erzeugt bei gleicher Feldänderung Konflikt', async () => {
+    const backend = configBackend(sampleConfig(0, sampleValues()));
+    let instance = 'instance-1';
+    const api = createMockApi({
+      getStatus: async () => sampleStatus({ instanceId: instance }),
+      getConfig: async () => backend.getStored(),
+      saveConfig: backend.api.saveConfig,
+    });
+    renderApp(api, '/settings', 25);
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Gespeicherter Stand' })).toBeTruthy());
+    const tray = () => screen.getByLabelText(/Fenster schließen blendet in den System-Tray aus/) as HTMLInputElement;
+    // Nutzer ändert das Tray-Verhalten.
+    fireEvent.click(tray());
+    expect(tray().checked).toBe(false);
+    // Engine-Neustart mit derselben Revision 0, aber anderem bestätigtem Inhalt im selben Feld.
+    backend.setStored(sampleConfig(0, sampleValues({ general: { language: 'en', minimizeToTray: false, startEngineWithUi: false } })));
+    instance = 'instance-2';
+    await waitFor(() => expect(screen.getByText(/Änderungskonflikt im Entwurf/)).toBeTruthy());
+    const saveButton = screen.getByRole('button', { name: 'Konfiguration speichern' }) as HTMLButtonElement;
+    expect(saveButton.disabled).toBe(true);
+    expect(backend.getSaveCalls()).toBe(0);
+    expect((screen.getByLabelText('Sprache der Oberfläche (Metadaten)') as HTMLSelectElement).value).toBe('en');
+    expect(tray().checked).toBe(false);
+    fireEvent.click(saveButton);
+    expect(backend.getSaveCalls()).toBe(0);
+  });
+
+  it('F3-NK-02: bei Neuvalidierung sind Speichern-Schaltfläche und Speicheraktion in den Einstellungen gesperrt', async () => {
+    const stored = sampleConfig(0, sampleValues());
+    let instance = 'instance-1';
+    let getCalls = 0;
+    let saveCalls = 0;
+    const pending = deferred<ConfigDocument>();
+    const api = createMockApi({
+      getStatus: async () => sampleStatus({ instanceId: instance }),
+      getConfig: async () => { getCalls += 1; return getCalls === 1 ? stored : pending.promise; },
+      saveConfig: async () => { saveCalls += 1; throw new Error('darf während der Neuvalidierung nicht aufgerufen werden'); },
+    });
+    renderApp(api, '/settings', 25);
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Gespeicherter Stand' })).toBeTruthy());
+    fireEvent.change(screen.getByLabelText('Sprache der Oberfläche (Metadaten)'), { target: { value: 'en' } });
+    const saveButton = screen.getByRole('button', { name: 'Konfiguration speichern' }) as HTMLButtonElement;
+    expect(saveButton.disabled).toBe(false);
+    // Neustart: Neuvalidierung läuft und bleibt offen, während der Entwurf ungespeichert ist.
+    instance = 'instance-2';
+    await waitFor(() => expect(getCalls).toBe(2));
+    await waitFor(() => expect(saveButton.disabled).toBe(true));
+    expect(screen.getByText('Neuvalidierung läuft – Speichern gesperrt')).toBeTruthy();
+    expect(screen.getByText(/Konfiguration wird überprüft – Speichern gesperrt/)).toBeTruthy();
+    expect((screen.getByLabelText('StarryNight-Design auswählen') as HTMLSelectElement).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: 'Animation an' }).hasAttribute('disabled')).toBe(true);
+    const form = saveButton.closest('form');
+    expect(form).toBeTruthy();
+    fireEvent.submit(form!);
+    fireEvent.click(saveButton);
+    expect(saveCalls).toBe(0);
+    // Nach bestätigtem Abschluss ist der unveränderte Entwurf wieder speicherbar.
+    pending.resolve(stored);
+    await waitFor(() => expect(saveButton.disabled).toBe(false));
+  });
+
   it('F3-AUD-04: nach Engine-Ausfall bleibt das zuletzt bestätigte Design als nicht überprüfbar sichtbar; Speichern gesperrt, Neustart lädt neu', async () => {
     let stored = sampleConfig(2, sampleValues({ appearance: { scheme: 'Sky', motion: false } }));
     let online = true;

@@ -95,6 +95,14 @@ beschädigten oder ungültigen Stands.
   Schema-v1-Sicherung wird dabei im Speicher auf Schema v2 übernommen, in die
   Hauptdatei geschrieben und die Sicherung selbst bleibt byte-identisch
   erhalten. Schlägt der Schreibvorgang fehl, bleibt die Sicherung unverändert.
+  **Fehler nach erfolgreichem Backup-Schreiben, aber vor erfolgreichem
+  Schreiben der Hauptdatei** (z. B. `renameSync` auf `config.json` schlägt
+  fehl): Das Backup enthält dann bereits den zuvor gültigen Rohinhalt
+  (byte-identisch), die Hauptdatei bleibt wegen des atomaren Schreibens
+  (Temp-Datei + `fsync` + `rename`) unverändert auf ihrem alten, ebenfalls
+  gültigen Stand. Es geht kein Stand verloren; die Operation meldet
+  `storage_error`, der nächste Ladevorgang kann die Übernahme erneut
+  versuchen, und das Backup enthält weiterhin ausschließlich gültigen Inhalt.
   Die automatische Wiederherstellung wird nicht automatisch ausgelöst, um
   beschädigte Dateien nicht ungefragt zu ersetzen.
 - **Nebenläufigkeit:** `save(values, expectedRevision)` lädt den aktuellen
@@ -120,6 +128,13 @@ unveränderte Felder übernehmen den neuen bestätigten Wert; vom Nutzer
 geänderte Felder bleiben erhalten, solange der Server sie nicht ebenfalls
 geändert hat; haben beide Seiten dasselbe Feld geändert, wird ein Konflikt
 markiert und das Speichern ausdrücklich gesperrt (kein stilles Überschreiben).
+**F3-NK-01:** Der Abgleich prüft nicht nur die Revisionsnummer, sondern auch
+den tatsächlichen Inhalt (`baseValues` gegen bestätigte Werte). Trägt dieselbe
+Revisionsnummer nach Engine-Neustart, Wiederherstellung oder Neuerzeugung
+einen abweichenden bestätigten Inhalt, wird er wie eine neue Bestätigung
+behandelt; alte Entwürfe können geänderte Werte nicht überschreiben. Während
+jeder Neuvalidierung (`loading`) sind Speicherschaltfläche und Speicheraktion
+gesperrt (F3-NK-02).
 Gespeichert wird ausschließlich mit `expectedRevision = baseRevision`; weicht
 die bestätigte Revision ab, lehnt `saveValues` mit `CONFIG_CONFLICT` ab.
 Ein Theme-Wechsel in der Kopfleiste bleibt mit einem offenen Entwurf
@@ -167,7 +182,13 @@ automatische Wiederholung von Speichervorgängen durch.
   Generation; verspätete Antworten oder Speicherantworten überholter
   Instanzen/Verbindungen werden verworfen und überschreiben keinen neueren
   Zustand. Jede neue (Neu-)Validierung setzt den Status auf `loading` und
-  sperrt das Speichern, bis sie bestätigt abgeschlossen ist.
+  sperrt das Speichern, bis sie bestätigt abgeschlossen ist. Das gilt für die
+  Kopfleiste (`ThemeControl`) und die Einstellungsseite: „Konfiguration
+  speichern“ ist außerhalb von `ready` deaktiviert, und `save()` sowie
+  `saveValues()` lehnen einen Speicherversuch während `loading` ab (F3-NK-02).
+  Der Status berücksichtigt zusätzlich die bestätigte Engine-Instanz
+  (`validatedEpoch`), sodass ein Instanzwechsel das Speichern sofort im selben
+  Render sperrt.
 - Das Auswahlfeld „Design“ und der Schalter „Animation an/aus“ (Kopfleiste,
   `ThemeControl`) sowie die Einstellungsseite nutzen denselben Provider und
   speichern ausschließlich über `saveValues`/`saveAppearance` mit
@@ -196,7 +217,7 @@ automatische Wiederholung von Speichervorgängen durch.
 - `apps/engine/test/engine.test.ts` (9 Tests): GET/PUT-Konfiguration,
   ungültiges Scheme → `CONFIG_VALIDATION`, Konflikt (409), Persistenz von
   Theme und Animation über einen echten Engine-Neustart mit derselben Datei.
-- Frontend-Tests (`ThemeMechanik.test.tsx`, 15 Tests): Erststart, alle sieben
+- Frontend-Tests (`ThemeMechanik.test.tsx`, 18 Tests): Erststart, alle sieben
   Schemes, Neustart-Wiederherstellung, Engine nicht erreichbar, ungültige
   Konfigurationswerte, alte Schema-Version, Speicherfehler, Revisionskonflikt,
   `prefers-reduced-motion`, gemeinsame Konfigurationsschicht für
@@ -204,12 +225,16 @@ automatische Wiederholung von Speichervorgängen durch.
   Überschreiben, Modul-Konflikt blockiert Speichern; **F3-AUD-03:** verspätete
   Speicher-/Ladeantworten überholter Instanzen, Speichersperre während
   Neuvalidierung; **F3-AUD-04:** Offline-Anzeige des zuletzt bestätigten
-  Designs mit Sperre und Neuladen bei Neustart.
+  Designs mit Sperre und Neuladen bei Neustart; **F3-NK-01:** gleiche
+  Revisionsnummer mit abweichendem Inhalt (feldbezogene Übernahme und
+  Konflikt); **F3-NK-02:** Speicherschaltfläche und Speicheraktion in den
+  Einstellungen während Neuvalidierung gesperrt.
 - `apps/desktop/src/App.test.tsx`: Entwurf/Bestätigt-Anzeige, kein Erfolg bei
   Fehler, Konflikt mit Neuladen, Erfolg erst nach Bestätigung.
-- `scripts/check-theme-mechanism.mjs`: 12/12 Prüfungen (Statik + Chrome-
+- `scripts/check-theme-mechanism.mjs`: 13/13 Prüfungen (Statik + Chrome-
   Headless gegen die gebaute Oberfläche mit lokaler Prüf-Bridge), 364
-  Scheme-Variablen + Scrim je Scheme, 8 Screenshots.
+  Scheme-Variablen + Scrim je Scheme, 10 Screenshots inkl. Offline- und
+  Ladeanzeige.
 - Node-Tests: `tests/design-tokens.test.mjs`, Theme-Screenshots nicht in der
   CI-Browserprüfung; die Browserprüfung ist ein lokaler Nachweis wie
   `tokens:check`.
@@ -236,7 +261,11 @@ Ablauf beim Laden einer Datei mit `schemaVersion: 1`:
    atomar nach `config.json.bak` gesichert, danach wird die v2-Datei atomar
    geschrieben (`source: migrated_v1`). Schlägt das Schreiben fehl, bleibt die
    v1-Datei unverändert und `load()` liefert `storage_error`; eine gültige
-   Sicherung wird nie aus einem ungültigen Inhalt geschrieben. Eine gültige
+   Sicherung wird nie aus einem ungültigen Inhalt geschrieben. Schlägt erst
+   das Schreiben der Hauptdatei fehl (Backup bereits erfolgreich geschrieben),
+   bleibt die v1-Hauptdatei unverändert und das Backup enthält den gültigen
+   v1-Originalinhalt; der nächste Ladevorgang kann die Übernahme wiederholen.
+   Eine gültige
    v1-Sicherung kann über `recoverFromBackup()` wiederhergestellt werden,
    ohne dass die Sicherung selbst verändert wird (F3-AUD-01).
 4. Beim nächsten Laden ist die Datei eine normale v2-Datei (`source: file`);

@@ -9,6 +9,48 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 8 – Nachkontrollen F3-NK-01/02 zu P04-03 (19.12.2026)
+
+Unabhängige statische Nachkontrolle von Stand `3f45caa` bestätigt Merges
+PR #20/#21, alle zwölf erfolgreichen CI-Jobs und unveränderten Design-Master;
+**F3 weiter vorläufig nicht freigegeben**. Ausschließlich die autorisierten
+Nachkontrollen innerhalb P04-03 wurden umgesetzt; keine Änderung am
+Design-Master, keine produktiven Systemänderungen, keine Legacy-Migration oder
+Datenbankoptimierung, **P04-04+ gesperrt**.
+
+#### Behoben / präzisiert
+
+- **F3-NK-01 Inhaltsabgleich bei identischer Revision:** `SettingsPage` bricht
+  den Entwurfsabgleich nur noch bei gleicher Revision **und** gleichem
+  bestätigtem Inhalt ab; dieselbe Revisionsnummer mit abweichendem Inhalt
+  (Neustart/Wiederherstellung/Neuerzeugung) wird feldbezogen abgeglichen bzw.
+  als Konflikt erkannt. Alte Entwürfe überschreiben keine geänderten Werte.
+  2 neue Regressionstests.
+- **F3-NK-02 Speichersperre während Neuvalidierung:** `ThemeProvider` sperrt
+  über synchronen Lade-Status und bestätigte Engine-Instanz (`validatedEpoch`)
+  sofort; `ThemeControl` und `SettingsPage` deaktivieren Speichern außerhalb
+  von `ready`, `save()`/`saveValues()` lehnen Speichern während `loading` ab.
+  1 neuer Regressionstest.
+- **Backup-Dokumentation:** Fehlerfall nach erfolgreichem Backup-Schreiben,
+  aber vor erfolgreichem Schreiben der Hauptdatei in
+  [CONFIGURATION.md](docs/architecture/CONFIGURATION.md) §3/§6 präzisiert
+  (Hauptdatei bleibt gültig/unverändert, Backup gültig, kein Datenverlust).
+- **Visuelle Sichtprüfung:** neue Aufnahmen `offline.png` und `loading.png`
+  (Theme-Mechanik-Screenshots, 10 gesamt) erzeugt, gesichtet und über neuen
+  Check THEME-BR-08 programmatisch geprüft; Galerie/Manifest aktualisiert.
+
+#### Prüfungen
+
+- Vitest **91/91** (ThemeMechanik 18, Konfiguration 17), `theme:check` **13/13**
+  (10 Screenshots), Node **27/27**, Prozess **5/5**, Typecheck, Vite-Build,
+  Lint 0 Fehler (4 vorbestehende Warnungen), Syntax/JSON/Doku/Prototypen/
+  Secret-Scan grün; Design-Master unverändert (SHA-256
+  `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`).
+- Details und GitHub-/CI-Referenzen im
+  [P04-03-Prüfbericht](reports/phase-04/P04-03-PRUEFBERICHT.md) §8.
+- **Weiterhin offen:** unabhängige Nachkontrolle/F3, VIS-02/ACC-07,
+  VIS-01..VIS-08, StarryNight-Animation, T-01/T-02.
+
 ### Runde 7 – Nachbesserungen F3-AUD-01..04 zu P04-03 (19.12.2026)
 
 Unabhängige Kontrolle von P04-03 auf Stand `8152b86`: PR #18/#19, CI-Läufe,
