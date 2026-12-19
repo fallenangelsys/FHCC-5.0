@@ -9,7 +9,7 @@ Grundlage: [design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html](.
 348.905 Bytes, 1.281 Zeilen, unverändert). Alle Aussagen in diesem Dokument
 beziehen sich auf diese Datei. Maschinelle Nachweise:
 [design-master-checks.json](../reports/phase-04/design-master-checks.json)
-(50 Prüfungen, 4 Befunde) und
+(51 Prüfungen, 4 Befunde) und
 [design-master-module-alignment.json](../reports/phase-04/design-master-module-alignment.json).
 Die überholte Vorschau wird in [DESIGNVERGLEICH.md](../reports/phase-04/DESIGNVERGLEICH.md)
 gegenübergestellt.
@@ -67,7 +67,11 @@ gerenderte Endergebnis als Referenz (Abweichung A-03 in
   `DESIGNVORSCHAU` und Suchschaltfläche „Suchen `Strg K`“), `main#content`
   mit `.content-inner#view` (maximal 1510 px breit, Container `fhcc-view`,
   Scrollcontainer) und `.footer` („FHCC · 4.2.1-test.7 · Offline“ sowie
-  „Datenstand: 18.12.2026 · keine Live-Verbindung“).
+  „Datenstand: 18.12.2026 · keine Live-Verbindung“). **AUD-03:** Diese
+  Master-Werte sind statische Referenzangaben und dürfen nicht fest in die
+  neue Anwendung übernommen werden; die App bezieht Version, Verbindungs- und
+  Datenstatus aus zentralen Laufzeitquellen und behält Gestaltung/Position der
+  Statusanzeige bei (siehe Prüfplan VER-01 bis VER-05).
 - Der Sternenhimmel liegt als feste `.sky`-Ebene hinter allem
   (`position:fixed; inset:0; z-index:-1; pointer-events:none`).
 - Bei schmalen Fenstern bricht die Kopfleiste um: `.sidebar` wird
@@ -220,7 +224,7 @@ Farbpunkt neben „Design“ zeigt den Himmelsverlauf (`--sky-grad`).
   Sie ist im Bericht als Information enthalten; die tatsächlich gerenderten
   Positionen (Hero/Seitenkopf oben, Fußzeile unten) bestehen die Prüfung.
   Für die spätere App bleibt der Kontrast an der jeweils gerenderten Position
-  zu prüfen (offene Prüfung V-02 im
+  zu prüfen (offene Prüfung VIS-02 im
   [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md)).
 - **Befund F-THEME-01:** Es gibt keinen Hellmodus-Schalter. Die
   Hell-Variablen sind toter Legacy-Code. Ein helles Schema wäre eine neue
@@ -551,7 +555,7 @@ zurück; der Schleier (`#nav-veil.open`) blendet mit Unschärfe ein.
 - Aufbewahrung (Verify): `#retentionDays` (1–3650), `saveRetention()` prüft
   ganze Zahl, zeigt bei Fehler „Bitte eine ganze Zahl zwischen 1 und 3650
   eingeben.“ und fokussiert das Feld, sonst „Lokal gespeichert: N Tage“ und
-  Toast; Wert in `retentionSaved` (SRV-02).
+  Toast; Wert in `retentionSaved` (SRVIS-02).
 - Server-Boosts, Events, Mitglieder, Kanäle & Rollen, VIP, Backups,
   Systemereignisse: überwiegend lesende Platzhalter mit deaktivierten
   Suchfeldern und ehrlichen Leerzuständen („Keine … geladen“), dazu
@@ -830,5 +834,5 @@ Netzspeicher verwendet.
 
 Der Master bleibt unverändert. Alle technisch notwendigen Abweichungen für
 die spätere Implementierung sind in
-[FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md) §7 (A-01 bis A-10)
+[FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md) §7 (A-01 bis A-11)
 begründet und müssen vor Beginn der Implementierung freigegeben werden.

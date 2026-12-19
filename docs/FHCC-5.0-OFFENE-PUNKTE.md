@@ -7,7 +7,7 @@ unverändert; ADR-0001). Der Design-Master ist als verbindlich freigegeben
 (Designrichtung F1); Analyse, Designvergleich, Modulabgleich, Prüfplan und
 überarbeiteter Plan liegen vor. Die Implementierung beginnt erst nach F0
 (unabhängige Prüfung und Owner-Freigabe des Plans sowie der Abweichungen
-A-01 bis A-10). Die frühere Vorschau ist überholt. Dieses Dokument listet
+A-01 bis A-11; F0 bedingt freigegeben, unabhängige Kontrolle ausstehend). Die frühere Vorschau ist überholt. Dieses Dokument listet
 Owner-Entscheidungen, Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 
 ## 1. Offene Owner-Entscheidungen
@@ -17,7 +17,7 @@ Owner-Entscheidungen, Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 | O-01 | **Desktop-Technologie** | **entschieden:** Tauri 2 + Rust (ADR-0001); Phase-02-Prototypen bleiben Vergleichsobjekte | [Architektur](architecture/FHCC-5.0-ARCHITEKTUR.md) | erledigt |
 | O-02 | **Frontend-Framework** | **entschieden:** React 19 + TypeScript strict (ADR-0001) | [FRONTEND](architecture/FRONTEND.md) | erledigt |
 | O-03 | **Anwendungsarchitektur** | **entschieden:** getrennte Benutzerprozesse, authentifiziertes Loopback-HTTP, kein Dienst, kein Autostart (ADR-0002, ADR-0003) | [PROCESS-LIFECYCLE](architecture/PROCESS-LIFECYCLE.md) | erledigt (Feinentscheidungen offen) |
-| O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | **Designrichtung F1 erteilt:** Original-HTML ist verbindlicher Design-Master ([design/design-master/](../design/design-master/README.md)). Analyse, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md) und [Plan](FHCC-5.0-PHASE-04-PLAN.md) vorgelegt. Frühere Vorschau überholt. Offen: F0 und Abweichungen A-01 bis A-10 (O-18, O-19); danach Abnahme je Abschnitt (F2–F4) | F0, dann F2–F4 | Phase 04–06 |
+| O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | **Designrichtung F1 erteilt;** Original-HTML ist verbindlicher Design-Master ([design/design-master/](../design/design-master/README.md)). Analyse, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md) und [Plan](FHCC-5.0-PHASE-04-PLAN.md) vorgelegt; frühere Vorschau überholt. **F0 bedingt freigegeben am 19.12.2026**, Entscheidungen A-01 bis A-11 (O-18) und Auflagen AUD-01 bis AUD-05 vorbereitet; unabhängige Kontrolle ausstehend (O-19). Danach Abnahme je Abschnitt (F2–F4) | F0-Kontrolle, dann F2–F4 | Phase 04–06 |
 | O-05 | **Module und Funktionsänderungen** | Jedes der 33 Module einzeln; Klassifizierung F (6 Module) und D (`advancedDiscord`) | [Funktionsmatrix](FHCC-5.0-FUNKTIONSMATRIX.md) | Phase 06 |
 | O-06 | **Inoffizielle Discord-Funktionen** | beibehalten, kapseln, ausbauen oder entfernen (Account-Verwaltung, Advanced Discord: Boost-Abos, Powerups, Insights, Analytics, Invites, `members/supplemental`) | Risiko R-07 in [Migrationsrisiken](FHCC-5.0-MIGRATIONSRISIKEN.md) | Phase 06, 09 |
 | O-07 | **Engine-Betriebsart** | manuell, Autostart oder Windows-Dienst | Architekturvorschlag §3.2 | Phase 07 |
@@ -31,9 +31,9 @@ Owner-Entscheidungen, Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 | O-15 | **Härtung der produktiven Engine** | ACL auf Zustandsdatei, kürzere Token-Lebensdauer, optional Named-Pipe-Transport | [SECURITY](architecture/SECURITY.md) §3 | Phase 05 |
 | O-16 | **Website-Studio-Isolation** | eigener WebView-/Prozesskontext ohne Tauri-IPC; ADR vor Umsetzung | [SECURITY](architecture/SECURITY.md) §2.3 | Phase 06+ |
 | O-17 | **Test-Harness-Flags in der Release-EXE** | entfernen oder hinter Build-Schalter legen | [DESKTOP-CLIENT](architecture/DESKTOP-CLIENT.md) §6 | Phase 04/05 |
-| O-18 | **Technisch notwendige Abweichungen A-01 bis A-10** | **offen**; vorab freizugeben. Enthalten u. a. Binding-Modulmetadaten statt Master-Werte (A-01), kein Hellmodus (A-09), Bewegungsschalter (A-05), Skip-Link (A-06), Speicherung (A-04), Legacy-CSS (A-03), Lizenzen (A-07), Animationsbudget (A-08), Status/Umfang (A-02/A-10) | [Plan](FHCC-5.0-PHASE-04-PLAN.md) §7, [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md) | Phase 04, vor Implementierung |
-| O-19 | **Freigabe F0: überarbeiteter Plan, Designvergleich, Modulabgleich, Prüfplan** | **offen**; unabhängige Prüfung und Owner-Freigabe | [Plan](FHCC-5.0-PHASE-04-PLAN.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md), [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md) | gesamte Phase-04-Implementierung |
-| O-20 | **Kontrast an gerenderter Position (A-11)** | **offen**; die reine Gradient-Endpunkt-Rechnung liegt für `page-ink`/`hero-ink` in Galaxy (4,21:1), Orange (2,48:1) und Sky (1,79:1) unter 4,5:1; gerenderte Positionen im Master bestehen. In der App an jeder Position messen (Prüfplan V-02) | [Master-Analyse](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) §3.2, [design-master-checks.json](../reports/phase-04/design-master-checks.json) | Phase 04 (P04-02/P04-11) |
+| O-18 | **Owner-Entscheidungen A-01 bis A-11** | **entschieden am 19.12.2026:** A-01 Binding-Modulmetadaten (33 Module, 521 Felder), A-02 echte Modulstatus/simulierte Zustände kennzeichnen, A-03 kein totes Legacy-CSS, A-04 Speicherung über App-Konfiguration mit Validierung, **A-05 Variante B** (Animationseinstellung dauerhaft speichern und nach Neustart wiederherstellen), A-06 Skip-Link ohne Erscheinungsänderung, A-07 Drittanbieter-Lizenzhinweise vollständig, **A-08 bedingt** (visuelle Animationsänderungen nur nach gesonderter Owner-Freigabe), A-09 alle sieben StarryNight-Themes/kein Hellmodus, A-10 vollständige Offline-Designumsetzung, **A-11 verpflichtend** (Kontrast an gerenderten Positionen in allen sieben Themes) | [Plan](FHCC-5.0-PHASE-04-PLAN.md) §7, [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | verbindlich für Phase 04 |
+| O-19 | **Freigabe F0: Plan, Designvergleich, Modulabgleich, Prüfplan und Auflagen AUD-01 bis AUD-05** | **bedingt freigegeben am 19.12.2026**; Auflagen AUD-01 bis AUD-05 vorbereitet und dokumentiert. **Unabhängige Kontrolle der Auflagenerfüllung ausstehend; Implementierung bis deren Bestätigung gesperrt** | [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md), [Plan](FHCC-5.0-PHASE-04-PLAN.md) §3.1/§3.2, [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md) | gesamte Phase-04-Implementierung |
+| O-20 | **Kontrast an gerenderter Position (A-11, verpflichtend)** | **verpflichtend und für die App offen**; die reine Gradient-Endpunkt-Rechnung liegt für `page-ink`/`hero-ink` in Galaxy (4,21:1), Orange (2,48:1) und Sky (1,79:1) unter 4,5:1; gerenderte Positionen im Master bestehen in allen sieben Themes. In der App an jeder tatsächlich gerenderten Position messen (Prüfplan VIS-02, ACC-07); Nachweise in [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md) | [Master-Analyse](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) §3.2, [Theme-Referenz](../reports/phase-04/THEME-REFERENZ.md), [design-master-checks.json](../reports/phase-04/design-master-checks.json) | Phase 04 (P04-02/P04-11) |
 
 ## 2. Offene technische Punkte (keine Entscheidung, nur Befund)
 
@@ -72,7 +72,7 @@ Owner-Entscheidungen, Grenzen, fehlende Prüfungen und Sauberkeitsnachweise.
 | Windows 10 / ARM / Mehrbenutzerbetrieb | nicht geprüft | nur Windows 11 x64 vorhanden |
 | Signaturprüfung der Installer | nicht durchgeführt | unsigniert |
 | Leistungsmessung des Design-Masters (CPU/RAM/GPU) | **nicht durchgeführt** (NP-01) | Master ist eine statische Referenzdatei; die Budgets gelten für den Release-Build der App (Prüfplan P-01 bis P-08) |
-| Pixelvergleich Master ↔ spätere App | **nicht durchgeführt** (NP-05) | Implementierung erst nach F0; Verfahren in Prüfplan V-01 bis V-08 |
+| Pixelvergleich Master ↔ spätere App | **nicht durchgeführt** (NP-05) | Implementierung erst nach Bestätigung der F0-Auflagen; deterministisches Verfahren in Prüfplan VIS-01 bis VIS-08 |
 | Penetrationstest/WebView2-Härtung der späteren App | **nicht durchgeführt** (NP-06) | nicht Teil der statischen Referenz; Prüfplan SEC-10, Phase 09 |
 | Echte Windows-DPI-Skalierung des Masters | **nicht durchgeführt** (NP-02, F-RESP-01) | 390/380 px nur CDP-emuliert; T-02 bleibt offen |
 
@@ -150,9 +150,9 @@ Vergleich: [DESIGNVERGLEICH.md](../reports/phase-04/DESIGNVERGLEICH.md);
 Modulabgleich: [MODUL-ABGLEICH-DESIGN-MASTER.md](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md);
 überarbeiteter Plan: [FHCC-5.0-PHASE-04-PLAN.md](FHCC-5.0-PHASE-04-PLAN.md);
 Prüfplan: [FHCC-5.0-PHASE-04-PRUEFPLAN.md](FHCC-5.0-PHASE-04-PRUEFPLAN.md).
-Die Master-Baseline ist mit 50/50 Prüfungen, 4 Befunden und 22
-Referenzaufnahmen belegt. Die Implementierung ist bis **F0** (unabhängige
-Prüfung und Owner-Freigabe) sowie die Entscheidung über **A-01 bis A-10**
+Die Master-Baseline ist mit 51/51 Prüfungen, 4 Befunden und 25
+Referenzaufnahmen (alle sieben Themes, deterministischer Testmodus) belegt. Die Implementierung ist bis **F0** (unabhängige
+Prüfung und Owner-Freigabe) sowie die Entscheidung über **A-01 bis A-11**
 gesperrt (O-18, O-19). Die manuellen Tray- und DPI-Prüfungen sind als T-01
 und T-02 übernommen und bleiben offen; der Kontrast an gerenderter Position
 bleibt als A-11/O-20 offen.

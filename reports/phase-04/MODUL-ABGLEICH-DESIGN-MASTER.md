@@ -2,8 +2,9 @@
 
 Stand: 19.12.2026 · Phase 04, Entwurfsphase · **keine Implementierung** ·
 Ergebnis: **33 von 33 Modulen vorhanden**, aber **3 Titel, 31 Gruppen, 31
-Felderzahlen und 33 Beschreibungen weichen ab** · Entscheidung als **A-01**
-vorab freizugeben
+Felderzahlen und 33 Beschreibungen weichen ab** · **A-01 am 19.12.2026
+freigegeben** (Binding-Modulmetadaten, alle 33 Module und 521 Katalogfelder;
+[FELDABDECKUNGSMATRIX.md](FELDABDECKUNGSMATRIX.md))
 
 ## 1. Quellen und Vorgehen
 

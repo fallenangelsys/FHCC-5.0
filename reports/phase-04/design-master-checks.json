@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T14:22:06.290Z",
+  "generatedAt": "2026-12-19T15:25:51.527Z",
   "generator": "scripts/check-design-master.mjs",
   "file": {
     "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
@@ -16,8 +16,8 @@
     "method": "Chrome Headless (CDP), lokale Datei, frische Profile, Emulation prefers-reduced-motion no-preference/reduce"
   },
   "summary": {
-    "total": 50,
-    "passed": 50,
+    "total": 51,
+    "passed": 51,
     "failed": 0,
     "failedIds": [],
     "findings": 4
@@ -1884,7 +1884,7 @@
           "h": 900
         },
         "twinkleLayers": 4,
-        "twinkleGlows": 68,
+        "twinkleGlows": 60,
         "meteors": 4,
         "overflow": false,
         "viewScroll": false
@@ -1941,7 +1941,7 @@
           "h": 900
         },
         "twinkleLayers": 4,
-        "twinkleGlows": 68,
+        "twinkleGlows": 60,
         "meteors": 4,
         "expectedStars": 324
       }
@@ -4202,11 +4202,88 @@
     {
       "id": "SHOT-01",
       "area": "Nachweise",
-      "title": "22 Referenzaufnahmen des unveränderten Design-Masters erzeugt",
+      "title": "25 Referenzaufnahmen des unveränderten Design-Masters erzeugt (alle 7 Themes, deterministischer Modus)",
       "status": "passed",
       "evidence": {
-        "count": 22,
+        "count": 25,
+        "schemes": [
+          "Base",
+          "Sunrise",
+          "Galaxy",
+          "Sky",
+          "Cotton Candy",
+          "Forest",
+          "Orange"
+        ],
         "dir": "reports/screenshots/design-master"
+      }
+    },
+    {
+      "id": "SHOT-02",
+      "area": "Nachweise",
+      "title": "Deterministischer Testmodus: feste Sternenpositionen (Seed 20261219) und eingefrorene Animationen erzeugen byte-identische Wiederholung (Base und Orange mit Theme-Setup)",
+      "status": "passed",
+      "evidence": {
+        "mode": "deterministic-visual-test",
+        "seed": 20261219,
+        "prng": "Mulberry32 (Math.random im Seitenskript überschrieben, nur im Prüflauf)",
+        "frozenAtMs": 1250,
+        "freezeMethod": "CSS-Übergänge im Testmodus deaktiviert (Endzustand); Animationen via document.getAnimations(): pause() + currentTime (finite Animationen am Ende - 1 ms, unendliche bei 1250 ms)",
+        "regularAppearanceUnchanged": true,
+        "dynamicAreas": [
+          "Sternenpositionen (Canvas + Twinkle-Glows) über festen Seed reproduzierbar",
+          "Sternschnuppen/Twinkle-Animationen bei 1250 ms eingefroren",
+          "Ansichts-/Dialoganimationen am Endzustand eingefroren",
+          "keine Uhrzeit-/Datumsanzeige im Master (statische Archivdaten)"
+        ],
+        "duplicateCapture": {
+          "file": "01-uebersicht-base-1440x900.png",
+          "setup": null,
+          "firstSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+          "rerunSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+          "identical": true,
+          "freezeResult": {
+            "animations": 13,
+            "frozenAtMs": 1250
+          }
+        },
+        "duplicateCaptures": [
+          {
+            "file": "01-uebersicht-base-1440x900.png",
+            "setup": null,
+            "firstSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+            "rerunSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+            "identical": true,
+            "freezeResult": {
+              "animations": 13,
+              "frozenAtMs": 1250
+            }
+          },
+          {
+            "file": "25-uebersicht-orange-1440x900.png",
+            "setup": "applyScheme('Orange')",
+            "firstSha256": "d3d4727da36e058b25dedf1b1c7bf6bf468824dd7745250006f683df7963ad7e",
+            "rerunSha256": "d3d4727da36e058b25dedf1b1c7bf6bf468824dd7745250006f683df7963ad7e",
+            "identical": true,
+            "freezeResult": {
+              "animations": 13,
+              "frozenAtMs": 1250
+            }
+          }
+        ],
+        "state": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250,
+          "theme": "Orange",
+          "motion": "on",
+          "stars": 1440,
+          "animations": 13,
+          "freezeResult": {
+            "animations": 13,
+            "frozenAtMs": 1250
+          }
+        }
       }
     },
     {
@@ -5136,6 +5213,68 @@
       "allPass": true
     }
   ],
+  "deterministicTestMode": {
+    "mode": "deterministic-visual-test",
+    "seed": 20261219,
+    "prng": "Mulberry32 (Math.random im Seitenskript überschrieben, nur im Prüflauf)",
+    "frozenAtMs": 1250,
+    "freezeMethod": "CSS-Übergänge im Testmodus deaktiviert (Endzustand); Animationen via document.getAnimations(): pause() + currentTime (finite Animationen am Ende - 1 ms, unendliche bei 1250 ms)",
+    "regularAppearanceUnchanged": true,
+    "dynamicAreas": [
+      "Sternenpositionen (Canvas + Twinkle-Glows) über festen Seed reproduzierbar",
+      "Sternschnuppen/Twinkle-Animationen bei 1250 ms eingefroren",
+      "Ansichts-/Dialoganimationen am Endzustand eingefroren",
+      "keine Uhrzeit-/Datumsanzeige im Master (statische Archivdaten)"
+    ],
+    "duplicateCapture": {
+      "file": "01-uebersicht-base-1440x900.png",
+      "setup": null,
+      "firstSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+      "rerunSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+      "identical": true,
+      "freezeResult": {
+        "animations": 13,
+        "frozenAtMs": 1250
+      }
+    },
+    "duplicateCaptures": [
+      {
+        "file": "01-uebersicht-base-1440x900.png",
+        "setup": null,
+        "firstSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+        "rerunSha256": "3a7cb1fee87374dabd5c673df11b08b87c1619321001423bf03e23982604f438",
+        "identical": true,
+        "freezeResult": {
+          "animations": 13,
+          "frozenAtMs": 1250
+        }
+      },
+      {
+        "file": "25-uebersicht-orange-1440x900.png",
+        "setup": "applyScheme('Orange')",
+        "firstSha256": "d3d4727da36e058b25dedf1b1c7bf6bf468824dd7745250006f683df7963ad7e",
+        "rerunSha256": "d3d4727da36e058b25dedf1b1c7bf6bf468824dd7745250006f683df7963ad7e",
+        "identical": true,
+        "freezeResult": {
+          "animations": 13,
+          "frozenAtMs": 1250
+        }
+      }
+    ],
+    "state": {
+      "seed": 20261219,
+      "algorithm": "Mulberry32",
+      "frozenAtMs": 1250,
+      "theme": "Orange",
+      "motion": "on",
+      "stars": 1440,
+      "animations": 13,
+      "freezeResult": {
+        "animations": 13,
+        "frozenAtMs": 1250
+      }
+    }
+  },
   "screenshots": {
     "dir": "reports/screenshots/design-master",
     "manifest": "reports/screenshots/design-master/manifest.json",
@@ -5150,7 +5289,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "02-module-base-1440x900.png",
@@ -5161,7 +5305,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "03-modul-booster-rollen-base-1440x900.png",
@@ -5172,7 +5321,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "04-modul-verify-base-1440x900.png",
@@ -5183,7 +5337,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "05-bot-profil-base-1440x900.png",
@@ -5194,7 +5353,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "06-serververwaltung-events-base-1440x900.png",
@@ -5205,7 +5369,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "07-halo-testlabor-base-1440x900.png",
@@ -5216,7 +5385,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "08-embed-studio-base-1440x900.png",
@@ -5227,7 +5401,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "09-website-studio-base-1440x900.png",
@@ -5238,7 +5417,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "10-system-base-1440x900.png",
@@ -5249,7 +5433,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "11-suche-dialog-base-1440x900.png",
@@ -5260,7 +5449,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "12-flyout-serververwaltung-base-1440x900.png",
@@ -5271,7 +5465,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "13-uebersicht-sunrise-1440x900.png",
@@ -5282,7 +5481,12 @@
         "scheme": "Sunrise",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "14-uebersicht-galaxy-1440x900.png",
@@ -5293,7 +5497,12 @@
         "scheme": "Galaxy",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "15-uebersicht-sky-1440x900.png",
@@ -5304,7 +5513,12 @@
         "scheme": "Sky",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "16-uebersicht-1280x820.png",
@@ -5315,7 +5529,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "17-module-1280x820.png",
@@ -5326,7 +5545,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "18-module-940x740.png",
@@ -5337,7 +5561,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "19-module-600x900.png",
@@ -5348,7 +5577,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "20-uebersicht-390x844.png",
@@ -5359,7 +5593,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "21-module-390x844.png",
@@ -5370,7 +5609,12 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       },
       {
         "file": "22-modul-booster-rollen-390x844.png",
@@ -5381,7 +5625,60 @@
         "scheme": "Base",
         "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
         "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
-        "kind": "reference-screenshot"
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
+      },
+      {
+        "file": "23-uebersicht-cotton-candy-1440x900.png",
+        "path": "reports/screenshots/design-master/23-uebersicht-cotton-candy-1440x900.png",
+        "title": "Übersicht, Scheme Cotton Candy",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Cotton Candy",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
+      },
+      {
+        "file": "24-uebersicht-forest-1440x900.png",
+        "path": "reports/screenshots/design-master/24-uebersicht-forest-1440x900.png",
+        "title": "Übersicht, Scheme Forest",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Forest",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
+      },
+      {
+        "file": "25-uebersicht-orange-1440x900.png",
+        "path": "reports/screenshots/design-master/25-uebersicht-orange-1440x900.png",
+        "title": "Übersicht, Scheme Orange",
+        "width": 1440,
+        "height": 900,
+        "scheme": "Orange",
+        "source": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+        "sourceSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+        "kind": "reference-screenshot",
+        "deterministic": {
+          "seed": 20261219,
+          "algorithm": "Mulberry32",
+          "frozenAtMs": 1250
+        }
       }
     ]
   },
