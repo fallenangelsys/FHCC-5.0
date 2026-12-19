@@ -61,6 +61,9 @@ keine Systemänderung; **P04-04+ nicht begonnen, F3-Abnahme ausstehend**.
 - **Weiterhin verpflichtend offen:** VIS-02/ACC-07 an späteren App-Positionen,
   VIS-01 bis VIS-08 auf Komponenten-/App-Ebene, vollständige StarryNight-
   Animation (P04-05), praktische Tray-/DPI-Prüfungen T-01/T-02.
+- **GitHub/CI:** PR #18, Implementierungs-Commit `979ec05`, Merge-Commit
+  `d0d9ae9`; CI-Run 50526659794 (PR) und 50527608074 (`main`) jeweils 3/3
+  erfolgreich; Nachweis-Commit/PR mit Referenzen ergänzt.
 
 ### Runde 5 – F2-Nachbesserungen P04-02 (19.12.2026)
 

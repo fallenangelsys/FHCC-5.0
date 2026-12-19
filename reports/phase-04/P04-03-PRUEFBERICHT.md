@@ -108,7 +108,7 @@ IAM-/Core-Engine-/Module-Konzepte, kein P04-04+.
 | `npm run theme:check` | **12/12 bestanden** | 5 statische + 7 Browserprüfungen (Details §3.2) |
 | `npm run test:unit` (Vitest) | **79/79 bestanden**, 10 Dateien | inkl. 10 neue Tests `ThemeMechanik.test.tsx`, 13 Konfigurationstests, 9 Engine-Tests |
 | `npm test` (Node) | **27/27 bestanden** | u. a. Design-Token-Artefakte, Docs, Prototypen, Secret-Muster |
-| `npm run test:process` | wird in CI ausgeführt | Phase-03-Prozess-/IPC-Tests (unverändert) |
+| `npm run test:process` | **5/5 bestanden** | Phase-03-Prozess-/IPC-Tests (unverändert) |
 | `npm run typecheck` | grün | Pakete, Engine, Desktop-Frontend strict |
 | `npm run build -w @fhcc5/desktop` | grün | Vite-Build mit Token-CSS, Schriften und gebündelter Oberfläche |
 | `npm run lint` | 0 Fehler, 4 vorbestehende Warnungen | keine neue Warnung |
@@ -209,6 +209,23 @@ StarryNight-Himmels (P04-05) oder der Kontrastwerte an App-Positionen.
 
 ## 6. GitHub- und CI-Nachweise
 
-Werden nach Branch-Push, PR, CI-Lauf und Merge mit den tatsächlichen
-Commit-/Run-/PR-Referenzen ergänzt (Nachweis-Commit/PR). Bis dahin sind die
-lokalen Nachweise in §3 und die maschinenlesbaren Dateien maßgeblich.
+- **Implementierungs-Commit:** `979ec05ef5a06eed5fe9a74f72354616edd330ea`
+  (Branch `feat/phase-04-p04-03-theme-mechanik`)
+- **Pull Request:** [#18 – P04-03 Theme-Mechanik (zentrale Konfiguration Schema v2)](https://github.com/fallenangelsys/FHCC-5.0/pull/18)
+- **CI auf dem PR-Head `979ec05`:** Workflow-Run
+  [50526659794](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50526659794)
+  – **3/3 erfolgreich** (Secret-Scan, Syntax/JSON/Lint/Doku/Node-Tests inkl.
+  Typecheck/Vitest/Prozess-/SQLite-Tests, Tauri-Desktop Rust-Tests und
+  Release-Build).
+- **Merge auf `main`:** Merge-Commit
+  `d0d9ae9910b04d0ff41013f1b59ea9a00f7168a9` (PR #18).
+- **CI auf `main` (`d0d9ae9`):** Workflow-Run
+  [50527608074](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50527608074)
+  – **3/3 erfolgreich** (gleiche drei Jobs, `completed/success`).
+- **Lokale Nachweise:** `theme:check` 12/12, Vitest 79/79, Node 27/27,
+  Prozess 5/5, Typprüfung, Vite-Build, Lint 0 Fehler, Syntax/JSON/Doku/
+  Prototypen/Secret-Scan grün (Details §3).
+- Die GitHub-/CI-Referenzen wurden anschließend über einen separaten
+  Nachweis-Commit/PR ergänzt; Inhalt und Nachweise von P04-03 bleiben
+  unverändert.
+- **Status:** P04-03 vorgelegt; **F3-Abnahme ausstehend; P04-04+ gesperrt**.
