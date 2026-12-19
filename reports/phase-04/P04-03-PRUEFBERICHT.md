@@ -1,8 +1,8 @@
 # FHCC 5.0 – Prüfbericht P04-03 Theme-Mechanik
 
 Stand: 19.12.2026 · Phase 04 · **P04-03 umgesetzt; Nachbesserungen F3-AUD-01..04
-umgesetzt und zur unabhängigen Nachkontrolle vorgelegt** · **F3-Abnahme
-ausstehend** · **P04-04 ff. gesperrt**
+und Nachkontrollen F3-NK-01/02 umgesetzt und zur unabhängigen Nachkontrolle
+vorgelegt** · **F3-Abnahme ausstehend** · **P04-04 ff. gesperrt**
 
 Bezug: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §3.4/§4,
 [Prüfplan](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) (VIS-01, VIS-02, F-23,
@@ -106,8 +106,8 @@ IAM-/Core-Engine-/Module-Konzepte, kein P04-04+.
 
 | Prüfung | Ergebnis | Inhalt |
 | --- | --- | --- |
-| `npm run theme:check` | **12/12 bestanden** | 5 statische + 7 Browserprüfungen (Details §3.2) |
-| `npm run test:unit` (Vitest) | **88/88 bestanden**, 10 Dateien | inkl. 15 Tests `ThemeMechanik.test.tsx`, 17 Konfigurationstests, 9 Engine-Tests; Details §7 |
+| `npm run theme:check` | **13/13 bestanden** | 5 statische + 8 Browserprüfungen (Details §3.2, §8) |
+| `npm run test:unit` (Vitest) | **91/91 bestanden**, 10 Dateien | inkl. 18 Tests `ThemeMechanik.test.tsx`, 17 Konfigurationstests, 9 Engine-Tests; Details §7/§8 |
 | `npm test` (Node) | **27/27 bestanden** | u. a. Design-Token-Artefakte, Docs, Prototypen, Secret-Muster |
 | `npm run test:process` | **5/5 bestanden** | Phase-03-Prozess-/IPC-Tests (unverändert) |
 | `npm run typecheck` | grün | Pakete, Engine, Desktop-Frontend strict |
@@ -170,7 +170,8 @@ Browserfehler. Nachweis: [`theme-mechanik-checks.json`](theme-mechanik-checks.js
 | THEME-BR-04 | `prefers-reduced-motion`: Vorrang, Schalter deaktiviert mit Systemtitel, kein Speichern, danach wieder `an` | bestanden |
 | THEME-BR-05 | Einstellungsseite zeigt denselben gespeicherten Stand (Design `Forest`, Animation `an`) | bestanden |
 | THEME-BR-06 | Keine externen Netzwerkanfragen, keine Browserfehler | bestanden |
-| THEME-BR-07 | 7 Theme-Screenshots + 1 Einstellungs-Screenshot erzeugt | bestanden |
+| THEME-BR-07 | 7 Theme-Screenshots + 1 Einstellungs-Screenshot + Offline- und Ladeanzeige (10) erzeugt | bestanden |
+| THEME-BR-08 | Offline- und Ladeanzeige sichtbar; Designsteuerung und Speichern gesperrt | bestanden |
 
 ## 4. Screenshots
 
@@ -189,6 +190,8 @@ keine echte Engine-/Discord-Verbindung), 1440 × 900:
 | [`sky.png`](../screenshots/theme-mechanik/sky.png) | Systemzustand, Theme Sky |
 | [`sunrise.png`](../screenshots/theme-mechanik/sunrise.png) | Systemzustand, Theme Sunrise |
 | [`einstellungen-forest.png`](../screenshots/theme-mechanik/einstellungen-forest.png) | Einstellungsseite mit gespiegeltem Design/Animation (Forest, Schema 2, Revision 9) |
+| [`offline.png`](../screenshots/theme-mechanik/offline.png) | Offline-Anzeige der Kopfleiste: zuletzt bestätigtes Design Forest, Hinweis „derzeit nicht überprüfbar“, Schalter/Auswahl deaktiviert (F3-AUD-04) |
+| [`loading.png`](../screenshots/theme-mechanik/loading.png) | Ladeanzeige der Kopfleiste: „Konfiguration wird überprüft – Speichern gesperrt“, Schalter/Auswahl deaktiviert (F3-NK-02) |
 
 Die Screenshots zeigen die Theme-Spiegelung der Phase-03-Testoberfläche mit
 Token-Farben; sie sind **keine** Abnahme der späteren Komponenten, des
@@ -327,10 +330,12 @@ unabhängige Nachkontrolle und F3-Freigabe stehen aus.
 
 ### 7.5 Prüfungen und Abgrenzung der Nachbesserung
 
-- `npm run test:unit` (Vitest): **88/88 bestanden** (10 Dateien), davon
-  `ThemeMechanik.test.tsx` 15/15, `configuration.test.ts` 17/17,
-  `engine.test.ts` 9/9.
-- `npm run theme:check`: **12/12 bestanden** (erneut ausgeführt, Nachweise
+- `npm run test:unit` (Vitest): **88/88 bestanden** (10 Dateien) im Stand
+  F3-AUD-01..04, davon `ThemeMechanik.test.tsx` 15/15,
+  `configuration.test.ts` 17/17, `engine.test.ts` 9/9; nach F3-NK-01/02
+  **91/91** (§8).
+- `npm run theme:check`: **12/12 bestanden** im Stand F3-AUD-01..04; nach
+  F3-NK-01/02 **13/13** (§8; Nachweise
   [`theme-mechanik-checks.json`](theme-mechanik-checks.json) und Screenshots
   aktualisiert).
 - `npm test` (Node): **27/27 bestanden**; `npm run test:process`: **5/5
@@ -373,3 +378,123 @@ unabhängige Nachkontrolle und F3-Freigabe stehen aus.
   und Nachweise der Nachbesserung bleiben unverändert.
 - **Status:** Nachbesserungen F3-AUD-01..04 vorgelegt; **unabhängige
   Nachkontrolle und F3-Abnahme ausstehend; P04-04+ gesperrt**.
+
+## 8. Nachkontrollen nach unabhängiger Kontrolle (F3-NK-01/02)
+
+Die unabhängige statische Nachkontrolle von Stand `3f45caa` hat die Merges von
+PR #20 und #21, alle zwölf erfolgreichen CI-Jobs der vier referenzierten Läufe
+sowie den unveränderten Design-Master bestätigt. **F3 bleibt vorläufig nicht
+freigegeben.** Autorisiert wurden ausschließlich die folgenden Nachkontrollen
+und erforderlichen Korrekturen innerhalb P04-03. Sie sind umgesetzt; eine
+unabhängige Nachkontrolle und F3-Freigabe stehen aus.
+
+### 8.1 F3-NK-01 – Inhaltsabgleich bei identischer Revisionsnummer
+
+- `apps/desktop/src/pages/SettingsPage.tsx`: `rebaseDraft` bricht nicht mehr
+  allein bei gleicher Revisionsnummer ab, sondern nur, wenn zusätzlich der
+  bestätigte Inhalt (`confirmed.values`) mit den Ausgangswerten des Entwurfs
+  (`draft.baseValues`) übereinstimmt. Trägt dieselbe Revisionsnummer nach
+  Engine-Neustart, Wiederherstellung oder Neuerzeugung einen abweichenden
+  bestätigten Inhalt, wird dieser feldbezogen wie eine neue Bestätigung
+  abgeglichen: unveränderte Entwurfsfelder übernehmen den neuen bestätigten
+  Wert, eigene Änderungen bleiben erhalten, beidseitige Änderung desselben
+  Felds erzeugt einen Konflikt. Alte Entwürfe können geänderte Werte nicht
+  mehr überschreiben.
+- Zusätzliche Absicherung: `staleBase` erkennt auch bei gleicher Revision eine
+  abweichende Entwurfsbasis; `save()` lehnt ab, solange `baseValues` nicht dem
+  bestätigten Stand entsprechen, und sendet weiterhin `baseRevision` als
+  `expectedRevision`.
+- **Regressionstests** (`ThemeMechanik.test.tsx`, 2 neue): (1) gleiche
+  Revision 0, Server ändert Tray auf `aus`, Nutzer ändert Sprache auf `en` →
+  Neustart mit neuer Instanz, Tray wird übernommen, Sprache bleibt, Speichern
+  mit `expectedRevision 0` schreibt `en`/`aus` (alte Werte überschreiben die
+  Serveränderung nicht); (2) gleiche Revision 0, Nutzer und Server ändern
+  dasselbe Feld (Tray) → Konfliktmeldung, Speichern-Knopf deaktiviert, kein
+  Request, eigene Änderung bleibt sichtbar, bestätigter Stand wird gespiegelt.
+
+### 8.2 F3-NK-02 – Konsequente Speichersperre während Neuvalidierung
+
+- `apps/desktop/src/state/ThemeProvider.tsx`: `reloadConfig` erhöht die
+  Generation sofort und setzt Status/Ref synchron auf `loading`; der effektive
+  Status berücksichtigt zusätzlich die bestätigte Engine-Instanz
+  (`validatedEpoch`), sodass ein Instanzwechsel das Speichern bereits im selben
+  Render sperrt. `saveValues` lehnt außerhalb von `ready` bzw. bei nicht
+  bestätigter Instanz ab und verwirft Antworten, wenn währenddessen eine
+  Neuvalidierung begann.
+- `apps/desktop/src/components/ThemeControl.tsx`: Design-Auswahl und
+  Bewegungsschalter sind nur bei `configStatus === 'ready'` bedienbar; bei
+  `loading` erscheint „Konfiguration wird überprüft – Speichern gesperrt.“
+- `apps/desktop/src/pages/SettingsPage.tsx`: „Konfiguration speichern“ ist
+  außerhalb von `ready` deaktiviert (zusätzlich `saving`/`conflict`/`staleBase`),
+  der Status zeigt „Neuvalidierung läuft – Speichern gesperrt“, und `save()`
+  lehnt einen Speicherversuch während `loading` ab.
+- **Regressionstest** (`ThemeMechanik.test.tsx`, 1 neuer): offener Entwurf in
+  den Einstellungen, Engine-Neustart mit verzögerter `getConfig`-Antwort →
+  Speichern-Knopf deaktiviert, Ladehinweise in Einstellungen und Kopfleiste
+  sichtbar, Design-/Animationssteuerung deaktiviert, `submit`/Klick lösen
+  keinen Speicherrequest aus; nach bestätigtem Abschluss ist der unveränderte
+  Entwurf wieder speicherbar. Der bestehende F3-AUD-03-Test prüft zusätzlich
+  die Kopfleiste.
+
+### 8.3 Präzisierung der Backup-Dokumentation
+
+- [CONFIGURATION.md](../../docs/architecture/CONFIGURATION.md) §3 und §6
+  präzisieren den Fehlerfall **nach erfolgreichem Backup-Schreiben, aber vor
+  erfolgreichem Schreiben der Hauptdatei**: Das Backup enthält bereits den
+  zuvor gültigen Rohinhalt (byte-identisch); die Hauptdatei bleibt wegen des
+  atomaren Schreibens (Temp-Datei + `fsync` + `rename`) unverändert auf ihrem
+  alten, ebenfalls gültigen Stand. Es geht kein Stand verloren; `load()`/
+  `save()` melden `storage_error`, ein nächster Ladevorgang kann die Übernahme
+  wiederholen, und das Backup enthält weiterhin ausschließlich gültigen Inhalt.
+  Die tatsächlichen Garantien folgen aus `atomicWriteRaw` (Temp-Datei im selben
+  Verzeichnis, `fsync`, `rename`, Temp-Bereinigung bei Fehler) und sind durch
+  die bestehenden Schreibfehler-Tests (Backup-Pfad blockiert, Hauptpfad
+  blockiert, keine Temp-Reste) gedeckt; eine Fehlerinjektion genau zwischen
+  Backup- und Hauptschreiben ist mit dem Dateisystem-API nicht deterministisch
+  möglich und wird deshalb nicht als eigener Test beansprucht.
+
+### 8.4 Visuelle Sichtprüfung Offline- und Ladeanzeige
+
+- `scripts/check-theme-mechanism.mjs` und `scripts/lib/theme-check-bridge.js`
+  erzeugen und prüfen zwei weitere Aufnahmen der gebauten Oberfläche mit
+  lokaler Prüf-Bridge: `offline.png` und `loading.png` (1440 × 900, Theme
+  Forest, Kopfleiste). Neuer Browser-Check **THEME-BR-08** prüft zusätzlich
+  programmatisch Hinweistext und deaktivierte Steuerung; Screenshot-Check
+  **THEME-BR-07** umfasst nun 10 Aufnahmen.
+- **Sichtprüfung durchgeführt:** Beide Aufnahmen wurden gesichtet.
+  `offline.png` zeigt unverändert das gespeicherte Design Forest, den Hinweis
+  „Zuletzt bestätigtes Design – derzeit nicht überprüfbar (Konfiguration nicht
+  erreichbar). Speichern gesperrt.“ sowie ausgegraute Design-Auswahl und
+  Animationsschalter („Animation an“). `loading.png` zeigt das weiterhin
+  sichtbare Forest mit „Konfiguration wird überprüft – Speichern gesperrt.“; Schalter und Auswahl sind ebenfalls deaktiviert. Keine Überlappung oder
+  abgeschnittenen Texte in der Kopfleiste erkennbar.
+- Galerie/Manifest unter [`reports/screenshots/theme-mechanik/`](../screenshots/theme-mechanik/index.html)
+  wurden neu erzeugt.
+
+### 8.5 Wiederholte vollständige Prüfungen (lokal, 19.12.2026)
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm run test:unit` (Vitest) | **91/91 bestanden**, 10 Dateien (ThemeMechanik 18/18, Konfiguration 17/17, Engine 9/9) |
+| `npm test` (Node) | **27/27 bestanden** |
+| `npm run test:process` | **5/5 bestanden** |
+| `npm run theme:check` | **13/13 bestanden** (5 statische + 8 Browserprüfungen, 10 Screenshots) |
+| `npm run typecheck` | grün |
+| `npm run build -w @fhcc5/desktop` | grün |
+| `npm run lint` | 0 Fehler, 4 vorbestehende Warnungen |
+| `check:syntax`, `check:json`, `check:docs`, `check:prototypes`, `check:secrets -- --no-gitleaks` | grün (43 JS-, 54 JSON-Dateien, 59 Markdown-Dateien/530 Links, Secret-Scan sauber) |
+| Design-Master | unverändert, SHA-256 `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`, 348.905 Bytes |
+
+- Unverändert: Farben/Schriften/Animationen/Token-Werte, keine produktiven
+  Daten, keine Discord-Verbindung, keine Systemänderung, keine
+  FHCC-4.2-Migration/Datenbankoptimierung, kein P04-04+.
+- **Weiter verpflichtend offen:** VIS-02/ACC-07 an App-Positionen,
+  VIS-01..VIS-08 auf Komponenten-/App-Ebene, StarryNight-Animation (P04-05),
+  T-01/T-02, echte Tauri-/WebView2-App-Prüfung; keine vorzeitige Abnahme.
+
+### 8.6 Nachweise der Nachkontrollen (GitHub/CI)
+
+- **Implementierungs-Commit / PR / CI:** werden nach Commit, Push, PR, Merge
+  und grüner CI ergänzt.
+- **Status:** Nachkontrollen F3-NK-01/02 vorgelegt; **unabhängige Nachkontrolle
+  und F3-Abnahme ausstehend; P04-04+ gesperrt**.

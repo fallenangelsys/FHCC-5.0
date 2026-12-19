@@ -90,6 +90,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const { reachable, instanceEpoch } = useEngine();
   const [configDoc, setConfigDoc] = useState<ConfigDocument | null>(null);
   const [configStatus, setConfigStatus] = useState<ConfigStatus>('unavailable');
+  // F3-NK-02: Bestätigte Engine-Instanz der geladenen Konfiguration. Weicht sie
+  // von der aktuellen Instanz ab, gilt der Status sofort als 'loading'.
+  const [validatedEpoch, setValidatedEpoch] = useState<number | null>(null);
+  const validatedEpochRef = useRef<number | null>(null);
   const [configError, setConfigError] = useState<StructuredError | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [saving, setSaving] = useState(false);
@@ -107,11 +111,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const statusRef = useRef<ConfigStatus>(configStatus);
   statusRef.current = configStatus;
 
-  const reloadConfig = useCallback(() => setReloadNonce((n) => n + 1), []);
+  const reloadConfig = useCallback(() => {
+    // F3-NK-02: Neuvalidierung sperrt Speichern sofort, auch vor dem nächsten Render.
+    operationGen.current += 1;
+    statusRef.current = 'loading';
+    setConfigStatus('loading');
+    setConfigError(null);
+    setReloadNonce((n) => n + 1);
+  }, []);
 
   // Erststart/Neustart/Wiederverbindung: Konfiguration laden, sobald die lokale Engine erreichbar ist.
   useEffect(() => {
     const myGen = ++operationGen.current;
+    const myEpoch = epochRef.current;
     if (!reachable) {
       // F3-AUD-04: Zuletzt bestätigtes Design bleibt in der laufenden Sitzung sichtbar,
       // gilt aber als nicht aktuell überprüfbar; Speichern ist gesperrt.
@@ -137,6 +149,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         }
         configRef.current = doc;
         setConfigDoc(doc);
+        setValidatedEpoch(myEpoch);
+        validatedEpochRef.current = myEpoch;
         setConfigStatus('ready');
       } catch (error) {
         if (cancelled || operationGen.current !== myGen || !reachableRef.current) return;
@@ -164,6 +178,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return undefined;
   }, []);
 
+  // F3-NK-02: Effektiver Status sperrt Speichern in jedem Render, in dem die
+  // aktuelle Engine-Instanz noch nicht bestätigt validiert ist (auch vor dem Effekt).
+  const effectiveStatus: ConfigStatus = !reachable
+    ? 'unavailable'
+    : configStatus === 'ready'
+      ? (validatedEpoch === instanceEpoch ? 'ready' : 'loading')
+      : configStatus === 'unavailable'
+        ? 'loading'
+        : configStatus;
+  statusRef.current = effectiveStatus;
+  validatedEpochRef.current = validatedEpoch;
+
   const appearance = safeAppearance(configDoc?.values.appearance);
   const scheme = appearance.scheme;
   const motionPreference = appearance.motion;
@@ -186,7 +212,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const saveValues = useCallback(async (values: ConfigValues, expectedRevision?: number): Promise<ConfigDocument> => {
     const current = configRef.current;
-    if (!current || statusRef.current !== 'ready' || !reachableRef.current) {
+    if (!current || statusRef.current !== 'ready' || !reachableRef.current || validatedEpochRef.current !== epochRef.current) {
       throw makeError('ENGINE_UNAVAILABLE', 'Konfiguration ist nicht bestätigt geladen; Speichern nicht möglich.', { source: 'ui' });
     }
     if (savingRef.current) {
@@ -213,7 +239,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const saved = await api.saveConfig({ expectedRevision: targetRevision, values: validation.value });
       // F3-AUD-03: Verspätete Antworten überholter Instanzen/Verbindungen dürfen
       // keinen aktuelleren Zustand überschreiben.
-      if (operationGen.current !== myGen || epochRef.current !== myEpoch || !reachableRef.current) {
+      if (operationGen.current !== myGen || epochRef.current !== myEpoch || !reachableRef.current || statusRef.current !== 'ready') {
         throw makeError('ENGINE_UNAVAILABLE', 'Die Speicherantwort gehört zu einer überholten Engine-Instanz oder Verbindung und wurde verworfen.', { source: 'engine' });
       }
       configRef.current = saved;
@@ -240,7 +266,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<ThemeContextValue>(() => ({
     configDoc,
-    configStatus,
+    configStatus: effectiveStatus,
     configError,
     reloadConfig,
     saving,
@@ -250,7 +276,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     motionPreference,
     effectiveMotion,
     reducedMotion,
-  }), [configDoc, configStatus, configError, reloadConfig, saving, saveValues, saveAppearance, scheme, motionPreference, effectiveMotion, reducedMotion]);
+  }), [configDoc, effectiveStatus, configError, reloadConfig, saving, saveValues, saveAppearance, scheme, motionPreference, effectiveMotion, reducedMotion]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

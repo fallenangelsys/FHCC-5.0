@@ -15,7 +15,8 @@
  *    - prefers-reduced-motion (Vorrang, Schalter deaktiviert),
  *    - Einstellungsseite nutzt denselben gespeicherten Stand,
  *    - keine externen Netzwerkanfragen, keine Browserfehler,
- *    - 7 Theme-Screenshots + 1 Einstellungs-Screenshot (1440×900).
+ *    - 7 Theme-Screenshots + 1 Einstellungs-Screenshot + Offline- und
+ *      Ladeanzeige (je 1440×900).
  *
  * Ausgabe:
  *   reports/phase-04/theme-mechanik-checks.json
@@ -359,6 +360,39 @@ try {
   browserResults.screenshots.push({ scheme: 'Forest (Einstellungsseite)', file: `${SHOT_DIR_REL}/einstellungen-forest.png`, width: SCREEN.width, height: SCREEN.height, bytes: settingsBuf.length, sha256: createHash('sha256').update(settingsBuf).digest('hex') });
   browserChecks.settingsSynced = settingsState.heading === 'Einstellungen der Test-Engine' && settingsState.schemeAttr === 'Forest' && settingsState.selectValue === 'Forest' && settingsState.pairs['Design'] === 'Forest' && settingsState.pairs['Animation'] === 'an';
 
+  // F3-NK-02 / F3-AUD-04: visuelle Sichtprüfung der Offline- und Ladeanzeige.
+  await ev("Array.from(document.querySelectorAll('a')).find((a) => a.textContent.trim() === 'Systemzustand').click()");
+  await waitFor("Boolean(document.querySelector('h1')) && document.querySelector('h1').textContent === 'Systemzustand'", 'Systemzustand');
+  const controlState = `(() => {
+    const select = document.getElementById('theme');
+    const toggle = document.getElementById('motion-toggle');
+    return {
+      scheme: document.documentElement.dataset.fhScheme,
+      notes: Array.from(document.querySelectorAll('.theme-note')).map((n) => n.textContent.trim()),
+      selectDisabled: select ? select.disabled : null,
+      selectValue: select ? select.value : null,
+      toggleDisabled: toggle ? toggle.disabled : null,
+      toggleText: toggle ? toggle.textContent.trim() : null,
+    };
+  })()`;
+  await ev('window.__FHCC_THEME_CHECK__.setOnline(false); true');
+  await waitFor("Array.from(document.querySelectorAll('.theme-note')).some((n) => n.textContent.includes('Zuletzt bestätigtes Design – derzeit nicht überprüfbar')) && document.getElementById('theme').disabled && document.getElementById('motion-toggle').disabled", 'Offline-Anzeige', 12000);
+  const offlineState = await ev(controlState);
+  const offlineBuf = await shot('offline.png');
+  browserResults.offline = offlineState;
+  browserResults.screenshots.push({ scheme: 'Forest (Offline-Anzeige)', file: `${SHOT_DIR_REL}/offline.png`, width: SCREEN.width, height: SCREEN.height, bytes: offlineBuf.length, sha256: createHash('sha256').update(offlineBuf).digest('hex') });
+
+  await ev('(() => { const c = window.__FHCC_THEME_CHECK__; c.holdConfig = true; c.setOnline(true); c.restartInstance(); return true; })()');
+  await waitFor("Array.from(document.querySelectorAll('.theme-note')).some((n) => n.textContent.includes('Konfiguration wird überprüft – Speichern gesperrt')) && document.getElementById('theme').disabled && document.getElementById('motion-toggle').disabled", 'Ladeanzeige', 12000);
+  const loadingState = await ev(controlState);
+  const loadingBuf = await shot('loading.png');
+  browserResults.loading = loadingState;
+  browserResults.screenshots.push({ scheme: 'Forest (Ladeanzeige/Neuvalidierung)', file: `${SHOT_DIR_REL}/loading.png`, width: SCREEN.width, height: SCREEN.height, bytes: loadingBuf.length, sha256: createHash('sha256').update(loadingBuf).digest('hex') });
+  const offlineOk = offlineState.scheme === 'Forest' && offlineState.selectDisabled && offlineState.toggleDisabled && offlineState.notes.some((n) => n.includes('Zuletzt bestätigtes Design – derzeit nicht überprüfbar') && n.includes('Speichern gesperrt'));
+  const loadingOk = loadingState.scheme === 'Forest' && loadingState.selectDisabled && loadingState.toggleDisabled && loadingState.notes.some((n) => n.includes('Konfiguration wird überprüft – Speichern gesperrt'));
+  browserResults.offlineLoading = { offline: offlineState, loading: loadingState, offlineOk, loadingOk };
+  browserChecks.offlineLoading = offlineOk && loadingOk;
+
   // Netzwerk: nur lokale App-Ressourcen (kein externer Host).
   const external = requests.filter((u) => !u.startsWith(`http://127.0.0.1:${httpPort}/`) && !u.startsWith('data:') && !u.startsWith('blob:') && u !== 'about:blank');
   browserResults.network = { requestCount: requests.length, hosts: [...new Set(requests.map((u) => { try { return new URL(u).host; } catch { return u; } }))], external };
@@ -381,7 +415,8 @@ check('THEME-BR-03', 'Browser', 'Bewegungsschalter speichert an/aus über die ze
 check('THEME-BR-04', 'Browser', 'prefers-reduced-motion hat Vorrang; Schalter deaktiviert, keine Speicherung', Boolean(browserChecks.reducedMotion), browserResults.reducedMotion);
 check('THEME-BR-05', 'Browser', 'Einstellungsseite zeigt denselben gespeicherten Design-/Animationsstand', Boolean(browserChecks.settingsSynced), browserResults.settings);
 check('THEME-BR-06', 'Browser', 'Keine externen Netzwerkanfragen und keine Browserfehler im Prüflauf', Boolean(browserChecks.noExternalRequests && browserChecks.noBrowserErrors), { network: browserResults.network, consoleErrors: browserResults.consoleErrors });
-check('THEME-BR-07', 'Browser', 'Screenshots (7 Themes + Einstellungen) erzeugt', false, browserResults.screenshots.map((s) => ({ scheme: s.scheme, file: s.file, bytes: s.bytes, sha256: s.sha256 })));
+check('THEME-BR-07', 'Browser', 'Screenshots (7 Themes + Einstellungen + Offline + Laden) erzeugt', false, browserResults.screenshots.map((s) => ({ scheme: s.scheme, file: s.file, bytes: s.bytes, sha256: s.sha256 })));
+check('THEME-BR-08', 'Browser', 'Offline- und Ladeanzeige sichtbar; Designsteuerung und Speichern gesperrt', Boolean(browserChecks.offlineLoading), browserResults.offlineLoading ?? null);
 
 // Manifest + Galerie für die Prüfeinsicht.
 writeFileSync(join(SHOT_DIR, 'manifest.json'), `${JSON.stringify({ schema: 'fhcc5.p04-03.theme-screenshots/v1', generatedAt: report.generatedAt, viewport: SCREEN, note: 'Gebaute Desktop-Oberfläche mit lokaler Prüf-Bridge; keine echten Engine-/Discord-Daten.', shots: browserResults.screenshots }, null, 2)}\n`);
@@ -390,8 +425,8 @@ writeFileSync(join(SHOT_DIR, 'index.html'), `<!doctype html>\n<html lang="de"><h
 
 // Screenshot-Check nach Erzeugung der Galerie korrigieren.
 const shotCheck = report.checks.find((c) => c.id === 'THEME-BR-07');
-shotCheck.pass = browserResults.screenshots.length === 8 && browserResults.screenshots.every((s) => existsSync(join(ROOT, s.file)));
-shotCheck.title = 'Screenshots (7 Themes + Einstellungen) erzeugt';
+shotCheck.pass = browserResults.screenshots.length === 10 && browserResults.screenshots.every((s) => existsSync(join(ROOT, s.file)));
+shotCheck.title = 'Screenshots (7 Themes + Einstellungen + Offline + Laden) erzeugt';
 
 report.summary = {
   total: report.checks.length,

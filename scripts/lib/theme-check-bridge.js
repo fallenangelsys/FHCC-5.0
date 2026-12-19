@@ -16,7 +16,10 @@
       appearance: { scheme: 'Base', motion: true },
     },
   };
-  const check = { saveCalls: [], getConfigCalls: 0, failNextSave: null };
+  const check = { saveCalls: [], getConfigCalls: 0, failNextSave: null, online: true, holdConfig: false, instanceId: 'theme-check-instance', instanceCounter: 0 };
+  check.setOnline = (value) => { check.online = Boolean(value); };
+  check.holdConfig = false;
+  check.restartInstance = () => { check.instanceCounter += 1; check.instanceId = `theme-check-instance-${check.instanceCounter}`; };
   window.__FHCC_THEME_CHECK__ = check;
   const envelope = (data) => ({ requestId: 'req-12345678', protocolVersion: 1, data });
   const status = {
@@ -51,7 +54,8 @@
         case 'app_info':
           return { appVersion: '0.3.0', protocolVersion: 1, testPreview: true, platform: 'windows' };
         case 'engine_get_status':
-          return envelope(status);
+          if (!check.online) throw { code: 'ENGINE_STATE_MISSING', message: 'keine Engine' };
+          return envelope({ ...status, instanceId: check.instanceId });
         case 'engine_get_overview':
           return envelope(overview);
         case 'engine_get_modules':
@@ -60,6 +64,7 @@
           return envelope(diagnostics);
         case 'engine_get_config':
           check.getConfigCalls += 1;
+          if (check.holdConfig) return new Promise(() => {});
           return envelope({ config });
         case 'engine_save_config': {
           if (check.failNextSave) {
