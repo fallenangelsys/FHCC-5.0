@@ -3,8 +3,9 @@
 Stand: 20.12.2026 · Basis `main` = `c2ea925b115af58cc23719ecd6dc46913f1ebaed` ·
 Branch `feat/phase-04-p04-04-komponentenbibliothek` (vorhandener
 P04-04-Review-Branch, Ausgangsstand `ffe87d0`, PR #24 bleibt Draft) ·
-**P04-04 nachgebessert und erneut vorgelegt; Owner-Abnahme nicht erteilt;
-P04-05+ gesperrt.**
+**P04-04 nachgebessert; Owner-Entscheidungen verbindlich als Option A
+bestätigt; erneute Kontrolle im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
+dokumentiert; Owner-Abnahme nicht erteilt; P04-05+ gesperrt.**
 
 Dieser Index bündelt die Nachweise für die erneute unabhängige Kontrolle.
 Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
@@ -14,13 +15,14 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
 | 1 | Vollständiger Git-Diff, alle neuen Dateien | [P04-04-GIT-DIFF.patch](P04-04-GIT-DIFF.patch) (Text-Patch inkl. neuer Dateien; Binärdateien als Binary-Diff; Datei selbst und Manifest nicht im Patch) · [P04-04-DATEIMANIFEST.json](P04-04-DATEIMANIFEST.json) (Größe/SHA-256 der P04-04-Dateien) · [P04-04-UMFANGSAUDIT.md](P04-04-UMFANGSAUDIT.md) | bereitgestellt |
 | 2 | Vollständige Komponentenquellen, Tests, Prüfskripte, Matrizen, Nachweise | `apps/desktop/src/components/ui-kit/` (10 Dateien), `apps/desktop/src/pages/ComponentsPage.tsx`, `apps/desktop/src/Komponenten.test.tsx` (12 Tests), `scripts/check-components.mjs`, `scripts/check-component-reproducibility.mjs`, `scripts/lib/component-check-validation.mjs`, `tests/p04-04-component-check.test.mjs` (3 Tests), [KOMPONENTENMATRIX.md](KOMPONENTENMATRIX.md), [P04-04-PRUEFBERICHT.md](P04-04-PRUEFBERICHT.md), [P04-04-ZUSTANDSMATRIX.md](P04-04-ZUSTANDSMATRIX.md), [komponenten-checks.json](komponenten-checks.json), [P04-04-kontrastmessungen.json](P04-04-kontrastmessungen.json), [P04-04-screenshot-repro.json](P04-04-screenshot-repro.json) | vollständig im Arbeitsbaum/Branch |
 | 3 | 16 Screenshots, Manifest, Galerie, Reproduzierbarkeit | `reports/screenshots/komponenten/`: 7 Themes (je 1440×4275), `dialog-base`, `flyout-base` (je 1440×900), 7 Zustandsaufnahmen (`state-hover-base`, `state-focus-upload-base`, `state-disabled-base`, `state-error-base`, `state-loading-base`, `state-empty-base`, `state-toast-base`), `manifest.json` (SHA-256/Größe), `index.html`; zwei aufeinanderfolgende Läufe: **16/16 byte-identisch** ([Repro-JSON](P04-04-screenshot-repro.json)) | bereitgestellt |
-| 4 | Abdeckung/Abweichungsmatrix gegenüber dem Design-Master | [P04-04-MASTER-ABDECKUNG.md](P04-04-MASTER-ABDECKUNG.md): vollständige Abweichungsmatrix je Komponente, korrigierte Dialog-Radius-Kaskade (final 24 px), angeglichene Werte, verbleibende Owner-Punkte; [P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md) mit Vergleichsaufnahmen unter `reports/screenshots/komponenten-owner-vergleich/` | bereitgestellt; Pixelvergleich VIS-06/08 auf App-Ebene offen |
+| 4 | Abdeckung/Abweichungsmatrix gegenüber dem Design-Master | [P04-04-MASTER-ABDECKUNG.md](P04-04-MASTER-ABDECKUNG.md): vollständige Abweichungsmatrix je Komponente, korrigierte Dialog-Radius-Kaskade (final 24 px), angeglichene Werte; [P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md) mit am 20.12.2026 verbindlich als Option A bestätigten Punkten und Vergleichsaufnahmen unter `reports/screenshots/komponenten-owner-vergleich/` | bereitgestellt; Pixelvergleich VIS-06/08 auf App-Ebene offen |
 | 5 | Alle Varianten und Zustände inkl. Fehler, Laden, Fokus, deaktiviert | [P04-04-ZUSTANDSMATRIX.md](P04-04-ZUSTANDSMATRIX.md): je Komponente Std/Hover/Fokus/aktiv/Disabled/Laden/Fehler/Leer, Nachweise in Showcase/Test/Browser/Kontrast/Screenshots; behobene Befunde N-04..N-07/REV-01..REV-15/BEO-01 | bereitgestellt; Nachweislücken benannt |
 | 6 | Vollständige Rohdaten der 1.512 Kontrastmessungen | [P04-04-kontrastmessungen.json](P04-04-kontrastmessungen.json): 1.512 Einträge, je Theme 216 (162 Showcase, 5 Dialog, 13 Flyout, 2 Flyout-Hover, 2 Flyout-Fokus, 11 Hover, 11 Fokus, 10 Aktiv), 0 Fehler, min. 4,58:1; je Messung Text, Tag, Klasse, Kontext, Farben, Größe/Gewicht, `ratio`/`ratioRaw`, Grenze, `pass`, `errors`; strenge Normalisierung F2-AUD-01, Transparenz-/Gradient-Fehler; Methode/Browser/Viewport im Kopf | bereitgestellt |
 | 7 | Grenzen der Browser-Prüf-Bridge gegenüber Tauri/WebView2 | [P04-04-BRIDGE-GRENZEN.md](P04-04-BRIDGE-GRENZEN.md): simulierte Kommandos, belegte Aussagen, 11 Grenzen (Rust/IPC, Engine, Dateisystem, WebView2, CSP/Custom-Protocol, native Fenster/DPI, Screenreader, Showcase-Positionen, keine endgültige Ansicht, Sichtprüfung, Master-Vergleich) | bereitgestellt |
 | 8 | Erhalt aller offenen F3-FOLLOW-, VIS-, ACC- und Performance-Auflagen | [FHCC-5.0-OFFENE-PUNKTE.md](../../docs/FHCC-5.0-OFFENE-PUNKTE.md), [FHCC-5.0-PHASE-04-PRUEFPLAN.md](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md), [CONFIGURATION.md](../../docs/architecture/CONFIGURATION.md) §3; F3-FOLLOW-01/02 offen, F3-FOLLOW-03 umgesetzt; VIS-01..08, ACC-01..12, P-01..08, T-01/T-02, SEC-10 offen | erhalten, keine Abnahme vorweggenommen |
 | 9 | Keine unbeabsichtigten Änderungen außerhalb des Arbeitspakets | [P04-04-UMFANGSAUDIT.md](P04-04-UMFANGSAUDIT.md): Änderungen ausschließlich auf dem P04-04-Branch im autorisierten Umfang; `design/`, `packages/`, `apps/engine/`, `apps/desktop/src-tauri/`, CI-Workflows, Token-Artefakte unverändert; Master-Hash unverändert | lokal geprüft; unabhängige Bestätigung ausstehend |
 | 10 | Commit-/PR-/CI-Nachweis | [P04-04-COMMIT-PR-PLAN.md](P04-04-COMMIT-PR-PLAN.md); Commit und Push auf vorhandenem Branch; PR #24 bleibt Draft; CI-Nachweis für den neuen Head-Stand siehe Prüfbericht §10 und GitHub-Check | Nachweis nach Push in §10 des Prüfberichts |
+| 11 | Abnahmebericht mit Einzelprüfung und Sichtprüfung aller 7 Themes | [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md): verbindliche Owner-Entscheidungen Option A, Einzelstatus REV-01..15/N-04..07/BEO-01, Kontrast-/Repro-Auswertung, vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen, offene Auflagen | bereitgestellt; Owner-Abnahme ausstehend, keine Selbstfreigabe |
 
 ## Offene Auflagen (nicht erledigt, ausdrücklich erhalten)
 
@@ -36,8 +38,11 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
   offen; für P04-04 nur Showcase-Teilnachweise (VIS-02/ACC-07 1.512
   Positionen inkl. Zustände; ACC-01/04/05/06/09/12, F-17/18/19, VIS-06 Teil).
 - **Owner-Entscheidungen** zu Fokusmaß, Disabled-Opacity, Dialog-Schließphase
-  und BEO-01-Optionen ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
-- **Erneute unabhängige Kontrolle und Owner-Abnahme der Komponenten** stehen aus.
+  und BEO-01-Optionen sind am 20.12.2026 **verbindlich als Option A bestätigt**
+  ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
+- **Unabhängige Gegenprüfung und Owner-Abnahme der Komponenten** stehen aus;
+  die erneute Kontrolle ist im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
+  dokumentiert.
 - **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
   Owner-Freigabe gesperrt.**
 
@@ -55,5 +60,5 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
   neue Kontrastvalidierungs-Tests), Prozess **5/5**, `theme:check` **13/13**
   (P04-03-Regression, danach auf committeten Stand zurückgesetzt),
   Typecheck/Build/`npm run verify` grün; Lint 0 Fehler/4 vorbestehende
-  Warnungen; Secret-Scan sauber; `check:json` 59 JSON-Dateien gültig.
+  Warnungen; Secret-Scan sauber; `check:json` 60 JSON-Dateien gültig.
 - Design-Master unverändert: SHA-256 `44ee7baa…c202d`, 348.905 Bytes.

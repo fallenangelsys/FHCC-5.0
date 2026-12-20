@@ -57,7 +57,8 @@ enthalten.
   `.select`, `textarea`, `.tabpanel` haben `:focus-visible` mit
   `outline: 3px solid var(--fh-action-outline); outline-offset: 2px`;
   Datei-Upload über `:focus-within .btn` mit demselben Rahmen. Abweichung zum
-  Master (Offset/Breite) ist [Owner-Entscheidung](P04-04-OWNER-ENTSCHEIDUNGEN.md).
+  Master (Offset/Breite) ist am 20.12.2026 als Option A verbindlich
+  [Owner-entschieden](P04-04-OWNER-ENTSCHEIDUNGEN.md).
 - **Maus-Fokus unterdrückt:** Die gleichen Bedienelemente setzen `:focus`
   ohne `:focus-visible` auf `outline: none`; die Tastaturdarstellung bleibt
   sichtbar.
@@ -101,8 +102,10 @@ enthalten.
   App-Positionen (Rahmen, Navigation, Detailseiten, Editoren, Studios,
   Accounts, System, Footer) bleiben offen (VIS-02/ACC-07).
 - **Master-Abweichungen:** Fokusmaß, Disabled-Opacity und Dialog-Schließphase
-  sind zur [Owner-Entscheidung](P04-04-OWNER-ENTSCHEIDUNGEN.md) vorgelegt;
-  BEO-01 ist über das Master-Token ohne Abweichung gelöst.
+  sind am 20.12.2026 als Option A verbindlich
+  [Owner-entschieden](P04-04-OWNER-ENTSCHEIDUNGEN.md);
+  BEO-01 ist über das Master-Token ohne Abweichung gelöst und als Option A
+  bestätigt.
 - **Grenze der Browserprüfung:** Chrome Headless mit lokaler Bridge, keine
   Tauri-/WebView2-App, kein Screenreader (ACC-10), kein Zoom/Reflow
   (ACC-11/R-06). Details in [P04-04-BRIDGE-GRENZEN.md](P04-04-BRIDGE-GRENZEN.md).

@@ -1,13 +1,13 @@
 {
   "schema": "fhcc5.p04-04.screenshot-repro/v1",
-  "generatedAt": "2026-12-20T14:56:49.113Z",
+  "generatedAt": "2026-12-20T16:45:09.336Z",
   "source": "scripts/check-component-reproducibility.mjs",
   "method": "Zwei aufeinanderfolgende vollständige Läufe von scripts/check-components.mjs (Chrome Headless/CDP, eingefrorene Übergänge/Animationen, gleicher Viewport/DSF). Verglichen werden Dateibestand, Bytes, SHA-256 je Screenshot, Manifest-Konsistenz sowie Prüf- und Kontrastzusammenfassung.",
   "runs": [
     {
       "label": "lauf1",
-      "startedAt": "2026-12-20T14:55:56.231Z",
-      "finishedAt": "2026-12-20T14:56:22.686Z",
+      "startedAt": "2026-12-20T16:44:21.015Z",
+      "finishedAt": "2026-12-20T16:44:45.176Z",
       "exitCode": 0,
       "manifestSchema": "fhcc5.p04-04.component-screenshots/v2",
       "shotCount": 16,
@@ -29,8 +29,8 @@
     },
     {
       "label": "lauf2",
-      "startedAt": "2026-12-20T14:56:22.694Z",
-      "finishedAt": "2026-12-20T14:56:49.106Z",
+      "startedAt": "2026-12-20T16:44:45.184Z",
+      "finishedAt": "2026-12-20T16:45:09.328Z",
       "exitCode": 0,
       "manifestSchema": "fhcc5.p04-04.component-screenshots/v2",
       "shotCount": 16,

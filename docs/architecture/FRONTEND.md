@@ -84,6 +84,11 @@ Tauri-Protokoll ohne Server-Rewrites funktioniert. Routen: `/`, `/modules`,
   und `inert`/`aria-hidden` im Ruhezustand, `Tabs`/`ViewToggle` mit
   Pfeiltasten, `Switch` auf Basis einer Checkbox mit `role="switch"`;
   `prefers-reduced-motion` und `html[data-motion="off"]` reduzieren Bewegung.
+- Verbindliche Owner-Entscheidungen vom 20.12.2026 (P04-04): Fokusrahmen
+  einheitlich 3 px/Offset 2 px, deaktivierte Schaltflächen mit Token-Paar und
+  `opacity: 1`, Dialog schließt sofort, Schalter-Thumb mit Master-Token
+  `--fh-action-ink` (jeweils Option A; Details in
+  [P04-04-OWNER-ENTSCHEIDUNGEN.md](../../reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md)).
 - Die Route `/components` ist eine technische Showcase und Prüffläche, keine
   endgültige Ansicht und keine Navigation nach P04-06. Nachweise:
   [P04-04-Prüfbericht](../../reports/phase-04/P04-04-PRUEFBERICHT.md) und

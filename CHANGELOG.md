@@ -9,6 +9,28 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 11 – P04-04 Owner-Entscheidungen und erneute Kontrolle (20.12.2026)
+
+Der Owner hat die vier offenen P04-04-Punkte am 20.12.2026 verbindlich als
+**Option A** bestätigt: Fokusrahmen einheitlich 3 px/Offset 2 px, deaktivierte
+Schaltflächen mit Token-Paar und `opacity: 1`, sofortiges Schließen des Dialogs,
+Schalter-Thumb mit Master-Token `--fh-action-ink`. Die Umsetzung bleibt
+unverändert; keine Token-/Master-Änderung. Die Entscheidungen sind in
+`reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md` verbindlich dokumentiert.
+
+- **Erneute Kontrolle:** Alle Befunde REV-01..REV-15, N-04..N-07 und BEO-01
+  einzeln geprüft; vollständiger Bericht in
+  `reports/phase-04/P04-04-ABNAHMEBERICHT.md`.
+- **Nachweise erneut ausgeführt:** Build und Typecheck grün; `components:check`
+  19/19; `check-component-reproducibility.mjs` **16/16 Screenshots
+  byte-identisch**; 1.512 Kontrastmessungen, 0 Fehler, min. 4,5807:1; Vitest
+  103/103; Node 30/30; Master unverändert.
+- **Sichtprüfung:** Alle sieben Theme-Gesamtaufnahmen wurden in voller Länge
+  gesichtet; keine Darstellungsfehler oder Reste geschlossener Overlays.
+- **Offen:** unabhängige Gegenprüfung und Owner-Abnahme der Komponenten;
+  F3-FOLLOW-01/02; VIS-/ACC-/Performance-/Tauri-/WebView2-/DPI- und
+  vollständige App-Prüfungen; **P04-05+ gesperrt**; PR #24 bleibt Draft.
+
 ### Runde 10 – P04-04 Nachbesserung nach unabhängiger Kontrolle (20.12.2026)
 
 Die unabhängige Kontrolle von Draft-PR #24 (Stand `ffe87d0`) hat P04-04 nicht

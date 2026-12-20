@@ -60,7 +60,8 @@ gegenüber `ffe87d0`.
 | `reports/phase-04/P04-04-ZUSTANDSMATRIX.md` | aktualisierte Zustandsmatrix | Nachweis |
 | `reports/phase-04/KOMPONENTENMATRIX.md` | aktualisierte Komponentenmatrix | Nachweis |
 | `reports/phase-04/P04-04-MASTER-ABDECKUNG.md` | vollständige Abweichungsmatrix, korrigierte 24-px-Kaskade | REV-13 |
-| `reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md` | Owner-Optionen mit Vergleichsaufnahmen (Fokus, Disabled, Schließphase, BEO-01) | REV-13, BEO-01 |
+| `reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md` | Owner-Optionen mit Vergleichsaufnahmen (Fokus, Disabled, Schließphase, BEO-01); am 20.12.2026 verbindlich als Option A bestätigt | REV-13, BEO-01 |
+| `reports/phase-04/P04-04-ABNAHMEBERICHT.md` | Abnahmebericht mit Einzelstatus REV-01..15/N-04..07/BEO-01, Owner-Entscheidungen Option A, Auswertung der Nachweise und Sichtprüfung aller 7 Theme-Gesamtaufnahmen | Nachweis erneute Kontrolle |
 | `reports/phase-04/P04-04-BRIDGE-GRENZEN.md` | aktualisierte Bridge-Grenzen | Nachweis |
 | `reports/phase-04/P04-04-PRUEFSTAND.md` | Prüfstand-Index | Nachweis |
 | `reports/phase-04/P04-04-COMMIT-PR-PLAN.md` | Commit-/PR-/CI-Nachweis | Nachweis |
@@ -69,7 +70,7 @@ gegenüber `ffe87d0`.
 | `reports/phase-04/P04-04-kontrastmessungen.json` | 1.512 Rohmessungen inkl. Zustände | REV-08..10, N-06 |
 | `reports/phase-04/komponenten-checks.json` | 19/19-Prüfnachweis | Nachweis |
 | `reports/phase-04/P04-04-GIT-DIFF.patch` | vollständiger Git-Diff (ohne sich selbst/Manifest) | Nachweis |
-| `reports/phase-04/P04-04-DATEIMANIFEST.json` | Größen/SHA-256 der P04-04-Dateien | Nachweis |
+| `reports/phase-04/P04-04-DATEIMANIFEST.json` | Größen/SHA-256 der P04-04-Dateien (ohne sich selbst) | Nachweis |
 | `reports/screenshots/komponenten/*.png` (16), `manifest.json`, `index.html` | 7 Themes + Dialog + Flyout + 7 Zustände, Manifest v2, Galerie | REV-11/12, N-07 |
 | `reports/screenshots/komponenten-owner-vergleich/*.png` (6), `manifest.json` | Vergleichsaufnahmen Master ↔ Bibliothek (Fokus, Disabled, Schalter) | REV-13, BEO-01 |
 
@@ -92,7 +93,7 @@ Berichten.
 | `git diff c2ea925 -- design packages apps/engine apps/desktop/src-tauri` | leer |
 | `git diff c2ea925 -- .github package-lock.json` | leer; `package.json` enthält nur das bereits im Ausgangsstand `ffe87d0` vorhandene P04-04-Prüfskript, keine Nachbesserung |
 | Secret-Scan | sauber (siehe Prüfstand) |
-| `npm run verify` | grün (Syntax 47 JS, JSON 59, Docs, Lint 0 Fehler/4 vorbestehende Warnungen, Node 30/30, Prototypen, Secret-Scan) |
+| `npm run verify` | grün (Syntax 47 JS, JSON 60, Docs, Lint 0 Fehler/4 vorbestehende Warnungen, Node 30/30, Prototypen, Secret-Scan) |
 | `npm run theme:check` | 13/13, danach P04-03-Theme-Dateien auf committeten Stand zurückgesetzt |
 
 **Grenze dieser Prüfung:** Sie ist eine lokale Datei-/Diff-Prüfung, keine

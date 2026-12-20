@@ -1,6 +1,6 @@
 {
   "schema": "fhcc5.p04-04.component-checks/v2",
-  "generatedAt": "2026-12-20T14:56:22.748Z",
+  "generatedAt": "2026-12-20T16:44:45.239Z",
   "master": {
     "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
     "expectedSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
@@ -701,7 +701,7 @@
         "network": {
           "requestCount": 7,
           "hosts": [
-            "127.0.0.1:52232"
+            "127.0.0.1:61069"
           ],
           "external": []
         },
@@ -3472,7 +3472,7 @@
       "network": {
         "requestCount": 7,
         "hosts": [
-          "127.0.0.1:52232"
+          "127.0.0.1:61069"
         ],
         "external": []
       },

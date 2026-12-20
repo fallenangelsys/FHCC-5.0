@@ -26,9 +26,11 @@ Behauptung „22 px wie Master“ war falsch; die Bibliothek verwendet 24 px.
 Legende: **konform** = sichtbare/strukturelle Master-Vorgabe übernommen;
 **angepasst** = in diesem Nachbesserungslauf an den Master angeglichen;
 **Erweiterung** = P04-04-Zusatz für Zustände/ARIA/Tastatur ohne Konflikt zur
-Master-Optik; **Owner-Entscheidung** = bewusst nicht eigenmächtig geändert,
-mit Begründung/Vergleichsaufnahme in
-[P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md).
+Master-Optik; **Owner-Entscheidung** = bewusst nicht eigenmächtig geändert, mit
+Begründung/Vergleichsaufnahme in
+[P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md); die
+verbleibenden Punkte wurden am 20.12.2026 verbindlich als **Option A**
+bestätigt.
 
 | Komponente (Export) | Master-Referenz | Umsetzung P04-04 | Status / Abweichung |
 | --- | --- | --- | --- |
@@ -59,27 +61,30 @@ mit Begründung/Vergleichsaufnahme in
 | `FileUpload` | `.bp-file-button` (Label + verstecktes `input[type=file]`, `accept` png/jpeg/webp/gif, `:focus-within .btn`) | Label/Input/`accept`/Hinweis/Fehler/Disabled, Klassen `.file-upload-*`, Fokusrahmen `:focus-within .btn` | konform + Erweiterung (Fehler/Disabled/ARIA); Fokusmaß Owner-Entscheidung |
 | `Icon` | `uiIcon`/`UI_ICONS`, `aria-hidden`, `focusable="false"` | 20 typisierte Pfade, `currentColor` | konform (Teilsatz der für P04-04 nötigen Pfade); Abweichung: nicht alle 36 Master-Icons übernommen |
 
-## 2. Globale Abweichungen (zur Owner-Entscheidung)
+## 2. Globale Abweichungen (vom Owner am 20.12.2026 als Option A bestätigt)
 
-1. **Fokusmaß:** Bibliothek einheitlich 3 px / Offset 2 px; Master generisch
-   3 px / Offset 3 px, für Kategorie/Favorit/Tile/Modulname/ViewToggle/
-   Schalter/Dialog-Schließen 2 px / Offset 3 px. Vergleichsaufnahmen:
+1. **Fokusmaß – Option A (verbindlich):** Bibliothek einheitlich 3 px /
+   Offset 2 px; Master generisch 3 px / Offset 3 px, für Kategorie/Favorit/
+   Tile/Modulname/ViewToggle/Schalter/Dialog-Schließen 2 px / Offset 3 px.
+   Vergleichsaufnahmen:
    `reports/screenshots/komponenten-owner-vergleich/master-fokus.png` und
    `bibliothek-fokus.png`; Begründung: einheitliche kräftige
    Barrierefreiheits-Kennzeichnung.
-2. **Disabled-Opacity:** Bibliothek Token-Paar mit `opacity:1`; Master
-   `.btn[disabled] { opacity:.5 }`. Vergleich:
+2. **Disabled-Opacity – Option A (verbindlich):** Bibliothek Token-Paar mit
+   `opacity:1`; Master `.btn[disabled] { opacity:.5 }`. Vergleich:
    `master-deaktiviert.png` / `bibliothek-deaktiviert.png`; Begründung:
    messbarer Kontrast im deaktivierten Zustand.
-3. **Dialog-Schließphase:** Master `dialog-out`/`veil-out` mit
-   `closing`-Klasse; Bibliothek schließt sofort (Fokus-Rückgabe und
-   Unsichtbarkeit unmittelbar). Vergleichsbezug: `dialog-base.png` und
-   Master-Referenz `reports/screenshots/design-master/11-suche-dialog-base-1440x900.png`.
+3. **Dialog-Schließphase – Option A (verbindlich):** Master
+   `dialog-out`/`veil-out` mit `closing`-Klasse; Bibliothek schließt sofort
+   (Fokus-Rückgabe und Unsichtbarkeit unmittelbar). Vergleichsbezug:
+   `dialog-base.png` und Master-Referenz
+   `reports/screenshots/design-master/11-suche-dialog-base-1440x900.png`.
 
-**Nicht offen, sondern gelöst:** BEO-01 (Schalter-Thumb nutzt Master-Token
-`--fh-action-ink`; Master und Bibliothek identisch, Kontrast 6,54:1–14,37:1);
-REV-14 (`html[data-motion="off"]` deaktiviert alle Übergänge/Animationen und
-Hover-/Aktiv-Transformationen inkl. Dialog, `::backdrop`, Toast, Schalter).
+**Nicht offen, sondern gelöst:** BEO-01 – Option A bestätigt (Schalter-Thumb
+nutzt Master-Token `--fh-action-ink`; Master und Bibliothek identisch,
+Kontrast 6,54:1–14,37:1); REV-14 (`html[data-motion="off"]` deaktiviert alle
+Übergänge/Animationen und Hover-/Aktiv-Transformationen inkl. Dialog,
+`::backdrop`, Toast, Schalter).
 
 ## 3. Klassen- und Token-Abgleich (statisch)
 

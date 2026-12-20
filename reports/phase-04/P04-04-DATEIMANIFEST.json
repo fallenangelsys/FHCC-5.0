@@ -1,19 +1,19 @@
 {
   "schema": "fhcc5.p04-04.file-manifest/v2",
-  "generatedAt": "2026-12-20T15:07:52.060Z",
+  "generatedAt": "2026-12-20T16:50:16.490Z",
   "baseSha": "c2ea925b115af58cc23719ecd6dc46913f1ebaed",
   "branch": "feat/phase-04-p04-04-komponentenbibliothek",
   "headBeforeRemediation": "ffe87d018169a77cc36084d7c16c4ff2237134e5",
-  "scope": "P04-04 Nachbesserung nach unabhängiger Kontrolle (N-04..N-07, REV-01..REV-15, BEO-01); Änderungen auf vorhandenem Review-Branch",
+  "scope": "P04-04 Nachbesserung nach unabhängiger Kontrolle (N-04..N-07, REV-01..REV-15, BEO-01) sowie verbindliche Owner-Entscheidungen (Option A) und erneute Kontrolle; Änderungen auf vorhandenem Review-Branch",
   "summary": {
-    "files": 64,
+    "files": 65,
     "modified": 11,
-    "added": 53
+    "added": 54
   },
   "gitDiff": {
     "path": "reports/phase-04/P04-04-GIT-DIFF.patch",
-    "bytes": 1241045,
-    "sha256": "2d532c2b7d9c1954d93293ef6e99ac880eb60f5f0b68c721f58ce208f8108e1c",
+    "bytes": 1261722,
+    "sha256": "89f6dd4aff9deb77ddb6f37ff46ce319eb0d010d22eb0316d354f2905c09c022",
     "note": "Vollständiger Text-Patch aller P04-04-Änderungen gegenüber c2ea925 inkl. neuer Dateien; Binärdateien (PNG) sind als Git-Binary-Diff-Marker (Binary files differ) enthalten, ihre Größen/SHA-256 stehen in diesem Manifest; die Diff-Datei selbst und dieses Manifest sind nicht im Patch enthalten."
   },
   "manifestSelfExcluded": true,
@@ -23,10 +23,22 @@
   },
   "files": [
     {
+      "path": "CHANGELOG.md",
+      "status": "modified",
+      "bytes": 37844,
+      "sha256": "dd1da657e647db5b60c4993e35e51639ddf69f9b36809fe1768d842b0019854a"
+    },
+    {
       "path": "apps/desktop/src/App.tsx",
       "status": "modified",
       "bytes": 4510,
       "sha256": "01d440951e97ffcd05019e13bc3c019c23e5b7b26830890b58ff35d6f4eb6387"
+    },
+    {
+      "path": "apps/desktop/src/Komponenten.test.tsx",
+      "status": "added",
+      "bytes": 20110,
+      "sha256": "92706e4fd10600d7545c4d423632ef84075742910a2e643a0a70b8aaf7e008f0"
     },
     {
       "path": "apps/desktop/src/components/ui-kit/Button.tsx",
@@ -65,12 +77,6 @@
       "sha256": "7680be0e2a1375a644d61d8323ecdd9114ed78804db94c3702ad32f15bdd0418"
     },
     {
-      "path": "apps/desktop/src/components/ui-kit/index.ts",
-      "status": "added",
-      "bytes": 1343,
-      "sha256": "58277a07a0c918ae7e176b4df3cd6d055e7774fe5772a9e06a907100a81d38e3"
-    },
-    {
       "path": "apps/desktop/src/components/ui-kit/Overlay.tsx",
       "status": "added",
       "bytes": 9102,
@@ -81,6 +87,12 @@
       "status": "added",
       "bytes": 2189,
       "sha256": "b206498e65aad9cd192d59c7d32f49b3d94ede08b494ac83feab53c94f52fde3"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/index.ts",
+      "status": "added",
+      "bytes": 1343,
+      "sha256": "58277a07a0c918ae7e176b4df3cd6d055e7774fe5772a9e06a907100a81d38e3"
     },
     {
       "path": "apps/desktop/src/components/ui-kit/ui-kit.css",
@@ -95,12 +107,6 @@
       "sha256": "de2bd53b75c49b7081c08a9483c5d67cc9589c4bbd159532b1c53d407244c832"
     },
     {
-      "path": "apps/desktop/src/Komponenten.test.tsx",
-      "status": "added",
-      "bytes": 20110,
-      "sha256": "92706e4fd10600d7545c4d423632ef84075742910a2e643a0a70b8aaf7e008f0"
-    },
-    {
       "path": "apps/desktop/src/main.tsx",
       "status": "modified",
       "bytes": 489,
@@ -113,28 +119,10 @@
       "sha256": "71a01c57ccfa092d495e25396ec0c79cfb12db60faa227cf3dee7496648342c1"
     },
     {
-      "path": "CHANGELOG.md",
-      "status": "modified",
-      "bytes": 36494,
-      "sha256": "d4246d6c20eaf87f155be278554f9b8f04dcb238d7de7d6b17eb2d1c355e4e75"
-    },
-    {
-      "path": "docs/architecture/CONFIGURATION.md",
-      "status": "modified",
-      "bytes": 17658,
-      "sha256": "6a34102c3bc3c7ec53c9783883ef2f33037ea6e8b6c26e526c946228c98a6b96"
-    },
-    {
-      "path": "docs/architecture/FRONTEND.md",
-      "status": "modified",
-      "bytes": 15621,
-      "sha256": "5047abc3d7598461e5661cbfa8171f2aa251209e37fb188b4c67403b8b2ee82c"
-    },
-    {
       "path": "docs/FHCC-5.0-OFFENE-PUNKTE.md",
       "status": "modified",
-      "bytes": 22636,
-      "sha256": "3a977418106e733288cd2eb902eb2ba87d3bcd4193cdf81a558300a8ff5247be"
+      "bytes": 23170,
+      "sha256": "e8368ee193de2edf308ccf138eded78cc28891b41c5e7c0ad647b7791ac6a1ea"
     },
     {
       "path": "docs/FHCC-5.0-PHASE-04-PLAN.md",
@@ -145,8 +133,20 @@
     {
       "path": "docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md",
       "status": "modified",
-      "bytes": 47609,
-      "sha256": "7a50af79016043fbad69c74c5006604d802c86cb0d3b47b4b8b784f8917a6d69"
+      "bytes": 47645,
+      "sha256": "dd5a3319175ec366b16fc30bd0546b226b044c837004a7ee131536520ef3a65f"
+    },
+    {
+      "path": "docs/architecture/CONFIGURATION.md",
+      "status": "modified",
+      "bytes": 17658,
+      "sha256": "6a34102c3bc3c7ec53c9783883ef2f33037ea6e8b6c26e526c946228c98a6b96"
+    },
+    {
+      "path": "docs/architecture/FRONTEND.md",
+      "status": "modified",
+      "bytes": 15988,
+      "sha256": "4cf105bdc735da5144e6c24ef5cf73a06726b9807aae63f15d6847ef6dc56e2c"
     },
     {
       "path": "package.json",
@@ -155,16 +155,10 @@
       "sha256": "5300cc6be572bf83de08e2865376f83b16ab459cc30bd40e46f1ec7aff1551f8"
     },
     {
-      "path": "reports/phase-04/komponenten-checks.json",
-      "status": "added",
-      "bytes": 108180,
-      "sha256": "9a07c263c9d38f519296ba1b4b1955482202d9e9898ed7bab0678991883368bf"
-    },
-    {
       "path": "reports/phase-04/KOMPONENTENMATRIX.md",
       "status": "added",
-      "bytes": 9649,
-      "sha256": "1b72d1419c6a72c2caf4af31088911c435bc0581682e9c83d8b0e37c9ebdb9ee"
+      "bytes": 9804,
+      "sha256": "51b67bcfff832a5cea4d8fa06b43ef3e9f17f9388fa09e91549ccc7a260637f3"
     },
     {
       "path": "reports/phase-04/P04-03-PRUEFBERICHT.md",
@@ -173,64 +167,76 @@
       "sha256": "194131b24fb4c6f393d7d53c137d4b32390d7974b9870f3031003b79a1f11df3"
     },
     {
+      "path": "reports/phase-04/P04-04-ABNAHMEBERICHT.md",
+      "status": "added",
+      "bytes": 13795,
+      "sha256": "c1fb085365b6e9b15d7ec94e32b516dde9ff7ab2f09c5aaf824724c26350b4f8"
+    },
+    {
       "path": "reports/phase-04/P04-04-BRIDGE-GRENZEN.md",
       "status": "added",
-      "bytes": 9130,
-      "sha256": "6fd808e536cfe995cfef7772c95d978d04ffb66cf3bdbdb76c0440479fc6e101"
+      "bytes": 9312,
+      "sha256": "c797e6b2b4fa0e6b66e1dbb202c16862d59ff725fb93e1bc59f3b67a106b5c84"
     },
     {
       "path": "reports/phase-04/P04-04-COMMIT-PR-PLAN.md",
       "status": "added",
-      "bytes": 4655,
-      "sha256": "a659cfc46f82838a6af4dadf4793e7e603138c79bbd5fbb7572b9bc70f7ea3f4"
+      "bytes": 5089,
+      "sha256": "8a52f0b5aa0b43ebe13727d673225284ba2e1757b9fce3f03e40d7d961780a2f"
+    },
+    {
+      "path": "reports/phase-04/P04-04-MASTER-ABDECKUNG.md",
+      "status": "added",
+      "bytes": 11963,
+      "sha256": "c8947aea686de1b11135a395dc6eb391c70f69cc41022e8cad4da0ad016bb9a7"
+    },
+    {
+      "path": "reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md",
+      "status": "added",
+      "bytes": 7603,
+      "sha256": "f4c60eccb03d614fd8333eb6258595b2e9a65297bc2277c4fa5312e7cbbbbded"
+    },
+    {
+      "path": "reports/phase-04/P04-04-PRUEFBERICHT.md",
+      "status": "added",
+      "bytes": 21154,
+      "sha256": "fd8ac9a12b7f9d386ca6e131cc13b10a9ad0f43e1ced1d23315289bdbb1fea92"
+    },
+    {
+      "path": "reports/phase-04/P04-04-PRUEFSTAND.md",
+      "status": "added",
+      "bytes": 7968,
+      "sha256": "ae33b044fe3c24c6162907a4c4e4099436a953f4d4021e0175791c58c4cbe7c9"
+    },
+    {
+      "path": "reports/phase-04/P04-04-UMFANGSAUDIT.md",
+      "status": "added",
+      "bytes": 7321,
+      "sha256": "7ac545e97dbf60c1c57b6067dd5f90340ab89c5d5b3da43518f20abb5c7e9bff"
+    },
+    {
+      "path": "reports/phase-04/P04-04-ZUSTANDSMATRIX.md",
+      "status": "added",
+      "bytes": 13135,
+      "sha256": "693fa0f382e48252d8f4b0383d0549196606648715597ce27bb6ab49cabc2246"
     },
     {
       "path": "reports/phase-04/P04-04-kontrastmessungen.json",
       "status": "added",
       "bytes": 697475,
-      "sha256": "e1f12a77fd38cbef62737d2c1bf7770b8e662d43889da123aa27b07545a8ff01"
-    },
-    {
-      "path": "reports/phase-04/P04-04-MASTER-ABDECKUNG.md",
-      "status": "added",
-      "bytes": 11740,
-      "sha256": "992df51f2ab1766710a958ef614e4005ba10628d8ca22572ea22085408e68e50"
-    },
-    {
-      "path": "reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md",
-      "status": "added",
-      "bytes": 6896,
-      "sha256": "1a6a42052cf83f92ac10db2d091245c56385330e5db8d13daddd1f1c4e24086b"
-    },
-    {
-      "path": "reports/phase-04/P04-04-PRUEFBERICHT.md",
-      "status": "added",
-      "bytes": 20258,
-      "sha256": "8dc4f1e33f9f6e5dee8a5bc03a20fe0cb7584c0d4fb13182b1e7887dd34f8dbf"
-    },
-    {
-      "path": "reports/phase-04/P04-04-PRUEFSTAND.md",
-      "status": "added",
-      "bytes": 7286,
-      "sha256": "273e7797f46b3f78752eff8d820c70f08027a6c5d2f0230cbdc5c23eeb37b1db"
+      "sha256": "757575f3000d9401a7c802228b2351051f2be9c7c518db04fad921af66a2ff8c"
     },
     {
       "path": "reports/phase-04/P04-04-screenshot-repro.json",
       "status": "added",
       "bytes": 7014,
-      "sha256": "9af317a1c917538bf80202f5ee4f3af787581d46d691b990419b997e819494b7"
+      "sha256": "fb72568b49a3034dfdb8486b08476c584e9b668b5174ea2474627c615954f3b8"
     },
     {
-      "path": "reports/phase-04/P04-04-UMFANGSAUDIT.md",
+      "path": "reports/phase-04/komponenten-checks.json",
       "status": "added",
-      "bytes": 7008,
-      "sha256": "d601863c0bdb15d350821d8f4ce2eb785d732b3ac6ea59dc5823f826c7c090ef"
-    },
-    {
-      "path": "reports/phase-04/P04-04-ZUSTANDSMATRIX.md",
-      "status": "added",
-      "bytes": 13039,
-      "sha256": "345dfac0bc471bfa9e3525b002b85bcda1ff841a147c7f749134807ea3183fd5"
+      "bytes": 108180,
+      "sha256": "c78b190e716b60fedb0df0839484bbf5c7c2b1e624248ce662284e0f44fc24c0"
     },
     {
       "path": "reports/screenshots/komponenten-owner-vergleich/bibliothek-deaktiviert.png",
@@ -320,7 +326,7 @@
       "path": "reports/screenshots/komponenten/manifest.json",
       "status": "added",
       "bytes": 5037,
-      "sha256": "5814339596bf8999a57558e2a7f2916c56b7fcde0ef895a1d61ce7f95aafdcd2"
+      "sha256": "342d14bf2c60c18ba0c8c21cd724c0a2f1e11ee0c6a8552e3c68623820ffc5e9"
     },
     {
       "path": "reports/screenshots/komponenten/orange.png",

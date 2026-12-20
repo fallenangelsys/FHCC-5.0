@@ -47,10 +47,13 @@ und Galerie; Reproduzierbarkeit 16/16 ([P04-04-screenshot-repro.json](P04-04-scr
   erzeugt, manifestiert und über zwei Läufe 16/16 byte-identisch reproduziert;
   `theme:check` 13/13 (Regression, danach committeter Stand wiederhergestellt);
   Typecheck/Build/Lint/Docs/Secret-Scan grün.
-- **Offen:** erneute unabhängige Kontrolle, Owner-Abnahme der Komponenten (F3),
-  Owner-Entscheidung zu Fokusmaß/Disabled-Opacity/Dialog-Schließphase
-  ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)),
+- **Entschieden:** Fokusmaß, Disabled-Opacity, Dialog-Schließphase und BEO-01
+  sind am 20.12.2026 verbindlich als Option A bestätigt
+  ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
+- **Offen:** unabhängige Gegenprüfung und Owner-Abnahme der Komponenten (F3);
+  erneute Kontrolle im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) dokumentiert;
   vollständige Kontraste an späteren App-Positionen (VIS-02/ACC-07),
   Pixel-/Zustandsvergleich auf App-Ebene (VIS-01..VIS-08),
-  Screenreader-/Zoom-Prüfung, echte Tauri-/WebView2-Prüfung; F3-FOLLOW-01/02
-  bleiben offen; **P04-05+ bleibt bis zur gesonderten Owner-Freigabe gesperrt.**
+  Screenreader-/Zoom-Prüfung, echte Tauri-/WebView2- und DPI-Prüfung;
+  F3-FOLLOW-01/02 bleiben offen; **P04-05+ bleibt bis zur gesonderten
+  Owner-Freigabe gesperrt.**

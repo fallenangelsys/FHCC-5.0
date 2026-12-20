@@ -1,6 +1,7 @@
 # P04-04 – Abweichungen zur Owner-Entscheidung
 
-Stand: 20.12.2026 · Referenz: unveränderter Design-Master
+Stand: 20.12.2026 · **Alle vier Punkte am 20.12.2026 durch den Owner
+verbindlich als Option A bestätigt** · Referenz: unveränderter Design-Master
 `design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html`
 (SHA-256 `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
 348.905 Bytes; unverändert). Es wurden **keine** Token- oder
@@ -101,10 +102,16 @@ nicht eingeführt.
 
 | Punkt | Option A | Option B | Option C | Entscheidung |
 | --- | --- | --- | --- | --- |
-| Fokusrahmen | 3 px / 2 px einheitlich (empfohlen) | Master je Komponente | anderes einheitliches Maß | offen |
-| Disabled | Token-Paar, opacity 1 (empfohlen) | Master opacity .5 | neues Token (gesondert) | offen |
-| Dialog-Schließen | sofort (empfohlen) | Master-Schließanimation | – | offen |
-| BEO-01 | Master-Token `--fh-action-ink` (empfohlen, bereits umgesetzt) | andere Schalteroptik mit Token-Freigabe | – | offen |
+| Fokusrahmen | 3 px / 2 px einheitlich (empfohlen) | Master je Komponente | anderes einheitliches Maß | **entschieden am 20.12.2026: Option A (verbindlich)** |
+| Disabled | Token-Paar, opacity 1 (empfohlen) | Master opacity .5 | neues Token (gesondert) | **entschieden am 20.12.2026: Option A (verbindlich)** |
+| Dialog-Schließen | sofort (empfohlen) | Master-Schließanimation | – | **entschieden am 20.12.2026: Option A (verbindlich)** |
+| BEO-01 | Master-Token `--fh-action-ink` (empfohlen, bereits umgesetzt) | andere Schalteroptik mit Token-Freigabe | – | **entschieden am 20.12.2026: Option A (verbindlich)** |
 
-Bis zu einer ausdrücklichen Owner-Entscheidung bleibt der aktuelle Stand
-unverändert. Die erneute unabhängige Kontrolle bleibt davon unberührt.
+**Entscheidung vom 20.12.2026 (verbindlich):** Der Owner hat alle vier Punkte
+ausdrücklich als **Option A** bestätigt. Der aktuelle Stand bleibt damit
+unverändert gültig: Fokusrahmen 3 px/Offset 2 px, Disabled Token-Paar mit
+`opacity: 1`, sofortiges Schließen des Dialogs, Schalter mit Master-Token
+`--fh-action-ink`. Es sind keine Token- oder Master-Änderungen erforderlich.
+Die Vergleichsaufnahmen bleiben Bestandteil des Nachweises. Die erneute
+Kontrolle ist im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) dokumentiert; die
+Owner-Abnahme der Komponenten steht aus.

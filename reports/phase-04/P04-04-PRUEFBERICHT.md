@@ -1,8 +1,8 @@
 # FHCC 5.0 – Prüfbericht P04-04 Komponentenbibliothek
 
-Stand: 20.12.2026 · Phase 04 · **P04-04 nachgebessert und zur erneuten
-unabhängigen Kontrolle vorgelegt** · **unabhängige Kontrolle und
-Owner-Abnahme ausstehend** · **P04-05 und alle nachfolgenden Arbeitspakete
+Stand: 20.12.2026 · Phase 04 · **P04-04 nachgebessert; Owner-Entscheidungen
+verbindlich als Option A bestätigt; erneute Kontrolle vorgelegt** ·
+**Owner-Abnahme ausstehend** · **P04-05 und alle nachfolgenden Arbeitspakete
 gesperrt**
 
 Bezug: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §3.5/§4,
@@ -12,8 +12,9 @@ F-17, F-18, F-19, ACC-01, ACC-04, ACC-05, ACC-06, ACC-07, ACC-09, ACC-12),
 [komponenten-checks.json](komponenten-checks.json),
 [Kontrastrohdaten](P04-04-kontrastmessungen.json),
 [Reproduzierbarkeit](P04-04-screenshot-repro.json),
-[Master-Abdeckung](P04-04-MASTER-ABDECKUNG.md) und
-[Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md).
+[Master-Abdeckung](P04-04-MASTER-ABDECKUNG.md),
+[Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md) und
+[Abnahmebericht](P04-04-ABNAHMEBERICHT.md).
 
 ## 1. Grundlage und Umfang der Nachbesserung
 
@@ -175,24 +176,27 @@ Aussage „22 px“ war falsch; die spätere Master-Regel überschreibt 22 px mi
 Such-Disabled, Schalter-Farben (Track/Thumb) sowie die
 Eingangsanimationen `dialog-in`, `veil-in` und `view-in` für Dialog und Toast.
 
-**Bewusst zur Owner-Entscheidung vorgelegt (keine eigenmächtige Änderung):**
+**Vom Owner am 20.12.2026 verbindlich als Option A bestätigt (keine
+eigenmächtige Änderung):**
 
-1. **Fokusrahmen:** Bibliothek einheitlich `3px solid var(--fh-action-outline)`
-   / Offset 2 px; Master nutzt für generische Buttons 3 px/3 px und für viele
-   übrige Bedienelemente 2 px/3 px. Begründung: einheitlich kräftige,
-   tokenbasierte Fokuskennzeichnung. Vergleich:
-   `master-fokus.png` / `bibliothek-fokus.png`.
-2. **Disabled-Darstellung:** Bibliothek Token-Paar `--fh-soft`/
+1. **Fokusrahmen (Option A):** Bibliothek einheitlich
+   `3px solid var(--fh-action-outline)` / Offset 2 px; Master nutzt für
+   generische Buttons 3 px/3 px und für viele übrige Bedienelemente 2 px/3 px.
+   Begründung: einheitlich kräftige, tokenbasierte Fokuskennzeichnung.
+   Vergleich: `master-fokus.png` / `bibliothek-fokus.png`.
+2. **Disabled-Darstellung (Option A):** Bibliothek Token-Paar `--fh-soft`/
    `--fh-on-panel-muted` mit `opacity:1`; Master `.btn[disabled]` mit
    `opacity:.5`. Begründung: messbarer Textkontrast auch im deaktivierten
    Zustand. Vergleich: `master-deaktiviert.png` /
    `bibliothek-deaktiviert.png`.
-3. **Schließanimation des Dialogs:** Master definiert `dialog-out`/`veil-out`
-   mit einer `closing`-Klasse; die Bibliothek schließt sofort (Fokus-Rückgabe,
-   geschlossene Overlays unsichtbar, keine laufende Animation). Technische
-   Begründung: deterministische Zustände und sofortige Barrierefreiheit;
-   statische Vergleichsaufnahmen: `dialog-base.png` und Master-Referenz
-   `reports/screenshots/design-master/11-suche-dialog-base-1440x900.png`.
+3. **Schließanimation des Dialogs (Option A):** Master definiert
+   `dialog-out`/`veil-out` mit einer `closing`-Klasse; die Bibliothek schließt
+   sofort (Fokus-Rückgabe, geschlossene Overlays unsichtbar, keine laufende
+   Animation). Technische Begründung: deterministische Zustände und sofortige
+   Barrierefreiheit; statische Vergleichsaufnahmen: `dialog-base.png` und
+   Master-Referenz `reports/screenshots/design-master/11-suche-dialog-base-1440x900.png`.
+4. **BEO-01 (Option A):** Schalter-Thumb nutzt das Master-Token
+   `--fh-action-ink`; keine Abweichung, keine Token-Änderung.
 
 **REV-14 (Bewegung aus):** Bei `html[data-motion="off"]` sind sämtliche
 betroffenen Übergänge/Animationen deaktiviert (Buttons, Icon-/Such-/Tab-/
@@ -215,11 +219,11 @@ und Toast-Animationen tatsächlich (COMP-BR-09: `transitionsOff:true`,
 | `npm test` (Node) | **30/30 bestanden** | inkl. 3 neuer Regressionstests `tests/p04-04-component-check.test.mjs` |
 | `npm run test:process` | **5/5 bestanden** | Phase-03-Prozess-/IPC-Tests (unverändert) |
 | `npm run theme:check` | **13/13 bestanden** | P04-03-Regression; erzeugte Theme-Dateien danach auf den committeten Stand zurückgesetzt |
-| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 68 MD/638 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber (463 Worktree-Dateien) |
+| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 69 MD/665 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber |
 | Design-Master | unverändert | SHA-256 `44ee7baa…c202d`, 348.905 Bytes (COMP-STAT-01 und `sha256sum`) |
 
 `npm run check:docs` wurde nach Abschluss der Dokumentenaktualisierung
-erneut ausgeführt: **OK – 50 Pflichtdateien, 68 Markdown-Dateien, 638 relative
+erneut ausgeführt: **OK – 50 Pflichtdateien, 69 Markdown-Dateien, 665 relative
 Links, 21 Kriterien, 12 ADRs, 5 Mermaid-Diagramme, 23 Abschluss-Abschnitte**.
 `npm run check:json`: **60 JSON-Dateien gültig**. Die vier Lint-Warnungen liegen
 in unveränderten Dateien vor P04-04 (`prototypes/...`,
@@ -246,7 +250,8 @@ Datei-Upload-Fokusrahmen (`focus-within`, 3 px sichtbar).
 ## 7. Einzelstatus der Befunde
 
 Legende: **behoben** = mit konkretem Nachweis belegt; **Owner-Entscheidung**
-= bewusst nicht eigenmächtig geändert, Vergleich und Optionen vorgelegt.
+= bewusst nicht eigenmächtig geändert, Vergleich vorgelegt und am 20.12.2026
+verbindlich als Option A bestätigt.
 
 | Befund | Status | Nachweis |
 | --- | --- | --- |
@@ -262,14 +267,14 @@ Legende: **behoben** = mit konkretem Nachweis belegt; **Owner-Entscheidung**
 | REV-10 | behoben | Alpha-/Opacity-/Gradient-Fehlerbehandlung; COMP-BR-03/07; Rohdaten `errors` |
 | REV-11 | behoben | Freeze inkl. `::backdrop`; COMP-BR-10; 16/16 byte-identische Screenshots in `P04-04-screenshot-repro.json` |
 | REV-12 | behoben | Prüfbericht/Matrizen auf tatsächlichen Umfang korrigiert (19/19, 1.512, 16 Screenshots, Zustandsproben) |
-| REV-13 | Master angeglichen; Restpunkte Owner-Entscheidung | Abweichungsmatrix `P04-04-MASTER-ABDECKUNG.md`; Vergleichsaufnahmen in `komponenten-owner-vergleich/`; keine Master-/Token-Änderung |
+| REV-13 | Master angeglichen; Restpunkte durch Owner als Option A entschieden | Abweichungsmatrix `P04-04-MASTER-ABDECKUNG.md`; Vergleichsaufnahmen in `komponenten-owner-vergleich/`; Owner-Entscheidungen vom 20.12.2026 verbindlich; keine Master-/Token-Änderung |
 | REV-14 | behoben | `html[data-motion="off"]`-Regeln; COMP-BR-09 inkl. Dialog/Backdrop/Toast |
 | REV-15 | behoben | Native `ul`/`li`; COMP-BR-08; Vitest Test 7 |
 | N-04 | behoben | `.searchbtn:disabled`; COMP-BR-08 `searchDisabledDistinct` |
 | N-05 | behoben | Zeilenaktion + Interaktiv-Guard; COMP-BR-08; Vitest Test 8 |
 | N-06 | behoben | 25 Zustandsproben je Theme in 1.512 Messungen; COMP-BR-03 |
 | N-07 | behoben | 7 Zustands-Screenshots (16 gesamt), visuell kontrolliert, Manifest/Repro |
-| BEO-01 | behoben/eingeordnet | Master-Token `--fh-action-ink`, Nicht-Text-Kontrast 6,54:1–14,37:1 in allen Themes; Optionen in `P04-04-OWNER-ENTSCHEIDUNGEN.md` |
+| BEO-01 | behoben/eingeordnet; Option A verbindlich | Master-Token `--fh-action-ink`, Nicht-Text-Kontrast 6,54:1–14,37:1 in allen Themes; Option A am 20.12.2026 bestätigt (`P04-04-OWNER-ENTSCHEIDUNGEN.md`) |
 
 ## 8. Weiter offene Anforderungen und Auflagen
 
@@ -284,7 +289,12 @@ Legende: **behoben** = mit konkretem Nachweis belegt; **Owner-Entscheidung**
   Tauri-/WebView2-Prüfung bleiben auf App-Ebene offen. Für P04-04 gelten nur
   die Showcase-Teilnachweise (VIS-02/ACC-07 1.512 Positionen,
   ACC-01/04/05/06/09/12, F-17/18/19, VIS-06 Teil).
-- **Unabhängige Kontrolle und Owner-Abnahme der Komponenten stehen aus.**
+- **Owner-Entscheidungen zu Fokusmaß, Disabled-Darstellung, Dialog-Schließphase
+  und BEO-01 sind am 20.12.2026 verbindlich als Option A bestätigt**
+  ([Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
+- **Unabhängige Gegenprüfung und Owner-Abnahme der Komponenten stehen aus;**
+  die erneute Kontrolle ist im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
+  dokumentiert (keine Selbstfreigabe).
 - **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
   Owner-Freigabe gesperrt.**
 
@@ -319,6 +329,9 @@ Tauri-/WebView2-Prüfung.
 ## 11. Status
 
 P04-04 – Komponentenbibliothek ist **nachgebessert und erneut vorgelegt**.
-Die erneute unabhängige Kontrolle und die anschließende **Owner-Abnahme der
-Komponenten** stehen aus. **P04-05 und alle nachfolgenden Arbeitspakete bleiben
-bis zur gesonderten Owner-Freigabe gesperrt.**
+Die vier Owner-Entscheidungen sind verbindlich als Option A bestätigt; die
+Befunde REV-01..REV-15, N-04..N-07 und BEO-01 sind einzeln geprüft und im
+[Abnahmebericht](P04-04-ABNAHMEBERICHT.md) dokumentiert. Die unabhängige
+Gegenprüfung und die anschließende **Owner-Abnahme der Komponenten** stehen
+aus. **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
+Owner-Freigabe gesperrt.**

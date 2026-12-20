@@ -58,6 +58,12 @@ dokumentiert; der Ablauf und die Abgrenzung stehen in
 [P04-04-PRUEFBERICHT.md](P04-04-PRUEFBERICHT.md) §10. Patch und Manifest sind
 die Momentaufnahme des Arbeitsbaums vor diesem Commit.
 
+**Folge-Commit zur erneuten Kontrolle (20.12.2026):** Die verbindlichen
+Owner-Entscheidungen (Option A), der [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
+und die Statusaktualisierungen werden auf demselben Branch dokumentiert und
+automatisch per CI geprüft; erneut ohne Force-Push, ohne Merge und bei
+unverändertem Draft-Status von PR #24.
+
 ## 4. Pull Request #24
 
 - **Status:** Draft (unverändert); keine Freigabe, kein Merge.
@@ -68,6 +74,7 @@ die Momentaufnahme des Arbeitsbaums vor diesem Commit.
   [P04-04-PRUEFSTAND.md](P04-04-PRUEFSTAND.md),
   [P04-04-MASTER-ABDECKUNG.md](P04-04-MASTER-ABDECKUNG.md),
   [P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md),
+  [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md),
   [P04-04-GIT-DIFF.patch](P04-04-GIT-DIFF.patch),
   [P04-04-DATEIMANIFEST.json](P04-04-DATEIMANIFEST.json),
   [P04-04-screenshot-repro.json](P04-04-screenshot-repro.json) und die
@@ -80,12 +87,13 @@ die Momentaufnahme des Arbeitsbaums vor diesem Commit.
      25 Zustandsproben je Theme.
   3. Funktionsregressionen N-04/N-05/REV-01..07/REV-15 in Vitest- und
      Browserprüfung prüfen; Dialog/Flyout/Tabs/Tabelle/Liste/Suche.
-  4. Master-Abweichungsmatrix und Owner-Entscheidungen mit
-     Vergleichsaufnahmen prüfen; BEO-01-Daten (6,54:1–14,37:1) bestätigen.
+  4. Master-Abweichungsmatrix und die verbindlich als Option A bestätigten
+     Owner-Entscheidungen mit Vergleichsaufnahmen prüfen; BEO-01-Daten
+     (6,54:1–14,37:1) bestätigen.
   5. Offene F3-FOLLOW-01/02, VIS-/ACC-/Performance-/Tauri-/WebView2-Auflagen
      und P04-05+-Sperre anerkennen; keine Selbstfreigabe.
-  6. CI-Läufe für den gepushten Head prüfen; PR bleibt Draft bis zur erneuten
-     unabhängigen Kontrolle und Owner-Entscheidung.
+  6. CI-Läufe für den gepushten Head prüfen; PR bleibt Draft bis zur
+     unabhängigen Gegenprüfung und Owner-Abnahme.
 
 ## 5. CI
 

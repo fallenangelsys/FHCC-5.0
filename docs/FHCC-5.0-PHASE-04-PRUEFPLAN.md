@@ -315,7 +315,7 @@ wie „A-06“ verweisen auf den Plan.
 
 | ID | Prüfung | Erwartung | Status |
 | --- | --- | --- | --- |
-| ACC-01 | Fokus sichtbar | `:focus-visible` auf allen fokussierbaren Elementen, 2 px Outline, ausreichender Kontrast in allen 7 Schemes | **teilweise:** P04-04-Bibliothek regelt sichtbaren Fokus (`outline: 3px solid var(--fh-action-outline)`, Offset 2 px) statisch und in der Showcase; Abweichung zum Master (dort teils 2 px/3 px bzw. 3 px/3 px) ist als Owner-Entscheidung mit Vergleichsaufnahmen vorgelegt; vollständige App-Abdeckung offen |
+| ACC-01 | Fokus sichtbar | `:focus-visible` auf allen fokussierbaren Elementen, 2 px Outline, ausreichender Kontrast in allen 7 Schemes | **teilweise:** P04-04-Bibliothek regelt sichtbaren Fokus (`outline: 3px solid var(--fh-action-outline)`, Offset 2 px) statisch und in der Showcase; Abweichung zum Master (dort teils 2 px/3 px bzw. 3 px/3 px) wurde am 20.12.2026 vom Owner als Option A (einheitlich 3 px/Offset 2 px) verbindlich bestätigt; vollständige App-Abdeckung offen |
 | ACC-02 | Tab-Reihenfolge | logische Reihenfolge in Kopfleiste, Flyout, Katalog, Detail, Editor, Dialog | offen |
 | ACC-03 | Skip-Link (F-A11Y-02) | nur nach Freigabe A-06: Sprung zum Hauptinhalt, im Ruhezustand unsichtbar, bei Fokus sichtbar | offen |
 | ACC-04 | Dialog-Fokusfalle | permanenter Fokus im `<dialog>`, Escape schließt, Fokus kehrt zum Auslöser zurück | **teilweise:** P04-04-Dialog in Vitest und Browserprüfung COMP-BR-04 bestanden (Fokusfalle, Escape, Rückgabe); Einbindung in spätere App-Dialoge offen |

@@ -114,16 +114,18 @@ Engine-Verbindung und keine externen Hosts (COMP-BR-05: 7 Anfragen, alle an
    (keine Master-Seite); ein Pixel-/Zustandsvergleich auf App-Ebene
    (VIS-01/VIS-03/VIS-06/VIS-08) und die Einbindung in Rahmen/Navigation
    (P04-05 ff.) stehen aus.
-10. **Sichtprüfung eingeschränkt:** In diesem Lauf wurden die sieben
-    Zustandsaufnahmen sowie Dialog- und Flyout-Aufnahme gesichtet; die
-    Theme-Aufnahmen und Vergleichsaufnahmen sind programmatisch/manifestiert
-    belegt. Die vollständige Sichtprüfung aller Themes obliegt der
-    unabhängigen Kontrolle.
+10. **Sichtprüfung eingeschränkt:** Die sieben Zustandsaufnahmen, Dialog und
+    Flyout sowie die sieben Theme-Gesamtaufnahmen wurden gesichtet (Theme-
+    Sichtprüfung am 20.12.2026, siehe [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
+    §5); Sichtprüfung nur unter Chrome Headless, keine Tauri-/WebView2-
+    Darstellung und keine echte DPI-Skalierung. Die unabhängige Gegenprüfung
+    steht aus.
 11. **Master-Vergleich nur statisch/ausschnitthaft:** Die
     Owner-Vergleichsaufnahmen (`reports/screenshots/komponenten-owner-vergleich/`)
     zeigen Fokus, Disabled und Schalter als Ausschnitte unter Chrome; sie sind
     kein vollständiger Pixelvergleich der Master-Seiten. Fokus-/Disabled-
-    Abweichungen und die Dialog-Schließphase bleiben Owner-Entscheidung.
+    Abweichungen und die Dialog-Schließphase wurden am 20.12.2026 als Option A
+    bestätigt.
 
 ## 4. Einordnung für die unabhängige Kontrolle
 
@@ -131,5 +133,6 @@ Die Browserprüfung ist ein **Nachweis für Komponentenverhalten, Tokenbindung,
 Kontrast an Showcase-Positionen inkl. Zuständen, DOM-Fokusführung,
 Bewegungs-ab-Regeln und Screenshot-Erzeugung** in Chromium. Sie ersetzt weder
 die P04-03-Rust-/Prozesstests noch eine spätere praktische Tauri-/WebView2-
-Prüfung der App. Für P04-04 gilt weiterhin: erneute unabhängige Kontrolle und
+Prüfung der App. Für P04-04 gilt weiterhin: erneute Kontrolle dokumentiert
+([Abnahmebericht](P04-04-ABNAHMEBERICHT.md)), unabhängige Gegenprüfung und
 Owner-Abnahme der Komponenten ausstehend; **P04-05+ gesperrt**.
