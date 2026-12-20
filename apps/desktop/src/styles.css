@@ -10,7 +10,7 @@
 }
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; min-height: 100%; }
-body { background: var(--sky-grad); background-attachment: fixed; color: var(--fh-page-ink); }
+body { background: var(--spice-main); isolation: isolate; color: var(--fh-page-ink); }
 a { color: var(--fh-panel-accent); }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
   outline: 3px solid var(--fh-action-outline);
@@ -18,7 +18,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 }
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--fh-panel); color: var(--fh-on-panel); padding: 8px 12px; z-index: 100; }
 .skip-link:focus { left: 8px; top: 8px; }
-.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.app-shell { position: relative; min-height: 100vh; display: flex; flex-direction: column; }
 .app-header {
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   padding: 10px 18px; background: var(--fh-panel); color: var(--fh-on-panel); border-bottom: 1px solid var(--fh-border);

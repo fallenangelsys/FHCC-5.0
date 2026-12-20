@@ -1,8 +1,9 @@
 # FHCC 5.0 – Frontend-Architektur
 
-Stand: Phase 04 (P04-04), technische Oberfläche mit Theme-Mechanik (P04-03) und
-Komponentenbibliothek (P04-04) (React 19, TypeScript 7.1 im Strict-Modus,
-Vite 7, React Router 7, Zod 4). Quellort: `apps/desktop/src/`.
+Stand: Phase 04 (P04-05), technische Oberfläche mit Theme-Mechanik (P04-03),
+Komponentenbibliothek (P04-04) und StarryNight/Animationen (P04-05) (React 19,
+TypeScript 7.1 im Strict-Modus, Vite 7, React Router 7, Zod 4). Quellort:
+`apps/desktop/src/`.
 
 ## 1. Grundsätze
 
@@ -13,10 +14,11 @@ Vite 7, React Router 7, Zod 4). Quellort: `apps/desktop/src/`.
   Verträge liefern; sie erfindet keine Zustände, keine Discord-Daten und keine
   Erfolgsmeldungen.
 - **Schrittweise Designumsetzung:** P04-02 liefert Tokens, P04-03 die
-  Theme-Mechanik, P04-04 die Komponentenbibliothek (Showcase-Route `/components`).
-  Endgültige Ansichten, Rahmen/Navigation/Suche, StarryNight und Animationen
-  sowie der visuelle Vergleich folgen in P04-05 bis P04-11; die Showcase ist
-  keine endgültige Ansicht.
+  Theme-Mechanik, P04-04 die Komponentenbibliothek (Showcase-Route `/components`)
+  und P04-05 StarryNight samt Animationen als gekapselten Hintergrund.
+  Endgültige Ansichten, Rahmen/Navigation/Suche sowie der vollständige visuelle
+  Vergleich folgen in P04-06 bis P04-11; die Showcase ist keine endgültige
+  Ansicht.
 - **Zugriff nur über die Brücke:** `api/desktop.ts` kapselt alle
   `invoke`-Aufrufe und validiert jede Antwort mit Zod. Komponenten rufen nie
   `invoke` direkt auf und kennen keine Tokens oder Dateipfade.
@@ -33,6 +35,7 @@ apps/desktop/src/
 ├── components/
 │   ├── ErrorBoundary.tsx   # Fehlergrenze je Ansicht (Scope = Route)
 │   ├── ui.tsx              # Re-Export zentraler Bausteine aus ui-kit
+│   ├── starrynight/       # P04-05: model.ts, controller.ts, StarryNight.tsx, starrynight.css
 │   ├── ui-kit/             # P04-04: zentrale, typisierte Komponentenbibliothek
 │   │   ├── Icon.tsx        # 20 SVG-Pfade aus dem Master, aria-hidden, currentColor
 │   │   ├── Button.tsx      # Button, IconButton, SearchButton
@@ -93,9 +96,10 @@ Tauri-Protokoll ohne Server-Rewrites funktioniert. Routen: `/`, `/modules`,
   [P04-04-OWNER-ENTSCHEIDUNGEN.md](../../reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md)).
 - **Owner-Abnahme P04-04:** am 20.12.2026 fachlich abgenommen auf Grundlage
   `d1dd798` und in `main` gemergt (Merge-Commit `10b7990`); Abnahme nur für
-  P04-04, keine vollständige App-, Barrierefreiheits- oder Performance-Abnahme;
-  P04-05+ bleibt gesperrt (Nachweise in
-  `reports/phase-04/P04-04-OWNER-ABNAHME.md`).
+  P04-04, keine vollständige App-, Barrierefreiheits- oder Performance-Abnahme
+  (Nachweise in `reports/phase-04/P04-04-OWNER-ABNAHME.md`). P04-05 wurde am
+  20.12.2026 gesondert durch den Owner freigegeben und umgesetzt; P04-06+ bleibt
+  gesperrt.
 - Die Route `/components` ist eine technische Showcase und Prüffläche, keine
   endgültige Ansicht und keine Navigation nach P04-06. Nachweise:
   [P04-04-Prüfbericht](../../reports/phase-04/P04-04-PRUEFBERICHT.md) und
@@ -195,6 +199,42 @@ nie als `0` dargestellt.
   Zweiklick-Bestätigung („Beenden bestätigen (nur Oberfläche)“). Ein Hinweis
   stellt klar, dass keine dieser Aktionen die Engine stoppt.
 
+## 5a. StarryNight und Animationen (P04-05)
+
+- **Kapselung:** `components/starrynight/StarryNight.tsx` beobachtet
+  ausschließlich `useTheme()` (Scheme und effektive Bewegung) aus dem
+  `ThemeProvider`; es gibt keine zweite Ablage, kein `localStorage` und keine
+  eigene Theme-Autorität. Die Komponente hält genau eine
+  `StarryNightController`-Instanz; Theme-/Bewegungsänderungen laufen über
+  `setScheme`/`setMotion`, nicht über einen Neuaufbau.
+- **Darstellung:** `.sky` ist dekorativ (`aria-hidden="true"`,
+  `pointer-events: none`, `z-index: -1`) und nutzt `var(--sky-grad)` sowie die
+  `--spice-*`-Tokens. Die Sternenpositionen stammen aus `model.ts` mit der
+  Master-Formel `ceil(Breite × Höhe / 4000)`; das Canvas zeichnet nur bei
+  Größen-, DPR- oder Theme-Änderung neu. Es gibt keine rAF-Dauerschleife und
+  keine Zeitgeber.
+- **Animationen:** vier Twinkle-Ebenen mit den Master-Keyframes (`twinkle1` bis
+  `twinkle4`, 5 s linear unendlich), Glows aus `--spice-star-glow` und
+  höchstens vier WAAPI-Sternschnuppen (Dauer 3–6 s, Anfangsverzögerung 0–7 s,
+  315°/1500 px). Eine beendete Kette startet genau eine neue; Fehler werden
+  über `data-meteor-state`/`data-canvas-state` ausgewiesen.
+- **Größe/DPR:** `ResizeObserver` und `resize` entprellen 150 ms; 0-Abmessungen
+  werden ignoriert. DPR-Änderungen werden über `matchMedia((resolution: Xdppx))`
+  und `resize` erkannt; das Canvas erhält `clientWidth × DPR` bzw.
+  `clientHeight × DPR`.
+- **Pause/Bewegung:** `document.hidden` pausiert Twinkle und Sternschnuppen und
+  setzt sie beim Sichtbarwerden kontrolliert fort. `prefers-reduced-motion:
+  reduce` und `html[data-motion="off"]` schalten Twinkle und Sternschnuppen
+  vollständig ab; der `ThemeProvider` bleibt alleinige Autorität für die
+  effektive Bewegung.
+- **Deterministischer Testmodus:** Im Prüflauf setzt der Testmarker
+  `window.__FHCC_DETERMINISTIC__ = { seed, algorithm, frozenAtMs, clockFixedAt }`;
+  der Controller verwendet dann einen eigenen Mulberry32-Strom (Seed 20261219)
+  statt `Math.random`, damit andere `Math.random`-Nutzer der Oberfläche die
+  Sternenlage nicht beeinflussen. Im regulären Betrieb bleibt `Math.random`.
+  Die Screenshots frieren die Zeit auf 1250 ms ein; das reguläre
+  Erscheinungsbild ändert sich nicht.
+
 ## 6. Tastaturnavigation und Barrierefreiheit (Grundlage)
 
 - Skip-Link „Zum Inhalt springen“ auf `#main-content`, `main` mit
@@ -222,6 +262,11 @@ nie als `0` dargestellt.
 
 ## 7. Tests
 
+- `src/StarryNight.test.tsx` (11 Tests, P04-05): Master-Formeln und
+  Determinismus, genau eine Ebene beim Mounten, StrictMode-Cleanup, Canvas/DPR,
+  Resize-Entprellung, vier Twinkle-Ebenen, vier WAAPI-Sternschnuppen und genau
+  eine Folgekette, Pause/Resume bei Sichtbarkeit, reduzierte Bewegung,
+  Fehlerzustände sowie Integration über `ThemeProvider`.
 - `src/Komponenten.test.tsx` (12 Tests, P04-04): Button-Varianten und
   Zustände, Status/Favorit, beschriftete Felder/Fehler/`role="switch"`,
   Datei-Upload, Karten/Kennzahlen/Modulkacheln, Hinweisbox/Leerzustand/Toast,
@@ -247,9 +292,12 @@ nie als `0` dargestellt.
 
 ## 8. Grenzen
 
-- P04-04 liefert Komponenten und eine technische Showcase; die endgültige
-  Einbindung in Rahmen/Navigation/Ansichten, StarryNight/Animationen sowie der
-  Pixel-/Zustandsvergleich gegen den Master stehen aus (P04-05 bis P04-11).
+- P04-05 liefert StarryNight und Animationen als gekapselten Hintergrund und
+  vergleicht die Himmel-Ebene mit dem Master (0 abweichende Pixel bei 7 Themes
+  und 5 Größen); die endgültige Einbindung in Rahmen/Navigation/Ansichten sowie
+  der vollständige UI-Pixel-/Zustandsvergleich stehen aus (P04-06 bis P04-11).
+  Native Leistungsnachweise und offene Nachweise sind im P04-05-Prüfbericht und
+  in `reports/phase-04/animation-budget.json` ausgewiesen.
 - Die Kontrastprüfung P04-04 deckt die Showcase-Positionen inklusive Dialog,
   Flyout und Zustandsproben in allen sieben Themes ab (1.512 Positionen),
   nicht die späteren App-Positionen.

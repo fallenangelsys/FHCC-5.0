@@ -9,6 +9,45 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 15 – P04-05 StarryNight und Animationen umgesetzt und als Draft-PR vorgelegt (20.12.2026)
+
+Der Owner hat P04-05 – StarryNight und Animationen am 20.12.2026 auf Grundlage
+von `45cfe6390f224dfc7db66a7a01f9c8af9a726e4e` ausdrücklich freigegeben. Die
+Umsetzung erfolgt ausschließlich auf dem Branch
+`feat/phase-04-p04-05-starrynight-animationen`; der Design-Master bleibt
+unverändert (SHA-256 `44ee7baa…c202d`, 348.905 Bytes).
+
+- **Umsetzung:** Gekapselte StarryNight-Komponente
+  (`apps/desktop/src/components/starrynight/`) mit Master-Formel
+  `ceil(Breite × Höhe / 4000)`, DPR/Resize (150 ms entprellt),
+  4 Twinkle-Ebenen, 4 WAAPI-Sternschnuppen (Erststart 3–5 s, Wiederholung
+  3–6 s), Pause bei verborgener/minimierter Oberfläche,
+  `prefers-reduced-motion`, deterministischem Testmodus mit eigenem
+  Mulberry32-Strom; ThemeProvider bleibt alleinige Autorität; keine zweite
+  Ablage; keine eigenmächtigen visuellen Animationsänderungen.
+- **Tests/Nachweise:** Vitest 115/115 (12 Dateien, davon 12 StarryNight-Tests),
+  Typecheck bestanden, `starrynight:check` 31/31, 35 Screenshots,
+  11 Vergleichspaare App ↔ Master (0 abweichende Pixel), 273/273
+  Kontrastmessungen, deterministische Wiederholung byte-identisch; native
+  Leistungsmessung in `reports/phase-04/animation-budget.json` mit
+  ausdrücklich benannten offenen Nachweisen (u. a. 1-h-Soak, native
+  Systempräferenz ohne Emulation, Dialog-/Akzent-Benchmark). **Ergebnis:**
+  11 von 21 Budgetprüfungen bestanden; überschritten bzw. nicht erfüllt sind
+  P-01 (CPU), P-04 (GPU), P-05 (Frame-P95 20,5 ms), P-07 (Reduced-Motion-CPU
+  1,10 %) und P-08 (native Minimierung pausiert nicht; CPU 11,43 %, GPU 5,31 %);
+  P-02/P-03 kurzfristig bestanden, 1-h-Soak offen; P-06-Teil bestanden. Keine
+  eigenmächtige visuelle Vereinfachung (A-08); F4 nicht abnahmefähig. Details im
+  [P04-05-Prüfbericht](reports/phase-04/P04-05-PRUEFBERICHT.md).
+- **Statuskorrektur P04-04:** README, Phase-04-Plan, Prüfplan, FRONTEND,
+  OFFENE-PUNKTE und dieser Eintrag führen P04-04 nun anhand der dokumentierten
+  Owner-Abnahme (20.12.2026, Grundlage `d1dd798`) und des Merges in `main`
+  (Merge-Commit `10b7990`) als F3-abgenommen und gemergt; die historischen
+  P04-04-Nachweise bleiben unverändert.
+- **Abgrenzung:** P04-05 ist als Draft-Pull-Request zur unabhängigen Kontrolle
+  vorgelegt; keine Selbstabnahme, kein Merge nach `main`, keine Abnahme von
+  F4 und keine Freigabe von P04-06 oder späteren Arbeitspaketen. Das alte
+  FHCC-4.2-Projekt und die Windows-Systemeinstellungen blieben unangetastet.
+
 ### Runde 14 – P04-04 Owner-Abnahme und Merge nach main (20.12.2026)
 
 Der Owner hat am 20.12.2026 die ausdrückliche fachliche Abnahme von P04-04 –

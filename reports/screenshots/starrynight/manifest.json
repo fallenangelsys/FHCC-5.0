@@ -1,0 +1,1137 @@
+{
+  "schema": "fhcc5.p04-05.starrynight-screenshots/v1",
+  "generatedAt": "2026-12-20T20:43:54.790Z",
+  "note": "Gebaute Desktop-Oberfläche mit lokaler Prüf-Bridge, synthetische Daten, keine echten Engine-/Discord-Daten. Alle Aufnahmen im deterministischen Testmodus (Seed 20261219, Animationen bei 1250 ms eingefroren, DPR 1). Vergleichsbilder zeigen die reine Himmel-Ebene von App und unverändertem Master.",
+  "deterministic": {
+    "mode": "deterministic-visual-test",
+    "seed": 20261219,
+    "prng": "Mulberry32 (Math.random vor App-Start im Prüflauf überschrieben)",
+    "frozenAtMs": 1250,
+    "freezeMethod": "CSS-Übergänge deaktiviert; alle Animationen via getAnimations() pausiert und auf 1250 ms gesetzt",
+    "regularAppearanceUnchanged": true,
+    "duplicateCaptures": {
+      "Base": {
+        "firstSha256": "aee12772f74ae1a2739c4367f486554881533ec6902def16666ee02a600c4201",
+        "rerunSha256": "aee12772f74ae1a2739c4367f486554881533ec6902def16666ee02a600c4201",
+        "identical": true
+      },
+      "Orange": {
+        "firstSha256": "35b484395e324192ea6a69d121866e5d7784b85cc6f8f8428f05c4b9fc9b5a76",
+        "rerunSha256": "35b484395e324192ea6a69d121866e5d7784b85cc6f8f8428f05c4b9fc9b5a76",
+        "identical": true
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "01-base-1440x900.png",
+      "path": "reports/screenshots/starrynight/01-base-1440x900.png",
+      "title": "Base, 1440 × 900, Animation an",
+      "bytes": 184082,
+      "sha256": "aee12772f74ae1a2739c4367f486554881533ec6902def16666ee02a600c4201",
+      "kind": "app-theme",
+      "scheme": "Base",
+      "width": 1440,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true,
+      "freeze": {
+        "animations": 8,
+        "frozenAtMs": 1250,
+        "items": [
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-1",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-2",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-3",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-4",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 8000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 4000
+          }
+        ]
+      }
+    },
+    {
+      "file": "02-cotton-candy-1440x900.png",
+      "path": "reports/screenshots/starrynight/02-cotton-candy-1440x900.png",
+      "title": "Cotton Candy, 1440 × 900, Animation an",
+      "bytes": 178013,
+      "sha256": "f068d8856380501e70806c4b7befb67691a433c6f124523e96b60e0dd320d3fe",
+      "kind": "app-theme",
+      "scheme": "Cotton-candy",
+      "width": 1440,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true,
+      "freeze": {
+        "animations": 8,
+        "frozenAtMs": 1250,
+        "items": [
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-1",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-2",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-3",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-4",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 8000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 4000
+          }
+        ]
+      }
+    },
+    {
+      "file": "03-forest-1440x900.png",
+      "path": "reports/screenshots/starrynight/03-forest-1440x900.png",
+      "title": "Forest, 1440 × 900, Animation an",
+      "bytes": 184608,
+      "sha256": "d3988daa9dfd99d34076061f9474cd7f7813d6ec81aab4262cf85a75b9fc00ee",
+      "kind": "app-theme",
+      "scheme": "Forest",
+      "width": 1440,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true,
+      "freeze": {
+        "animations": 8,
+        "frozenAtMs": 1250,
+        "items": [
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-1",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-2",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-3",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-4",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 8000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 4000
+          }
+        ]
+      }
+    },
+    {
+      "file": "04-galaxy-1440x900.png",
+      "path": "reports/screenshots/starrynight/04-galaxy-1440x900.png",
+      "title": "Galaxy, 1440 × 900, Animation an",
+      "bytes": 176138,
+      "sha256": "7f4f0ea8c5b81dc5b2c088724172177de29e9cc476e67c3ce1086c527a654c90",
+      "kind": "app-theme",
+      "scheme": "Galaxy",
+      "width": 1440,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true,
+      "freeze": {
+        "animations": 8,
+        "frozenAtMs": 1250,
+        "items": [
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-1",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-2",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-3",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-4",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 8000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 4000
+          }
+        ]
+      }
+    },
+    {
+      "file": "05-orange-1440x900.png",
+      "path": "reports/screenshots/starrynight/05-orange-1440x900.png",
+      "title": "Orange, 1440 × 900, Animation an",
+      "bytes": 175423,
+      "sha256": "35b484395e324192ea6a69d121866e5d7784b85cc6f8f8428f05c4b9fc9b5a76",
+      "kind": "app-theme",
+      "scheme": "Orange",
+      "width": 1440,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true,
+      "freeze": {
+        "animations": 8,
+        "frozenAtMs": 1250,
+        "items": [
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-1",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-2",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-3",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-4",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 8000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 4000
+          }
+        ]
+      }
+    },
+    {
+      "file": "06-sky-1440x900.png",
+      "path": "reports/screenshots/starrynight/06-sky-1440x900.png",
+      "title": "Sky, 1440 × 900, Animation an",
+      "bytes": 182670,
+      "sha256": "138e9be53980067f665fdef821ef2805f30b717443dbd3fcc3fbd650ba26430a",
+      "kind": "app-theme",
+      "scheme": "Sky",
+      "width": 1440,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true,
+      "freeze": {
+        "animations": 8,
+        "frozenAtMs": 1250,
+        "items": [
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-1",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-2",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-3",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-4",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 8000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 4000
+          }
+        ]
+      }
+    },
+    {
+      "file": "07-sunrise-1440x900.png",
+      "path": "reports/screenshots/starrynight/07-sunrise-1440x900.png",
+      "title": "Sunrise, 1440 × 900, Animation an",
+      "bytes": 176940,
+      "sha256": "9345aa8b1fe54e4373a31b4f57628fcc8a93b37eba0f8e861530b0223047cf28",
+      "kind": "app-theme",
+      "scheme": "Sunrise",
+      "width": 1440,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true,
+      "freeze": {
+        "animations": 8,
+        "frozenAtMs": 1250,
+        "items": [
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-1",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-2",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-3",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "starrynight-twinkle starrynight-twinkle-4",
+            "currentTime": 1250,
+            "endTime": null
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 7000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 8000
+          },
+          {
+            "target": "shootingstar",
+            "currentTime": 1250,
+            "endTime": 4000
+          }
+        ]
+      }
+    },
+    {
+      "file": "08-base-animation-aus-1440x900.png",
+      "path": "reports/screenshots/starrynight/08-base-animation-aus-1440x900.png",
+      "title": "Base, 1440 × 900, Animation aus",
+      "bytes": 182072,
+      "sha256": "10b1447b2eb0fac5538da3e68e45c1dd9cf10632fd797a99df31c701df95e21d",
+      "kind": "app-motion-off",
+      "scheme": "Base",
+      "width": 1440,
+      "height": 900,
+      "motion": "off",
+      "deterministic": true
+    },
+    {
+      "file": "09-base-reduziert-1440x900.png",
+      "path": "reports/screenshots/starrynight/09-base-reduziert-1440x900.png",
+      "title": "Base, 1440 × 900, Windows-Bewegungsreduktion aktiv",
+      "bytes": 175845,
+      "sha256": "578678f96d0d30a72ac24c12e3a0131beb9eb82355e08223da48263db61185b6",
+      "kind": "app-reduced-motion",
+      "scheme": "Base",
+      "width": 1440,
+      "height": 900,
+      "motion": "off",
+      "reducedMotion": "reduce",
+      "deterministic": true
+    },
+    {
+      "file": "10-base-1280x820.png",
+      "path": "reports/screenshots/starrynight/10-base-1280x820.png",
+      "title": "Base, 1280 × 820, Animation an",
+      "bytes": 155419,
+      "sha256": "5ab51ebd903bf9847e4d1c01bfd026f7e477b0dcdc54426314588670afd625a2",
+      "kind": "app-size",
+      "scheme": "Base",
+      "width": 1280,
+      "height": 820,
+      "motion": "on",
+      "deterministic": true
+    },
+    {
+      "file": "11-base-940x740.png",
+      "path": "reports/screenshots/starrynight/11-base-940x740.png",
+      "title": "Base, 940 × 740, Animation an",
+      "bytes": 124127,
+      "sha256": "2258fe303ebb9938a0657cf06ba0e9bc16269c3c73cf1389f89d8108244349fb",
+      "kind": "app-size",
+      "scheme": "Base",
+      "width": 940,
+      "height": 740,
+      "motion": "on",
+      "deterministic": true
+    },
+    {
+      "file": "12-base-600x900.png",
+      "path": "reports/screenshots/starrynight/12-base-600x900.png",
+      "title": "Base, 600 × 900, Animation an",
+      "bytes": 86221,
+      "sha256": "228ae97ee02eed4a265b40e932baf29fd177c92b6ba4a93a6f5aec52547b4450",
+      "kind": "app-size",
+      "scheme": "Base",
+      "width": 600,
+      "height": 900,
+      "motion": "on",
+      "deterministic": true
+    },
+    {
+      "file": "13-base-390x844.png",
+      "path": "reports/screenshots/starrynight/13-base-390x844.png",
+      "title": "Base, 390 × 844, Animation an",
+      "bytes": 75128,
+      "sha256": "be2b8ee31f99ccf04984235f33f1dcd9c2432492fff36c07530a870db49cd116",
+      "kind": "app-size",
+      "scheme": "Base",
+      "width": 390,
+      "height": 844,
+      "motion": "on",
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-base-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-1440x900.png",
+      "title": "Himmel-Ebene App – sky-base-1440x900",
+      "bytes": 55697,
+      "sha256": "4893aebc31547ea8c57545ea781a9e2ea7d21892fa0dd7238dbc1700d8c31220",
+      "kind": "comparison-app-sky",
+      "scheme": "Base",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-base-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-1440x900.png",
+      "title": "Himmel-Ebene Master – sky-base-1440x900",
+      "bytes": 55697,
+      "sha256": "4893aebc31547ea8c57545ea781a9e2ea7d21892fa0dd7238dbc1700d8c31220",
+      "kind": "comparison-master-sky",
+      "scheme": "Base",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-cotton-candy-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-cotton-candy-1440x900.png",
+      "title": "Himmel-Ebene App – sky-cotton-candy-1440x900",
+      "bytes": 49877,
+      "sha256": "c6a8c47539411fc1e54f606983fc4c51176df68acb1cff8d510e4f8dc4adbeb0",
+      "kind": "comparison-app-sky",
+      "scheme": "Cotton-candy",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-cotton-candy-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-cotton-candy-1440x900.png",
+      "title": "Himmel-Ebene Master – sky-cotton-candy-1440x900",
+      "bytes": 49877,
+      "sha256": "c6a8c47539411fc1e54f606983fc4c51176df68acb1cff8d510e4f8dc4adbeb0",
+      "kind": "comparison-master-sky",
+      "scheme": "Cotton-candy",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-forest-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-forest-1440x900.png",
+      "title": "Himmel-Ebene App – sky-forest-1440x900",
+      "bytes": 55708,
+      "sha256": "f7beb2b5717cc155f87de69cf1b4975e9cca344a069bb9e33e03e6b9259a80ee",
+      "kind": "comparison-app-sky",
+      "scheme": "Forest",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-forest-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-forest-1440x900.png",
+      "title": "Himmel-Ebene Master – sky-forest-1440x900",
+      "bytes": 55708,
+      "sha256": "f7beb2b5717cc155f87de69cf1b4975e9cca344a069bb9e33e03e6b9259a80ee",
+      "kind": "comparison-master-sky",
+      "scheme": "Forest",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-galaxy-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-galaxy-1440x900.png",
+      "title": "Himmel-Ebene App – sky-galaxy-1440x900",
+      "bytes": 57298,
+      "sha256": "fc91fffc467d6ed5125f4624c3dab7d73ca0732e8457a9fd7e7d50141928f521",
+      "kind": "comparison-app-sky",
+      "scheme": "Galaxy",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-galaxy-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-galaxy-1440x900.png",
+      "title": "Himmel-Ebene Master – sky-galaxy-1440x900",
+      "bytes": 57298,
+      "sha256": "fc91fffc467d6ed5125f4624c3dab7d73ca0732e8457a9fd7e7d50141928f521",
+      "kind": "comparison-master-sky",
+      "scheme": "Galaxy",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-orange-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-orange-1440x900.png",
+      "title": "Himmel-Ebene App – sky-orange-1440x900",
+      "bytes": 55866,
+      "sha256": "60341e001e46278347279688805ab200dee1b5b1cf158d3141c9e68021fb1b55",
+      "kind": "comparison-app-sky",
+      "scheme": "Orange",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-orange-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-orange-1440x900.png",
+      "title": "Himmel-Ebene Master – sky-orange-1440x900",
+      "bytes": 55866,
+      "sha256": "60341e001e46278347279688805ab200dee1b5b1cf158d3141c9e68021fb1b55",
+      "kind": "comparison-master-sky",
+      "scheme": "Orange",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-sky-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-sky-1440x900.png",
+      "title": "Himmel-Ebene App – sky-sky-1440x900",
+      "bytes": 54297,
+      "sha256": "103955f5a2c821a1990f33f6d922a1acaecda7a3b4742f51ea552fa72e023dc0",
+      "kind": "comparison-app-sky",
+      "scheme": "Sky",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-sky-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-sky-1440x900.png",
+      "title": "Himmel-Ebene Master – sky-sky-1440x900",
+      "bytes": 54297,
+      "sha256": "103955f5a2c821a1990f33f6d922a1acaecda7a3b4742f51ea552fa72e023dc0",
+      "kind": "comparison-master-sky",
+      "scheme": "Sky",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-sunrise-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-sunrise-1440x900.png",
+      "title": "Himmel-Ebene App – sky-sunrise-1440x900",
+      "bytes": 49328,
+      "sha256": "9a648cd48779db8e6a1f8bb4edaedfd4a752fd0dea67fc7df022b4ef1972d6b0",
+      "kind": "comparison-app-sky",
+      "scheme": "Sunrise",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-sunrise-1440x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-sunrise-1440x900.png",
+      "title": "Himmel-Ebene Master – sky-sunrise-1440x900",
+      "bytes": 49328,
+      "sha256": "9a648cd48779db8e6a1f8bb4edaedfd4a752fd0dea67fc7df022b4ef1972d6b0",
+      "kind": "comparison-master-sky",
+      "scheme": "Sunrise",
+      "width": 1440,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-base-1280x820.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-1280x820.png",
+      "title": "Himmel-Ebene App – sky-base-1280x820",
+      "bytes": 39973,
+      "sha256": "a915203a4962324618d9c19823ce12281faaac37dca755b91d980b72962d073e",
+      "kind": "comparison-app-sky",
+      "scheme": "Base",
+      "width": 1280,
+      "height": 820,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-base-1280x820.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-1280x820.png",
+      "title": "Himmel-Ebene Master – sky-base-1280x820",
+      "bytes": 39973,
+      "sha256": "a915203a4962324618d9c19823ce12281faaac37dca755b91d980b72962d073e",
+      "kind": "comparison-master-sky",
+      "scheme": "Base",
+      "width": 1280,
+      "height": 820,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-base-940x740.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-940x740.png",
+      "title": "Himmel-Ebene App – sky-base-940x740",
+      "bytes": 32610,
+      "sha256": "a0024f25f7e83f73088a46a080d33006806caecd317740ac74c9161f1a1f9635",
+      "kind": "comparison-app-sky",
+      "scheme": "Base",
+      "width": 940,
+      "height": 740,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-base-940x740.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-940x740.png",
+      "title": "Himmel-Ebene Master – sky-base-940x740",
+      "bytes": 32610,
+      "sha256": "a0024f25f7e83f73088a46a080d33006806caecd317740ac74c9161f1a1f9635",
+      "kind": "comparison-master-sky",
+      "scheme": "Base",
+      "width": 940,
+      "height": 740,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-base-600x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-600x900.png",
+      "title": "Himmel-Ebene App – sky-base-600x900",
+      "bytes": 27124,
+      "sha256": "760f9634632015ac3c7bb60418ab5c051ae395aae7efd13fd064ecafc34ed273",
+      "kind": "comparison-app-sky",
+      "scheme": "Base",
+      "width": 600,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-base-600x900.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-600x900.png",
+      "title": "Himmel-Ebene Master – sky-base-600x900",
+      "bytes": 27124,
+      "sha256": "760f9634632015ac3c7bb60418ab5c051ae395aae7efd13fd064ecafc34ed273",
+      "kind": "comparison-master-sky",
+      "scheme": "Base",
+      "width": 600,
+      "height": 900,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-app-sky-base-390x844.png",
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-390x844.png",
+      "title": "Himmel-Ebene App – sky-base-390x844",
+      "bytes": 17198,
+      "sha256": "9bd3d256df5b123c49e5e442937b24581d71dde4f80b489dc9f9759fb3061041",
+      "kind": "comparison-app-sky",
+      "scheme": "Base",
+      "width": 390,
+      "height": 844,
+      "deterministic": true
+    },
+    {
+      "file": "vergleich-master-sky-base-390x844.png",
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-390x844.png",
+      "title": "Himmel-Ebene Master – sky-base-390x844",
+      "bytes": 17198,
+      "sha256": "9bd3d256df5b123c49e5e442937b24581d71dde4f80b489dc9f9759fb3061041",
+      "kind": "comparison-master-sky",
+      "scheme": "Base",
+      "width": 390,
+      "height": 844,
+      "deterministic": true
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "sky-base-1440x900",
+      "scheme": "Base",
+      "width": 1440,
+      "height": 900,
+      "appFile": "vergleich-app-sky-base-1440x900.png",
+      "masterFile": "vergleich-master-sky-base-1440x900.png",
+      "diffFile": null,
+      "totalPixels": 1296000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-cotton-candy-1440x900",
+      "scheme": "Cotton-candy",
+      "width": 1440,
+      "height": 900,
+      "appFile": "vergleich-app-sky-cotton-candy-1440x900.png",
+      "masterFile": "vergleich-master-sky-cotton-candy-1440x900.png",
+      "diffFile": null,
+      "totalPixels": 1296000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-forest-1440x900",
+      "scheme": "Forest",
+      "width": 1440,
+      "height": 900,
+      "appFile": "vergleich-app-sky-forest-1440x900.png",
+      "masterFile": "vergleich-master-sky-forest-1440x900.png",
+      "diffFile": null,
+      "totalPixels": 1296000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-galaxy-1440x900",
+      "scheme": "Galaxy",
+      "width": 1440,
+      "height": 900,
+      "appFile": "vergleich-app-sky-galaxy-1440x900.png",
+      "masterFile": "vergleich-master-sky-galaxy-1440x900.png",
+      "diffFile": null,
+      "totalPixels": 1296000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-orange-1440x900",
+      "scheme": "Orange",
+      "width": 1440,
+      "height": 900,
+      "appFile": "vergleich-app-sky-orange-1440x900.png",
+      "masterFile": "vergleich-master-sky-orange-1440x900.png",
+      "diffFile": null,
+      "totalPixels": 1296000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-sky-1440x900",
+      "scheme": "Sky",
+      "width": 1440,
+      "height": 900,
+      "appFile": "vergleich-app-sky-sky-1440x900.png",
+      "masterFile": "vergleich-master-sky-sky-1440x900.png",
+      "diffFile": null,
+      "totalPixels": 1296000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-sunrise-1440x900",
+      "scheme": "Sunrise",
+      "width": 1440,
+      "height": 900,
+      "appFile": "vergleich-app-sky-sunrise-1440x900.png",
+      "masterFile": "vergleich-master-sky-sunrise-1440x900.png",
+      "diffFile": null,
+      "totalPixels": 1296000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-base-1280x820",
+      "scheme": "Base",
+      "width": 1280,
+      "height": 820,
+      "appFile": "vergleich-app-sky-base-1280x820.png",
+      "masterFile": "vergleich-master-sky-base-1280x820.png",
+      "diffFile": null,
+      "totalPixels": 1049600,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-base-940x740",
+      "scheme": "Base",
+      "width": 940,
+      "height": 740,
+      "appFile": "vergleich-app-sky-base-940x740.png",
+      "masterFile": "vergleich-master-sky-base-940x740.png",
+      "diffFile": null,
+      "totalPixels": 695600,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-base-600x900",
+      "scheme": "Base",
+      "width": 600,
+      "height": 900,
+      "appFile": "vergleich-app-sky-base-600x900.png",
+      "masterFile": "vergleich-master-sky-base-600x900.png",
+      "diffFile": null,
+      "totalPixels": 540000,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    },
+    {
+      "label": "sky-base-390x844",
+      "scheme": "Base",
+      "width": 390,
+      "height": 844,
+      "appFile": "vergleich-app-sky-base-390x844.png",
+      "masterFile": "vergleich-master-sky-base-390x844.png",
+      "diffFile": null,
+      "totalPixels": 329160,
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "maxChannelDifference": 0,
+      "regions": {
+        "oben": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "mitte": {
+          "differingPixels": 0,
+          "percent": 0
+        },
+        "unten": {
+          "differingPixels": 0,
+          "percent": 0
+        }
+      },
+      "maxRegionPercent": 0,
+      "channelTolerance": 4,
+      "overallTolerancePercent": 0.1,
+      "regionTolerancePercent": 0.2,
+      "pass": true
+    }
+  ]
+}
