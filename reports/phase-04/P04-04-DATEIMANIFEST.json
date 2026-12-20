@@ -1,0 +1,290 @@
+{
+  "schema": "fhcc5.p04-04.file-manifest/v1",
+  "generatedAt": "2026-12-20T02:03:07.928Z",
+  "baseSha": "c2ea925b115af58cc23719ecd6dc46913f1ebaed",
+  "scope": "P04-04 inkl. F3-FOLLOW-03 und Prüfvorbereitung; Arbeitsbaum ohne Commit",
+  "summary": {
+    "files": 45,
+    "modified": 11,
+    "added": 34
+  },
+  "gitDiff": {
+    "path": "reports/phase-04/P04-04-GIT-DIFF.patch",
+    "bytes": 801420,
+    "sha256": "65eb2bb92edbe9bb7dd132efe6002099eee2ae2bfff87ae263afb8fbbd56b1bc",
+    "note": "Vollständiger Text-Patch aller Textdateien inkl. neuer Dateien; Binärdateien (PNG) nur als Binary-Diff; die Diff-Datei selbst und dieses Manifest sind nicht im Patch enthalten."
+  },
+  "manifestSelfExcluded": true,
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "status": "modified",
+      "bytes": 33665,
+      "sha256": "6b12562822e5ec55e18acec0330eb37705bc3d10ffa58acba554a3f0cf1f5c19"
+    },
+    {
+      "path": "apps/desktop/src/App.tsx",
+      "status": "modified",
+      "bytes": 4510,
+      "sha256": "01d440951e97ffcd05019e13bc3c019c23e5b7b26830890b58ff35d6f4eb6387"
+    },
+    {
+      "path": "apps/desktop/src/Komponenten.test.tsx",
+      "status": "added",
+      "bytes": 13623,
+      "sha256": "cefc56f4e13f425fc307adc0adda04a334cf776d249503745379107b7aa63d12"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/Button.tsx",
+      "status": "added",
+      "bytes": 2649,
+      "sha256": "9ba2c4b75aa9f218d728cb1c8d3f56d0cc4f16a5802915e26d0b1a605134ef4b"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/Card.tsx",
+      "status": "added",
+      "bytes": 4121,
+      "sha256": "14c807cd55ad6ccdc775cb9aa35bab58935e1d47805a9344a8cd38ab500c37ae"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/DataDisplay.tsx",
+      "status": "added",
+      "bytes": 8663,
+      "sha256": "a0e02eaf4d54c34be2a6b1fb3dc4b6eff93d17f7226a139eb4780d3a811f79be"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/Feedback.tsx",
+      "status": "added",
+      "bytes": 3301,
+      "sha256": "9cb3ccd81e11cad272aea671c7282973b6d38ff2766c92ce6fb2489da4b382a6"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/Field.tsx",
+      "status": "added",
+      "bytes": 3600,
+      "sha256": "6ac05e3ff4b077b903aff6f52db2cdd20f40c3cc892ae88d6e15339d5d35bf62"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/Icon.tsx",
+      "status": "added",
+      "bytes": 3149,
+      "sha256": "7680be0e2a1375a644d61d8323ecdd9114ed78804db94c3702ad32f15bdd0418"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/Overlay.tsx",
+      "status": "added",
+      "bytes": 7041,
+      "sha256": "740429bed18c539d995832dadaade724dc7e0ebbf54927918d326ed2324002b3"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/Status.tsx",
+      "status": "added",
+      "bytes": 2189,
+      "sha256": "b206498e65aad9cd192d59c7d32f49b3d94ede08b494ac83feab53c94f52fde3"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/index.ts",
+      "status": "added",
+      "bytes": 1343,
+      "sha256": "58277a07a0c918ae7e176b4df3cd6d055e7774fe5772a9e06a907100a81d38e3"
+    },
+    {
+      "path": "apps/desktop/src/components/ui-kit/ui-kit.css",
+      "status": "added",
+      "bytes": 25235,
+      "sha256": "13ce923b0f7fe885522b552d511807436a4e758e765cf659f7cc6116eb45652a"
+    },
+    {
+      "path": "apps/desktop/src/components/ui.tsx",
+      "status": "modified",
+      "bytes": 314,
+      "sha256": "de2bd53b75c49b7081c08a9483c5d67cc9589c4bbd159532b1c53d407244c832"
+    },
+    {
+      "path": "apps/desktop/src/main.tsx",
+      "status": "modified",
+      "bytes": 489,
+      "sha256": "ec2451ba74937228231cdf0f8a111f700d46c92220b1b43073b522e0de6c2fa5"
+    },
+    {
+      "path": "apps/desktop/src/pages/ComponentsPage.tsx",
+      "status": "added",
+      "bytes": 18113,
+      "sha256": "83d722dea407c4f82f5d3a698fb9a93f68e741fcfc4349a110c6413a7058f75b"
+    },
+    {
+      "path": "docs/FHCC-5.0-OFFENE-PUNKTE.md",
+      "status": "modified",
+      "bytes": 22294,
+      "sha256": "b5a03e696d0c48c7cfb3e95b681ef86363059488f941a71f4c5418c129207dc9"
+    },
+    {
+      "path": "docs/FHCC-5.0-PHASE-04-PLAN.md",
+      "status": "modified",
+      "bytes": 43657,
+      "sha256": "907f11375de0c6a0f2e7da3b77926932a09244ec199906bac2d697b99714d602"
+    },
+    {
+      "path": "docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md",
+      "status": "modified",
+      "bytes": 47187,
+      "sha256": "1d1f200ad1d4f8deab25a7d3aa47eca5a8d8b94594f92779aebd689a6bf3fefb"
+    },
+    {
+      "path": "docs/architecture/CONFIGURATION.md",
+      "status": "modified",
+      "bytes": 17658,
+      "sha256": "6a34102c3bc3c7ec53c9783883ef2f33037ea6e8b6c26e526c946228c98a6b96"
+    },
+    {
+      "path": "docs/architecture/FRONTEND.md",
+      "status": "modified",
+      "bytes": 14820,
+      "sha256": "4fff916de1bfd2207c785d4bded9e21c31b0f393ea1bfc096f13f3958f831a27"
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "bytes": 2867,
+      "sha256": "5300cc6be572bf83de08e2865376f83b16ab459cc30bd40e46f1ec7aff1551f8"
+    },
+    {
+      "path": "reports/phase-04/KOMPONENTENMATRIX.md",
+      "status": "added",
+      "bytes": 7423,
+      "sha256": "434b0c5b75bbe93dc79a0e0c6ddf5bb7c10caca7f94ba8327db16eb26130879d"
+    },
+    {
+      "path": "reports/phase-04/P04-03-PRUEFBERICHT.md",
+      "status": "modified",
+      "bytes": 33963,
+      "sha256": "194131b24fb4c6f393d7d53c137d4b32390d7974b9870f3031003b79a1f11df3"
+    },
+    {
+      "path": "reports/phase-04/P04-04-BRIDGE-GRENZEN.md",
+      "status": "added",
+      "bytes": 7575,
+      "sha256": "878fcb71dfa41b3980a93e1729f3ad9bb537686eeb182532a9cabceb1cfe4e67"
+    },
+    {
+      "path": "reports/phase-04/P04-04-COMMIT-PR-PLAN.md",
+      "status": "added",
+      "bytes": 7468,
+      "sha256": "f34f1015dca52ad91c3906f98bbad1b999a026f782bb0678cebc48af534ea5b3"
+    },
+    {
+      "path": "reports/phase-04/P04-04-MASTER-ABDECKUNG.md",
+      "status": "added",
+      "bytes": 13285,
+      "sha256": "4d364851f82acd2dde8ae0c32504776bf3fb0e3a2da6f829c68ba6ddec503476"
+    },
+    {
+      "path": "reports/phase-04/P04-04-PRUEFBERICHT.md",
+      "status": "added",
+      "bytes": 19399,
+      "sha256": "6fb554c3004ee378a78f06b307a8a47966bd9c68ed807019d454606bcb6d48fc"
+    },
+    {
+      "path": "reports/phase-04/P04-04-PRUEFSTAND.md",
+      "status": "added",
+      "bytes": 6113,
+      "sha256": "3103f719fd7cfbaf730592ccab8ca2296a39992f7abb330fd450088d4e127ab4"
+    },
+    {
+      "path": "reports/phase-04/P04-04-UMFANGSAUDIT.md",
+      "status": "added",
+      "bytes": 5824,
+      "sha256": "0ed5eeed660ba6c148afb9b9adfd1b3daeca70adc52c33f64fc148627170c326"
+    },
+    {
+      "path": "reports/phase-04/P04-04-ZUSTANDSMATRIX.md",
+      "status": "added",
+      "bytes": 11183,
+      "sha256": "d220c3670c030bd6e46e648f20029e358f2d49159b58d29a85af1d12bc3ef9bc"
+    },
+    {
+      "path": "reports/phase-04/P04-04-kontrastmessungen.json",
+      "status": "added",
+      "bytes": 460546,
+      "sha256": "47f4bf030a76a841ae2f5e001e35e2bf7045e96a568a69ff8b6abf04e840897c"
+    },
+    {
+      "path": "reports/phase-04/komponenten-checks.json",
+      "status": "added",
+      "bytes": 30540,
+      "sha256": "2789533f883aacaee8b71088a3dd79fb73724ed28298672ded04b4cc32ef2408"
+    },
+    {
+      "path": "reports/screenshots/komponenten/base.png",
+      "status": "added",
+      "bytes": 451268,
+      "sha256": "2ac5bb22efc5080a9c446803c0e3f08ba881165914d8201431849a4aca83c1d2"
+    },
+    {
+      "path": "reports/screenshots/komponenten/cotton-candy.png",
+      "status": "added",
+      "bytes": 454347,
+      "sha256": "9608f8db24f7528a566a9bae2d842d30941735fa252ad5a872d0931a2cbc04ab"
+    },
+    {
+      "path": "reports/screenshots/komponenten/dialog-base.png",
+      "status": "added",
+      "bytes": 152941,
+      "sha256": "d092af574e152477099d41a22ba0bff6f522db180f67713e0ee2c7d18f2e8edd"
+    },
+    {
+      "path": "reports/screenshots/komponenten/flyout-base.png",
+      "status": "added",
+      "bytes": 98064,
+      "sha256": "8aedda7b68807f9caefe533be2f2ec181e0ed0f8e734bdd83c81ce54ea87dc26"
+    },
+    {
+      "path": "reports/screenshots/komponenten/forest.png",
+      "status": "added",
+      "bytes": 440908,
+      "sha256": "2e4b5f81929f8f8cf8975c1cb01c4856469f7293a68a0a54a474d02dd24e34fc"
+    },
+    {
+      "path": "reports/screenshots/komponenten/galaxy.png",
+      "status": "added",
+      "bytes": 450532,
+      "sha256": "1d374b85b9ed1c7dce1903f007b10b01519544e45484b8e4b864370fb9b98b00"
+    },
+    {
+      "path": "reports/screenshots/komponenten/index.html",
+      "status": "added",
+      "bytes": 1899,
+      "sha256": "1b1d17018f5a4fa4d2dea2c542520790b8cabd0d4e5960336f50756592c30ad8"
+    },
+    {
+      "path": "reports/screenshots/komponenten/manifest.json",
+      "status": "added",
+      "bytes": 2571,
+      "sha256": "254dfdcbd822ff755e03eeb959c28ea2b2f336bbc8a5e2b4074ce70ed06e02ce"
+    },
+    {
+      "path": "reports/screenshots/komponenten/orange.png",
+      "status": "added",
+      "bytes": 445588,
+      "sha256": "71525fb69484db0c872c2f9a1231c05829d3b06fe9637980124ef85b012eabc8"
+    },
+    {
+      "path": "reports/screenshots/komponenten/sky.png",
+      "status": "added",
+      "bytes": 456759,
+      "sha256": "d1b21b2ecb82ba3967d1a8e21f82955a62fb19e26d39ecea6e1f76080aab2328"
+    },
+    {
+      "path": "reports/screenshots/komponenten/sunrise.png",
+      "status": "added",
+      "bytes": 449737,
+      "sha256": "48c22976164f8bb982f99dab9fe44fa66be007e76aa3fa9155ce30b7c715b1d3"
+    },
+    {
+      "path": "scripts/check-components.mjs",
+      "status": "added",
+      "bytes": 34922,
+      "sha256": "417164d574d8fcc63218d65c937d46c41b95c8fc24d64a1efd85ead1d5f52903"
+    }
+  ]
+}

@@ -1,0 +1,1065 @@
+{
+  "schema": "fhcc5.p04-04.component-checks/v1",
+  "generatedAt": "2026-12-20T01:55:10.500Z",
+  "master": {
+    "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+    "expectedSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "actualSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "unchanged": true
+  },
+  "checks": [
+    {
+      "id": "COMP-STAT-01",
+      "area": "Statik",
+      "title": "Design-Master unverändert (SHA-256)",
+      "pass": true,
+      "details": {
+        "sha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d"
+      }
+    },
+    {
+      "id": "COMP-STAT-02",
+      "area": "Statik",
+      "title": "Zentrale Komponentendateien vollständig vorhanden",
+      "pass": true,
+      "details": {
+        "expected": 10,
+        "missing": []
+      }
+    },
+    {
+      "id": "COMP-STAT-03",
+      "area": "Statik",
+      "title": "Alle geforderten Komponenten zentral exportiert",
+      "pass": true,
+      "details": {
+        "required": [
+          "Button",
+          "IconButton",
+          "SearchButton",
+          "Field",
+          "TextInput",
+          "TextArea",
+          "Select",
+          "Switch",
+          "Pill",
+          "StatusChip",
+          "FavoriteButton",
+          "Card",
+          "Metric",
+          "ModuleTile",
+          "CategoryButton",
+          "NoticeBox",
+          "EmptyState",
+          "Toast",
+          "Dialog",
+          "Flyout",
+          "DataTable",
+          "List",
+          "ListRow",
+          "ViewToggle",
+          "Tabs",
+          "FileUpload",
+          "Icon"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "COMP-STAT-04",
+      "area": "Statik",
+      "title": "Komponenten-CSS nutzt ausschließlich Design-Tokens (keine Farbwerte, keine externen Ressourcen)",
+      "pass": true,
+      "details": {
+        "hardcodedHex": [],
+        "hardcodedRgb": [],
+        "external": [],
+        "unknownVars": [],
+        "usedVariables": 24
+      }
+    },
+    {
+      "id": "COMP-STAT-05",
+      "area": "Statik",
+      "title": "Keine parallele Ablage und keine Netzwerkaufrufe in der Komponentenbibliothek",
+      "pass": true,
+      "details": {
+        "storageHits": false,
+        "networkHits": false
+      }
+    },
+    {
+      "id": "COMP-STAT-06",
+      "area": "Statik",
+      "title": "Sichtbarer Fokus und reduzierte Bewegung sind in der Bibliothek geregelt",
+      "pass": true,
+      "details": {
+        "focusOk": true,
+        "reducedOk": true
+      }
+    },
+    {
+      "id": "COMP-STAT-07",
+      "area": "Statik",
+      "title": "Master-nahe Komponentenklassen sind abgedeckt",
+      "pass": true,
+      "details": {
+        "required": 23,
+        "missing": []
+      }
+    },
+    {
+      "id": "COMP-BR-01",
+      "area": "Browser",
+      "title": "Alle 7 Themes: Komponenten nutzen die jeweiligen Design-Tokens (Panel, Karte, Kachel, Kennzahl, Primärbutton)",
+      "pass": true,
+      "details": [
+        {
+          "scheme": "Base",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Cotton-candy",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Forest",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Galaxy",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Orange",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Sky",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Sunrise",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COMP-BR-02",
+      "area": "Browser",
+      "title": "Schrift DM ist geladen; Showcase zeigt alle Kernkomponenten ohne waagerechten Überlauf",
+      "pass": true,
+      "details": {
+        "fontLoaded": true,
+        "screenshots": [
+          {
+            "scheme": "Base",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Cotton-candy",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Forest",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Galaxy",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Orange",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Sky",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Sunrise",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "COMP-BR-03",
+      "area": "Browser",
+      "title": "Kontrast A-11/VIS-02/ACC-07: alle gerenderten Textpositionen der Komponenten bestehen in allen 7 Themes",
+      "pass": true,
+      "details": {
+        "positions": 1190,
+        "minContrast": 4.58,
+        "perScheme": [
+          {
+            "scheme": "Base",
+            "measured": 170,
+            "showcase": 152,
+            "dialog": 5,
+            "flyout": 13,
+            "failures": 0,
+            "minRatio": 4.96,
+            "failureSamples": []
+          },
+          {
+            "scheme": "Cotton-candy",
+            "measured": 170,
+            "showcase": 152,
+            "dialog": 5,
+            "flyout": 13,
+            "failures": 0,
+            "minRatio": 4.63,
+            "failureSamples": []
+          },
+          {
+            "scheme": "Forest",
+            "measured": 170,
+            "showcase": 152,
+            "dialog": 5,
+            "flyout": 13,
+            "failures": 0,
+            "minRatio": 6.74,
+            "failureSamples": []
+          },
+          {
+            "scheme": "Galaxy",
+            "measured": 170,
+            "showcase": 152,
+            "dialog": 5,
+            "flyout": 13,
+            "failures": 0,
+            "minRatio": 4.58,
+            "failureSamples": []
+          },
+          {
+            "scheme": "Orange",
+            "measured": 170,
+            "showcase": 152,
+            "dialog": 5,
+            "flyout": 13,
+            "failures": 0,
+            "minRatio": 4.67,
+            "failureSamples": []
+          },
+          {
+            "scheme": "Sky",
+            "measured": 170,
+            "showcase": 152,
+            "dialog": 5,
+            "flyout": 13,
+            "failures": 0,
+            "minRatio": 4.73,
+            "failureSamples": []
+          },
+          {
+            "scheme": "Sunrise",
+            "measured": 170,
+            "showcase": 152,
+            "dialog": 5,
+            "flyout": 13,
+            "failures": 0,
+            "minRatio": 5.12,
+            "failureSamples": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "COMP-BR-04",
+      "area": "Browser",
+      "title": "Dialog und Flyout: Fokus, Escape-Schließen, Fokus-Rückgabe und inert im geschlossenen Zustand",
+      "pass": true,
+      "details": {
+        "focusInsideDialog": true,
+        "focusReturned": true,
+        "flyoutOpenOk": true,
+        "flyoutClosedOk": true
+      }
+    },
+    {
+      "id": "COMP-BR-05",
+      "area": "Browser",
+      "title": "Keine externen Netzwerkanfragen und keine Browserfehler im Prüflauf",
+      "pass": true,
+      "details": {
+        "network": {
+          "requestCount": 7,
+          "hosts": [
+            "127.0.0.1:55629"
+          ],
+          "external": []
+        },
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "COMP-BR-06",
+      "area": "Browser",
+      "title": "Screenshots: 7 Themes + Dialog + Flyout erzeugt",
+      "pass": true,
+      "details": {
+        "count": 9,
+        "expected": 9,
+        "files": [
+          "reports/screenshots/komponenten/base.png",
+          "reports/screenshots/komponenten/cotton-candy.png",
+          "reports/screenshots/komponenten/forest.png",
+          "reports/screenshots/komponenten/galaxy.png",
+          "reports/screenshots/komponenten/orange.png",
+          "reports/screenshots/komponenten/sky.png",
+          "reports/screenshots/komponenten/sunrise.png",
+          "reports/screenshots/komponenten/dialog-base.png",
+          "reports/screenshots/komponenten/flyout-base.png"
+        ]
+      }
+    }
+  ],
+  "results": {
+    "browser": {
+      "schemes": [
+        {
+          "scheme": "Base",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Base",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(19, 31, 50)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(21, 34, 56)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(21, 34, 56)",
+            "metricBg": "rgb(21, 34, 56)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          "contrast": {
+            "measured": 170,
+            "failures": 0,
+            "minRatio": 4.96
+          }
+        },
+        {
+          "scheme": "Cotton-candy",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Cotton-candy",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(143, 62, 158)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(159, 69, 176)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(211, 233, 255)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(159, 69, 176)",
+            "metricBg": "rgb(159, 69, 176)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          "contrast": {
+            "measured": 170,
+            "failures": 0,
+            "minRatio": 4.63
+          }
+        },
+        {
+          "scheme": "Forest",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Forest",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(1, 19, 2)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(1, 21, 2)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(196, 198, 255)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(1, 21, 2)",
+            "metricBg": "rgb(1, 21, 2)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          "contrast": {
+            "measured": 170,
+            "failures": 0,
+            "minRatio": 6.74
+          }
+        },
+        {
+          "scheme": "Galaxy",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Galaxy",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(143, 62, 158)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(159, 69, 176)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(159, 69, 176)",
+            "metricBg": "rgb(159, 69, 176)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          "contrast": {
+            "measured": 170,
+            "failures": 0,
+            "minRatio": 4.58
+          }
+        },
+        {
+          "scheme": "Orange",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Orange",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(201, 133, 62)",
+            "showcaseColor": "rgb(0, 0, 0)",
+            "cardBg": "rgb(195, 119, 40)",
+            "cardColor": "rgb(0, 0, 0)",
+            "primaryBg": "rgb(251, 227, 155)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(195, 119, 40)",
+            "metricBg": "rgb(195, 119, 40)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          "contrast": {
+            "measured": 170,
+            "failures": 0,
+            "minRatio": 4.67
+          }
+        },
+        {
+          "scheme": "Sky",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Sky",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(122, 159, 246)",
+            "showcaseColor": "rgb(0, 0, 0)",
+            "cardBg": "rgb(107, 148, 245)",
+            "cardColor": "rgb(0, 0, 0)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(107, 148, 245)",
+            "metricBg": "rgb(107, 148, 245)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          "contrast": {
+            "measured": 170,
+            "failures": 0,
+            "minRatio": 4.73
+          }
+        },
+        {
+          "scheme": "Sunrise",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Sunrise",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(202, 166, 90)",
+            "showcaseColor": "rgb(0, 0, 0)",
+            "cardBg": "rgb(196, 156, 72)",
+            "cardColor": "rgb(0, 0, 0)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(196, 156, 72)",
+            "metricBg": "rgb(196, 156, 72)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          "contrast": {
+            "measured": 170,
+            "failures": 0,
+            "minRatio": 5.12
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "scheme": "Base",
+          "file": "reports/screenshots/komponenten/base.png",
+          "width": 1440,
+          "height": 4122,
+          "bytes": 451268,
+          "sha256": "2ac5bb22efc5080a9c446803c0e3f08ba881165914d8201431849a4aca83c1d2"
+        },
+        {
+          "scheme": "Cotton-candy",
+          "file": "reports/screenshots/komponenten/cotton-candy.png",
+          "width": 1440,
+          "height": 4122,
+          "bytes": 454347,
+          "sha256": "9608f8db24f7528a566a9bae2d842d30941735fa252ad5a872d0931a2cbc04ab"
+        },
+        {
+          "scheme": "Forest",
+          "file": "reports/screenshots/komponenten/forest.png",
+          "width": 1440,
+          "height": 4122,
+          "bytes": 440908,
+          "sha256": "2e4b5f81929f8f8cf8975c1cb01c4856469f7293a68a0a54a474d02dd24e34fc"
+        },
+        {
+          "scheme": "Galaxy",
+          "file": "reports/screenshots/komponenten/galaxy.png",
+          "width": 1440,
+          "height": 4122,
+          "bytes": 450532,
+          "sha256": "1d374b85b9ed1c7dce1903f007b10b01519544e45484b8e4b864370fb9b98b00"
+        },
+        {
+          "scheme": "Orange",
+          "file": "reports/screenshots/komponenten/orange.png",
+          "width": 1440,
+          "height": 4122,
+          "bytes": 445588,
+          "sha256": "71525fb69484db0c872c2f9a1231c05829d3b06fe9637980124ef85b012eabc8"
+        },
+        {
+          "scheme": "Sky",
+          "file": "reports/screenshots/komponenten/sky.png",
+          "width": 1440,
+          "height": 4122,
+          "bytes": 456759,
+          "sha256": "d1b21b2ecb82ba3967d1a8e21f82955a62fb19e26d39ecea6e1f76080aab2328"
+        },
+        {
+          "scheme": "Sunrise",
+          "file": "reports/screenshots/komponenten/sunrise.png",
+          "width": 1440,
+          "height": 4122,
+          "bytes": 449737,
+          "sha256": "48c22976164f8bb982f99dab9fe44fa66be007e76aa3fa9155ce30b7c715b1d3"
+        },
+        {
+          "scheme": "Dialog (Base)",
+          "file": "reports/screenshots/komponenten/dialog-base.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 152941,
+          "sha256": "d092af574e152477099d41a22ba0bff6f522db180f67713e0ee2c7d18f2e8edd"
+        },
+        {
+          "scheme": "Flyout (Base)",
+          "file": "reports/screenshots/komponenten/flyout-base.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 98064,
+          "sha256": "8aedda7b68807f9caefe533be2f2ec181e0ed0f8e734bdd83c81ce54ea87dc26"
+        }
+      ],
+      "contrast": [
+        {
+          "scheme": "Base",
+          "measured": 170,
+          "showcase": 152,
+          "dialog": 5,
+          "flyout": 13,
+          "failures": 0,
+          "minRatio": 4.96,
+          "failureSamples": []
+        },
+        {
+          "scheme": "Cotton-candy",
+          "measured": 170,
+          "showcase": 152,
+          "dialog": 5,
+          "flyout": 13,
+          "failures": 0,
+          "minRatio": 4.63,
+          "failureSamples": []
+        },
+        {
+          "scheme": "Forest",
+          "measured": 170,
+          "showcase": 152,
+          "dialog": 5,
+          "flyout": 13,
+          "failures": 0,
+          "minRatio": 6.74,
+          "failureSamples": []
+        },
+        {
+          "scheme": "Galaxy",
+          "measured": 170,
+          "showcase": 152,
+          "dialog": 5,
+          "flyout": 13,
+          "failures": 0,
+          "minRatio": 4.58,
+          "failureSamples": []
+        },
+        {
+          "scheme": "Orange",
+          "measured": 170,
+          "showcase": 152,
+          "dialog": 5,
+          "flyout": 13,
+          "failures": 0,
+          "minRatio": 4.67,
+          "failureSamples": []
+        },
+        {
+          "scheme": "Sky",
+          "measured": 170,
+          "showcase": 152,
+          "dialog": 5,
+          "flyout": 13,
+          "failures": 0,
+          "minRatio": 4.73,
+          "failureSamples": []
+        },
+        {
+          "scheme": "Sunrise",
+          "measured": 170,
+          "showcase": 152,
+          "dialog": 5,
+          "flyout": 13,
+          "failures": 0,
+          "minRatio": 5.12,
+          "failureSamples": []
+        }
+      ],
+      "keyboard": {
+        "focusInsideDialog": true,
+        "focusReturned": true,
+        "flyoutOpenOk": true,
+        "flyoutClosedOk": true
+      },
+      "network": {
+        "requestCount": 7,
+        "hosts": [
+          "127.0.0.1:55629"
+        ],
+        "external": []
+      },
+      "consoleErrors": []
+    },
+    "browserChecks": {
+      "sevenSchemes": true,
+      "tokenBinding": true,
+      "fontLoaded": true,
+      "contrast": true,
+      "contrastPositions": 1190,
+      "minContrast": 4.58,
+      "keyboard": true,
+      "noExternalRequests": true,
+      "noBrowserErrors": true
+    }
+  },
+  "screenshotDir": "reports/screenshots/komponenten",
+  "limitations": [
+    "Browser-Prüfung nutzt die gebaute Oberfläche mit lokaler Prüf-Bridge anstelle der Rust-Tauri-Brücke.",
+    "Die Komponenten sind in einer Showcase-Route dargestellt; die endgültige Einbindung in Rahmen/Navigation/Ansichten folgt P04-05 ff. (F4/F5).",
+    "Die Kontrastmessung prüft die dargestellten Komponentenpositionen; weitere App-Positionen folgen in P04-06 bis P04-11.",
+    "Keine Aussage zu echter Windows-DPI-Skalierung (T-02), Tray (T-01) oder Screenreader (ACC-10)."
+  ],
+  "browser": {
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "browser": "Chrome/159.0.8154.112"
+  },
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": [],
+    "ok": true
+  }
+}

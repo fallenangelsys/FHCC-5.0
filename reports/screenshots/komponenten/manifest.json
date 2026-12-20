@@ -1,0 +1,83 @@
+{
+  "schema": "fhcc5.p04-04.component-screenshots/v1",
+  "generatedAt": "2026-12-20T01:55:10.500Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "note": "Gebaute Desktop-Oberfläche (#/components) mit lokaler Prüf-Bridge; synthetische Daten, keine echten Engine-/Discord-Daten.",
+  "shots": [
+    {
+      "scheme": "Base",
+      "file": "reports/screenshots/komponenten/base.png",
+      "width": 1440,
+      "height": 4122,
+      "bytes": 451268,
+      "sha256": "2ac5bb22efc5080a9c446803c0e3f08ba881165914d8201431849a4aca83c1d2"
+    },
+    {
+      "scheme": "Cotton-candy",
+      "file": "reports/screenshots/komponenten/cotton-candy.png",
+      "width": 1440,
+      "height": 4122,
+      "bytes": 454347,
+      "sha256": "9608f8db24f7528a566a9bae2d842d30941735fa252ad5a872d0931a2cbc04ab"
+    },
+    {
+      "scheme": "Forest",
+      "file": "reports/screenshots/komponenten/forest.png",
+      "width": 1440,
+      "height": 4122,
+      "bytes": 440908,
+      "sha256": "2e4b5f81929f8f8cf8975c1cb01c4856469f7293a68a0a54a474d02dd24e34fc"
+    },
+    {
+      "scheme": "Galaxy",
+      "file": "reports/screenshots/komponenten/galaxy.png",
+      "width": 1440,
+      "height": 4122,
+      "bytes": 450532,
+      "sha256": "1d374b85b9ed1c7dce1903f007b10b01519544e45484b8e4b864370fb9b98b00"
+    },
+    {
+      "scheme": "Orange",
+      "file": "reports/screenshots/komponenten/orange.png",
+      "width": 1440,
+      "height": 4122,
+      "bytes": 445588,
+      "sha256": "71525fb69484db0c872c2f9a1231c05829d3b06fe9637980124ef85b012eabc8"
+    },
+    {
+      "scheme": "Sky",
+      "file": "reports/screenshots/komponenten/sky.png",
+      "width": 1440,
+      "height": 4122,
+      "bytes": 456759,
+      "sha256": "d1b21b2ecb82ba3967d1a8e21f82955a62fb19e26d39ecea6e1f76080aab2328"
+    },
+    {
+      "scheme": "Sunrise",
+      "file": "reports/screenshots/komponenten/sunrise.png",
+      "width": 1440,
+      "height": 4122,
+      "bytes": 449737,
+      "sha256": "48c22976164f8bb982f99dab9fe44fa66be007e76aa3fa9155ce30b7c715b1d3"
+    },
+    {
+      "scheme": "Dialog (Base)",
+      "file": "reports/screenshots/komponenten/dialog-base.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 152941,
+      "sha256": "d092af574e152477099d41a22ba0bff6f522db180f67713e0ee2c7d18f2e8edd"
+    },
+    {
+      "scheme": "Flyout (Base)",
+      "file": "reports/screenshots/komponenten/flyout-base.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 98064,
+      "sha256": "8aedda7b68807f9caefe533be2f2ec181e0ed0f8e734bdd83c81ce54ea87dc26"
+    }
+  ]
+}
