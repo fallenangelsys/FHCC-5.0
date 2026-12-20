@@ -33,16 +33,21 @@ wurden auf demselben Branch ausschließlich in der Dokumentation umgesetzt:
 
 1. **Zustandsproben:** Einheitlich **30 Zustandsproben je Theme** (26
    interaktive Proben: 9 Hover, 9 Fokus, 8 Aktiv; 4 Flyout-Proben: 2 Hover,
-   2 Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
-   11 Fokus, 10 Aktiv, 2 Flyout-Hover, 2 Flyout-Fokus). Zusammen mit den
-   übrigen Positionen ergeben sich unverändert 216 Messungen je Theme und
-   1.512 Messungen insgesamt.
+   2    Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
+   11 Fokus, 10 Aktiv, 2 Flyout-Hover, 2 Flyout-Fokus). Je Theme ergeben
+   sich damit **216 Messungen**: 162 Showcase, 5 Dialog, 13 Flyout und
+   36 Zustandsmessungen; über sieben Themes sind das **7 × 216 = 1.512
+   Messungen** (0 Fehler).
 2. **Disabled-Beschreibung:** Button, Icon, Suche und Schalter nutzen
    `--fh-soft`/`--fh-on-panel-muted` mit `opacity: 1`. Tabs und Kategorien
    behalten ihren transparenten bzw. umgebenden Token-Hintergrund und setzen
    `color: var(--fh-on-panel-muted)` sowie `opacity: 1`. Alle
    Disabled-Positionen bestehen die Kontrastmessung.
 
+Zusätzlich wurde der in der Gegenprüfung bemerkte Widerspruch in Prüfplan
+VIS-02 anhand der Rohdaten korrigiert: je Theme 216 Messungen aus 162 Showcase,
+5 Dialog, 13 Flyout und 36 Zustandsmessungen, insgesamt 1.512 über sieben
+Themes.
 Es wurden **keine** Änderungen an Anwendungscode, Design-Master,
 Design-Tokens, Tests oder Prüfverfahren vorgenommen. Patch, Dateimanifest und
 die betroffenen Berichte/Statusstellen wurden konsistent aktualisiert.

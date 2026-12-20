@@ -272,7 +272,7 @@ verbindlich als Option A bestätigt.
 | REV-09 | behoben | `validateContrastCompleteness`; COMP-BR-03; Node-Tests |
 | REV-10 | behoben | Alpha-/Opacity-/Gradient-Fehlerbehandlung; COMP-BR-03/07; Rohdaten `errors` |
 | REV-11 | behoben | Freeze inkl. `::backdrop`; COMP-BR-10; 16/16 byte-identische Screenshots in `P04-04-screenshot-repro.json` |
-| REV-12 | behoben; redaktionell korrigiert | Prüfbericht/Matrizen/Statusstellen auf tatsächlichen Umfang korrigiert (19/19, 1.512, 16 Screenshots, 30 Zustandsproben mit 36 Zustandsmessungen je Theme) |
+| REV-12 | behoben; redaktionell korrigiert | Prüfbericht/Matrizen/Statusstellen/Prüfplan VIS-02 auf tatsächlichen Umfang korrigiert (19/19, 1.512 = 7 × 216, 16 Screenshots, je Theme 162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30 Zustandsproben) |
 | REV-13 | Master angeglichen; Restpunkte durch Owner als Option A entschieden | Abweichungsmatrix `P04-04-MASTER-ABDECKUNG.md`; Vergleichsaufnahmen in `komponenten-owner-vergleich/`; Owner-Entscheidungen vom 20.12.2026 verbindlich; keine Master-/Token-Änderung |
 | REV-14 | behoben | `html[data-motion="off"]`-Regeln; COMP-BR-09 inkl. Dialog/Backdrop/Toast |
 | REV-15 | behoben | Native `ul`/`li`; COMP-BR-08; Vitest Test 7 |
@@ -300,7 +300,10 @@ verbindlich als Option A bestätigt.
   ([Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
 - **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt); beide
   redaktionellen Auflagen sind umgesetzt (Zustandsproben-Zahl, Disabled-
-  Beschreibung Tabs/Kategorien). **Owner-Abnahme der Komponenten steht aus;**
+  Beschreibung Tabs/Kategorien). Zusätzlich ist die VIS-02-Aufschlüsselung im
+  Prüfplan anhand der Rohdaten korrigiert (je Theme 216: 162 Showcase,
+  5 Dialog, 13 Flyout, 36 Zustandsmessungen; 7 × 216 = 1.512).
+  **Owner-Abnahme der Komponenten steht aus;**
   [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
   [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand (keine
   Selbstfreigabe).

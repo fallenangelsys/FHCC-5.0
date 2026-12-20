@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 3073c12..92189c1 100644
+index 3073c12..acefca8 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -4,11 +4,182 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
+@@ -4,11 +4,193 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
  *Keep a Changelog*; Versionen vor der Technologieentscheidung sind
  Vorabstände ohne Produktrelease.
  
@@ -12,6 +12,17 @@ index 3073c12..92189c1 100644
  Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
  Designabnahme, keine produktive Installation, keine Migration.**
  
++### Runde 13 – P04-04 Prüfplan VIS-02 redaktionell bereinigt (20.12.2026)
++
++Der in der Gegenprüfung bemerkte Widerspruch in Prüfplan VIS-02 wurde anhand
++der Rohdaten korrigiert. Je Theme gelten 216 Messungen: 162 Showcase, 5 Dialog,
++13 Flyout und 36 Zustandsmessungen aus 30 Zustandsproben (26 interaktive +
++4 Flyout); über sieben Themes sind das 7 × 216 = **1.512 Messungen**.
++Abnahmevorlage, Patch und Dateimanifest sowie die betroffenen Berichte und
++Statusstellen wurden aktualisiert. Keine Änderung an Anwendungscode,
++Design-Master, Design-Tokens oder Prüfverfahren. PR #24 bleibt Draft und
++ungemergt; keine Selbstfreigabe; Owner-Abnahme ausstehend; **P04-05+ gesperrt**.
++
 +### Runde 12 – P04-04 redaktionelle Auflagen aus der Gegenprüfung (20.12.2026)
 +
 +Die unabhängige Gegenprüfung von Draft-PR #24 (Head `e700745`) hat P04-04
@@ -3003,7 +3014,7 @@ index 3df734b..d267543 100644
     folgenden Arbeitspaketen nachgewiesen; kein Gate wird übersprungen oder
     eigenständig als abgeschlossen markiert.
 diff --git a/docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md b/docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md
-index 154b4ff..03e7265 100644
+index 154b4ff..ebd45ac 100644
 --- a/docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md
 +++ b/docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md
 @@ -1,6 +1,6 @@
@@ -3019,7 +3030,7 @@ index 154b4ff..03e7265 100644
  | --- | --- | --- | --- | --- |
  | VIS-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | **teilweise:** Token-Modul/Vorschau 364/364 Werte exakt (P04-02); P04-03: gebaute Oberfläche spiegelt 364/364 Variablen + `--fh-label-scrim` je Scheme exakt (`theme-mechanik-checks.json`); Pixelvergleich App-Ebene offen (ab F5/P04-11); F3-AUD-01..04 und F3-NK-01/02 ändern keine Token-Werte |
 -| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); P04-03 prüft nur Theme-Spiegelung, **keine** Kontrastabnahme der Phase-03-Testoberfläche; echte App-Positionen inkl. Sternenfeld/Dialoge/Flyouts **verpflichtend offen** (VIS-02 und ACC-07, F2-AUD-03) |
-+| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); P04-03 prüft nur Theme-Spiegelung, **keine** Kontrastabnahme der Phase-03-Testoberfläche; **P04-04:** Komponenten-Showcase 1.512/1.512 gerenderte Textpositionen in allen 7 Themes bestanden (je 170: 152 Showcase, 5 Dialog, 13 Flyout; 0 Fehler; kleinster Wert 4,58:1 in Galaxy; [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md) §4, [komponenten-checks.json](../reports/phase-04/komponenten-checks.json)); echte App-Positionen inkl. Sternenfeld/Rahmen/Module **verpflichtend offen** (VIS-02 und ACC-07, F2-AUD-03) |
++| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); P04-03 prüft nur Theme-Spiegelung, **keine** Kontrastabnahme der Phase-03-Testoberfläche; **P04-04:** Komponenten-Showcase 1.512/1.512 gerenderte Textpositionen in allen 7 Themes bestanden (je Theme 216: 162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30 Zustandsproben [26 interaktive + 4 Flyout]; 7 × 216 = 1.512 Messungen; 0 Fehler; kleinster Wert 4,58:1 in Galaxy; [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md) §4, [komponenten-checks.json](../reports/phase-04/komponenten-checks.json)); echte App-Positionen inkl. Sternenfeld/Rahmen/Module **verpflichtend offen** (VIS-02 und ACC-07, F2-AUD-03) |
  | VIS-03 | Pixelvergleich Standardansichten | App und Master bei identischem Viewport (1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844), DPR 1, frischem Profil, gestoppter Animation, fixierter Uhrzeit und identischen Inhalten aufnehmen; Pixel-/Struktur-Diff mit Toleranz und Begründung je Abweichung | `visual-diff.json`, Screenshot-Paare | offen |
  | VIS-04 | Pixelvergleich Detailansichten | 33 Moduldetails (Stichprobe mindestens 4 Beispielmodule vollständig, alle 33 auf korrekte Registerzahl), Bot-Profil (5 Register), Serververwaltung (9 Register), Halo, Embed, Website, Accounts, System | Screenshot-Paare | offen |
  | VIS-05 | Farb- und Typografievergleich | 7 Schemes im Vollbild, DM Sans geladen (kein Fallback sichtbar), Überschriftengrößen und Radien stichprobenartig messen | Messprotokoll | offen |
@@ -3392,10 +3403,10 @@ index fcb990e..115c74a 100644
  - Unverändert: Farben/Schriften/Animationen/Token-Werte, keine produktiven
 diff --git a/reports/phase-04/P04-04-ABNAHMEBERICHT.md b/reports/phase-04/P04-04-ABNAHMEBERICHT.md
 new file mode 100644
-index 0000000..33285ec
+index 0000000..8434441
 --- /dev/null
 +++ b/reports/phase-04/P04-04-ABNAHMEBERICHT.md
-@@ -0,0 +1,232 @@
+@@ -0,0 +1,238 @@
 +# FHCC 5.0 – Abnahmebericht P04-04 Komponentenbibliothek
 +
 +Stand: 20.12.2026 · Phase 04 · **Owner-Entscheidungen verbindlich bestätigt
@@ -3484,7 +3495,7 @@ index 0000000..33285ec
 +| REV-09 | bestätigt behoben | `validateContrastCompleteness`: 7 Themes erwartet, exakte Sollzahlen je Kontext, Endlichkeit, `pass`-Konsistenz, Pflichtzustände; leere/unvollständige/nicht endliche Mengen nie PASS (Node-Tests); Lauf: `validation.ok: true`, 0 Fehler |
 +| REV-10 | bestätigt behoben | Ungültige/nicht unterstützte Farben, `background-image`/Gradients und fehlende solide Hintergründe werden als Fehler erfasst; Alpha-/Opacity-Komposition; Rohdaten: 0 Fehler in 1.512 Messungen |
 +| REV-11 | bestätigt behoben | Freeze für `*, *::before, *::after, *::backdrop`; geschlossene Overlays unsichtbar (`visibility: hidden`, `opacity: 0`, `aria-hidden="true"`, `inert`) in allen 7 Themes und am Ende; zwei Läufe: **16/16 Screenshots byte-identisch**, Manifest konsistent, Prüfungen/Kontrast stabil |
-+| REV-12 | bestätigt behoben; redaktionell korrigiert | Prüfbericht, Zustandsmatrix, Komponentenmatrix und Prüfstand nennen exakt 19/19 Prüfungen, 1.512 Messungen, 16 Screenshots und 30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit 36 Zustandsmessungen; Sichtprüfungsumfang ist benannt |
++| REV-12 | bestätigt behoben; redaktionell korrigiert | Prüfbericht, Zustandsmatrix, Komponentenmatrix, Prüfstand und Prüfplan VIS-02 nennen exakt 19/19 Prüfungen, 1.512 Messungen (je Theme 216: 162 Showcase, 5 Dialog, 13 Flyout, 36 Zustandsmessungen), 16 Screenshots und 30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit 36 Zustandsmessungen; Sichtprüfungsumfang ist benannt |
 +| REV-13 | bestätigt; Abweichungen durch Owner entschieden | Vollständige Abweichungsmatrix in `P04-04-MASTER-ABDECKUNG.md`; verbleibende Punkte Fokusrahmen, Disabled-Darstellung und Dialog-Schließphase am 20.12.2026 als Option A bestätigt; Disabled-Beschreibung für Tabs/Kategorien präzisiert; BEO-01 ohne Abweichung; keine Master-/Token-Änderung; Vergleichsaufnahmen vorhanden |
 +| REV-14 | bestätigt behoben | Bei `html[data-motion="off"]`: Übergänge `0s` für Button/Icon/Suche/Tab/Kategorie/Kachel/Flyout/Flyout-Link/Schalter (`::after`); Hover-/Aktiv-Transformationen `none`; Dialog-, Backdrop- und Toast-Animation `none`; Browser `motionOff: true` |
 +| REV-15 | bestätigt behoben | `List`/`ListRow` rendern `UL` mit 3 `LI` ohne Rollen-Ersatz; Browser `listSemantics: {tag: "UL", role: null, items: ["LI","LI","LI"]}`; Vitest Test 7 |
@@ -3626,14 +3637,20 @@ index 0000000..33285ec
 +3. **Nachweise:** `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json`
 +   wurden konsistent neu erzeugt; die Abnahmevorlage
 +   [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md) wurde erstellt.
-+4. **Grenzen:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
++4. **VIS-02-Aufschlüsselung korrigiert:** Der in der Gegenprüfung bemerkte
++   Widerspruch in `docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md` VIS-02 wurde anhand
++   der Rohdaten bereinigt. Dort stehen jetzt je Theme 216 Messungen aus
++   162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30
++   Zustandsproben (26 interaktive + 4 Flyout) sowie insgesamt
++   7 × 216 = 1.512 Messungen; alle sieben Themes sind bestätigt.
++5. **Grenzen:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
 +   P04-05+ bleibt bis zur ausdrücklichen Owner-Freigabe gesperrt.
 diff --git a/reports/phase-04/P04-04-ABNAHMEVORLAGE.md b/reports/phase-04/P04-04-ABNAHMEVORLAGE.md
 new file mode 100644
-index 0000000..61426c5
+index 0000000..2f96029
 --- /dev/null
 +++ b/reports/phase-04/P04-04-ABNAHMEVORLAGE.md
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,108 @@
 +# FHCC 5.0 – Abnahmevorlage P04-04 Komponentenbibliothek
 +
 +Stand: 20.12.2026 · Phase 04 · **Owner-Abnahme ausstehend** · **keine
@@ -3669,16 +3686,21 @@ index 0000000..61426c5
 +
 +1. **Zustandsproben:** Einheitlich **30 Zustandsproben je Theme** (26
 +   interaktive Proben: 9 Hover, 9 Fokus, 8 Aktiv; 4 Flyout-Proben: 2 Hover,
-+   2 Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
-+   11 Fokus, 10 Aktiv, 2 Flyout-Hover, 2 Flyout-Fokus). Zusammen mit den
-+   übrigen Positionen ergeben sich unverändert 216 Messungen je Theme und
-+   1.512 Messungen insgesamt.
++   2    Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
++   11 Fokus, 10 Aktiv, 2 Flyout-Hover, 2 Flyout-Fokus). Je Theme ergeben
++   sich damit **216 Messungen**: 162 Showcase, 5 Dialog, 13 Flyout und
++   36 Zustandsmessungen; über sieben Themes sind das **7 × 216 = 1.512
++   Messungen** (0 Fehler).
 +2. **Disabled-Beschreibung:** Button, Icon, Suche und Schalter nutzen
 +   `--fh-soft`/`--fh-on-panel-muted` mit `opacity: 1`. Tabs und Kategorien
 +   behalten ihren transparenten bzw. umgebenden Token-Hintergrund und setzen
 +   `color: var(--fh-on-panel-muted)` sowie `opacity: 1`. Alle
 +   Disabled-Positionen bestehen die Kontrastmessung.
 +
++Zusätzlich wurde der in der Gegenprüfung bemerkte Widerspruch in Prüfplan
++VIS-02 anhand der Rohdaten korrigiert: je Theme 216 Messungen aus 162 Showcase,
++5 Dialog, 13 Flyout und 36 Zustandsmessungen, insgesamt 1.512 über sieben
++Themes.
 +Es wurden **keine** Änderungen an Anwendungscode, Design-Master,
 +Design-Tokens, Tests oder Prüfverfahren vorgenommen. Patch, Dateimanifest und
 +die betroffenen Berichte/Statusstellen wurden konsistent aktualisiert.
@@ -3886,10 +3908,10 @@ index 0000000..3df3d6e
 +Komponenten ausstehend; **P04-05+ gesperrt**.
 diff --git a/reports/phase-04/P04-04-COMMIT-PR-PLAN.md b/reports/phase-04/P04-04-COMMIT-PR-PLAN.md
 new file mode 100644
-index 0000000..9fc3ff7
+index 0000000..60b8361
 --- /dev/null
 +++ b/reports/phase-04/P04-04-COMMIT-PR-PLAN.md
-@@ -0,0 +1,117 @@
+@@ -0,0 +1,125 @@
 +# P04-04 – Commit-, Push- und PR-Nachweis
 +
 +Stand: 20.12.2026 · Branch:
@@ -3965,6 +3987,14 @@ index 0000000..9fc3ff7
 +aktualisiert. Keine Änderung an Anwendungscode, Design-Master, Design-Tokens,
 +Tests oder Prüfverfahren; derselbe Branch, kein Force-Push, PR #24 bleibt
 +Draft und ungemergt.
++
++**Redaktioneller Abschluss-Commit (20.12.2026):** Der festgestellte
++Widerspruch in Prüfplan VIS-02 wird anhand der Rohdaten korrigiert: je Theme
++216 Messungen aus 162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen
++aus 30 Zustandsproben, insgesamt 7 × 216 = 1.512 Messungen. Dabei werden
++Abnahmevorlage, Patch und Dateimanifest aktualisiert; keine Änderung an
++Anwendungscode, Design-Master, Design-Tokens, Tests oder Prüfverfahren;
++derselbe Branch, kein Force-Push, PR #24 bleibt Draft.
 +
 +## 4. Pull Request #24
 +
@@ -4268,10 +4298,10 @@ index 0000000..c904329
 +steht aus.
 diff --git a/reports/phase-04/P04-04-PRUEFBERICHT.md b/reports/phase-04/P04-04-PRUEFBERICHT.md
 new file mode 100644
-index 0000000..0dafd1b
+index 0000000..b6883f6
 --- /dev/null
 +++ b/reports/phase-04/P04-04-PRUEFBERICHT.md
-@@ -0,0 +1,351 @@
+@@ -0,0 +1,354 @@
 +# FHCC 5.0 – Prüfbericht P04-04 Komponentenbibliothek
 +
 +Stand: 20.12.2026 · Phase 04 · **P04-04 nachgebessert; Owner-Entscheidungen
@@ -4546,7 +4576,7 @@ index 0000000..0dafd1b
 +| REV-09 | behoben | `validateContrastCompleteness`; COMP-BR-03; Node-Tests |
 +| REV-10 | behoben | Alpha-/Opacity-/Gradient-Fehlerbehandlung; COMP-BR-03/07; Rohdaten `errors` |
 +| REV-11 | behoben | Freeze inkl. `::backdrop`; COMP-BR-10; 16/16 byte-identische Screenshots in `P04-04-screenshot-repro.json` |
-+| REV-12 | behoben; redaktionell korrigiert | Prüfbericht/Matrizen/Statusstellen auf tatsächlichen Umfang korrigiert (19/19, 1.512, 16 Screenshots, 30 Zustandsproben mit 36 Zustandsmessungen je Theme) |
++| REV-12 | behoben; redaktionell korrigiert | Prüfbericht/Matrizen/Statusstellen/Prüfplan VIS-02 auf tatsächlichen Umfang korrigiert (19/19, 1.512 = 7 × 216, 16 Screenshots, je Theme 162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30 Zustandsproben) |
 +| REV-13 | Master angeglichen; Restpunkte durch Owner als Option A entschieden | Abweichungsmatrix `P04-04-MASTER-ABDECKUNG.md`; Vergleichsaufnahmen in `komponenten-owner-vergleich/`; Owner-Entscheidungen vom 20.12.2026 verbindlich; keine Master-/Token-Änderung |
 +| REV-14 | behoben | `html[data-motion="off"]`-Regeln; COMP-BR-09 inkl. Dialog/Backdrop/Toast |
 +| REV-15 | behoben | Native `ul`/`li`; COMP-BR-08; Vitest Test 7 |
@@ -4574,7 +4604,10 @@ index 0000000..0dafd1b
 +  ([Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
 +- **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt); beide
 +  redaktionellen Auflagen sind umgesetzt (Zustandsproben-Zahl, Disabled-
-+  Beschreibung Tabs/Kategorien). **Owner-Abnahme der Komponenten steht aus;**
++  Beschreibung Tabs/Kategorien). Zusätzlich ist die VIS-02-Aufschlüsselung im
++  Prüfplan anhand der Rohdaten korrigiert (je Theme 216: 162 Showcase,
++  5 Dialog, 13 Flyout, 36 Zustandsmessungen; 7 × 216 = 1.512).
++  **Owner-Abnahme der Komponenten steht aus;**
 +  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
 +  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand (keine
 +  Selbstfreigabe).
@@ -4699,10 +4732,10 @@ index 0000000..0520714
 +- Design-Master unverändert: SHA-256 `44ee7baa…c202d`, 348.905 Bytes.
 diff --git a/reports/phase-04/P04-04-UMFANGSAUDIT.md b/reports/phase-04/P04-04-UMFANGSAUDIT.md
 new file mode 100644
-index 0000000..60850d4
+index 0000000..ab91438
 --- /dev/null
 +++ b/reports/phase-04/P04-04-UMFANGSAUDIT.md
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,131 @@
 +# P04-04 – Umfangs- und Unversehrtheitsprüfung
 +
 +Stand: 20.12.2026 · Basis: `main` = `c2ea925b115af58cc23719ecd6dc46913f1ebaed`;
@@ -4793,7 +4826,8 @@ index 0000000..60850d4
 +### 2.4 Redaktioneller Folge-Commit nach unabhängiger Gegenprüfung (20.12.2026)
 +
 +Die unabhängige Gegenprüfung von `e700745` hat P04-04 technisch bestätigt und
-+zwei redaktionelle Auflagen benannt. Umgesetzt wurden ausschließlich:
++zwei redaktionelle Auflagen benannt. Umgesetzt wurden ausschließlich diese
++Auflagen sowie die abschließend autorisierte Bereinigung des VIS-02-Widerspruchs:
 +
 +- Korrektur sämtlicher Angaben zu den Zustandsproben in den P04-04-Berichten
 +  und Statusstellen auf 30 Zustandsproben je Theme (26 interaktive + 4 Flyout)
@@ -4801,8 +4835,12 @@ index 0000000..60850d4
 +- Präzisierung der Disabled-Beschreibung für Tabs und Kategorien
 +  (transparenter/umgebender Token-Hintergrund, `--fh-on-panel-muted`,
 +  `opacity: 1`);
-+- neue Abnahmevorlage `reports/phase-04/P04-04-ABNAHMEVORLAGE.md`;
-+- NeuErzeugung von `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json` sowie
++- Korrektur der VIS-02-Aufschlüsselung im Prüfplan auf je Theme 216 Messungen
++  (162 Showcase, 5 Dialog, 13 Flyout, 36 Zustandsmessungen) und insgesamt
++  1.512 Messungen über sieben Themes;
++- neue Abnahmevorlage `reports/phase-04/P04-04-ABNAHMEVORLAGE.md` und deren
++  Aktualisierung mit der Messaufschlüsselung;
++- Neuerzeugung von `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json` sowie
 +  Aktualisierung der Statusstellen in `CHANGELOG.md`,
 +  `docs/FHCC-5.0-OFFENE-PUNKTE.md`, `docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md` und
 +  `docs/architecture/FRONTEND.md`.
@@ -4825,8 +4863,8 @@ index 0000000..60850d4
 +
 +**Grenze dieser Prüfung:** Sie ist eine lokale Datei-/Diff-Prüfung, keine
 +unabhängige Kontrolle. Die unabhängige Gegenprüfung hat die Unverändertheit
-+von Design-Master und Anwendungscode auf `e700745` bestätigt; der redaktionelle
-+Folge-Commit ändert nur Dokumentation, Patch und Manifest. Der
++von Design-Master und Anwendungscode auf `e700745` bestätigt; die
++redaktionellen Folge-Commits ändern nur Dokumentation, Patch und Manifest. Der
 +Commit-/Push-/CI-Nachweis wird nach Ausführung im
 +[Prüfbericht §10](P04-04-PRUEFBERICHT.md) und im PR #24 dokumentiert.
 diff --git a/reports/phase-04/P04-04-ZUSTANDSMATRIX.md b/reports/phase-04/P04-04-ZUSTANDSMATRIX.md

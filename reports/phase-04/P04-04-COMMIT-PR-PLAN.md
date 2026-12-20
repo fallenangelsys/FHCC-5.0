@@ -74,6 +74,14 @@ aktualisiert. Keine Änderung an Anwendungscode, Design-Master, Design-Tokens,
 Tests oder Prüfverfahren; derselbe Branch, kein Force-Push, PR #24 bleibt
 Draft und ungemergt.
 
+**Redaktioneller Abschluss-Commit (20.12.2026):** Der festgestellte
+Widerspruch in Prüfplan VIS-02 wird anhand der Rohdaten korrigiert: je Theme
+216 Messungen aus 162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen
+aus 30 Zustandsproben, insgesamt 7 × 216 = 1.512 Messungen. Dabei werden
+Abnahmevorlage, Patch und Dateimanifest aktualisiert; keine Änderung an
+Anwendungscode, Design-Master, Design-Tokens, Tests oder Prüfverfahren;
+derselbe Branch, kein Force-Push, PR #24 bleibt Draft.
+
 ## 4. Pull Request #24
 
 - **Status:** Draft (unverändert); keine Freigabe, kein Merge.

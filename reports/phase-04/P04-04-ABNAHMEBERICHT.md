@@ -86,7 +86,7 @@ diese Dokumentation enthält keine Selbstfreigabe.
 | REV-09 | bestätigt behoben | `validateContrastCompleteness`: 7 Themes erwartet, exakte Sollzahlen je Kontext, Endlichkeit, `pass`-Konsistenz, Pflichtzustände; leere/unvollständige/nicht endliche Mengen nie PASS (Node-Tests); Lauf: `validation.ok: true`, 0 Fehler |
 | REV-10 | bestätigt behoben | Ungültige/nicht unterstützte Farben, `background-image`/Gradients und fehlende solide Hintergründe werden als Fehler erfasst; Alpha-/Opacity-Komposition; Rohdaten: 0 Fehler in 1.512 Messungen |
 | REV-11 | bestätigt behoben | Freeze für `*, *::before, *::after, *::backdrop`; geschlossene Overlays unsichtbar (`visibility: hidden`, `opacity: 0`, `aria-hidden="true"`, `inert`) in allen 7 Themes und am Ende; zwei Läufe: **16/16 Screenshots byte-identisch**, Manifest konsistent, Prüfungen/Kontrast stabil |
-| REV-12 | bestätigt behoben; redaktionell korrigiert | Prüfbericht, Zustandsmatrix, Komponentenmatrix und Prüfstand nennen exakt 19/19 Prüfungen, 1.512 Messungen, 16 Screenshots und 30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit 36 Zustandsmessungen; Sichtprüfungsumfang ist benannt |
+| REV-12 | bestätigt behoben; redaktionell korrigiert | Prüfbericht, Zustandsmatrix, Komponentenmatrix, Prüfstand und Prüfplan VIS-02 nennen exakt 19/19 Prüfungen, 1.512 Messungen (je Theme 216: 162 Showcase, 5 Dialog, 13 Flyout, 36 Zustandsmessungen), 16 Screenshots und 30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit 36 Zustandsmessungen; Sichtprüfungsumfang ist benannt |
 | REV-13 | bestätigt; Abweichungen durch Owner entschieden | Vollständige Abweichungsmatrix in `P04-04-MASTER-ABDECKUNG.md`; verbleibende Punkte Fokusrahmen, Disabled-Darstellung und Dialog-Schließphase am 20.12.2026 als Option A bestätigt; Disabled-Beschreibung für Tabs/Kategorien präzisiert; BEO-01 ohne Abweichung; keine Master-/Token-Änderung; Vergleichsaufnahmen vorhanden |
 | REV-14 | bestätigt behoben | Bei `html[data-motion="off"]`: Übergänge `0s` für Button/Icon/Suche/Tab/Kategorie/Kachel/Flyout/Flyout-Link/Schalter (`::after`); Hover-/Aktiv-Transformationen `none`; Dialog-, Backdrop- und Toast-Animation `none`; Browser `motionOff: true` |
 | REV-15 | bestätigt behoben | `List`/`ListRow` rendern `UL` mit 3 `LI` ohne Rollen-Ersatz; Browser `listSemantics: {tag: "UL", role: null, items: ["LI","LI","LI"]}`; Vitest Test 7 |
@@ -228,5 +228,11 @@ Prüfverfahren.
 3. **Nachweise:** `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json`
    wurden konsistent neu erzeugt; die Abnahmevorlage
    [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md) wurde erstellt.
-4. **Grenzen:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
+4. **VIS-02-Aufschlüsselung korrigiert:** Der in der Gegenprüfung bemerkte
+   Widerspruch in `docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md` VIS-02 wurde anhand
+   der Rohdaten bereinigt. Dort stehen jetzt je Theme 216 Messungen aus
+   162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30
+   Zustandsproben (26 interaktive + 4 Flyout) sowie insgesamt
+   7 × 216 = 1.512 Messungen; alle sieben Themes sind bestätigt.
+5. **Grenzen:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
    P04-05+ bleibt bis zur ausdrücklichen Owner-Freigabe gesperrt.

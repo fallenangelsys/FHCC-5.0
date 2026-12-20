@@ -88,7 +88,8 @@ Berichten.
 ### 2.4 Redaktioneller Folge-Commit nach unabhängiger Gegenprüfung (20.12.2026)
 
 Die unabhängige Gegenprüfung von `e700745` hat P04-04 technisch bestätigt und
-zwei redaktionelle Auflagen benannt. Umgesetzt wurden ausschließlich:
+zwei redaktionelle Auflagen benannt. Umgesetzt wurden ausschließlich diese
+Auflagen sowie die abschließend autorisierte Bereinigung des VIS-02-Widerspruchs:
 
 - Korrektur sämtlicher Angaben zu den Zustandsproben in den P04-04-Berichten
   und Statusstellen auf 30 Zustandsproben je Theme (26 interaktive + 4 Flyout)
@@ -96,8 +97,12 @@ zwei redaktionelle Auflagen benannt. Umgesetzt wurden ausschließlich:
 - Präzisierung der Disabled-Beschreibung für Tabs und Kategorien
   (transparenter/umgebender Token-Hintergrund, `--fh-on-panel-muted`,
   `opacity: 1`);
-- neue Abnahmevorlage `reports/phase-04/P04-04-ABNAHMEVORLAGE.md`;
-- NeuErzeugung von `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json` sowie
+- Korrektur der VIS-02-Aufschlüsselung im Prüfplan auf je Theme 216 Messungen
+  (162 Showcase, 5 Dialog, 13 Flyout, 36 Zustandsmessungen) und insgesamt
+  1.512 Messungen über sieben Themes;
+- neue Abnahmevorlage `reports/phase-04/P04-04-ABNAHMEVORLAGE.md` und deren
+  Aktualisierung mit der Messaufschlüsselung;
+- Neuerzeugung von `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json` sowie
   Aktualisierung der Statusstellen in `CHANGELOG.md`,
   `docs/FHCC-5.0-OFFENE-PUNKTE.md`, `docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md` und
   `docs/architecture/FRONTEND.md`.
@@ -120,7 +125,7 @@ bleibt Draft und ungemergt; P04-05+ bleibt gesperrt.
 
 **Grenze dieser Prüfung:** Sie ist eine lokale Datei-/Diff-Prüfung, keine
 unabhängige Kontrolle. Die unabhängige Gegenprüfung hat die Unverändertheit
-von Design-Master und Anwendungscode auf `e700745` bestätigt; der redaktionelle
-Folge-Commit ändert nur Dokumentation, Patch und Manifest. Der
+von Design-Master und Anwendungscode auf `e700745` bestätigt; die
+redaktionellen Folge-Commits ändern nur Dokumentation, Patch und Manifest. Der
 Commit-/Push-/CI-Nachweis wird nach Ausführung im
 [Prüfbericht §10](P04-04-PRUEFBERICHT.md) und im PR #24 dokumentiert.

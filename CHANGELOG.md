@@ -9,6 +9,17 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 13 – P04-04 Prüfplan VIS-02 redaktionell bereinigt (20.12.2026)
+
+Der in der Gegenprüfung bemerkte Widerspruch in Prüfplan VIS-02 wurde anhand
+der Rohdaten korrigiert. Je Theme gelten 216 Messungen: 162 Showcase, 5 Dialog,
+13 Flyout und 36 Zustandsmessungen aus 30 Zustandsproben (26 interaktive +
+4 Flyout); über sieben Themes sind das 7 × 216 = **1.512 Messungen**.
+Abnahmevorlage, Patch und Dateimanifest sowie die betroffenen Berichte und
+Statusstellen wurden aktualisiert. Keine Änderung an Anwendungscode,
+Design-Master, Design-Tokens oder Prüfverfahren. PR #24 bleibt Draft und
+ungemergt; keine Selbstfreigabe; Owner-Abnahme ausstehend; **P04-05+ gesperrt**.
+
 ### Runde 12 – P04-04 redaktionelle Auflagen aus der Gegenprüfung (20.12.2026)
 
 Die unabhängige Gegenprüfung von Draft-PR #24 (Head `e700745`) hat P04-04
