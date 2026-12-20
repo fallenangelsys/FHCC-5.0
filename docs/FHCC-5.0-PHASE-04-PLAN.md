@@ -1,11 +1,14 @@
 # FHCC 5.0 – Umsetzungsplan Phase 04 (überarbeitet)
 
-Stand: 19.12.2026 · Phase 03 in `main` gemergt (`1e1a1d5`) · **Designrichtung F1
+Stand: 20.12.2026 · Phase 03 in `main` gemergt (`1e1a1d5`) · **Designrichtung F1
 durch den Owner freigegeben** (Original-HTML als verbindlicher Design-Master) ·
 **F0 bedingt freigegeben am 19.12.2026** (Owner-Entscheidungen A-01 bis A-11,
 Auflagen AUD-01 bis AUD-05) · **F2-Abnahme P04-02 am 19.12.2026 erteilt**
-(Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`, §3.4) · **P04-03
-Theme-Mechanik umgesetzt und vorgelegt, F3 ausstehend; P04-04 ff. gesperrt**
+(Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`, §3.4) · **F3-Teilabnahme
+P04-03 am 20.12.2026 erteilt** (Grundlage `c2ea925`, §3.5; Folgeauflagen
+F3-FOLLOW-01..03) · **P04-04 Komponentenbibliothek umgesetzt und vorgelegt;
+unabhängige Kontrolle und Owner-Abnahme der Komponenten ausstehend; P04-05 ff.
+gesperrt**
 
 Dieser Plan ersetzt den bisherigen Phase-04-Plan. Grundlage ist nicht mehr die
 frühere Vorschau, sondern der unveränderte Design-Master
@@ -94,7 +97,7 @@ Daraus folgt:
 | F0 | **Bedingte Freigabe des überarbeiteten Plans, Designvergleichs, Modulabgleichs, Prüfplans und der Abweichungen A-01 bis A-11 unter Auflagen AUD-01 bis AUD-05** (unabhängige Prüfung + Owner) | dieses Dokument, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md), [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | **bestätigt am 19.12.2026 durch Owner nach unabhängiger Kontrolle von PR #13/Merge `d4c8a89`; ergänzende Auflage AUD-01; Entwicklungsfreigabe ausschließlich P04-02** (§3.3) |
 | F1 | Designrichtung annehmen | Original-HTML als Design-Master | **erteilt am 19.12.2026** (nur Designrichtung) |
 | F2 | Tokens (7 Schemes, DM Sans, Abstände, Radien, Fokus, Bewegung) freigeben | Token-Übersicht, Kontrastwerte inkl. VIS-02 (A-11) | **abgenommen am 19.12.2026 durch Owner** auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`; F2-AUD-01..03 erledigt, VIS-02/ACC-07 an App-Positionen bleiben verpflichtend offen (§3.4) |
-| F3 | Komponenten einzeln freigeben | Komponentenübersicht in der App | ausstehend – P04-03 Theme-Mechanik vorgelegt ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)); Nachbesserungen F3-AUD-01..04 umgesetzt, unabhängige Nachkontrolle ausstehend; P04-04 ff. gesperrt |
+| F3 | Komponenten einzeln freigeben | Komponentenübersicht in der App | **P04-03 Theme-Mechanik am 20.12.2026 F3-teilabgenommen** (Grundlage `c2ea925`; F3-AUD-01..04, F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 nachzuverfolgen; Folgeauflagen F3-FOLLOW-01..03). **P04-04-Komponenten vorgelegt** ([P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md)); unabhängige Kontrolle und Owner-Abnahme der Komponenten ausstehend; P04-05+ gesperrt |
 | F4 | Rahmen, Navigation, Suche, Modulverwaltung, Detailseiten, Editoren, Studios, Serververwaltung, Accounts, System freigeben | Screenshot-Vergleich (S-01 bis S-06), Funktionsprüfungen | ausstehend |
 | F5 | Einbau in `apps/desktop` freigeben | P04-02 bis P04-09 geprüft | ausstehend |
 | F6 | Tray- und DPI-Prüfungen abnehmen (T-01, T-02) | Prüfprotokoll | ausstehend |
@@ -203,6 +206,53 @@ erteilt.
   unverändert; keine Legacy-Migration, Datenbankoptimierung oder Umsetzung
   paralleler IAM-/Core-Engine-/Module-Konzepte.
 
+### 3.5 F3-Teilabnahme P04-03 und Freigabe P04-04 (20.12.2026)
+
+Der Owner hat die **F3-Teilabnahme ausschließlich für P04-03** auf Grundlage
+des unabhängig kontrollierten Stands
+`c2ea925b115af58cc23719ecd6dc46913f1ebaed` erteilt. Die Nachbesserungen
+**F3-AUD-01 bis F3-AUD-04** sowie **F3-NK-01 und F3-NK-02** wurden akzeptiert.
+Die dokumentierten Restrisiken werden für den begrenzten Entwicklungsumfang
+akzeptiert und bleiben verbindlich nachzuverfolgen.
+
+**Verbindliche Folgeauflagen:**
+
+- **F3-FOLLOW-01:** Serverseitige Absicherung gegen Inhaltsänderungen bei
+  identischer Revision vor produktiver Modulkonfigurationsspeicherung.
+  **Offen**, nicht Teil von P04-04.
+- **F3-FOLLOW-02:** Deterministische Tests für Backup-Zwischenfehler, parallele
+  Speichervorgänge und Verbindungsabbrüche vor produktiver Freigabe der
+  Konfigurationsarchitektur. **Offen**, nicht Teil von P04-04.
+- **F3-FOLLOW-03:** Korrektur der dokumentierten Abweichungen bei Screenshot-
+  und Linkanzahlen; Backup-Garantien präzise formulieren. **Umgesetzt** im
+  [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md) und in
+  [CONFIGURATION.md](architecture/CONFIGURATION.md) §3, nachgewiesen im
+  [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md) §8.
+
+**Freigabe ausschließlich P04-04 – Komponentenbibliothek:** Der Owner hat
+P04-04 mit zehn Anforderungen freigegeben (unveränderter Design-Master,
+wiederverwendbare/typisierte/zentral gepflegte Komponenten, alle sieben
+Themes, Tastatur/Fokus/Barrierefreiheit, Lade-/Fehler-/Deaktiviert-/Leerzustände,
+Kontrastprüfungen gemäß A-11, keine eigenen Design-/Animationsänderungen,
+nachvollziehbare Komponentenmatrix mit Tests und visuellen Nachweisen,
+unabhängige Kontrolle und anschließende Owner-Abnahme der Komponenten,
+Erhalt aller offenen Prüfanforderungen).
+
+- **P04-04 vorgelegt:** [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md),
+  [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md),
+  [`komponenten-checks.json`](../reports/phase-04/komponenten-checks.json),
+  Screenshots unter `reports/screenshots/komponenten/`; **unabhängige
+  Kontrolle und Owner-Abnahme der Komponenten ausstehend**. Die Änderungen
+  liegen lokal im Arbeitsbaum (kein Commit/PR/CI-Nachweis).
+- **P04-05 und sämtliche nachfolgenden Arbeitspakete bleiben bis zur
+gesonderten Owner-Freigabe gesperrt.**
+- Weiterhin **verbindlich offen:** F3-FOLLOW-01/02, VIS-01 bis VIS-08 auf
+  Komponenten-/App-Ebene, VIS-02/ACC-07 an späteren App-Positionen, T-01/T-02,
+  echte Tauri-/WebView2-Prüfung, Screenreader ACC-10.
+- Keine Umsetzung der parallel entwickelten IAM-, Core-Engine- oder
+  Modulkonzepte; keine produktiven Discord-Aktionen, Datenbankoptimierung,
+  Legacy-Migration oder Änderungen an der produktiven FHCC-Installation.
+
 ## 4. Arbeitspakete
 
 | ID | Arbeitspaket | Inhalt | Ergebnis | Abnahme |
@@ -210,8 +260,8 @@ erteilt.
 | P04-00 | Sicherung, Analyse und Dokumentation des Masters | Original sichern, SHA-256, Analyse, Vergleich, Modulabgleich, überholte Vorschau kennzeichnen, Vorschau-Server, Galerien, Prüfplan; **F0-Auflagen:** Feldabdeckungsmatrix (AUD-01), deterministischer Testmodus (AUD-02), Versions-Guard (AUD-03), sieben Theme-Referenzen (AUD-04), ID-Namensräume (AUD-05) | Dokumentation und Nachweise dieses Stands | **abgeschlossen** (Dokumentation, keine Implementierung) |
 | P04-01 | Planprüfung und Freigabe F0 | unabhängige Prüfung dieses Plans; Owner entscheidet F0 und A-01 bis A-11; Auflagen AUD-01 bis AUD-05 vorbereiten; unabhängige Kontrolle bestätigt F0-Erfüllung | Freigabevermerk | **abgeschlossen** – F0 am 19.12.2026 bestätigt, P04-02 freigegeben (§3.3) |
 | P04-02 | Design-Tokens aus dem Master | 7 StarryNight-Schemes (je 23 `--spice-*`, 29 `--fh-*`), DM Sans Regular/Bold inkl. Lizenzhinweis, Abstände, Radien, Schatten, Fokus, Bewegungsstufen; Kontrastprüfung an tatsächlich gerenderten Positionen in allen 7 Themes (A-11, VIS-01, VIS-02) | Token-Modul `packages/design-tokens`, Token-Matrix, Vorschau, Screenshots, Prüfbericht | **abgeschlossen; F2 am 19.12.2026 durch Owner abgenommen** (Grundlage `9d6dd58`; F2-AUD-01..03 erledigt, VIS-02/ACC-07 App-Ebene verpflichtend offen) |
-| P04-03 | Scheme- und Bewegungsmechanik | Theme-Auswahlfeld „Design“ mit 7 Schemes, Persistenz, CSS-Spiegelung/Fallback, „Animation an/aus“ inkl. **Persistenz gemäß A-05 Variante B** (dauerhaft speichern und nach Neustart wiederherstellen) über die bestehende Konfigurationsschicht mit Validierung (A-04), `prefers-reduced-motion`, Verhalten gemäß A-09 | Theme-Steuerung mit Tests (F-24, VIS-01) | **umgesetzt und vorgelegt; Nachbesserungen F3-AUD-01..04 und Nachkontrollen F3-NK-01/02 umgesetzt; unabhängige Nachkontrolle und F3-Abnahme ausstehend; P04-04 ff. gesperrt** ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)) |
-| P04-04 | Komponentenbibliothek | Button (primär/sekundär/klein/Icon/Suche/Text), Eingabefelder, Auswahl, Schalter, Status-Chip, Pill, Favoritenstern, Karten, Kacheln, Kategorie-/Register-Schaltfläche, Flyout, Dialog, Toast, Hinweisbox, Leerzustand, Kennzahlen, Listen/Tabellen, Ansichtsumschalter, Datei-Upload | wiederverwendbare Komponenten inkl. Tests | Owner je Komponente (F3) |
+| P04-03 | Scheme- und Bewegungsmechanik | Theme-Auswahlfeld „Design“ mit 7 Schemes, Persistenz, CSS-Spiegelung/Fallback, „Animation an/aus“ inkl. **Persistenz gemäß A-05 Variante B** (dauerhaft speichern und nach Neustart wiederherstellen) über die bestehende Konfigurationsschicht mit Validierung (A-04), `prefers-reduced-motion`, Verhalten gemäß A-09 | Theme-Steuerung mit Tests (F-24, VIS-01) | **F3-Teilabnahme am 20.12.2026 erteilt** (Grundlage `c2ea925`; F3-AUD-01..04 und F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 nachzuverfolgen; Folgeauflagen F3-FOLLOW-01..03) ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)) |
+| P04-04 | Komponentenbibliothek | Button (primär/sekundär/klein/Icon/Suche/Text), Eingabefelder, Auswahl, Schalter, Status-Chip, Pill, Favoritenstern, Karten, Kacheln, Kategorie-/Register-Schaltfläche, Flyout, Dialog, Toast, Hinweisbox, Leerzustand, Kennzahlen, Listen/Tabellen, Ansichtsumschalter, Datei-Upload | wiederverwendbare Komponenten inkl. Tests | **umgesetzt und vorgelegt; unabhängige Kontrolle und Owner-Abnahme der Komponenten ausstehend; P04-05+ gesperrt** ([P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md)) |
 | P04-05 | StarryNight und Animationen | Himmelverlauf, Canvas-Sterne (`ceil(w×h/4000)`, DPR), 4 Twinkle-Ebenen, Glows, 4 WAAPI-Sternschnuppen, Pause bei verborgenem Tab, ResizeObserver, Schalter, reduzierte Bewegung; Leistungsmessung nach §6; **deterministischer Testmodus AUD-02** (Seed, Animationen bei definierter Zeit eingefroren, keine Änderung am regulären Erscheinungsbild) für Screenshot-Vergleiche | Animationsbausteine, `reports/phase-04/animation-budget.json`, deterministischer Screenshot-Nachweis | Owner (F4) |
 | P04-06 | Rahmen, Navigation und Suche | Horizontale Kopfleiste mit Marke, 6 Hauptnavigationseinträge, 3 Flyouts (9/6/2 Einträge, Hover/Klick/Pfeiltaste/Escape/Schleier), Brotkrume, Kopfzeile „DESIGNVORSCHAU“ + „Suchen Strg K“, Fußzeile **mit dynamischer Version (AUD-03)**, Globalsuche (49 Ziele, max. 25 Treffer), Alt+1…Alt+5, Fokusführung, barrierefreier Skip-Link nach A-06 (ohne Änderung des regulären Erscheinungsbilds) | Navigationsrahmen mit Tests (VER-01 bis VER-05) | Owner (F4) |
 | P04-07 | Modulverwaltung, Favoriten und Detailseiten | Katalog (33 Module, Binding-Daten gemäß A-01, alle 521 Katalogfelder gemäß [Abdeckungsmatrix](../reports/phase-04/FELDABDECKUNGSMATRIX.md) berücksichtigen, Zusammenfassung 24/9, Kategorienleiste, Suche/Status/Sortierung, Karten-/Listenansicht), Favoriten (Fokus bleibt erhalten, Persistenz), 33 Detailseiten mit 105 Registern, 24 Beispielschaltern in 4 Modulen, Standardschalter, Entwurf/Speichern/Zurücksetzen über bestehende Konfigurationsschicht mit Validierung (A-04), Seitenkarten und Querverweise; **tatsächliche Modulstatus anzeigen, simulierte Zustände eindeutig kennzeichnen (A-02)** | Katalog, Favoriten und Detailansichten; Feldabdeckung 521/521 nachgewiesen | Owner (F4) |
@@ -389,12 +439,20 @@ Der vollständige Prüfplan mit IDs, Status und Nachweisen steht in
 
 ## 11. Nächster Schritt
 
-1. Die unabhängige Nachkontrolle prüft die Nachbesserungen **F3-AUD-01..04**
-   und die Nachkontrollen **F3-NK-01/02** an P04-03 anhand des
-   [P04-03-Prüfberichts](../reports/phase-04/P04-03-PRUEFBERICHT.md), der
-   Nachweise und der CI; der Owner entscheidet über **F3**.
-2. **Bis zu dieser Freigabe bleibt P04-04 und alles Weitere gesperrt.**
-3. VIS-02/ACC-07 an späteren App-Positionen sowie VIS-01 bis VIS-08 auf
+1. Die unabhängige Kontrolle prüft **P04-04 – Komponentenbibliothek** anhand
+   des [P04-04-Prüfberichts](../reports/phase-04/P04-04-PRUEFBERICHT.md), der
+   [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md), der
+   Nachweise und der Screenshots; der Owner entscheidet anschließend über die
+   **Abnahme der Komponenten**. Ein Commit/Pull-Request/CI-Nachweis zu P04-04
+   liegt noch nicht vor und wird gesondert beauftragt.
+2. **P04-05 und sämtliche nachfolgenden Arbeitspakete bleiben bis zur
+gesonderten Owner-Freigabe gesperrt.**
+3. **Verbindlich nachzuverfolgen:** F3-FOLLOW-01 (serverseitige Absicherung
+   bei identischer Revision vor produktiver Modulkonfigurationsspeicherung)
+   und F3-FOLLOW-02 (deterministische Tests für Backup-Zwischenfehler,
+   parallele Speichervorgänge und Verbindungsabbrüche vor produktiver Freigabe
+   der Konfigurationsarchitektur); F3-FOLLOW-03 ist umgesetzt.
+4. VIS-02/ACC-07 an späteren App-Positionen sowie VIS-01 bis VIS-08 auf
    Komponenten-/App-Ebene bleiben verpflichtend offen und werden in den
    folgenden Arbeitspaketen nachgewiesen; kein Gate wird übersprungen oder
    eigenständig als abgeschlossen markiert.

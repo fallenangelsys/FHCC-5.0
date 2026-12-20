@@ -1,8 +1,11 @@
 # FHCC 5.0 – Prüfbericht P04-03 Theme-Mechanik
 
-Stand: 19.12.2026 · Phase 04 · **P04-03 umgesetzt; Nachbesserungen F3-AUD-01..04
-und Nachkontrollen F3-NK-01/02 umgesetzt und zur unabhängigen Nachkontrolle
-vorgelegt** · **F3-Abnahme ausstehend** · **P04-04 ff. gesperrt**
+Stand: 19.12.2026 (Bericht), Nachtrag 20.12.2026 · Phase 04 · **P04-03
+umgesetzt; Nachbesserungen F3-AUD-01..04 und Nachkontrollen F3-NK-01/02
+umgesetzt** · **F3-Teilabnahme durch Owner am 20.12.2026 erteilt** (Grundlage
+`c2ea925`; Restrisiken R-01..R-03 akzeptiert und verbindlich nachzuverfolgen;
+F3-FOLLOW-01/02 offen; F3-FOLLOW-03 umgesetzt) · **P04-04 vorgelegt, P04-05+
+gesperrt**
 
 Bezug: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §3.4/§4,
 [Prüfplan](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) (VIS-01, VIS-02, F-23,
@@ -97,7 +100,9 @@ IAM-/Core-Engine-/Module-Konzepte, kein P04-04+.
   simuliert App-/Engine-Antworten im Speicher, keine Netzwerk-/Discord-Aktion).
 - `scripts/check-theme-mechanism.mjs`: statische Prüfungen + Chrome-Headless-
   Prüfung der gebauten Oberfläche (`apps/desktop/dist`), Ausgabe
-  [`theme-mechanik-checks.json`](theme-mechanik-checks.json) und 8 Screenshots.
+  [`theme-mechanik-checks.json`](theme-mechanik-checks.json) und 10 Screenshots
+  (7 Themes, Einstellungen, Offline- und Ladeanzeige; F3-NK-02 ergänzte die
+  letzten beiden; Anzahl mit F3-FOLLOW-03 korrigiert).
 - `package.json`: Skript `theme:check`.
 
 ## 3. Testnachweise
@@ -452,6 +457,14 @@ unabhängige Nachkontrolle und F3-Freigabe stehen aus.
   blockiert, keine Temp-Reste) gedeckt; eine Fehlerinjektion genau zwischen
   Backup- und Hauptschreiben ist mit dem Dateisystem-API nicht deterministisch
   möglich und wird deshalb nicht als eigener Test beansprucht.
+- **Grenzen der Backup-Garantie (F3-FOLLOW-03, 20.12.2026 nachgetragen):**
+  [CONFIGURATION.md](../../docs/architecture/CONFIGURATION.md) §3 nennt die
+  Grenzen ausdrücklich: genau eine Sicherungsdatei `config.json.bak` ohne
+  Versionierung/Aufbewahrung älterer Stände; Atomik setzt die Rename-Semantik
+  des Dateisystems voraus; kein Schutz gegen Hardware-/Medienfehler, Viren,
+  externe Dateimanipulation oder Stromausfall während eines Schreibcaches; die
+  Zwischenfehler-Injektion zwischen Backup- und Hauptschreiben ist nicht
+  deterministisch getestet und bleibt als **F3-FOLLOW-02** offen.
 
 ### 8.4 Visuelle Sichtprüfung Offline- und Ladeanzeige
 
@@ -482,7 +495,7 @@ unabhängige Nachkontrolle und F3-Freigabe stehen aus.
 | `npm run typecheck` | grün |
 | `npm run build -w @fhcc5/desktop` | grün |
 | `npm run lint` | 0 Fehler, 4 vorbestehende Warnungen |
-| `check:syntax`, `check:json`, `check:docs`, `check:prototypes`, `check:secrets -- --no-gitleaks` | grün (43 JS-, 54 JSON-Dateien, 59 Markdown-Dateien/530 Links, Secret-Scan sauber) |
+| `check:syntax`, `check:json`, `check:docs`, `check:prototypes`, `check:secrets -- --no-gitleaks` | grün (43 JS-, 54 JSON-Dateien, 59 Markdown-Dateien/534 relative Links, Secret-Scan sauber; Linkzahl mit F3-FOLLOW-03 auf den tatsächlichen Wert des damaligen Laufs korrigiert) |
 | Design-Master | unverändert, SHA-256 `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`, 348.905 Bytes |
 
 - Unverändert: Farben/Schriften/Animationen/Token-Werte, keine produktiven

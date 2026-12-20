@@ -4,10 +4,91 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
 *Keep a Changelog*; Versionen vor der Technologieentscheidung sind
 Vorabstände ohne Produktrelease.
 
-## [Unveröffentlicht] – 2026-12-19
+## [Unveröffentlicht] – 2026-12-20
 
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
+
+### Runde 9 – F3-Teilabnahme P04-03, Folgeauflagen und P04-04 Komponentenbibliothek (20.12.2026)
+
+Der Owner hat die **F3-Teilabnahme ausschließlich für P04-03** auf Grundlage
+von `c2ea925b115af58cc23719ecd6dc46913f1ebaed` erteilt (F3-AUD-01..04 sowie
+F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 für den begrenzten
+Entwicklungsumfang akzeptiert und verbindlich nachzuverfolgen) und
+**ausschließlich P04-04 – Komponentenbibliothek** freigegeben. **F3-FOLLOW-01**
+(serverseitige Absicherung gegen Inhaltsänderungen bei identischer Revision vor
+produktiver Modulkonfigurationsspeicherung) und **F3-FOLLOW-02**
+(deterministische Tests für Backup-Zwischenfehler, parallele Speichervorgänge
+und Verbindungsabbrüche vor produktiver Freigabe der Konfigurationsarchitektur)
+bleiben verbindlich offen und sind nicht Teil von P04-04. **F3-FOLLOW-03** ist
+umgesetzt: P04-03-Prüfbericht korrigiert (10 Screenshots, 534 relative Links
+im damaligen Lauf), Backup-Garantien und ihre Grenzen in
+[CONFIGURATION.md](docs/architecture/CONFIGURATION.md) §3 präzisiert.
+**P04-05 und alle nachfolgenden Arbeitspakete bleiben gesperrt.** Keine
+Änderung am Design-Master, keine produktiven Discord-Aktionen,
+Datenbankoptimierung, Legacy-Migration oder Änderung der produktiven
+FHCC-4.2-Installation.
+
+#### Hinzugefügt
+
+- **Zentrale Komponentenbibliothek `apps/desktop/src/components/ui-kit/`:**
+  typisierte und zentral exportierte Bausteine (`Icon`, `Button`/`IconButton`/
+  `SearchButton`, `Field`/`TextInput`/`TextArea`/`Select`/`Switch`, `Pill`/
+  `StatusChip`/`FavoriteButton`/`StatusDot`, `Card`/`Metric`/`ModuleTile`/
+  `CategoryButton`, `NoticeBox`/`EmptyState`/`Toast`/`RetryAction`, `Dialog`/
+  `Flyout`, `DataTable`/`List`/`ListRow`/`ViewToggle`/`Tabs`/`FileUpload`),
+  tokenbasiertes `ui-kit.css` (24 Tokens, keine Farbwerte, keine externen
+  Ressourcen), `ui.tsx` als Re-Export; alle sieben Themes berücksichtigt.
+- **Showcase-Route `/components`** mit allen Komponenten und Zuständen
+  (Standard, deaktiviert, Busy/Laden, Fehler, Leerzustand) als technische
+  Prüffläche, ausdrücklich keine endgültige Ansicht; Nav-Eintrag
+  „Komponenten“.
+- **Zustände, Tastatur/Fokus, Barrierefreiheit:** sichtbarer Fokus
+  (`:focus-visible`), `aria-busy`, `role="status"`/`role="alert"`,
+  `aria-invalid`, `aria-pressed`/`aria-selected`/`aria-current`/`aria-sort`,
+  Dialog-Fokusfalle/Escape/Fokus-Rückgabe, Flyout mit Pfeiltasten/Home/End/
+  Escape und `inert`/`aria-hidden`, Tabs/ViewToggle mit Pfeiltasten, Switch als
+  Checkbox mit `role="switch"`, reduzierte Bewegung.
+- **Tests:** `apps/desktop/src/Komponenten.test.tsx` (10 Tests);
+  `scripts/check-components.mjs` (`npm run components:check`, 13/13: 7
+  statische + 6 Browserprüfungen mit Chrome Headless, Kontrast A-11 an 1.190
+  gerenderten Textpositionen in 7 Themes, 0 Fehler, kleinster Wert 4,58:1 in
+  Galaxy, Fokus-/Escape-Prüfungen Dialog/Flyout, keine externen Anfragen,
+  9 Screenshots unter `reports/screenshots/komponenten/` inkl. `manifest.json`
+  und Galerie).
+- **Nachweise/Dokumentation:**
+  [P04-04-Prüfbericht](reports/phase-04/P04-04-PRUEFBERICHT.md),
+  [Komponentenmatrix](reports/phase-04/KOMPONENTENMATRIX.md),
+  [komponenten-checks.json](reports/phase-04/komponenten-checks.json);
+  Phase-04-Plan (§3.5, §4, §11), Prüfplan (Teilnachweise VIS-02, VIS-06,
+  F-17..F-19, ACC-01/04/05/06/07/09/12, SEC-09),
+  [OFFENE-PUNKTE](docs/FHCC-5.0-OFFENE-PUNKTE.md) (O-04, O-19, O-20, O-22,
+  neu O-23) und [FRONTEND.md](docs/architecture/FRONTEND.md) aktualisiert.
+
+#### Prüfungen (lokal, 20.12.2026)
+
+- `npm run components:check` **13/13 bestanden** (1.190 Kontrastpositionen,
+  min. 4,58:1, 9 Screenshots); Vitest **101/101** (11 Dateien, inkl.
+  `Komponenten.test.tsx` 10/10); Node **27/27**; Prozess **5/5**;
+  `theme:check` **13/13** (P04-03-Regression, 10 Screenshots, danach
+  Nachweise auf committeten Stand zurückgesetzt); `typecheck`, Vite-Build und
+  `npm run verify` grün; Lint 0 Fehler, 4 vorbestehende Warnungen;
+  Syntax/JSON/Docs/Prototypen/Secret-Scan grün; Design-Master unverändert
+  (SHA-256 `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+  348.905 Bytes).
+- **GitHub/CI:** Für P04-04 liegt noch kein Commit/Pull Request/CI-Nachweis
+  vor; die Änderungen sind lokal im Arbeitsbaum auf Basis `c2ea925`.
+- **Prüfvorbereitung (20.12.2026):** P04-04 vorläufig zur unabhängigen
+  Kontrolle entgegengenommen, keine fachliche Abnahme/Freigabe; Prüfstand
+  gebündelt in [P04-04-PRUEFSTAND.md](reports/phase-04/P04-04-PRUEFSTAND.md)
+  (Git-Diff, Dateimanifest, Master-Abdeckung, Zustandsmatrix, Bridge-Grenzen,
+  Umfangsaudit, Commit-/PR-Plan); Prüfskript um Rohdaten der 1.190
+  Kontrastmessungen erweitert ([P04-04-kontrastmessungen.json](reports/phase-04/P04-04-kontrastmessungen.json));
+  keine App-/Komponentenänderung, kein Commit/Push/PR, P04-05+ gesperrt.
+- **Weiterhin offen:** unabhängige Kontrolle und Owner-Abnahme der
+  Komponenten (F3); F3-FOLLOW-01/02; VIS-01..VIS-08 und ACC-01..ACC-12 auf
+  App-Ebene; Kontraste an späteren App-Positionen (VIS-02/ACC-07); T-01/T-02;
+  echte Tauri-/WebView2- und Screenreader-Prüfung; **P04-05+ gesperrt**.
 
 ### Runde 8 – Nachkontrollen F3-NK-01/02 zu P04-03 (19.12.2026)
 
