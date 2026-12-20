@@ -91,6 +91,11 @@ Tauri-Protokoll ohne Server-Rewrites funktioniert. Routen: `/`, `/modules`,
   Hintergrund, `--fh-on-panel-muted`), Dialog schließt sofort, Schalter-Thumb mit Master-Token
   `--fh-action-ink` (jeweils Option A; Details in
   [P04-04-OWNER-ENTSCHEIDUNGEN.md](../../reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md)).
+- **Owner-Abnahme P04-04:** am 20.12.2026 fachlich abgenommen auf Grundlage
+  `d1dd798` und in `main` gemergt (Merge-Commit `10b7990`); Abnahme nur für
+  P04-04, keine vollständige App-, Barrierefreiheits- oder Performance-Abnahme;
+  P04-05+ bleibt gesperrt (Nachweise in
+  `reports/phase-04/P04-04-OWNER-ABNAHME.md`).
 - Die Route `/components` ist eine technische Showcase und Prüffläche, keine
   endgültige Ansicht und keine Navigation nach P04-06. Nachweise:
   [P04-04-Prüfbericht](../../reports/phase-04/P04-04-PRUEFBERICHT.md) und

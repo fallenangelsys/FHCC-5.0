@@ -3,7 +3,9 @@
 Stand: 20.12.2026 · Branch:
 `feat/phase-04-p04-04-komponentenbibliothek` (vorhandener P04-04-Review-Branch,
 Ausgangsstand `ffe87d018169a77cc36084d7c16c4ff2237134e5`, Basis
-`c2ea925b115af58cc23719ecd6dc46913f1ebaed`) · **PR #24 bleibt Draft.**
+`c2ea925b115af58cc23719ecd6dc46913f1ebaed`) · **PR #24 am 20.12.2026
+nach Owner-Abnahme gemergt (Merge-Commit
+`10b7990bb27459e856c3f4c1f35e3b94182a8ec7`).**
 
 ## 1. Freigabegrenzen
 
@@ -80,11 +82,14 @@ Widerspruch in Prüfplan VIS-02 wird anhand der Rohdaten korrigiert: je Theme
 aus 30 Zustandsproben, insgesamt 7 × 216 = 1.512 Messungen. Dabei werden
 Abnahmevorlage, Patch und Dateimanifest aktualisiert; keine Änderung an
 Anwendungscode, Design-Master, Design-Tokens, Tests oder Prüfverfahren;
-derselbe Branch, kein Force-Push, PR #24 bleibt Draft.
+derselbe Branch, kein Force-Push; PR #24 wurde später nach Owner-Abnahme
+gemergt.
 
 ## 4. Pull Request #24
 
-- **Status:** Draft (unverändert); keine Freigabe, kein Merge.
+- **Status:** am 20.12.2026 nach ausdrücklicher Owner-Abnahme in `main`
+  gemergt (Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`); keine
+  Selbstfreigabe, keine Änderung an Branch-Protection oder Repo-Einstellungen.
 - **Titel/Umfang:** P04-04 Komponentenbibliothek – Nachbesserung nach
   unabhängiger Kontrolle (N-04/N-05, REV-01..REV-15, BEO-01).
 - **Nachweise im PR:** Verweis auf
@@ -112,8 +117,8 @@ derselbe Branch, kein Force-Push, PR #24 bleibt Draft.
      (6,54:1–14,37:1) bestätigen.
   5. Offene F3-FOLLOW-01/02, VIS-/ACC-/Performance-/Tauri-/WebView2-Auflagen
      und P04-05+-Sperre anerkennen; keine Selbstfreigabe.
-  6. CI-Läufe für den gepushten Head prüfen; PR bleibt Draft bis zur
-     Owner-Abnahme.
+  6. CI-Läufe für den gepushten Head prüfen; Owner-Abnahme erteilt und PR
+     gemergt; CI auf `main` geprüft.
 
 ## 5. CI
 
@@ -122,4 +127,7 @@ Node-Tests/Typecheck/Vitest/Prozess/SQLite sowie Windows-Tauri;
 `components:check` und `check-component-reproducibility.mjs` sind lokale
 Prüfskripte und nicht Teil der CI. Der CI-Status des gepushten Head-Stands wird nach dem Push geprüft und im
 Abschlussbericht im Chat sowie in PR #24 nachgewiesen. Der redaktionelle
-Folge-Commit ändert nur Dokumentation, Patch und Manifest.
+Folge-Commit ändert nur Dokumentation, Patch und Manifest. Für den Merge-Commit
+`10b7990` war die CI auf `main` erfolgreich (3/3 Checks); die
+Owner-Abnahme ist in [P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md) und im
+[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentiert.

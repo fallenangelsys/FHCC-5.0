@@ -50,12 +50,17 @@ und Galerie; Reproduzierbarkeit 16/16 ([P04-04-screenshot-repro.json](P04-04-scr
 - **Entschieden:** Fokusmaß, Disabled-Opacity, Dialog-Schließphase und BEO-01
   sind am 20.12.2026 verbindlich als Option A bestätigt
   ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
-- **Offen:** Owner-Abnahme der Komponenten (F3); unabhängige Gegenprüfung
-  abgeschlossen (technisch bestätigt), redaktionelle Auflagen umgesetzt;
-  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand;
-  vollständige Kontraste an späteren App-Positionen (VIS-02/ACC-07),
-  Pixel-/Zustandsvergleich auf App-Ebene (VIS-01..VIS-08),
-  Screenreader-/Zoom-Prüfung, echte Tauri-/WebView2- und DPI-Prüfung;
-  F3-FOLLOW-01/02 bleiben offen; **P04-05+ bleibt bis zur gesonderten
-  Owner-Freigabe gesperrt.**
+- **Abgenommen:** Der Owner hat P04-04 am 20.12.2026 fachlich abgenommen
+  (Grundlage `d1dd798`); PR #24 wurde in `main` gemergt (Merge-Commit
+  `10b7990`). Die Abnahme gilt nur für P04-04 und nicht als vollständige App-,
+  Barrierefreiheits- oder Performance-Abnahme. Unabhängige Gegenprüfung
+  abgeschlossen, redaktionelle Auflagen umgesetzt;
+  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
+  [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
+  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentieren
+  den Stand.
+- **Offen:** vollständige Kontraste an späteren App-Positionen
+  (VIS-02/ACC-07), Pixel-/Zustandsvergleich auf App-Ebene (VIS-01..VIS-08),
+  Screenreader-/Zoom-Prüfung, echte Tauri-/WebView2- und DPI-Prüfung; alle
+  übrigen offenen Prüfanforderungen und F3-FOLLOW-01/02 bleiben erhalten;
+  **P04-05+ bleibt bis zur gesonderten Owner-Freigabe gesperrt.**

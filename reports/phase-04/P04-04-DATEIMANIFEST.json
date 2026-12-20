@@ -1,19 +1,19 @@
 {
   "schema": "fhcc5.p04-04.file-manifest/v2",
-  "generatedAt": "2026-12-20T17:42:59.774Z",
+  "generatedAt": "2026-12-20T18:05:45.642Z",
   "baseSha": "c2ea925b115af58cc23719ecd6dc46913f1ebaed",
   "branch": "feat/phase-04-p04-04-komponentenbibliothek",
   "headBeforeRemediation": "ffe87d018169a77cc36084d7c16c4ff2237134e5",
-  "scope": "P04-04 Nachbesserung nach unabhängiger Kontrolle (N-04..N-07, REV-01..REV-15, BEO-01), verbindliche Owner-Entscheidungen (Option A), erneute Kontrolle, redaktionelle Auflagen aus der unabhängigen Gegenprüfung (Zustandsproben-Zahl, Disabled-Beschreibung Tabs/Kategorien, Abnahmevorlage) und abschließende Korrektur der VIS-02-Aufschlüsselung; Änderungen auf vorhandenem Review-Branch",
+  "scope": "P04-04 Nachbesserung nach unabhängiger Kontrolle (N-04..N-07, REV-01..REV-15, BEO-01), verbindliche Owner-Entscheidungen (Option A), erneute Kontrolle, redaktionelle Auflagen aus der unabhängigen Gegenprüfung (Zustandsproben-Zahl, Disabled-Beschreibung Tabs/Kategorien, VIS-02-Aufschlüsselung), Owner-Abnahme am 20.12.2026 (Grundlage d1dd798) und Merge von PR #24 nach main (Merge-Commit 10b7990); Dokumentationsstand auf main",
   "summary": {
-    "files": 66,
+    "files": 68,
     "modified": 11,
-    "added": 55
+    "added": 57
   },
   "gitDiff": {
     "path": "reports/phase-04/P04-04-GIT-DIFF.patch",
-    "bytes": 1281803,
-    "sha256": "dff4d07267cf96417e1b956fef5afae5c0fe6f9a416a7f76b0e964945ea16bd2",
+    "bytes": 1295380,
+    "sha256": "b641b0bbe6a258295dc485835662c7c5f5febc63513aa9d4f371a72ef7e61a88",
     "note": "Vollständiger Text-Patch aller P04-04-Änderungen gegenüber c2ea925 inkl. neuer Dateien; Binärdateien (PNG) sind als Git-Binary-Diff-Marker (Binary files differ) enthalten, ihre Größen/SHA-256 stehen in diesem Manifest; die Diff-Datei selbst und dieses Manifest sind nicht im Patch enthalten."
   },
   "manifestSelfExcluded": true,
@@ -25,8 +25,8 @@
     {
       "path": "CHANGELOG.md",
       "status": "modified",
-      "bytes": 40071,
-      "sha256": "889b46a23a683dee456ca7155c2a34963b6be892d9d92615f3f163e1ebbbc55b"
+      "bytes": 40929,
+      "sha256": "d99f30bb7d9575b18d3a4dd16421f2e38e1043d905afb24820d815e6c3a3ce9d"
     },
     {
       "path": "apps/desktop/src/App.tsx",
@@ -121,8 +121,8 @@
     {
       "path": "docs/FHCC-5.0-OFFENE-PUNKTE.md",
       "status": "modified",
-      "bytes": 23717,
-      "sha256": "a2d19a74df109f7c04f024b10506a3008ef1a655512fea1cb9242cc69594b31d"
+      "bytes": 24344,
+      "sha256": "cfe547bf6a37989155b2f13bc15855f1e1a9b7624a387c8ad7737148bc60fbac"
     },
     {
       "path": "docs/FHCC-5.0-PHASE-04-PLAN.md",
@@ -145,8 +145,8 @@
     {
       "path": "docs/architecture/FRONTEND.md",
       "status": "modified",
-      "bytes": 16203,
-      "sha256": "dc99cf02922ed4a98623d9a1033f8ec9e9f2579d8511b280d2dd3bffdaf962e2"
+      "bytes": 16524,
+      "sha256": "c3b9342b10adf38851f35b8ebeeb605e3647cfda68b5d2dc727bede041a4ed83"
     },
     {
       "path": "package.json",
@@ -157,8 +157,8 @@
     {
       "path": "reports/phase-04/KOMPONENTENMATRIX.md",
       "status": "added",
-      "bytes": 10090,
-      "sha256": "c9d2e95ba2ddf1b273797e95db4507dfaf7250823f4f51580de378f5ce58bc45"
+      "bytes": 10411,
+      "sha256": "86418fe3a2f07e86d0f7b8d37b4e3b3314440ec60cefdbdc72a5d76c26a2163f"
     },
     {
       "path": "reports/phase-04/P04-03-PRUEFBERICHT.md",
@@ -169,14 +169,14 @@
     {
       "path": "reports/phase-04/P04-04-ABNAHMEBERICHT.md",
       "status": "added",
-      "bytes": 17463,
-      "sha256": "2228d46b3d2ac1815ca428e264ef9f6511c5aecac3aa81e3311456609cbe5e78"
+      "bytes": 18083,
+      "sha256": "45c743e671e037461aae7682f2667954eb0a10aa1ed736c49049981ff40a0ddb"
     },
     {
       "path": "reports/phase-04/P04-04-ABNAHMEVORLAGE.md",
       "status": "added",
-      "bytes": 5443,
-      "sha256": "bc2f5a6c9694f5b7b3b7a8f11bff71a4cde636195e3656c76596a67976978190"
+      "bytes": 6104,
+      "sha256": "7fa09203ae5756714689ac2057b93e03eeeb2034bdf604dcf709d3df1c795c0a"
     },
     {
       "path": "reports/phase-04/P04-04-BRIDGE-GRENZEN.md",
@@ -187,14 +187,26 @@
     {
       "path": "reports/phase-04/P04-04-COMMIT-PR-PLAN.md",
       "status": "added",
-      "bytes": 6356,
-      "sha256": "a69ee1410e405ed3588ccaf3addd6b5014f535dddbbb84848126a967f3ce05e4"
+      "bytes": 6894,
+      "sha256": "84b534951c5372135f69da7eb469941aec8f9eecc18f8a02e42bbaed7ee378bd"
     },
     {
       "path": "reports/phase-04/P04-04-MASTER-ABDECKUNG.md",
       "status": "added",
       "bytes": 12367,
       "sha256": "9d6161fb36b66c57364624863b5a7988197adff781395b24ea8278392598ccc5"
+    },
+    {
+      "path": "reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md",
+      "status": "added",
+      "bytes": 4486,
+      "sha256": "fce54fbfe7bfb83a56b3d19162c4a50acdc1a2666d54c547367b556a76f49c9f"
+    },
+    {
+      "path": "reports/phase-04/P04-04-OWNER-ABNAHME.md",
+      "status": "added",
+      "bytes": 2973,
+      "sha256": "e4d2b4291943c9a7bc888b0c34b5ca8cee01b71610fcc0eea669c179bab8e59a"
     },
     {
       "path": "reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md",
@@ -205,20 +217,20 @@
     {
       "path": "reports/phase-04/P04-04-PRUEFBERICHT.md",
       "status": "added",
-      "bytes": 22615,
-      "sha256": "321d5a2220d70a703aaf73da71bb5a5f050f553a07d67d31d418705e08dc8d15"
+      "bytes": 23251,
+      "sha256": "73e191ebd921c13c7810ed9458de414bbbbe15cd417090ea07c4dad94bf49148"
     },
     {
       "path": "reports/phase-04/P04-04-PRUEFSTAND.md",
       "status": "added",
-      "bytes": 8637,
-      "sha256": "6fed37f1b4bd6caea99902a84deadc134a55fd62a9a9bef9603e9fedc40c40b4"
+      "bytes": 9304,
+      "sha256": "5a3b3f1ccfc42d1a742efa4471bda2f4f8f390db81135eccbb3b87bf1e2bb1a7"
     },
     {
       "path": "reports/phase-04/P04-04-UMFANGSAUDIT.md",
       "status": "added",
-      "bytes": 9172,
-      "sha256": "5766a5bb902a10e514fb3dafcc2b3c67cee23595351c8bd96cd73fd1717ce09e"
+      "bytes": 9376,
+      "sha256": "788c486ea2ad412ad9c505b54d925900c2dbbd5e468f59012ea013764437b510"
     },
     {
       "path": "reports/phase-04/P04-04-ZUSTANDSMATRIX.md",

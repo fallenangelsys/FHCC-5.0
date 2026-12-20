@@ -9,6 +9,20 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 14 – P04-04 Owner-Abnahme und Merge nach main (20.12.2026)
+
+Der Owner hat am 20.12.2026 die ausdrückliche fachliche Abnahme von P04-04 –
+Komponentenbibliothek und Showcase auf Grundlage des geprüften Stands
+`d1dd798ed1bba6e50994181c69645db6a012add0` erteilt. Vor dem Merge wurden
+PR-Umfang, Master-Integrität und CI (6/6 für `d1dd798`) geprüft. PR #24 wurde
+anschließend als Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7` in
+`main` gemergt; die CI auf `main` war erfolgreich (3/3). Die Abnahme gilt
+ausschließlich für P04-04 und nicht als vollständige App-, Barrierefreiheits-
+oder Performance-Abnahme; F3-FOLLOW-01/02 und alle übrigen offenen
+Prüfanforderungen bleiben erhalten; **P04-05+ bleibt gesperrt**.
+Dokumentiert in `reports/phase-04/P04-04-OWNER-ABNAHME.md` und
+`reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md`.
+
 ### Runde 13 – P04-04 Prüfplan VIS-02 redaktionell bereinigt (20.12.2026)
 
 Der in der Gegenprüfung bemerkte Widerspruch in Prüfplan VIS-02 wurde anhand

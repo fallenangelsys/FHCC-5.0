@@ -4,11 +4,13 @@ Stand: 20.12.2026 · Phase 04 · **Owner-Entscheidungen verbindlich bestätigt
 (Option A)** · **erneute Kontrolle durchgeführt und dokumentiert** ·
 **unabhängige Gegenprüfung abgeschlossen (technisch bestätigt); redaktionelle
 Auflagen umgesetzt; Abnahmevorlage erstellt** ·
-**Owner-Abnahme der Komponenten ausstehend** · **keine Selbstfreigabe** ·
-**PR #24 bleibt Draft; kein Merge** · **P04-05 und alle nachfolgenden
+**Owner-Abnahme am 20.12.2026 erteilt (Grundlage `d1dd798`)** ·
+**PR #24 gemergt (Merge-Commit `10b7990`)** · **P04-05 und alle nachfolgenden
 Arbeitspakete gesperrt**
 
 Bezug: [P04-04-Prüfbericht](P04-04-PRUEFBERICHT.md),
+[Owner-Abnahme](P04-04-OWNER-ABNAHME.md),
+[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md),
 [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md),
 [Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
 [Prüfstand](P04-04-PRUEFSTAND.md),
@@ -171,9 +173,11 @@ Tauri-/WebView2-Darstellung, keine echte DPI-Skalierung, kein Screenreader.
 ## 6. Weiter offene Auflagen (nicht bestanden gewertet)
 
 - **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt; zwei
-  redaktionelle Auflagen umgesetzt, §8). **Owner-Abnahme der Komponenten steht
-  aus;** die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegt vor. Keine
-  Freigabe.
+  redaktionelle Auflagen umgesetzt, §8). **Owner-Abnahme der Komponenten am
+  20.12.2026 erteilt** (Grundlage `d1dd798`); Abnahme nur für P04-04, keine
+  vollständige App-, Barrierefreiheits- oder Performance-Abnahme. Siehe
+  [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
+  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md).
 - **F3-FOLLOW-01/02** bleiben offen (F3-FOLLOW-03 umgesetzt).
 - **VIS-01..VIS-08, S-01..S-06, ACC-01..ACC-12** (insbesondere Screenreader
   ACC-10, Zoom/Reflow ACC-11, vollständige App-Kontraste ACC-07),
@@ -181,8 +185,8 @@ Tauri-/WebView2-Darstellung, keine echte DPI-Skalierung, kein Screenreader.
   **Tauri-/WebView2-, DPI- und vollständige App-Prüfungen** sind nicht
   durchgeführt und werden nicht als bestanden gewertet. Für P04-04 gelten nur
   die Showcase-Teilnachweise.
-- **PR #24:** Draft; kein Merge, kein Auto-Merge, keine Selbstfreigabe, keine
-  Branch-Protection-/Repo-Änderung.
+- **PR #24:** am 20.12.2026 in `main` gemergt (Merge-Commit `10b7990`); kein
+  Auto-Merge, keine Selbstfreigabe, keine Branch-Protection-/Repo-Änderung.
 - **P04-05 und alle nachfolgenden Arbeitspakete:** gesperrt bis zur
   ausdrücklichen Owner-Freigabe.
 
@@ -192,10 +196,14 @@ Die bestätigten Owner-Entscheidungen sind verbindlich dokumentiert. Die
 Befunde REV-01..REV-15, N-04..N-07 und BEO-01 sind einzeln mit Nachweis
 bestätigt; die sieben Theme-Gesamtaufnahmen sind vollständig gesichtet. Die
 unabhängige Gegenprüfung hat P04-04 technisch bestätigt und zwei redaktionelle
-Auflagen benannt; beide sind umgesetzt (§8). P04-04 liegt damit zur
-**Owner-Abnahme** vor; die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) ist
-vorbereitet. Es wird **keine Selbstfreigabe** erteilt. Der Ablauf wartet auf
-die ausdrückliche Freigabe des Owners.
+Auflagen benannt; beide sind umgesetzt (§8). Der Owner hat P04-04 am
+20.12.2026 auf Grundlage von `d1dd798` ausdrücklich fachlich abgenommen; PR #24
+wurde in `main` gemergt (Merge-Commit `10b7990`). Einzelheiten in
+[P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md) und
+[P04-04-MERGE-ABNAHMEBERICHT.md](P04-04-MERGE-ABNAHMEBERICHT.md). Die Abnahme
+gilt nur für P04-04, nicht als vollständige App-, Barrierefreiheits- oder
+Performance-Abnahme. **P04-05+ bleibt bis zur gesonderten Owner-Freigabe
+gesperrt.**
 
 ## 8. Redaktionelle Korrekturen nach unabhängiger Gegenprüfung (20.12.2026)
 
@@ -234,5 +242,6 @@ Prüfverfahren.
    162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30
    Zustandsproben (26 interaktive + 4 Flyout) sowie insgesamt
    7 × 216 = 1.512 Messungen; alle sieben Themes sind bestätigt.
-5. **Grenzen:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
-   P04-05+ bleibt bis zur ausdrücklichen Owner-Freigabe gesperrt.
+5. **Grenzen:** PR #24 wurde am 20.12.2026 nach Owner-Abnahme in `main`
+   gemergt (Merge-Commit `10b7990`); keine Selbstfreigabe; P04-05+ bleibt bis
+   zur ausdrücklichen Owner-Freigabe gesperrt.

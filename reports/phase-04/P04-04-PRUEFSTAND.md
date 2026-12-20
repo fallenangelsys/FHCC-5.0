@@ -2,12 +2,13 @@
 
 Stand: 20.12.2026 · Basis `main` = `c2ea925b115af58cc23719ecd6dc46913f1ebaed` ·
 Branch `feat/phase-04-p04-04-komponentenbibliothek` (vorhandener
-P04-04-Review-Branch, Ausgangsstand `ffe87d0`, PR #24 bleibt Draft) ·
-**P04-04 nachgebessert; Owner-Entscheidungen verbindlich als Option A
-bestätigt; unabhängige Gegenprüfung abgeschlossen (technisch bestätigt);
-redaktionelle Auflagen umgesetzt; [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
-und [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegen vor; Owner-Abnahme nicht
-erteilt; P04-05+ gesperrt.**
+P04-04-Review-Branch, Ausgangsstand `ffe87d0`; PR #24 am 20.12.2026 gemergt,
+Merge-Commit `10b7990`) · **P04-04 nachgebessert; Owner-Entscheidungen
+verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen
+(technisch bestätigt); redaktionelle Auflagen umgesetzt; Owner-Abnahme am
+20.12.2026 erteilt (Grundlage `d1dd798`); [Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
+[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) und
+[Owner-Abnahme](P04-04-OWNER-ABNAHME.md) liegen vor; P04-05+ gesperrt.**
 
 Dieser Index bündelt die Nachweise für die erneute unabhängige Kontrolle.
 Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
@@ -23,9 +24,10 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
 | 7 | Grenzen der Browser-Prüf-Bridge gegenüber Tauri/WebView2 | [P04-04-BRIDGE-GRENZEN.md](P04-04-BRIDGE-GRENZEN.md): simulierte Kommandos, belegte Aussagen, 11 Grenzen (Rust/IPC, Engine, Dateisystem, WebView2, CSP/Custom-Protocol, native Fenster/DPI, Screenreader, Showcase-Positionen, keine endgültige Ansicht, Sichtprüfung, Master-Vergleich) | bereitgestellt |
 | 8 | Erhalt aller offenen F3-FOLLOW-, VIS-, ACC- und Performance-Auflagen | [FHCC-5.0-OFFENE-PUNKTE.md](../../docs/FHCC-5.0-OFFENE-PUNKTE.md), [FHCC-5.0-PHASE-04-PRUEFPLAN.md](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md), [CONFIGURATION.md](../../docs/architecture/CONFIGURATION.md) §3; F3-FOLLOW-01/02 offen, F3-FOLLOW-03 umgesetzt; VIS-01..08, ACC-01..12, P-01..08, T-01/T-02, SEC-10 offen | erhalten, keine Abnahme vorweggenommen |
 | 9 | Keine unbeabsichtigten Änderungen außerhalb des Arbeitspakets | [P04-04-UMFANGSAUDIT.md](P04-04-UMFANGSAUDIT.md): Änderungen ausschließlich auf dem P04-04-Branch im autorisierten Umfang; `design/`, `packages/`, `apps/engine/`, `apps/desktop/src-tauri/`, CI-Workflows, Token-Artefakte unverändert; Master-Hash unverändert | lokal geprüft; durch unabhängige Gegenprüfung bestätigt; redaktioneller Folge-Commit nur Dokumentation/Patch/Manifest |
-| 10 | Commit-/PR-/CI-Nachweis | [P04-04-COMMIT-PR-PLAN.md](P04-04-COMMIT-PR-PLAN.md); Commit und Push auf vorhandenem Branch; PR #24 bleibt Draft; CI-Nachweis für den neuen Head-Stand siehe Prüfbericht §10 und GitHub-Check | Nachweis nach Push in §10 des Prüfberichts |
-| 11 | Abnahmebericht mit Einzelprüfung und Sichtprüfung aller 7 Themes | [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md): verbindliche Owner-Entscheidungen Option A, Einzelstatus REV-01..15/N-04..07/BEO-01, Kontrast-/Repro-Auswertung, vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen, offene Auflagen, umgesetzte redaktionelle Auflagen | bereitgestellt; Gegenprüfung abgeschlossen, Owner-Abnahme ausstehend, keine Selbstfreigabe |
-| 12 | Abschließende Abnahmevorlage für den Owner | [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md): Gegenstand, bestätigte Nachweise, offene Auflagen, Entscheidungsoptionen und Unterschriftsfelder | bereitgestellt; keine Freigabe |
+| 10 | Commit-/PR-/CI-Nachweis | [P04-04-COMMIT-PR-PLAN.md](P04-04-COMMIT-PR-PLAN.md), [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md); Commits/Push auf vorhandenem Branch; PR #24 am 20.12.2026 gemergt (Merge-Commit `10b7990`); CI für Head `d1dd798` 6/6 und auf `main` 3/3 erfolgreich | nachgewiesen |
+| 11 | Abnahmebericht mit Einzelprüfung und Sichtprüfung aller 7 Themes | [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md): verbindliche Owner-Entscheidungen Option A, Einzelstatus REV-01..15/N-04..07/BEO-01, Kontrast-/Repro-Auswertung, vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen, offene Auflagen, umgesetzte redaktionelle Auflagen | bereitgestellt; Gegenprüfung abgeschlossen, Owner-Abnahme erteilt, keine Selbstfreigabe |
+| 12 | Abschließende Abnahmevorlage für den Owner | [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md): Gegenstand, bestätigte Nachweise, offene Auflagen, Entscheidungsoptionen; Option „F3-Abnahme erteilt“ am 20.12.2026 bestätigt | abgeschlossen |
+| 13 | Owner-Abnahme und finaler Merge-/Abnahmebericht | [P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md) und [P04-04-MERGE-ABNAHMEBERICHT.md](P04-04-MERGE-ABNAHMEBERICHT.md): Grundlage `d1dd798`, Merge-Commit `10b7990`, Änderungsumfang, Master-Integrität, CI-Nachweise, erhaltene Auflagen | bereitgestellt; Abnahme nur P04-04; P04-05+ gesperrt |
 
 ## Offene Auflagen (nicht erledigt, ausdrücklich erhalten)
 
@@ -44,9 +46,12 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
   und BEO-01-Optionen sind am 20.12.2026 **verbindlich als Option A bestätigt**
   ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
 - **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt); die beiden
-  redaktionellen Auflagen sind umgesetzt. **Owner-Abnahme der Komponenten steht
-  aus;** [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand.
+  redaktionellen Auflagen und die VIS-02-Korrektur sind umgesetzt.
+  **Owner-Abnahme der Komponenten am 20.12.2026 erteilt** (Grundlage
+  `d1dd798`; nur P04-04, keine vollständige App-/Barrierefreiheits-/Performance-
+  Abnahme); [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
+  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentieren den
+  Stand.
 - **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
   Owner-Freigabe gesperrt.**
 

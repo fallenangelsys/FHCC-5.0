@@ -18,8 +18,10 @@ sind relativ zum Repository `FHCC-5.0`.
 - **Keine System-/Produktivwirkung:** keine Discord-Aktionen, keine
   Engine-Kommunikation, keine DB-/Legacy-Migration, keine Änderung der
   produktiven FHCC-4.2-Installation, keine Systemeinstellungen.
-- **PR #24 bleibt Draft:** kein Merge, kein Auto-Merge, keine Selbstfreigabe,
-  keine Änderung der Branch-Protection oder sonstiger Repo-Einstellungen.
+- **PR #24:** am 20.12.2026 nach ausdrücklicher Owner-Abnahme in `main`
+  gemergt (Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`); kein
+  Auto-Merge, keine Selbstfreigabe, keine Änderung der Branch-Protection oder
+  sonstiger Repo-Einstellungen.
 - **P04-05+ nicht begonnen:** keine StarryNight-/Animations-,
   Rahmen-/Navigations-, Modul-/Detail-/Studio-/Account-/System-Implementierung.
 - **Token-/Master-Änderungen:** keine. Die einzige sichtbare SWITCH-Anpassung
@@ -108,8 +110,9 @@ Auflagen sowie die abschließend autorisierte Bereinigung des VIS-02-Widerspruch
   `docs/architecture/FRONTEND.md`.
 
 Keine Änderung an Anwendungscode, Design-Master, Design-Tokens, Tests oder
-Prüfverfahren. Die Änderungen liegen auf demselben Review-Branch; PR #24
-bleibt Draft und ungemergt; P04-05+ bleibt gesperrt.
+Prüfverfahren. Die Änderungen lagen auf demselben Review-Branch; PR #24 wurde
+nach ausdrücklicher Owner-Abnahme am 20.12.2026 in `main` gemergt
+(Merge-Commit `10b7990`); P04-05+ bleibt gesperrt.
 
 ## 3. Prüfbefehle für die Unversehrtheit
 
@@ -126,6 +129,7 @@ bleibt Draft und ungemergt; P04-05+ bleibt gesperrt.
 **Grenze dieser Prüfung:** Sie ist eine lokale Datei-/Diff-Prüfung, keine
 unabhängige Kontrolle. Die unabhängige Gegenprüfung hat die Unverändertheit
 von Design-Master und Anwendungscode auf `e700745` bestätigt; die
-redaktionellen Folge-Commits ändern nur Dokumentation, Patch und Manifest. Der
+redaktionellen Folge-Commits und die Abnahmedokumentation ändern nur
+Dokumentation, Patch und Manifest. Der
 Commit-/Push-/CI-Nachweis wird nach Ausführung im
 [Prüfbericht §10](P04-04-PRUEFBERICHT.md) und im PR #24 dokumentiert.

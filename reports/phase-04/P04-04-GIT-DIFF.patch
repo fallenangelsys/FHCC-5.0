@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 3073c12..acefca8 100644
+index 3073c12..44db786 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -4,11 +4,193 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
+@@ -4,11 +4,207 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
  *Keep a Changelog*; Versionen vor der Technologieentscheidung sind
  Vorabstände ohne Produktrelease.
  
@@ -12,6 +12,20 @@ index 3073c12..acefca8 100644
  Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
  Designabnahme, keine produktive Installation, keine Migration.**
  
++### Runde 14 – P04-04 Owner-Abnahme und Merge nach main (20.12.2026)
++
++Der Owner hat am 20.12.2026 die ausdrückliche fachliche Abnahme von P04-04 –
++Komponentenbibliothek und Showcase auf Grundlage des geprüften Stands
++`d1dd798ed1bba6e50994181c69645db6a012add0` erteilt. Vor dem Merge wurden
++PR-Umfang, Master-Integrität und CI (6/6 für `d1dd798`) geprüft. PR #24 wurde
++anschließend als Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7` in
++`main` gemergt; die CI auf `main` war erfolgreich (3/3). Die Abnahme gilt
++ausschließlich für P04-04 und nicht als vollständige App-, Barrierefreiheits-
++oder Performance-Abnahme; F3-FOLLOW-01/02 und alle übrigen offenen
++Prüfanforderungen bleiben erhalten; **P04-05+ bleibt gesperrt**.
++Dokumentiert in `reports/phase-04/P04-04-OWNER-ABNAHME.md` und
++`reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md`.
++
 +### Runde 13 – P04-04 Prüfplan VIS-02 redaktionell bereinigt (20.12.2026)
 +
 +Der in der Gegenprüfung bemerkte Widerspruch in Prüfplan VIS-02 wurde anhand
@@ -2827,7 +2841,7 @@ index 0000000..1ce6d65
 +  );
 +}
 diff --git a/docs/FHCC-5.0-OFFENE-PUNKTE.md b/docs/FHCC-5.0-OFFENE-PUNKTE.md
-index a1872f6..3e43b3f 100644
+index a1872f6..f2ed6db 100644
 --- a/docs/FHCC-5.0-OFFENE-PUNKTE.md
 +++ b/docs/FHCC-5.0-OFFENE-PUNKTE.md
 @@ -1,6 +1,6 @@
@@ -2843,7 +2857,7 @@ index a1872f6..3e43b3f 100644
  | O-02 | **Frontend-Framework** | **entschieden:** React 19 + TypeScript strict (ADR-0001) | [FRONTEND](architecture/FRONTEND.md) | erledigt |
  | O-03 | **Anwendungsarchitektur** | **entschieden:** getrennte Benutzerprozesse, authentifiziertes Loopback-HTTP, kein Dienst, kein Autostart (ADR-0002, ADR-0003) | [PROCESS-LIFECYCLE](architecture/PROCESS-LIFECYCLE.md) | erledigt (Feinentscheidungen offen) |
 -| O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | **Designrichtung F1 erteilt;** Original-HTML ist verbindlicher Design-Master ([design/design-master/](../design/design-master/README.md)). Analyse, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md) und [Plan](FHCC-5.0-PHASE-04-PLAN.md) vorgelegt; frühere Vorschau überholt. **F0 am 19.12.2026 durch Owner bestätigt** (nach unabhängiger Kontrolle von PR #13), Entscheidungen A-01 bis A-11 (O-18), ergänzende Auflage AUD-01; **P04-02 Design-Tokens abgeschlossen und am 19.12.2026 F2-abgenommen** (Grundlage `9d6dd58`); **P04-03 Theme-Mechanik umgesetzt und vorgelegt**, F3-Abnahme ausstehend; **P04-04 ff. gesperrt**. Danach Abnahme je Abschnitt (F3–F4) | F3-Abnahme, dann P04-04 ff. | Phase 04–06 |
-+| O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | **Designrichtung F1 erteilt;** Original-HTML ist verbindlicher Design-Master ([design/design-master/](../design/design-master/README.md)). Analyse, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md) und [Plan](FHCC-5.0-PHASE-04-PLAN.md) vorgelegt; frühere Vorschau überholt. **F0 am 19.12.2026 durch Owner bestätigt** (nach unabhängiger Kontrolle von PR #13), Entscheidungen A-01 bis A-11 (O-18), ergänzende Auflage AUD-01; **P04-02 Design-Tokens abgeschlossen und am 19.12.2026 F2-abgenommen** (Grundlage `9d6dd58`); **P04-03 Theme-Mechanik am 20.12.2026 F3-teilabgenommen** (Grundlage `c2ea925`); **P04-04 Komponentenbibliothek nachgebessert; Owner-Entscheidungen am 20.12.2026 verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen (technisch bestätigt), redaktionelle Auflagen umgesetzt, Abnahmevorlage erstellt (Draft-PR #24)**; Owner-Abnahme der Komponenten ausstehend; **P04-05 ff. gesperrt**. Danach Abnahme je Abschnitt (F3–F4) | Owner-Abnahme der Komponenten (Gegenprüfung abgeschlossen); danach P04-05+ nur mit gesonderter Freigabe | Phase 04–06 |
++| O-04 | **Designsystem, Themes, Farben, Animationen, Navigation** | **Designrichtung F1 erteilt;** Original-HTML ist verbindlicher Design-Master ([design/design-master/](../design/design-master/README.md)). Analyse, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md) und [Plan](FHCC-5.0-PHASE-04-PLAN.md) vorgelegt; frühere Vorschau überholt. **F0 am 19.12.2026 durch Owner bestätigt** (nach unabhängiger Kontrolle von PR #13), Entscheidungen A-01 bis A-11 (O-18), ergänzende Auflage AUD-01; **P04-02 Design-Tokens abgeschlossen und am 19.12.2026 F2-abgenommen** (Grundlage `9d6dd58`); **P04-03 Theme-Mechanik am 20.12.2026 F3-teilabgenommen** (Grundlage `c2ea925`); **P04-04 Komponentenbibliothek am 20.12.2026 vom Owner fachlich abgenommen (Grundlage `d1dd798`) und in `main` gemergt (Merge-Commit `10b7990`); Owner-Entscheidungen am 20.12.2026 verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen, redaktionelle Auflagen und VIS-02-Korrektur umgesetzt**; Abnahme nur P04-04 (keine vollständige App-/Barrierefreiheits-/Performance-Abnahme); **P04-05 ff. gesperrt**. Danach Abnahme je Abschnitt (F3–F4) | P04-04 abgenommen; P04-05+ nur mit gesonderter Freigabe | Phase 04–06 |
  | O-05 | **Module und Funktionsänderungen** | Jedes der 33 Module einzeln; Klassifizierung F (6 Module) und D (`advancedDiscord`) | [Funktionsmatrix](FHCC-5.0-FUNKTIONSMATRIX.md) | Phase 06 |
  | O-06 | **Inoffizielle Discord-Funktionen** | beibehalten, kapseln, ausbauen oder entfernen (Account-Verwaltung, Advanced Discord: Boost-Abos, Powerups, Insights, Analytics, Invites, `members/supplemental`) | Risiko R-07 in [Migrationsrisiken](FHCC-5.0-MIGRATIONSRISIKEN.md) | Phase 06, 09 |
  | O-07 | **Engine-Betriebsart** | manuell, Autostart oder Windows-Dienst | Architekturvorschlag §3.2 | Phase 07 |
@@ -2853,12 +2867,12 @@ index a1872f6..3e43b3f 100644
  | O-18 | **Owner-Entscheidungen A-01 bis A-11** | **entschieden am 19.12.2026:** A-01 Binding-Modulmetadaten (33 Module, 521 Felder), A-02 echte Modulstatus/simulierte Zustände kennzeichnen, A-03 kein totes Legacy-CSS, A-04 Speicherung über App-Konfiguration mit Validierung, **A-05 Variante B** (Animationseinstellung dauerhaft speichern und nach Neustart wiederherstellen), A-06 Skip-Link ohne Erscheinungsänderung, A-07 Drittanbieter-Lizenzhinweise vollständig, **A-08 bedingt** (visuelle Animationsänderungen nur nach gesonderter Owner-Freigabe), A-09 alle sieben StarryNight-Themes/kein Hellmodus, A-10 vollständige Offline-Designumsetzung, **A-11 verpflichtend** (Kontrast an gerenderten Positionen in allen sieben Themes) | [Plan](FHCC-5.0-PHASE-04-PLAN.md) §7, [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | verbindlich für Phase 04 |
 -| O-19 | **Freigabe F0, F2-Abnahme und P04-03** | **F0 am 19.12.2026 durch Owner bestätigt** (unabhängige Kontrolle PR #13/Merge `d4c8a89`); ergänzende Auflage AUD-01. **F2-Abnahme für P04-02 am 19.12.2026 erteilt** auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`; F2-AUD-01..03 erledigt. **Implementierungsfreigabe ausschließlich P04-03 – Theme-Mechanik**; P04-03 vorgelegt ([Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)), unabhängige Kontrolle auf Stand `8152b86` bestätigt Umfang/CI/Design-Master, **F3 vorläufig nicht freigegeben**; Nachbesserungen **F3-AUD-01..04** umgesetzt; unabhängige Nachkontrolle auf Stand `3f45caa` bestätigt Merges/CI/Design-Master, **F3 weiter vorläufig nicht freigegeben**; Nachkontrollen **F3-NK-01/02** umgesetzt und zur Nachkontrolle vorgelegt; **F3-Abnahme ausstehend, P04-04 ff. gesperrt** | [Plan](FHCC-5.0-PHASE-04-PLAN.md) §3.3/§3.4, [P04-02-Prüfbericht](../reports/phase-04/P04-02-PRUEFBERICHT.md), [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md) | P04-02 F2-abgenommen; P04-03 inkl. F3-AUD-01..04 zur Nachkontrolle vorgelegt; P04-04+ gesperrt |
 -| O-20 | **Kontrast an gerenderter Position (A-11, verpflichtend)** | **verpflichtend und für die App offen**; die reine Gradient-Endpunkt-Rechnung liegt für `page-ink`/`hero-ink` in Galaxy (4,21:1), Orange (2,48:1) und Sky (1,79:1) unter 4,5:1; gerenderte Positionen im Master bestehen in allen sieben Themes. In der App an jeder tatsächlich gerenderten Position messen (Prüfplan VIS-02, ACC-07). **P04-02:** Token-Vorschau 63/63 Himmelspositionen, 63/63 Token-Paare, 21/21 Fokusprüfungen bestanden; die vollständige **VIS-02- und ACC-07-Prüfung an App-Positionen (Sternenfeld, Dialoge, Flyouts, Module) bleibt verpflichtend offen** (F2-AUD-03). **P04-03** weist nur die Theme-Spiegelung/Token-Gleichheit der Oberfläche nach (364/364 Variablen + Scrim), **keine** Kontrastabnahme der Phase-03-Testoberfläche; VIS-02/ACC-07 bleiben offen. Nachweise in [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md), [design-token-checks.json](../reports/phase-04/design-token-checks.json) und [theme-mechanik-checks.json](../reports/phase-04/theme-mechanik-checks.json) | [Master-Analyse](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) §3.2, [Theme-Referenz](../reports/phase-04/THEME-REFERENZ.md), [design-master-checks.json](../reports/phase-04/design-master-checks.json), [design-token-checks.json](../reports/phase-04/design-token-checks.json) | Phase 04 (P04-04 ff./P04-11) |
-+| O-19 | **Freigabe F0, F2-Abnahme, F3-Teilabnahme P04-03 und Freigabe P04-04** | **F0 am 19.12.2026 durch Owner bestätigt** (unabhängige Kontrolle PR #13/Merge `d4c8a89`); ergänzende Auflage AUD-01. **F2-Abnahme für P04-02 am 19.12.2026 erteilt** auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`; F2-AUD-01..03 erledigt. **F3-Teilabnahme P04-03 am 20.12.2026 erteilt** auf Grundlage von `c2ea925b115af58cc23719ecd6dc46913f1ebaed`: F3-AUD-01..04 sowie F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 für den begrenzten Entwicklungsumfang akzeptiert und verbindlich nachzuverfolgen; Folgeauflagen **F3-FOLLOW-01/02 offen**, **F3-FOLLOW-03 umgesetzt**. **Freigabe ausschließlich P04-04 – Komponentenbibliothek** erteilt; P04-04 nach unabhängiger Kontrolle nachgebessert; Owner-Entscheidungen (Fokusmaß, Disabled-Darstellung, Dialog-Schließphase, BEO-01) am 20.12.2026 verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen (technisch bestätigt), redaktionelle Auflagen umgesetzt, [Abnahmebericht](../reports/phase-04/P04-04-ABNAHMEBERICHT.md) und [Abnahmevorlage](../reports/phase-04/P04-04-ABNAHMEVORLAGE.md) liegen vor ([Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), Draft-PR #24); **Owner-Abnahme der Komponenten ausstehend, P04-05+ gesperrt** | [Plan](FHCC-5.0-PHASE-04-PLAN.md) §3.3–§3.5, [P04-02-Prüfbericht](../reports/phase-04/P04-02-PRUEFBERICHT.md), [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md), [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md) | P04-02 F2-abgenommen; P04-03 F3-teilabgenommen; P04-04 vorgelegt; P04-05+ gesperrt |
++| O-19 | **Freigabe F0, F2-Abnahme, F3-Teilabnahme P04-03 und Freigabe P04-04** | **F0 am 19.12.2026 durch Owner bestätigt** (unabhängige Kontrolle PR #13/Merge `d4c8a89`); ergänzende Auflage AUD-01. **F2-Abnahme für P04-02 am 19.12.2026 erteilt** auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`; F2-AUD-01..03 erledigt. **F3-Teilabnahme P04-03 am 20.12.2026 erteilt** auf Grundlage von `c2ea925b115af58cc23719ecd6dc46913f1ebaed`: F3-AUD-01..04 sowie F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 für den begrenzten Entwicklungsumfang akzeptiert und verbindlich nachzuverfolgen; Folgeauflagen **F3-FOLLOW-01/02 offen**, **F3-FOLLOW-03 umgesetzt**. **Freigabe ausschließlich P04-04 – Komponentenbibliothek** erteilt; P04-04 nach unabhängiger Kontrolle nachgebessert; Owner-Entscheidungen (Fokusmaß, Disabled-Darstellung, Dialog-Schließphase, BEO-01) am 20.12.2026 verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen (technisch bestätigt), redaktionelle Auflagen und VIS-02-Korrektur umgesetzt; **F3-Abnahme P04-04 am 20.12.2026 durch Owner erteilt (Grundlage `d1dd798`), PR #24 in `main` gemergt (Merge-Commit `10b7990`)**; [Owner-Abnahme](../reports/phase-04/P04-04-OWNER-ABNAHME.md), [Merge- und Abnahmebericht](../reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md), [Abnahmebericht](../reports/phase-04/P04-04-ABNAHMEBERICHT.md) und [Abnahmevorlage](../reports/phase-04/P04-04-ABNAHMEVORLAGE.md) liegen vor ([Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md)); Abnahme nur P04-04; **P04-05+ gesperrt** | [Plan](FHCC-5.0-PHASE-04-PLAN.md) §3.3–§3.5, [P04-02-Prüfbericht](../reports/phase-04/P04-02-PRUEFBERICHT.md), [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md), [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md) | P04-02 F2-abgenommen; P04-03 F3-teilabgenommen; P04-04 F3-abgenommen und gemergt; P04-05+ gesperrt |
 +| O-20 | **Kontrast an gerenderter Position (A-11, verpflichtend)** | **verpflichtend und für die App offen**; die reine Gradient-Endpunkt-Rechnung liegt für `page-ink`/`hero-ink` in Galaxy (4,21:1), Orange (2,48:1) und Sky (1,79:1) unter 4,5:1; gerenderte Positionen im Master bestehen in allen sieben Themes. In der App an jeder tatsächlich gerenderten Position messen (Prüfplan VIS-02, ACC-07). **P04-02:** Token-Vorschau 63/63 Himmelspositionen, 63/63 Token-Paare, 21/21 Fokusprüfungen bestanden; die vollständige **VIS-02- und ACC-07-Prüfung an App-Positionen (Sternenfeld, Dialoge, Flyouts, Module) bleibt verpflichtend offen** (F2-AUD-03). **P04-03** weist nur die Theme-Spiegelung/Token-Gleichheit der Oberfläche nach (364/364 Variablen + Scrim), **keine** Kontrastabnahme der Phase-03-Testoberfläche; **P04-04:** 1.512/1.512 gerenderte Textpositionen der Komponenten-Showcase inkl. Dialog, Flyout und Hover-/Fokus-/Aktivzuständen in allen 7 Themes bestanden (je 216 inkl. 30 Zustandsproben mit 36 Zustandsmessungen; 0 Fehler; kleinster Wert 4,58:1 in Galaxy); die Kontraste an späteren App-Positionen (Rahmen/Navigation, Sternenfeld, Modul-/Editor-/Studio-Ansichten) bleiben **verpflichtend offen**. Nachweise in [THEME-REFERENZ.md](../reports/phase-04/THEME-REFERENZ.md), [design-token-checks.json](../reports/phase-04/design-token-checks.json), [theme-mechanik-checks.json](../reports/phase-04/theme-mechanik-checks.json) und [komponenten-checks.json](../reports/phase-04/komponenten-checks.json) | [Master-Analyse](FHCC-5.0-DESIGN-MASTER-ANALYSE.md) §3.2, [Theme-Referenz](../reports/phase-04/THEME-REFERENZ.md), [design-master-checks.json](../reports/phase-04/design-master-checks.json), [design-token-checks.json](../reports/phase-04/design-token-checks.json), [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md) | Phase 04 (P04-05 ff./P04-11) |
  | O-21 | **P04-02 Design-Tokens und F2** | Token-Modul `packages/design-tokens` (7 Schemes, 364 Farbwerte, DM Sans inkl. Lizenzen, Skalen, Fokus, Bewegung), vollständige [TOKEN-MATRIX](../reports/phase-04/TOKEN-MATRIX.md), Vorschau, 7 Screenshots, 15/15 Browser-/Token-Prüfungen bestanden (inkl. 7 Scrim-Werte gegen den Master und korrigerter Farbnormalisierung, F2-Nachbesserung); **F2-Abnahme am 19.12.2026 erteilt** (Grundlage `9d6dd58`). Offene Befunde F-TOK-01..F-TOK-05 bleiben als Abgrenzungen für spätere App-Positionen dokumentiert | [P04-02-Prüfbericht](../reports/phase-04/P04-02-PRUEFBERICHT.md), [design-token-checks.json](../reports/phase-04/design-token-checks.json) | F2 erledigt; P04-03 vorgelegt |
 -| O-22 | **P04-03 Theme-Mechanik und F3** | Zentrale Konfiguration Schema v2 mit `appearance: {scheme, motion}` inkl. dokumentierter v1→v2-Übernahme (Backup, keine stillen Defaults), `ThemeProvider`/`ThemeControl` in `apps/desktop`, Token-CSS eingebunden, alle 7 Schemes, offline-fähig, Fehler/Konflikt/`prefers-reduced-motion`; [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md) mit 13/13 Browserprüfungen, Tests und 10 Screenshots (inkl. Offline-/Ladeanzeige). Unabhängige Kontrolle Stand `8152b86`: F3 vorläufig nicht freigegeben; **F3-AUD-01..04 umgesetzt** (sichere Backup-Wiederherstellung, revisionssichere Entwürfe mit Feldabgleich/Konfliktsperre, Generationsschutz für Lade-/Speichervorgänge, ehrliche Offline-Anzeige), Nachweise in Prüfbericht §7; GitHub/CI: PR #20, Commit `40b7a21`, Merge `8809eb5`, CI-Runs 50532702306 (PR) und 50533326843 (`main`) erfolgreich; Nachkontrollen **F3-NK-01/02** (`SettingsPage`-Inhaltsabgleich, Speichersperre während Neuvalidierung, Backup-Präzisierung, visuelle Sichtprüfung Offline-/Ladeanzeige) in Prüfbericht §8; **unabhängige Nachkontrolle und F3-Abnahme ausstehend**. VIS-02/ACC-07/VIS-01..08 bleiben offen; **P04-04 ff. gesperrt** | [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md), [theme-mechanik-checks.json](../reports/phase-04/theme-mechanik-checks.json), [CONFIGURATION.md](architecture/CONFIGURATION.md) | unabhängige Nachkontrolle, F3 (Owner), danach P04-04+ |
 +| O-22 | **P04-03 Theme-Mechanik und F3** | Zentrale Konfiguration Schema v2 mit `appearance: {scheme, motion}` inkl. dokumentierter v1→v2-Übernahme (Backup, keine stillen Defaults), `ThemeProvider`/`ThemeControl` in `apps/desktop`, Token-CSS eingebunden, alle 7 Schemes, offline-fähig, Fehler/Konflikt/`prefers-reduced-motion`; [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md) mit 13/13 Browserprüfungen, Tests und 10 Screenshots (inkl. Offline-/Ladeanzeige). Unabhängige Kontrollen auf `8152b86`/`3f45caa`: F3-AUD-01..04 und F3-NK-01/02 umgesetzt und nachgewiesen. **F3-Teilabnahme P04-03 am 20.12.2026 durch Owner erteilt** (Grundlage `c2ea925`); Restrisiken R-01..R-03 akzeptiert und verbindlich nachzuverfolgen; **F3-FOLLOW-03 umgesetzt** (10 Screenshots, 534 relative Links im damaligen Lauf, Backup-Garantien/Grenzen in CONFIGURATION.md §3 präzisiert); **F3-FOLLOW-01/02 offen** (serverseitige Absicherung bei identischer Revision; deterministische Tests Backup-Zwischenfehler/parallele Saves/Verbindungsabbrüche) | [P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md), [theme-mechanik-checks.json](../reports/phase-04/theme-mechanik-checks.json), [CONFIGURATION.md](architecture/CONFIGURATION.md) | F3-Teilabnahme erteilt; Restrisiken und F3-FOLLOW-01/02 nachzuverfolgen |
-+| O-23 | **P04-04 Komponentenbibliothek und Komponentenabnahme** | Zentrale typisierte Bibliothek `apps/desktop/src/components/ui-kit/` (Icon, Button/IconButton/SearchButton, Field/TextInput/TextArea/Select/Switch, Pill/StatusChip/FavoriteButton/StatusDot, Card/Metric/ModuleTile/CategoryButton, NoticeBox/EmptyState/Toast/RetryAction, Dialog/Flyout, DataTable/List/ListRow/ViewToggle/Tabs/FileUpload), tokenbasiertes `ui-kit.css`, Showcase-Route `/components`; [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md), `components:check` 19/19 (8 statisch, 11 Browser), 1.512/1.512 Kontrastpositionen in 7 Themes inkl. Hover/Fokus/Aktiv (min. 4,58:1), 12 Komponententests, Vitest 103/103, 16 Screenshots, 16/16 reproduzierbar; Nachbesserung nach unabhängiger Kontrolle auf Draft-PR #24, keine Master-/Token-Änderung. **Owner-Entscheidungen (Fokusmaß, Disabled-Darstellung, Dialog-Schließphase, BEO-01) am 20.12.2026 verbindlich als Option A bestätigt.** Erneute Kontrolle mit Einzelstatus N-04..N-07/REV-01..REV-15/BEO-01 und Sichtprüfung aller 7 Theme-Gesamtaufnahmen im [Abnahmebericht](../reports/phase-04/P04-04-ABNAHMEBERICHT.md). Unabhängige Gegenprüfung abgeschlossen (technisch bestätigt); redaktionelle Auflagen umgesetzt (30 Zustandsproben mit 36 Zustandsmessungen je Theme; Disabled-Beschreibung Tabs/Kategorien präzisiert); [Abnahmevorlage](../reports/phase-04/P04-04-ABNAHMEVORLAGE.md) erstellt. **Owner-Abnahme der Komponenten ausstehend; P04-05+ gesperrt.** VIS-01..VIS-08/ACC-01..ACC-12 auf App-Ebene bleiben offen | [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [P04-04-Abnahmebericht](../reports/phase-04/P04-04-ABNAHMEBERICHT.md), [P04-04-Abnahmevorlage](../reports/phase-04/P04-04-ABNAHMEVORLAGE.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md), [komponenten-checks.json](../reports/phase-04/komponenten-checks.json), Screenshots unter `reports/screenshots/komponenten/` | Owner-Abnahme der Komponenten; danach P04-05+ nur mit gesonderter Freigabe |
++| O-23 | **P04-04 Komponentenbibliothek und Komponentenabnahme** | Zentrale typisierte Bibliothek `apps/desktop/src/components/ui-kit/` (Icon, Button/IconButton/SearchButton, Field/TextInput/TextArea/Select/Switch, Pill/StatusChip/FavoriteButton/StatusDot, Card/Metric/ModuleTile/CategoryButton, NoticeBox/EmptyState/Toast/RetryAction, Dialog/Flyout, DataTable/List/ListRow/ViewToggle/Tabs/FileUpload), tokenbasiertes `ui-kit.css`, Showcase-Route `/components`; [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md), `components:check` 19/19 (8 statisch, 11 Browser), 1.512/1.512 Kontrastpositionen in 7 Themes inkl. Hover/Fokus/Aktiv (min. 4,58:1), 12 Komponententests, Vitest 103/103, 16 Screenshots, 16/16 reproduzierbar; Nachbesserung nach unabhängiger Kontrolle auf PR #24, keine Master-/Token-Änderung. **Owner-Entscheidungen (Fokusmaß, Disabled-Darstellung, Dialog-Schließphase, BEO-01) am 20.12.2026 verbindlich als Option A bestätigt.** Erneute Kontrolle mit Einzelstatus N-04..N-07/REV-01..REV-15/BEO-01 und Sichtprüfung aller 7 Theme-Gesamtaufnahmen im [Abnahmebericht](../reports/phase-04/P04-04-ABNAHMEBERICHT.md). Unabhängige Gegenprüfung abgeschlossen (technisch bestätigt); redaktionelle Auflagen umgesetzt (30 Zustandsproben mit 36 Zustandsmessungen je Theme; Disabled-Beschreibung Tabs/Kategorien präzisiert; VIS-02 korrigiert). **F3-Abnahme P04-04 am 20.12.2026 durch Owner erteilt (Grundlage `d1dd798`); PR #24 in `main` gemergt (Merge-Commit `10b7990`).** Abnahme nur P04-04 (keine vollständige App-/Barrierefreiheits-/Performance-Abnahme); **P04-05+ gesperrt.** VIS-01..VIS-08/ACC-01..ACC-12 auf App-Ebene bleiben offen | [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [P04-04-Abnahmebericht](../reports/phase-04/P04-04-ABNAHMEBERICHT.md), [P04-04-Owner-Abnahme](../reports/phase-04/P04-04-OWNER-ABNAHME.md), [P04-04-Merge- und Abnahmebericht](../reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md), [P04-04-Abnahmevorlage](../reports/phase-04/P04-04-ABNAHMEVORLAGE.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md), [komponenten-checks.json](../reports/phase-04/komponenten-checks.json), Screenshots unter `reports/screenshots/komponenten/` | P04-04 F3-abgenommen und gemergt; P04-05+ nur mit gesonderter Freigabe |
  
  ## 2. Offene technische Punkte (keine Entscheidung, nur Befund)
  
@@ -2872,7 +2886,7 @@ index a1872f6..3e43b3f 100644
 -manuellen Tray- und DPI-Prüfungen sind als T-01 und T-02 übernommen und
 -bleiben offen; der Kontrast an gerenderter Position bleibt als A-11/O-20
 -verpflichtend offen.
-+Referenzaufnahmen (alle sieben Themes, deterministischer Testmodus) belegt. F0 und A-01 bis A-11 sind entschieden; P04-02 ist F2-abgenommen, P04-03 ist F3-teilabgenommen und P04-04 (Komponentenbibliothek) ist nachgebessert und erneut vorgelegt. Die unabhängige Gegenprüfung ist abgeschlossen (technisch bestätigt); die redaktionellen Auflagen sind umgesetzt; die Owner-Abnahme der Komponenten steht aus; P04-05 und alle weiteren Arbeitspakete bleiben bis zur gesonderten Owner-Freigabe gesperrt (O-18, O-19, O-22, O-23). F3-FOLLOW-01/02 bleiben verbindlich nachzuverfolgen; F3-FOLLOW-03 ist umgesetzt. Die manuellen Tray- und DPI-Prüfungen sind als T-01 und T-02 übernommen und bleiben offen; der Kontrast an gerenderter Position bleibt als A-11/O-20 für spätere App-Positionen verpflichtend offen.
++Referenzaufnahmen (alle sieben Themes, deterministischer Testmodus) belegt. F0 und A-01 bis A-11 sind entschieden; P04-02 ist F2-abgenommen, P04-03 ist F3-teilabgenommen und P04-04 (Komponentenbibliothek) ist nachgebessert, am 20.12.2026 vom Owner fachlich abgenommen (Grundlage `d1dd798`) und in `main` gemergt (Merge-Commit `10b7990`); die Abnahme gilt nur für P04-04; die unabhängige Gegenprüfung ist abgeschlossen, die redaktionellen Auflagen sind umgesetzt; P04-05 und alle weiteren Arbeitspakete bleiben bis zur gesonderten Owner-Freigabe gesperrt (O-18, O-19, O-22, O-23). F3-FOLLOW-01/02 bleiben verbindlich nachzuverfolgen; F3-FOLLOW-03 ist umgesetzt. Die manuellen Tray- und DPI-Prüfungen sind als T-01 und T-02 übernommen und bleiben offen; der Kontrast an gerenderter Position bleibt als A-11/O-20 für spätere App-Positionen verpflichtend offen.
  
  - Bei 940 × 740 und 125/150 % Zoom Bezeichnungen lesbar umbrechen und alle
    Tabellenspalten per Maus und Tastatur erreichbar machen. In der Vorschau
@@ -2884,7 +2898,7 @@ index a1872f6..3e43b3f 100644
 -  aus. O-07 und O-14 bis O-17 bleiben offen. Echte Windows-Skalierung und
 -  Tray-Menü gesondert prüfen. P04-04 ff. erst nach ausdrücklicher Freigabe.
 +- O-04 erfordert eine Bestätigung je Designabschnitt; die Komponenten aus
-+  P04-04 stehen zur unabhängigen Kontrolle und Owner-Abnahme. O-07 und O-14
++  P04-04 sind abgenommen und gemergt. O-07 und O-14
 +  bis O-17 bleiben offen. Echte Windows-Skalierung und Tray-Menü gesondert
 +  prüfen. P04-05 und alle weiteren Arbeitspakete erst nach ausdrücklicher
 +  Freigabe.
@@ -3111,7 +3125,7 @@ index ce516f4..d2fdee1 100644
    Stand, vergleicht `revision` mit `expectedRevision` und schreibt nur bei
    Gleichheit mit `revision + 1`. Abweichung → `conflict` mit
 diff --git a/docs/architecture/FRONTEND.md b/docs/architecture/FRONTEND.md
-index c1faedc..542b381 100644
+index c1faedc..3d3aa5c 100644
 --- a/docs/architecture/FRONTEND.md
 +++ b/docs/architecture/FRONTEND.md
 @@ -1,7 +1,8 @@
@@ -3168,7 +3182,7 @@ index c1faedc..542b381 100644
  │   └── AboutPage.tsx       # Versionen, Testhinweis, Designgrenze
  ├── test/mockApi.ts         # Synthetischer API-Mock für Komponententests
  ├── App.tsx                 # Shell, Navigation, Router, Fehlergrenze, Skip-Link
-@@ -46,10 +60,42 @@ apps/desktop/src/
+@@ -46,10 +60,47 @@ apps/desktop/src/
  
  Der Router ist ein `HashRouter` (`#/…`), damit die Anwendung unter dem
  Tauri-Protokoll ohne Server-Rewrites funktioniert. Routen: `/`, `/modules`,
@@ -3205,6 +3219,11 @@ index c1faedc..542b381 100644
 +  Hintergrund, `--fh-on-panel-muted`), Dialog schließt sofort, Schalter-Thumb mit Master-Token
 +  `--fh-action-ink` (jeweils Option A; Details in
 +  [P04-04-OWNER-ENTSCHEIDUNGEN.md](../../reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md)).
++- **Owner-Abnahme P04-04:** am 20.12.2026 fachlich abgenommen auf Grundlage
++  `d1dd798` und in `main` gemergt (Merge-Commit `10b7990`); Abnahme nur für
++  P04-04, keine vollständige App-, Barrierefreiheits- oder Performance-Abnahme;
++  P04-05+ bleibt gesperrt (Nachweise in
++  `reports/phase-04/P04-04-OWNER-ABNAHME.md`).
 +- Die Route `/components` ist eine technische Showcase und Prüffläche, keine
 +  endgültige Ansicht und keine Navigation nach P04-06. Nachweise:
 +  [P04-04-Prüfbericht](../../reports/phase-04/P04-04-PRUEFBERICHT.md) und
@@ -3213,7 +3232,7 @@ index c1faedc..542b381 100644
  ## 3. Zustandsmodell – strikte Trennung
  
  | Zustandsart | Ort | Lebensdauer | Anmerkung |
-@@ -153,11 +199,36 @@ nie als `0` dargestellt.
+@@ -153,11 +204,36 @@ nie als `0` dargestellt.
    `role="status"`/`role="alert"`, Fehlergrenze mit `role="alert"`.
  - Alle interaktiven Elemente sind per Tastatur erreichbar (native Buttons,
    Selects, Checkboxen, Links); Fokusreihenfolge folgt der DOM-Reihenfolge.
@@ -3252,7 +3271,7 @@ index c1faedc..542b381 100644
  - `src/api/desktop.test.ts`: Schema-Validierung, Fehlerabbildung,
    Eingabevalidierung ohne invoke, ungültige Antworten.
  - `src/state/EngineProvider.test.tsx`: Offline→Reconnect, verspätete
-@@ -171,7 +242,14 @@ nie als `0` dargestellt.
+@@ -171,7 +247,14 @@ nie als `0` dargestellt.
  
  ## 8. Grenzen
  
@@ -3282,10 +3301,10 @@ index ab74add..fc7d273 100644
      "hooks:install": "node scripts/install-hooks.mjs",
 diff --git a/reports/phase-04/KOMPONENTENMATRIX.md b/reports/phase-04/KOMPONENTENMATRIX.md
 new file mode 100644
-index 0000000..106767f
+index 0000000..9d73074
 --- /dev/null
 +++ b/reports/phase-04/KOMPONENTENMATRIX.md
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,66 @@
 +# FHCC 5.0 – Komponentenmatrix P04-04
 +
 +Stand: 20.12.2026 · Grundlage: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md)
@@ -3338,15 +3357,20 @@ index 0000000..106767f
 +- **Entschieden:** Fokusmaß, Disabled-Opacity, Dialog-Schließphase und BEO-01
 +  sind am 20.12.2026 verbindlich als Option A bestätigt
 +  ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
-+- **Offen:** Owner-Abnahme der Komponenten (F3); unabhängige Gegenprüfung
-+  abgeschlossen (technisch bestätigt), redaktionelle Auflagen umgesetzt;
-+  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-+  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand;
-+  vollständige Kontraste an späteren App-Positionen (VIS-02/ACC-07),
-+  Pixel-/Zustandsvergleich auf App-Ebene (VIS-01..VIS-08),
-+  Screenreader-/Zoom-Prüfung, echte Tauri-/WebView2- und DPI-Prüfung;
-+  F3-FOLLOW-01/02 bleiben offen; **P04-05+ bleibt bis zur gesonderten
-+  Owner-Freigabe gesperrt.**
++- **Abgenommen:** Der Owner hat P04-04 am 20.12.2026 fachlich abgenommen
++  (Grundlage `d1dd798`); PR #24 wurde in `main` gemergt (Merge-Commit
++  `10b7990`). Die Abnahme gilt nur für P04-04 und nicht als vollständige App-,
++  Barrierefreiheits- oder Performance-Abnahme. Unabhängige Gegenprüfung
++  abgeschlossen, redaktionelle Auflagen umgesetzt;
++  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
++  [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
++  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentieren
++  den Stand.
++- **Offen:** vollständige Kontraste an späteren App-Positionen
++  (VIS-02/ACC-07), Pixel-/Zustandsvergleich auf App-Ebene (VIS-01..VIS-08),
++  Screenreader-/Zoom-Prüfung, echte Tauri-/WebView2- und DPI-Prüfung; alle
++  übrigen offenen Prüfanforderungen und F3-FOLLOW-01/02 bleiben erhalten;
++  **P04-05+ bleibt bis zur gesonderten Owner-Freigabe gesperrt.**
 diff --git a/reports/phase-04/P04-03-PRUEFBERICHT.md b/reports/phase-04/P04-03-PRUEFBERICHT.md
 index fcb990e..115c74a 100644
 --- a/reports/phase-04/P04-03-PRUEFBERICHT.md
@@ -3403,21 +3427,23 @@ index fcb990e..115c74a 100644
  - Unverändert: Farben/Schriften/Animationen/Token-Werte, keine produktiven
 diff --git a/reports/phase-04/P04-04-ABNAHMEBERICHT.md b/reports/phase-04/P04-04-ABNAHMEBERICHT.md
 new file mode 100644
-index 0000000..8434441
+index 0000000..3c47f71
 --- /dev/null
 +++ b/reports/phase-04/P04-04-ABNAHMEBERICHT.md
-@@ -0,0 +1,238 @@
+@@ -0,0 +1,247 @@
 +# FHCC 5.0 – Abnahmebericht P04-04 Komponentenbibliothek
 +
 +Stand: 20.12.2026 · Phase 04 · **Owner-Entscheidungen verbindlich bestätigt
 +(Option A)** · **erneute Kontrolle durchgeführt und dokumentiert** ·
 +**unabhängige Gegenprüfung abgeschlossen (technisch bestätigt); redaktionelle
 +Auflagen umgesetzt; Abnahmevorlage erstellt** ·
-+**Owner-Abnahme der Komponenten ausstehend** · **keine Selbstfreigabe** ·
-+**PR #24 bleibt Draft; kein Merge** · **P04-05 und alle nachfolgenden
++**Owner-Abnahme am 20.12.2026 erteilt (Grundlage `d1dd798`)** ·
++**PR #24 gemergt (Merge-Commit `10b7990`)** · **P04-05 und alle nachfolgenden
 +Arbeitspakete gesperrt**
 +
 +Bezug: [P04-04-Prüfbericht](P04-04-PRUEFBERICHT.md),
++[Owner-Abnahme](P04-04-OWNER-ABNAHME.md),
++[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md),
 +[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md),
 +[Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
 +[Prüfstand](P04-04-PRUEFSTAND.md),
@@ -3580,9 +3606,11 @@ index 0000000..8434441
 +## 6. Weiter offene Auflagen (nicht bestanden gewertet)
 +
 +- **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt; zwei
-+  redaktionelle Auflagen umgesetzt, §8). **Owner-Abnahme der Komponenten steht
-+  aus;** die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegt vor. Keine
-+  Freigabe.
++  redaktionelle Auflagen umgesetzt, §8). **Owner-Abnahme der Komponenten am
++  20.12.2026 erteilt** (Grundlage `d1dd798`); Abnahme nur für P04-04, keine
++  vollständige App-, Barrierefreiheits- oder Performance-Abnahme. Siehe
++  [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
++  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md).
 +- **F3-FOLLOW-01/02** bleiben offen (F3-FOLLOW-03 umgesetzt).
 +- **VIS-01..VIS-08, S-01..S-06, ACC-01..ACC-12** (insbesondere Screenreader
 +  ACC-10, Zoom/Reflow ACC-11, vollständige App-Kontraste ACC-07),
@@ -3590,8 +3618,8 @@ index 0000000..8434441
 +  **Tauri-/WebView2-, DPI- und vollständige App-Prüfungen** sind nicht
 +  durchgeführt und werden nicht als bestanden gewertet. Für P04-04 gelten nur
 +  die Showcase-Teilnachweise.
-+- **PR #24:** Draft; kein Merge, kein Auto-Merge, keine Selbstfreigabe, keine
-+  Branch-Protection-/Repo-Änderung.
++- **PR #24:** am 20.12.2026 in `main` gemergt (Merge-Commit `10b7990`); kein
++  Auto-Merge, keine Selbstfreigabe, keine Branch-Protection-/Repo-Änderung.
 +- **P04-05 und alle nachfolgenden Arbeitspakete:** gesperrt bis zur
 +  ausdrücklichen Owner-Freigabe.
 +
@@ -3601,10 +3629,14 @@ index 0000000..8434441
 +Befunde REV-01..REV-15, N-04..N-07 und BEO-01 sind einzeln mit Nachweis
 +bestätigt; die sieben Theme-Gesamtaufnahmen sind vollständig gesichtet. Die
 +unabhängige Gegenprüfung hat P04-04 technisch bestätigt und zwei redaktionelle
-+Auflagen benannt; beide sind umgesetzt (§8). P04-04 liegt damit zur
-+**Owner-Abnahme** vor; die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) ist
-+vorbereitet. Es wird **keine Selbstfreigabe** erteilt. Der Ablauf wartet auf
-+die ausdrückliche Freigabe des Owners.
++Auflagen benannt; beide sind umgesetzt (§8). Der Owner hat P04-04 am
++20.12.2026 auf Grundlage von `d1dd798` ausdrücklich fachlich abgenommen; PR #24
++wurde in `main` gemergt (Merge-Commit `10b7990`). Einzelheiten in
++[P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md) und
++[P04-04-MERGE-ABNAHMEBERICHT.md](P04-04-MERGE-ABNAHMEBERICHT.md). Die Abnahme
++gilt nur für P04-04, nicht als vollständige App-, Barrierefreiheits- oder
++Performance-Abnahme. **P04-05+ bleibt bis zur gesonderten Owner-Freigabe
++gesperrt.**
 +
 +## 8. Redaktionelle Korrekturen nach unabhängiger Gegenprüfung (20.12.2026)
 +
@@ -3643,21 +3675,24 @@ index 0000000..8434441
 +   162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30
 +   Zustandsproben (26 interaktive + 4 Flyout) sowie insgesamt
 +   7 × 216 = 1.512 Messungen; alle sieben Themes sind bestätigt.
-+5. **Grenzen:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
-+   P04-05+ bleibt bis zur ausdrücklichen Owner-Freigabe gesperrt.
++5. **Grenzen:** PR #24 wurde am 20.12.2026 nach Owner-Abnahme in `main`
++   gemergt (Merge-Commit `10b7990`); keine Selbstfreigabe; P04-05+ bleibt bis
++   zur ausdrücklichen Owner-Freigabe gesperrt.
 diff --git a/reports/phase-04/P04-04-ABNAHMEVORLAGE.md b/reports/phase-04/P04-04-ABNAHMEVORLAGE.md
 new file mode 100644
-index 0000000..2f96029
+index 0000000..039e547
 --- /dev/null
 +++ b/reports/phase-04/P04-04-ABNAHMEVORLAGE.md
-@@ -0,0 +1,108 @@
+@@ -0,0 +1,116 @@
 +# FHCC 5.0 – Abnahmevorlage P04-04 Komponentenbibliothek
 +
-+Stand: 20.12.2026 · Phase 04 · **Owner-Abnahme ausstehend** · **keine
-+Selbstfreigabe** · **PR #24 bleibt Draft; kein Merge** · **P04-05 und alle
-+nachfolgenden Arbeitspakete gesperrt**
++Stand: 20.12.2026 · Phase 04 · **Owner-Abnahme am 20.12.2026 erteilt
++(Grundlage `d1dd798`)** · **PR #24 gemergt (Merge-Commit `10b7990`)** ·
++**P04-05 und alle nachfolgenden Arbeitspakete gesperrt**
 +
-+Bezug: [Prüfbericht](P04-04-PRUEFBERICHT.md),
++Bezug: [Owner-Abnahme](P04-04-OWNER-ABNAHME.md),
++[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md),
++[Prüfbericht](P04-04-PRUEFBERICHT.md),
 +[Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
 +[Prüfstand](P04-04-PRUEFSTAND.md),
 +[Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
@@ -3675,9 +3710,10 @@ index 0000000..2f96029
 +
 +Gegenstand ist ausschließlich **P04-04 – Komponentenbibliothek** auf dem
 +vorhandenen Review-Branch `feat/phase-04-p04-04-komponentenbibliothek`
-+(Draft-PR #24, Basis `main` = `c2ea925`). Die Showcase-Route `/components` ist
-+eine technische Prüffläche; die Abnahme umfasst keine endgültige App-Ansicht
-+und keine späteren Arbeitspakete.
++(PR #24, Basis `main` = `c2ea925`; gemergt am 20.12.2026 als Merge-Commit
++`10b7990bb27459e856c3f4c1f35e3b94182a8ec7`). Die Showcase-Route `/components`
++ist eine technische Prüffläche; die Abnahme umfasst keine endgültige
++App-Ansicht und keine späteren Arbeitspakete.
 +
 +Grundlage der unabhängigen Gegenprüfung war der Head
 +`e700745543f075968a50604ff88cd536a9d1925c`. Die Gegenprüfung bestätigte
@@ -3686,7 +3722,7 @@ index 0000000..2f96029
 +
 +1. **Zustandsproben:** Einheitlich **30 Zustandsproben je Theme** (26
 +   interaktive Proben: 9 Hover, 9 Fokus, 8 Aktiv; 4 Flyout-Proben: 2 Hover,
-+   2    Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
++   2 Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
 +   11 Fokus, 10 Aktiv, 2 Flyout-Hover, 2 Flyout-Fokus). Je Theme ergeben
 +   sich damit **216 Messungen**: 162 Showcase, 5 Dialog, 13 Flyout und
 +   36 Zustandsmessungen; über sieben Themes sind das **7 × 216 = 1.512
@@ -3723,8 +3759,10 @@ index 0000000..2f96029
 +  (`44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
 +  348.905 Bytes).
 +- **Erhalt der Grenzen:** Keine Änderung außerhalb des P04-04-Umfangs; PR #24
-+  bleibt Draft und ungemergt; CI-Nachweis für den gepushten Head-Stand wird im
-+  Chat und in PR #24 dokumentiert.
++  wurde am 20.12.2026 nach Owner-Abnahme gemergt (Merge-Commit `10b7990`).
++  CI-Nachweise: PR-Head `d1dd798` 6/6 erfolgreich, CI auf `main` 3/3
++  erfolgreich (Details in [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
++  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md)).
 +
 +## 3. Weiter offene Auflagen (nicht Teil dieser Abnahme)
 +
@@ -3740,25 +3778,28 @@ index 0000000..2f96029
 +
 +## 4. Entscheidung des Owners
 +
-+Bitte eine Option auswählen und mit Datum/Name bestätigen:
++**Entschieden am 20.12.2026:** Der Owner hat die ausdrückliche fachliche
++Abnahme von P04-04 auf Grundlage des geprüften Stands
++`d1dd798ed1bba6e50994181c69645db6a012add0` erteilt; Einzelheiten in
++[P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md).
 +
-+- [ ] **F3-Abnahme für P04-04 erteilt** – auf Grundlage des geprüften Stands
-+  inklusive der beiden umgesetzten redaktionellen Auflagen; P04-05+ bleibt bis
-+  zur gesonderten Freigabe gesperrt.
++- [x] **F3-Abnahme für P04-04 erteilt** – auf Grundlage des geprüften Stands
++  inklusive der umgesetzten redaktionellen Auflagen und der VIS-02-Korrektur;
++  P04-05+ bleibt bis zur gesonderten Freigabe gesperrt.
 +- [ ] **F3-Abnahme für P04-04 mit Auflagen erteilt** – Auflagen bitte unten
 +  benennen.
 +- [ ] **F3-Abnahme für P04-04 nicht erteilt** – Gründe bitte unten benennen.
 +
-+Auflagen/Gründe:
++Auflagen/Gründe: keine über die erhaltenen offenen Prüfanforderungen und
++F3-FOLLOW-01/02 hinaus.
 +
-+_____________________________________________________________________________
++**Owner:** Owner-Entscheidung im Chat vom 20.12.2026 · **Datum:** 20.12.2026
 +
-+_____________________________________________________________________________
-+
-+**Owner:** ______________________________  **Datum:** ______________________
-+
-+**Hinweis:** Diese Vorlage ist keine Freigabe. Bis zur ausdrücklichen
-+Owner-Entscheidung bleibt PR #24 Draft und ungemergt; P04-05+ bleibt gesperrt.
++**Hinweis:** Die Abnahme ist in [P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md)
++dokumentiert; PR #24 wurde als Merge-Commit
++`10b7990bb27459e856c3f4c1f35e3b94182a8ec7` in `main` gemergt. Die Abnahme gilt
++nur für P04-04 und nicht als vollständige App-, Barrierefreiheits- oder
++Performance-Abnahme; P04-05+ bleibt gesperrt.
 diff --git a/reports/phase-04/P04-04-BRIDGE-GRENZEN.md b/reports/phase-04/P04-04-BRIDGE-GRENZEN.md
 new file mode 100644
 index 0000000..3df3d6e
@@ -3908,16 +3949,18 @@ index 0000000..3df3d6e
 +Komponenten ausstehend; **P04-05+ gesperrt**.
 diff --git a/reports/phase-04/P04-04-COMMIT-PR-PLAN.md b/reports/phase-04/P04-04-COMMIT-PR-PLAN.md
 new file mode 100644
-index 0000000..60b8361
+index 0000000..ef5e516
 --- /dev/null
 +++ b/reports/phase-04/P04-04-COMMIT-PR-PLAN.md
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,133 @@
 +# P04-04 – Commit-, Push- und PR-Nachweis
 +
 +Stand: 20.12.2026 · Branch:
 +`feat/phase-04-p04-04-komponentenbibliothek` (vorhandener P04-04-Review-Branch,
 +Ausgangsstand `ffe87d018169a77cc36084d7c16c4ff2237134e5`, Basis
-+`c2ea925b115af58cc23719ecd6dc46913f1ebaed`) · **PR #24 bleibt Draft.**
++`c2ea925b115af58cc23719ecd6dc46913f1ebaed`) · **PR #24 am 20.12.2026
++nach Owner-Abnahme gemergt (Merge-Commit
++`10b7990bb27459e856c3f4c1f35e3b94182a8ec7`).**
 +
 +## 1. Freigabegrenzen
 +
@@ -3994,11 +4037,14 @@ index 0000000..60b8361
 +aus 30 Zustandsproben, insgesamt 7 × 216 = 1.512 Messungen. Dabei werden
 +Abnahmevorlage, Patch und Dateimanifest aktualisiert; keine Änderung an
 +Anwendungscode, Design-Master, Design-Tokens, Tests oder Prüfverfahren;
-+derselbe Branch, kein Force-Push, PR #24 bleibt Draft.
++derselbe Branch, kein Force-Push; PR #24 wurde später nach Owner-Abnahme
++gemergt.
 +
 +## 4. Pull Request #24
 +
-+- **Status:** Draft (unverändert); keine Freigabe, kein Merge.
++- **Status:** am 20.12.2026 nach ausdrücklicher Owner-Abnahme in `main`
++  gemergt (Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`); keine
++  Selbstfreigabe, keine Änderung an Branch-Protection oder Repo-Einstellungen.
 +- **Titel/Umfang:** P04-04 Komponentenbibliothek – Nachbesserung nach
 +  unabhängiger Kontrolle (N-04/N-05, REV-01..REV-15, BEO-01).
 +- **Nachweise im PR:** Verweis auf
@@ -4026,8 +4072,8 @@ index 0000000..60b8361
 +     (6,54:1–14,37:1) bestätigen.
 +  5. Offene F3-FOLLOW-01/02, VIS-/ACC-/Performance-/Tauri-/WebView2-Auflagen
 +     und P04-05+-Sperre anerkennen; keine Selbstfreigabe.
-+  6. CI-Läufe für den gepushten Head prüfen; PR bleibt Draft bis zur
-+     Owner-Abnahme.
++  6. CI-Läufe für den gepushten Head prüfen; Owner-Abnahme erteilt und PR
++     gemergt; CI auf `main` geprüft.
 +
 +## 5. CI
 +
@@ -4036,7 +4082,10 @@ index 0000000..60b8361
 +`components:check` und `check-component-reproducibility.mjs` sind lokale
 +Prüfskripte und nicht Teil der CI. Der CI-Status des gepushten Head-Stands wird nach dem Push geprüft und im
 +Abschlussbericht im Chat sowie in PR #24 nachgewiesen. Der redaktionelle
-+Folge-Commit ändert nur Dokumentation, Patch und Manifest.
++Folge-Commit ändert nur Dokumentation, Patch und Manifest. Für den Merge-Commit
++`10b7990` war die CI auf `main` erfolgreich (3/3 Checks); die
++Owner-Abnahme ist in [P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md) und im
++[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentiert.
 diff --git a/reports/phase-04/P04-04-MASTER-ABDECKUNG.md b/reports/phase-04/P04-04-MASTER-ABDECKUNG.md
 new file mode 100644
 index 0000000..863770a
@@ -4161,6 +4210,156 @@ index 0000000..863770a
 +Diese Punkte bleiben in
 +[FHCC-5.0-PRUEFPLAN.md](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) und
 +[FHCC-5.0-OFFENE-PUNKTE.md](../../docs/FHCC-5.0-OFFENE-PUNKTE.md) offen.
+diff --git a/reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md b/reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md
+new file mode 100644
+index 0000000..c041887
+--- /dev/null
++++ b/reports/phase-04/P04-04-MERGE-ABNAHMEBERICHT.md
+@@ -0,0 +1,80 @@
++# FHCC 5.0 – Abschließender Merge- und Abnahmebericht P04-04
++
++Stand: 20.12.2026 · Phase 04 · **P04-04 fachlich abgenommen** · **PR #24 nach
++`main` gemergt** · **keine vollständige App-, Barrierefreiheits- oder
++Performance-Abnahme** · **P04-05+ gesperrt**
++
++## 1. Ergebnis
++
++Der Owner hat am 20.12.2026 die ausdrückliche fachliche Abnahme von P04-04 –
++Komponentenbibliothek und Showcase auf Grundlage des geprüften Stands
++`d1dd798ed1bba6e50994181c69645db6a012add0` erteilt. PR #24 wurde nach
++erfolgreicher Prüfung des finalen Stands in `main` gemergt.
++
++- **Basis `main` vor Merge:** `c2ea925b115af58cc23719ecd6dc46913f1ebaed`
++- **Geprüfter PR-Head:** `d1dd798ed1bba6e50994181c69645db6a012add0`
++- **Merge-Commit:** `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`
++- **Merge-Zeitpunkt:** 20.12.2026, 17:59:15 UTC
++- **Owner-Abnahme:** [P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md)
++
++## 2. Prüfung vor dem Merge
++
++- **PR #24:** offen, nach Owner-Freigabe aus dem Draft-Status entlassen,
++  `mergeable: true`, `mergeable_state: clean`; Head
++  `d1dd798ed1bba6e50994181c69645db6a012add0`, Basis `main`.
++- **Änderungsumfang:** 68 Dateien, 79.939 Einfügungen, 86 Löschungen. Alle
++  Pfade liegen im autorisierten P04-04-Rahmen: Komponentenbibliothek und
++  Showcase (`apps/desktop/src/`), Tests und Prüfskripte (`tests/`, `scripts/`),
++  Nachweise/Screenshots (`reports/`), Statusdokumente (`docs/`, `CHANGELOG.md`)
++  sowie das bereits aus dem Ausgangsstand `ffe87d0` stammende P04-04-Skript in
++  `package.json`. Keine Änderungen an `design/`, `packages/`,
++  `apps/engine/`, `apps/desktop/src-tauri/`, `.github/` oder
++  `package-lock.json`.
++- **Design-Master-Integrität:** unverändert; SHA-256
++  `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
++  348.905 Bytes.
++- **Patch/Manifest am geprüften PR-Stand `d1dd798`:** 66 Dateien
++  (11 geändert, 55 neu), Patch 1.281.803 Bytes, SHA-256
++  `dff4d07267cf96417e1b956fef5afae5c0fe6f9a416a7f76b0e964945ea16bd2`;
++  0 Hash-Abweichungen, Patch- und Manifest-Pfade identisch, weder Patch noch
++  Manifest selbst gelistet. Das Dateimanifest deckt alle 66 P04-04-Dateien ab;
++  zusammen mit Patch und Manifest selbst ergeben sich die 68 PR-Dateien.
++- **CI am PR-Head `d1dd798`:** **6/6 Checks erfolgreich** in beiden Läufen
++  (Push und Pull Request; Syntax/JSON/Lint/Doku/Node-Tests, Secret-Scan,
++  Tauri-Desktop jeweils doppelt):
++  - Push: [50658382882](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50658382882)
++  - Pull Request: [50658387821](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50658387821)
++- **Unverändert:** Umsetzung von P04-04, Design-Master, Design-Tokens,
++  Prüfverfahren und Tests entsprechen dem geprüften Stand `d1dd798`.
++
++## 3. Merge und CI auf `main`
++
++- **Merge:** PR #24 wurde als Merge-Commit
++  `10b7990bb27459e856c3f4c1f35e3b94182a8ec7` nach `main` gemergt; PR-Status
++  danach `closed`, `merged: true`. Kein Force-Push, keine Änderung an
++  Branch-Protection oder Repository-Einstellungen.
++- **CI auf `main`:** Lauf
++  [50660069632](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50660069632)
++  für den Merge-Commit: **3/3 Checks erfolgreich** (Syntax/JSON/Lint/Doku/Node-Tests,
++  Secret-Scan, Tauri-Desktop).
++- **Dokumentations-Commit auf `main`:** Die Owner-Abnahme, Statusaktualisierungen,
++  dieser Bericht sowie Patch/Dateimanifest werden in einem anschließenden
++  Dokumentations-Commit auf `main` festgehalten; Code, Master und Tokens bleiben
++  unverändert. CI-Nachweis für diesen abschließenden Commit wird im Chat/PR
++  dokumentiert.
++
++## 4. Status und erhaltene Auflagen
++
++- **Abgenommen:** ausschließlich P04-04 – Komponentenbibliothek und Showcase.
++- **Nicht abgenommen:** vollständige App, Barrierefreiheit auf App-Ebene und
++  Performance; die Abnahme ist ausdrücklich keine vollständige App-,
++  Barrierefreiheits- oder Performance-Abnahme.
++- **F3-FOLLOW-01/02:** bleiben offen (F3-FOLLOW-03 umgesetzt).
++- **Offene Prüfanforderungen:** VIS-01..VIS-08, S-01..S-06, ACC-01..ACC-12
++  (insb. Screenreader ACC-10, Zoom/Reflow ACC-11, vollständige App-Kontraste
++  ACC-07), F-01..F-24, R-01..R-06, P-01..P-08, T-01/T-02, SEC-10 sowie echte
++  Tauri-/WebView2-, DPI- und vollständige App-Prüfungen bleiben erhalten.
++- **P04-05 und alle nachfolgenden Arbeitspakete:** gesperrt bis zur
++  gesonderten ausdrücklichen Owner-Freigabe.
++- **Keine Selbstfreigabe:** Die Abnahme beruht ausschließlich auf der
++  ausdrücklichen Owner-Entscheidung vom 20.12.2026.
+diff --git a/reports/phase-04/P04-04-OWNER-ABNAHME.md b/reports/phase-04/P04-04-OWNER-ABNAHME.md
+new file mode 100644
+index 0000000..8da4f23
+--- /dev/null
++++ b/reports/phase-04/P04-04-OWNER-ABNAHME.md
+@@ -0,0 +1,58 @@
++# FHCC 5.0 – Owner-Abnahme P04-04 Komponentenbibliothek
++
++Stand: 20.12.2026 · Phase 04 · **Owner-Abnahme erteilt** · **PR #24 gemergt** ·
++**P04-05 und alle nachfolgenden Arbeitspakete gesperrt**
++
++## 1. Abnahmeerklärung
++
++Der Owner hat am 20.12.2026 die ausdrückliche fachliche Abnahme von **P04-04 –
++Komponentenbibliothek und Showcase** auf Grundlage des geprüften Stands
++`d1dd798ed1bba6e50994181c69645db6a012add0` erteilt.
++
++- **Gegenstand:** ausschließlich P04-04 – Komponentenbibliothek und
++  Showcase-Route `/components` auf dem vorhandenen Review-Branch
++  `feat/phase-04-p04-04-komponentenbibliothek`.
++- **Grundlage:** geprüfter Head `d1dd798ed1bba6e50994181c69645db6a012add0`
++  (PR #24, Basis `main` = `c2ea925b115af58cc23719ecd6dc46913f1ebaed`);
++  unabhängige Gegenprüfung technisch bestätigt; beide redaktionellen Auflagen
++  und die VIS-02-Korrektur sind umgesetzt.
++- **Merge:** PR #24 wurde am 20.12.2026 nach erfolgreicher Prüfung von
++  Änderungsumfang, Master-Integrität und CI in `main` gemergt.
++  Merge-Commit: `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`.
++- **CI-Nachweise:** PR-Head `d1dd798` mit **6/6 Checks erfolgreich**
++  (Push-Lauf [50658382882](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50658382882),
++  PR-Lauf [50658387821](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50658387821));
++  CI auf `main` für den Merge-Commit:
++  [Lauf 50660069632](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50660069632)
++  mit 3/3 Checks erfolgreich.
++
++## 2. Umfang und Grenzen der Abnahme
++
++Die Abnahme gilt **ausschließlich für P04-04** und ist ausdrücklich **keine
++vollständige App-, Barrierefreiheits- oder Performance-Abnahme**.
++
++- **F3-FOLLOW-01/02** bleiben offen; F3-FOLLOW-03 ist umgesetzt.
++- **VIS-01..VIS-08, S-01..S-06, ACC-01..ACC-12** (insbesondere Screenreader
++  ACC-10, Zoom/Reflow ACC-11, vollständige App-Kontraste ACC-07), **F-01..F-24,
++  R-01..R-06, P-01..P-08, T-01/T-02, SEC-10** sowie echte
++  **Tauri-/WebView2-, DPI- und vollständige App-Prüfungen** bleiben erhalten
++  und offen.
++- Für P04-04 gelten nur die Showcase-Teilnachweise (VIS-02/ACC-07 1.512
++  Positionen, ACC-01/04/05/06/09/12, F-17/18/19, VIS-06 Teil).
++- **P04-05 und alle nachfolgenden Arbeitspakete** bleiben bis zur gesonderten
++  ausdrücklichen Owner-Freigabe gesperrt. Die Abnahme von P04-04 ist keine
++  Freigabe von P04-05+.
++
++## 3. Nachweise
++
++- [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md)
++- [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
++- [Prüfbericht](P04-04-PRUEFBERICHT.md)
++- [Prüfstand](P04-04-PRUEFSTAND.md)
++- [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md)
++- [Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md)
++- [Umfangsprüfung](P04-04-UMFANGSAUDIT.md)
++- [Git-Diff](P04-04-GIT-DIFF.patch) und [Dateimanifest](P04-04-DATEIMANIFEST.json)
++- [komponenten-checks.json](komponenten-checks.json),
++  [Kontrastrohdaten](P04-04-kontrastmessungen.json) und
++  [Reproduzierbarkeit](P04-04-screenshot-repro.json)
 diff --git a/reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md b/reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md
 new file mode 100644
 index 0000000..c904329
@@ -4298,16 +4497,17 @@ index 0000000..c904329
 +steht aus.
 diff --git a/reports/phase-04/P04-04-PRUEFBERICHT.md b/reports/phase-04/P04-04-PRUEFBERICHT.md
 new file mode 100644
-index 0000000..b6883f6
+index 0000000..8a93de4
 --- /dev/null
 +++ b/reports/phase-04/P04-04-PRUEFBERICHT.md
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,364 @@
 +# FHCC 5.0 – Prüfbericht P04-04 Komponentenbibliothek
 +
 +Stand: 20.12.2026 · Phase 04 · **P04-04 nachgebessert; Owner-Entscheidungen
 +verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen
 +(technisch bestätigt); redaktionelle Auflagen umgesetzt; Abnahmevorlage
-+erstellt** · **Owner-Abnahme ausstehend** · **P04-05 und alle nachfolgenden
++erstellt** · **Owner-Abnahme am 20.12.2026 erteilt (Grundlage `d1dd798`);
++PR #24 gemergt (Merge-Commit `10b7990`)** · **P04-05 und alle nachfolgenden
 +Arbeitspakete gesperrt**
 +
 +Bezug: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §3.5/§4,
@@ -4319,8 +4519,9 @@ index 0000000..b6883f6
 +[Reproduzierbarkeit](P04-04-screenshot-repro.json),
 +[Master-Abdeckung](P04-04-MASTER-ABDECKUNG.md),
 +[Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
-+[Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-+[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md).
++[Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
++[Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
++[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md).
 +
 +## 1. Grundlage und Umfang der Nachbesserung
 +
@@ -4529,11 +4730,11 @@ index 0000000..b6883f6
 +| `npm test` (Node) | **30/30 bestanden** | inkl. 3 neuer Regressionstests `tests/p04-04-component-check.test.mjs` |
 +| `npm run test:process` | **5/5 bestanden** | Phase-03-Prozess-/IPC-Tests (unverändert) |
 +| `npm run theme:check` | **13/13 bestanden** | P04-03-Regression; erzeugte Theme-Dateien danach auf den committeten Stand zurückgesetzt |
-+| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 70 MD/708 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber |
++| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 72 MD/743 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber |
 +| Design-Master | unverändert | SHA-256 `44ee7baa…c202d`, 348.905 Bytes (COMP-STAT-01 und `sha256sum`) |
 +
 +`npm run check:docs` wurde nach Abschluss der Dokumentenaktualisierung
-+erneut ausgeführt: **OK – 50 Pflichtdateien, 70 Markdown-Dateien, 708 relative
++erneut ausgeführt: **OK – 50 Pflichtdateien, 72 Markdown-Dateien, 743 relative
 +Links, 21 Kriterien, 12 ADRs, 5 Mermaid-Diagramme, 23 Abschluss-Abschnitte**.
 +`npm run check:json`: **60 JSON-Dateien gültig**. Die vier Lint-Warnungen liegen
 +in unveränderten Dateien vor P04-04 (`prototypes/...`,
@@ -4607,10 +4808,11 @@ index 0000000..b6883f6
 +  Beschreibung Tabs/Kategorien). Zusätzlich ist die VIS-02-Aufschlüsselung im
 +  Prüfplan anhand der Rohdaten korrigiert (je Theme 216: 162 Showcase,
 +  5 Dialog, 13 Flyout, 36 Zustandsmessungen; 7 × 216 = 1.512).
-+  **Owner-Abnahme der Komponenten steht aus;**
-+  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-+  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand (keine
-+  Selbstfreigabe).
++  **Owner-Abnahme der Komponenten am 20.12.2026 erteilt** (Grundlage
++  `d1dd798`; nur P04-04, keine vollständige App-/Barrierefreiheits-/
++  Performance-Abnahme); [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
++  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentieren
++  Abnahme und Merge (Merge-Commit `10b7990`).
 +- **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
 +  Owner-Freigabe gesperrt.**
 +
@@ -4630,14 +4832,17 @@ index 0000000..b6883f6
 +
 +- Branch: `feat/phase-04-p04-04-komponentenbibliothek` (vorhandener
 +  P04-04-Review-Branch, Basis `c2ea925`, Ausgangsstand `ffe87d0`).
-+- PR #24 bleibt **Draft**; kein Merge, kein Auto-Merge, keine Selbstfreigabe,
-+  keine Änderung an Branch-Protection oder Repository-Einstellungen.
++- PR #24 wurde am 20.12.2026 nach Owner-Abnahme in `main` **gemergt**
++  (Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`); kein Auto-Merge,
++  keine Selbstfreigabe, keine Änderung an Branch-Protection oder
++  Repository-Einstellungen.
 +- Änderungen werden auf diesem Branch committet und gepusht; der
 +  GitHub-Actions-Lauf für den neuen Head-Stand wird nach dem Push geprüft und
 +  im Chat/PR nachgewiesen. Der redaktionelle Folge-Commit vom 20.12.2026
 +  (Zustandsproben-Zahl, Disabled-Beschreibung Tabs/Kategorien,
 +  Abnahmevorlage, Patch/Manifest) ändert ausschließlich Dokumentation und
-+  Nachweise; derselbe Branch, kein Force-Push, PR #24 bleibt Draft. `components:check` und
++  Nachweise; derselbe Branch, kein Force-Push; nach Owner-Abnahme gemergt.
++  `components:check` und
 +  `check-component-reproducibility.mjs` sind lokale Prüfskripte und nicht Teil
 +  der CI-Workflows; die CI prüft Syntax/JSON/Lint/Docs/Node-Tests/Typecheck/
 +  Vitest/Prozess/SQLite sowie Windows-Tauri.
@@ -4647,31 +4852,36 @@ index 0000000..b6883f6
 +
 +## 11. Status
 +
-+P04-04 – Komponentenbibliothek ist **nachgebessert und erneut vorgelegt**.
-+Die vier Owner-Entscheidungen sind verbindlich als Option A bestätigt; die
-+Befunde REV-01..REV-15, N-04..N-07 und BEO-01 sind einzeln geprüft und im
++P04-04 – Komponentenbibliothek ist **nachgebessert, erneut vorgelegt und am
++20.12.2026 vom Owner fachlich abgenommen** (Grundlage `d1dd798`). PR #24 wurde
++in `main` gemergt (Merge-Commit `10b7990`). Die vier Owner-Entscheidungen sind
++verbindlich als Option A bestätigt; die Befunde REV-01..REV-15, N-04..N-07 und
++BEO-01 sind einzeln geprüft und im
 +[Abnahmebericht](P04-04-ABNAHMEBERICHT.md) dokumentiert. Die unabhängige
 +Gegenprüfung ist abgeschlossen und bestätigt P04-04 technisch; die beiden
-+redaktionellen Auflagen sind umgesetzt. Die anschließende **Owner-Abnahme der
-+Komponenten** steht aus; die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegt
-+vor. **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
++redaktionellen Auflagen und die VIS-02-Korrektur sind umgesetzt. Die Abnahme
++gilt nur für P04-04 und nicht als vollständige App-, Barrierefreiheits- oder
++Performance-Abnahme; Einzelheiten in [Owner-Abnahme](P04-04-OWNER-ABNAHME.md)
++und [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md).
++**P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
 +Owner-Freigabe gesperrt.**
 diff --git a/reports/phase-04/P04-04-PRUEFSTAND.md b/reports/phase-04/P04-04-PRUEFSTAND.md
 new file mode 100644
-index 0000000..0520714
+index 0000000..abc41ee
 --- /dev/null
 +++ b/reports/phase-04/P04-04-PRUEFSTAND.md
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,73 @@
 +# P04-04 – Prüfstand für die erneute unabhängige Kontrolle
 +
 +Stand: 20.12.2026 · Basis `main` = `c2ea925b115af58cc23719ecd6dc46913f1ebaed` ·
 +Branch `feat/phase-04-p04-04-komponentenbibliothek` (vorhandener
-+P04-04-Review-Branch, Ausgangsstand `ffe87d0`, PR #24 bleibt Draft) ·
-+**P04-04 nachgebessert; Owner-Entscheidungen verbindlich als Option A
-+bestätigt; unabhängige Gegenprüfung abgeschlossen (technisch bestätigt);
-+redaktionelle Auflagen umgesetzt; [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
-+und [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegen vor; Owner-Abnahme nicht
-+erteilt; P04-05+ gesperrt.**
++P04-04-Review-Branch, Ausgangsstand `ffe87d0`; PR #24 am 20.12.2026 gemergt,
++Merge-Commit `10b7990`) · **P04-04 nachgebessert; Owner-Entscheidungen
++verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen
++(technisch bestätigt); redaktionelle Auflagen umgesetzt; Owner-Abnahme am
++20.12.2026 erteilt (Grundlage `d1dd798`); [Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
++[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) und
++[Owner-Abnahme](P04-04-OWNER-ABNAHME.md) liegen vor; P04-05+ gesperrt.**
 +
 +Dieser Index bündelt die Nachweise für die erneute unabhängige Kontrolle.
 +Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
@@ -4687,9 +4897,10 @@ index 0000000..0520714
 +| 7 | Grenzen der Browser-Prüf-Bridge gegenüber Tauri/WebView2 | [P04-04-BRIDGE-GRENZEN.md](P04-04-BRIDGE-GRENZEN.md): simulierte Kommandos, belegte Aussagen, 11 Grenzen (Rust/IPC, Engine, Dateisystem, WebView2, CSP/Custom-Protocol, native Fenster/DPI, Screenreader, Showcase-Positionen, keine endgültige Ansicht, Sichtprüfung, Master-Vergleich) | bereitgestellt |
 +| 8 | Erhalt aller offenen F3-FOLLOW-, VIS-, ACC- und Performance-Auflagen | [FHCC-5.0-OFFENE-PUNKTE.md](../../docs/FHCC-5.0-OFFENE-PUNKTE.md), [FHCC-5.0-PHASE-04-PRUEFPLAN.md](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md), [CONFIGURATION.md](../../docs/architecture/CONFIGURATION.md) §3; F3-FOLLOW-01/02 offen, F3-FOLLOW-03 umgesetzt; VIS-01..08, ACC-01..12, P-01..08, T-01/T-02, SEC-10 offen | erhalten, keine Abnahme vorweggenommen |
 +| 9 | Keine unbeabsichtigten Änderungen außerhalb des Arbeitspakets | [P04-04-UMFANGSAUDIT.md](P04-04-UMFANGSAUDIT.md): Änderungen ausschließlich auf dem P04-04-Branch im autorisierten Umfang; `design/`, `packages/`, `apps/engine/`, `apps/desktop/src-tauri/`, CI-Workflows, Token-Artefakte unverändert; Master-Hash unverändert | lokal geprüft; durch unabhängige Gegenprüfung bestätigt; redaktioneller Folge-Commit nur Dokumentation/Patch/Manifest |
-+| 10 | Commit-/PR-/CI-Nachweis | [P04-04-COMMIT-PR-PLAN.md](P04-04-COMMIT-PR-PLAN.md); Commit und Push auf vorhandenem Branch; PR #24 bleibt Draft; CI-Nachweis für den neuen Head-Stand siehe Prüfbericht §10 und GitHub-Check | Nachweis nach Push in §10 des Prüfberichts |
-+| 11 | Abnahmebericht mit Einzelprüfung und Sichtprüfung aller 7 Themes | [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md): verbindliche Owner-Entscheidungen Option A, Einzelstatus REV-01..15/N-04..07/BEO-01, Kontrast-/Repro-Auswertung, vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen, offene Auflagen, umgesetzte redaktionelle Auflagen | bereitgestellt; Gegenprüfung abgeschlossen, Owner-Abnahme ausstehend, keine Selbstfreigabe |
-+| 12 | Abschließende Abnahmevorlage für den Owner | [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md): Gegenstand, bestätigte Nachweise, offene Auflagen, Entscheidungsoptionen und Unterschriftsfelder | bereitgestellt; keine Freigabe |
++| 10 | Commit-/PR-/CI-Nachweis | [P04-04-COMMIT-PR-PLAN.md](P04-04-COMMIT-PR-PLAN.md), [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md); Commits/Push auf vorhandenem Branch; PR #24 am 20.12.2026 gemergt (Merge-Commit `10b7990`); CI für Head `d1dd798` 6/6 und auf `main` 3/3 erfolgreich | nachgewiesen |
++| 11 | Abnahmebericht mit Einzelprüfung und Sichtprüfung aller 7 Themes | [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md): verbindliche Owner-Entscheidungen Option A, Einzelstatus REV-01..15/N-04..07/BEO-01, Kontrast-/Repro-Auswertung, vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen, offene Auflagen, umgesetzte redaktionelle Auflagen | bereitgestellt; Gegenprüfung abgeschlossen, Owner-Abnahme erteilt, keine Selbstfreigabe |
++| 12 | Abschließende Abnahmevorlage für den Owner | [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md): Gegenstand, bestätigte Nachweise, offene Auflagen, Entscheidungsoptionen; Option „F3-Abnahme erteilt“ am 20.12.2026 bestätigt | abgeschlossen |
++| 13 | Owner-Abnahme und finaler Merge-/Abnahmebericht | [P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md) und [P04-04-MERGE-ABNAHMEBERICHT.md](P04-04-MERGE-ABNAHMEBERICHT.md): Grundlage `d1dd798`, Merge-Commit `10b7990`, Änderungsumfang, Master-Integrität, CI-Nachweise, erhaltene Auflagen | bereitgestellt; Abnahme nur P04-04; P04-05+ gesperrt |
 +
 +## Offene Auflagen (nicht erledigt, ausdrücklich erhalten)
 +
@@ -4708,9 +4919,12 @@ index 0000000..0520714
 +  und BEO-01-Optionen sind am 20.12.2026 **verbindlich als Option A bestätigt**
 +  ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
 +- **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt); die beiden
-+  redaktionellen Auflagen sind umgesetzt. **Owner-Abnahme der Komponenten steht
-+  aus;** [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-+  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand.
++  redaktionellen Auflagen und die VIS-02-Korrektur sind umgesetzt.
++  **Owner-Abnahme der Komponenten am 20.12.2026 erteilt** (Grundlage
++  `d1dd798`; nur P04-04, keine vollständige App-/Barrierefreiheits-/Performance-
++  Abnahme); [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
++  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentieren den
++  Stand.
 +- **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
 +  Owner-Freigabe gesperrt.**
 +
@@ -4732,10 +4946,10 @@ index 0000000..0520714
 +- Design-Master unverändert: SHA-256 `44ee7baa…c202d`, 348.905 Bytes.
 diff --git a/reports/phase-04/P04-04-UMFANGSAUDIT.md b/reports/phase-04/P04-04-UMFANGSAUDIT.md
 new file mode 100644
-index 0000000..ab91438
+index 0000000..e1b49d5
 --- /dev/null
 +++ b/reports/phase-04/P04-04-UMFANGSAUDIT.md
-@@ -0,0 +1,131 @@
+@@ -0,0 +1,135 @@
 +# P04-04 – Umfangs- und Unversehrtheitsprüfung
 +
 +Stand: 20.12.2026 · Basis: `main` = `c2ea925b115af58cc23719ecd6dc46913f1ebaed`;
@@ -4756,8 +4970,10 @@ index 0000000..ab91438
 +- **Keine System-/Produktivwirkung:** keine Discord-Aktionen, keine
 +  Engine-Kommunikation, keine DB-/Legacy-Migration, keine Änderung der
 +  produktiven FHCC-4.2-Installation, keine Systemeinstellungen.
-+- **PR #24 bleibt Draft:** kein Merge, kein Auto-Merge, keine Selbstfreigabe,
-+  keine Änderung der Branch-Protection oder sonstiger Repo-Einstellungen.
++- **PR #24:** am 20.12.2026 nach ausdrücklicher Owner-Abnahme in `main`
++  gemergt (Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`); kein
++  Auto-Merge, keine Selbstfreigabe, keine Änderung der Branch-Protection oder
++  sonstiger Repo-Einstellungen.
 +- **P04-05+ nicht begonnen:** keine StarryNight-/Animations-,
 +  Rahmen-/Navigations-, Modul-/Detail-/Studio-/Account-/System-Implementierung.
 +- **Token-/Master-Änderungen:** keine. Die einzige sichtbare SWITCH-Anpassung
@@ -4846,8 +5062,9 @@ index 0000000..ab91438
 +  `docs/architecture/FRONTEND.md`.
 +
 +Keine Änderung an Anwendungscode, Design-Master, Design-Tokens, Tests oder
-+Prüfverfahren. Die Änderungen liegen auf demselben Review-Branch; PR #24
-+bleibt Draft und ungemergt; P04-05+ bleibt gesperrt.
++Prüfverfahren. Die Änderungen lagen auf demselben Review-Branch; PR #24 wurde
++nach ausdrücklicher Owner-Abnahme am 20.12.2026 in `main` gemergt
++(Merge-Commit `10b7990`); P04-05+ bleibt gesperrt.
 +
 +## 3. Prüfbefehle für die Unversehrtheit
 +
@@ -4864,7 +5081,8 @@ index 0000000..ab91438
 +**Grenze dieser Prüfung:** Sie ist eine lokale Datei-/Diff-Prüfung, keine
 +unabhängige Kontrolle. Die unabhängige Gegenprüfung hat die Unverändertheit
 +von Design-Master und Anwendungscode auf `e700745` bestätigt; die
-+redaktionellen Folge-Commits ändern nur Dokumentation, Patch und Manifest. Der
++redaktionellen Folge-Commits und die Abnahmedokumentation ändern nur
++Dokumentation, Patch und Manifest. Der
 +Commit-/Push-/CI-Nachweis wird nach Ausführung im
 +[Prüfbericht §10](P04-04-PRUEFBERICHT.md) und im PR #24 dokumentiert.
 diff --git a/reports/phase-04/P04-04-ZUSTANDSMATRIX.md b/reports/phase-04/P04-04-ZUSTANDSMATRIX.md

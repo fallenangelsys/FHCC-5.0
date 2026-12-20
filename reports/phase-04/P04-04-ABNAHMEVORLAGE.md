@@ -1,10 +1,12 @@
 # FHCC 5.0 – Abnahmevorlage P04-04 Komponentenbibliothek
 
-Stand: 20.12.2026 · Phase 04 · **Owner-Abnahme ausstehend** · **keine
-Selbstfreigabe** · **PR #24 bleibt Draft; kein Merge** · **P04-05 und alle
-nachfolgenden Arbeitspakete gesperrt**
+Stand: 20.12.2026 · Phase 04 · **Owner-Abnahme am 20.12.2026 erteilt
+(Grundlage `d1dd798`)** · **PR #24 gemergt (Merge-Commit `10b7990`)** ·
+**P04-05 und alle nachfolgenden Arbeitspakete gesperrt**
 
-Bezug: [Prüfbericht](P04-04-PRUEFBERICHT.md),
+Bezug: [Owner-Abnahme](P04-04-OWNER-ABNAHME.md),
+[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md),
+[Prüfbericht](P04-04-PRUEFBERICHT.md),
 [Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
 [Prüfstand](P04-04-PRUEFSTAND.md),
 [Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
@@ -22,9 +24,10 @@ Bezug: [Prüfbericht](P04-04-PRUEFBERICHT.md),
 
 Gegenstand ist ausschließlich **P04-04 – Komponentenbibliothek** auf dem
 vorhandenen Review-Branch `feat/phase-04-p04-04-komponentenbibliothek`
-(Draft-PR #24, Basis `main` = `c2ea925`). Die Showcase-Route `/components` ist
-eine technische Prüffläche; die Abnahme umfasst keine endgültige App-Ansicht
-und keine späteren Arbeitspakete.
+(PR #24, Basis `main` = `c2ea925`; gemergt am 20.12.2026 als Merge-Commit
+`10b7990bb27459e856c3f4c1f35e3b94182a8ec7`). Die Showcase-Route `/components`
+ist eine technische Prüffläche; die Abnahme umfasst keine endgültige
+App-Ansicht und keine späteren Arbeitspakete.
 
 Grundlage der unabhängigen Gegenprüfung war der Head
 `e700745543f075968a50604ff88cd536a9d1925c`. Die Gegenprüfung bestätigte
@@ -33,7 +36,7 @@ wurden auf demselben Branch ausschließlich in der Dokumentation umgesetzt:
 
 1. **Zustandsproben:** Einheitlich **30 Zustandsproben je Theme** (26
    interaktive Proben: 9 Hover, 9 Fokus, 8 Aktiv; 4 Flyout-Proben: 2 Hover,
-   2    Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
+   2 Fokus) mit insgesamt **36 Zustandsmessungen je Theme** (11 Hover,
    11 Fokus, 10 Aktiv, 2 Flyout-Hover, 2 Flyout-Fokus). Je Theme ergeben
    sich damit **216 Messungen**: 162 Showcase, 5 Dialog, 13 Flyout und
    36 Zustandsmessungen; über sieben Themes sind das **7 × 216 = 1.512
@@ -70,8 +73,10 @@ die betroffenen Berichte/Statusstellen wurden konsistent aktualisiert.
   (`44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
   348.905 Bytes).
 - **Erhalt der Grenzen:** Keine Änderung außerhalb des P04-04-Umfangs; PR #24
-  bleibt Draft und ungemergt; CI-Nachweis für den gepushten Head-Stand wird im
-  Chat und in PR #24 dokumentiert.
+  wurde am 20.12.2026 nach Owner-Abnahme gemergt (Merge-Commit `10b7990`).
+  CI-Nachweise: PR-Head `d1dd798` 6/6 erfolgreich, CI auf `main` 3/3
+  erfolgreich (Details in [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
+  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md)).
 
 ## 3. Weiter offene Auflagen (nicht Teil dieser Abnahme)
 
@@ -87,22 +92,25 @@ die betroffenen Berichte/Statusstellen wurden konsistent aktualisiert.
 
 ## 4. Entscheidung des Owners
 
-Bitte eine Option auswählen und mit Datum/Name bestätigen:
+**Entschieden am 20.12.2026:** Der Owner hat die ausdrückliche fachliche
+Abnahme von P04-04 auf Grundlage des geprüften Stands
+`d1dd798ed1bba6e50994181c69645db6a012add0` erteilt; Einzelheiten in
+[P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md).
 
-- [ ] **F3-Abnahme für P04-04 erteilt** – auf Grundlage des geprüften Stands
-  inklusive der beiden umgesetzten redaktionellen Auflagen; P04-05+ bleibt bis
-  zur gesonderten Freigabe gesperrt.
+- [x] **F3-Abnahme für P04-04 erteilt** – auf Grundlage des geprüften Stands
+  inklusive der umgesetzten redaktionellen Auflagen und der VIS-02-Korrektur;
+  P04-05+ bleibt bis zur gesonderten Freigabe gesperrt.
 - [ ] **F3-Abnahme für P04-04 mit Auflagen erteilt** – Auflagen bitte unten
   benennen.
 - [ ] **F3-Abnahme für P04-04 nicht erteilt** – Gründe bitte unten benennen.
 
-Auflagen/Gründe:
+Auflagen/Gründe: keine über die erhaltenen offenen Prüfanforderungen und
+F3-FOLLOW-01/02 hinaus.
 
-_____________________________________________________________________________
+**Owner:** Owner-Entscheidung im Chat vom 20.12.2026 · **Datum:** 20.12.2026
 
-_____________________________________________________________________________
-
-**Owner:** ______________________________  **Datum:** ______________________
-
-**Hinweis:** Diese Vorlage ist keine Freigabe. Bis zur ausdrücklichen
-Owner-Entscheidung bleibt PR #24 Draft und ungemergt; P04-05+ bleibt gesperrt.
+**Hinweis:** Die Abnahme ist in [P04-04-OWNER-ABNAHME.md](P04-04-OWNER-ABNAHME.md)
+dokumentiert; PR #24 wurde als Merge-Commit
+`10b7990bb27459e856c3f4c1f35e3b94182a8ec7` in `main` gemergt. Die Abnahme gilt
+nur für P04-04 und nicht als vollständige App-, Barrierefreiheits- oder
+Performance-Abnahme; P04-05+ bleibt gesperrt.

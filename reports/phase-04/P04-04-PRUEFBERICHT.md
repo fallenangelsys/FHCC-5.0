@@ -3,7 +3,8 @@
 Stand: 20.12.2026 · Phase 04 · **P04-04 nachgebessert; Owner-Entscheidungen
 verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen
 (technisch bestätigt); redaktionelle Auflagen umgesetzt; Abnahmevorlage
-erstellt** · **Owner-Abnahme ausstehend** · **P04-05 und alle nachfolgenden
+erstellt** · **Owner-Abnahme am 20.12.2026 erteilt (Grundlage `d1dd798`);
+PR #24 gemergt (Merge-Commit `10b7990`)** · **P04-05 und alle nachfolgenden
 Arbeitspakete gesperrt**
 
 Bezug: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §3.5/§4,
@@ -15,8 +16,9 @@ F-17, F-18, F-19, ACC-01, ACC-04, ACC-05, ACC-06, ACC-07, ACC-09, ACC-12),
 [Reproduzierbarkeit](P04-04-screenshot-repro.json),
 [Master-Abdeckung](P04-04-MASTER-ABDECKUNG.md),
 [Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
-[Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md).
+[Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
+[Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
+[Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md).
 
 ## 1. Grundlage und Umfang der Nachbesserung
 
@@ -225,11 +227,11 @@ und Toast-Animationen tatsächlich (COMP-BR-09: `transitionsOff:true`,
 | `npm test` (Node) | **30/30 bestanden** | inkl. 3 neuer Regressionstests `tests/p04-04-component-check.test.mjs` |
 | `npm run test:process` | **5/5 bestanden** | Phase-03-Prozess-/IPC-Tests (unverändert) |
 | `npm run theme:check` | **13/13 bestanden** | P04-03-Regression; erzeugte Theme-Dateien danach auf den committeten Stand zurückgesetzt |
-| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 70 MD/708 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber |
+| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 72 MD/743 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber |
 | Design-Master | unverändert | SHA-256 `44ee7baa…c202d`, 348.905 Bytes (COMP-STAT-01 und `sha256sum`) |
 
 `npm run check:docs` wurde nach Abschluss der Dokumentenaktualisierung
-erneut ausgeführt: **OK – 50 Pflichtdateien, 70 Markdown-Dateien, 708 relative
+erneut ausgeführt: **OK – 50 Pflichtdateien, 72 Markdown-Dateien, 743 relative
 Links, 21 Kriterien, 12 ADRs, 5 Mermaid-Diagramme, 23 Abschluss-Abschnitte**.
 `npm run check:json`: **60 JSON-Dateien gültig**. Die vier Lint-Warnungen liegen
 in unveränderten Dateien vor P04-04 (`prototypes/...`,
@@ -303,10 +305,11 @@ verbindlich als Option A bestätigt.
   Beschreibung Tabs/Kategorien). Zusätzlich ist die VIS-02-Aufschlüsselung im
   Prüfplan anhand der Rohdaten korrigiert (je Theme 216: 162 Showcase,
   5 Dialog, 13 Flyout, 36 Zustandsmessungen; 7 × 216 = 1.512).
-  **Owner-Abnahme der Komponenten steht aus;**
-  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
-  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand (keine
-  Selbstfreigabe).
+  **Owner-Abnahme der Komponenten am 20.12.2026 erteilt** (Grundlage
+  `d1dd798`; nur P04-04, keine vollständige App-/Barrierefreiheits-/
+  Performance-Abnahme); [Owner-Abnahme](P04-04-OWNER-ABNAHME.md) und
+  [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md) dokumentieren
+  Abnahme und Merge (Merge-Commit `10b7990`).
 - **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
   Owner-Freigabe gesperrt.**
 
@@ -326,14 +329,17 @@ Tauri-/WebView2-Prüfung.
 
 - Branch: `feat/phase-04-p04-04-komponentenbibliothek` (vorhandener
   P04-04-Review-Branch, Basis `c2ea925`, Ausgangsstand `ffe87d0`).
-- PR #24 bleibt **Draft**; kein Merge, kein Auto-Merge, keine Selbstfreigabe,
-  keine Änderung an Branch-Protection oder Repository-Einstellungen.
+- PR #24 wurde am 20.12.2026 nach Owner-Abnahme in `main` **gemergt**
+  (Merge-Commit `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`); kein Auto-Merge,
+  keine Selbstfreigabe, keine Änderung an Branch-Protection oder
+  Repository-Einstellungen.
 - Änderungen werden auf diesem Branch committet und gepusht; der
   GitHub-Actions-Lauf für den neuen Head-Stand wird nach dem Push geprüft und
   im Chat/PR nachgewiesen. Der redaktionelle Folge-Commit vom 20.12.2026
   (Zustandsproben-Zahl, Disabled-Beschreibung Tabs/Kategorien,
   Abnahmevorlage, Patch/Manifest) ändert ausschließlich Dokumentation und
-  Nachweise; derselbe Branch, kein Force-Push, PR #24 bleibt Draft. `components:check` und
+  Nachweise; derselbe Branch, kein Force-Push; nach Owner-Abnahme gemergt.
+  `components:check` und
   `check-component-reproducibility.mjs` sind lokale Prüfskripte und nicht Teil
   der CI-Workflows; die CI prüft Syntax/JSON/Lint/Docs/Node-Tests/Typecheck/
   Vitest/Prozess/SQLite sowie Windows-Tauri.
@@ -343,12 +349,16 @@ Tauri-/WebView2-Prüfung.
 
 ## 11. Status
 
-P04-04 – Komponentenbibliothek ist **nachgebessert und erneut vorgelegt**.
-Die vier Owner-Entscheidungen sind verbindlich als Option A bestätigt; die
-Befunde REV-01..REV-15, N-04..N-07 und BEO-01 sind einzeln geprüft und im
+P04-04 – Komponentenbibliothek ist **nachgebessert, erneut vorgelegt und am
+20.12.2026 vom Owner fachlich abgenommen** (Grundlage `d1dd798`). PR #24 wurde
+in `main` gemergt (Merge-Commit `10b7990`). Die vier Owner-Entscheidungen sind
+verbindlich als Option A bestätigt; die Befunde REV-01..REV-15, N-04..N-07 und
+BEO-01 sind einzeln geprüft und im
 [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) dokumentiert. Die unabhängige
 Gegenprüfung ist abgeschlossen und bestätigt P04-04 technisch; die beiden
-redaktionellen Auflagen sind umgesetzt. Die anschließende **Owner-Abnahme der
-Komponenten** steht aus; die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegt
-vor. **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
+redaktionellen Auflagen und die VIS-02-Korrektur sind umgesetzt. Die Abnahme
+gilt nur für P04-04 und nicht als vollständige App-, Barrierefreiheits- oder
+Performance-Abnahme; Einzelheiten in [Owner-Abnahme](P04-04-OWNER-ABNAHME.md)
+und [Merge- und Abnahmebericht](P04-04-MERGE-ABNAHMEBERICHT.md).
+**P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
 Owner-Freigabe gesperrt.**
