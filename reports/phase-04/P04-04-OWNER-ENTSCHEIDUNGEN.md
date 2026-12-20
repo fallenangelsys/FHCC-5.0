@@ -45,11 +45,19 @@ Token sind identisch.
 
 | | Master | Komponentenbibliothek |
 | --- | --- | --- |
-| Regel | `.btn[disabled] { opacity: .5; cursor: not-allowed }` | `.btn:disabled, .btn.is-disabled` nutzt Token-Paar `background: var(--fh-soft)`, `color: var(--fh-on-panel-muted)`, `border-color: var(--fh-border)`, `opacity: 1`, `cursor: not-allowed`; ebenso Icon-, Such-, Tab-, Kategorie- und Schalter-Disabled |
+| Regel | `.btn[disabled] { opacity: .5; cursor: not-allowed }` | `.btn:disabled, .btn.is-disabled` nutzt Token-Paar `background: var(--fh-soft)`, `color: var(--fh-on-panel-muted)`, `border-color: var(--fh-border)`, `opacity: 1`, `cursor: not-allowed`; ebenso Icon-, Such- und Schalter-Disabled. `.tab:disabled` und `.category-btn:disabled` behalten ihren transparenten bzw. umgebenden Token-Hintergrund und setzen `color: var(--fh-on-panel-muted)`, `cursor: not-allowed` und `opacity: 1` |
 | Gemessen | `master-deaktiviert.png`: `opacity: 0.5`, `cursor: not-allowed` | `bibliothek-deaktiviert.png`: `opacity: 1`, `cursor: not-allowed` |
 
 **Vergleichsaufnahmen:** [`master-deaktiviert.png`](../screenshots/komponenten-owner-vergleich/master-deaktiviert.png)
 ↔ [`bibliothek-deaktiviert.png`](../screenshots/komponenten-owner-vergleich/bibliothek-deaktiviert.png).
+
+**Präzisierung (20.12.2026):** Die frühere Beschreibung fasste Tab- und
+Kategorie-Disabled zu eng mit `--fh-soft` zusammen. Tatsächlich behalten
+`.tab:disabled` und `.category-btn:disabled` ihren transparenten bzw.
+umgebenden Token-Hintergrund; Textfarbe ist `--fh-on-panel-muted`, die
+Deckkraft bleibt `opacity: 1`. Die Kontrastmessung besteht auch für diese
+Positionen. Button, Icon, Suche und Schalter nutzen weiterhin das Token-Paar
+`--fh-soft`/`--fh-on-panel-muted` mit `opacity: 1`.
 
 **Begründung der Abweichung:** Die Bibliothek hält den Textkontrast auch im
 deaktivierten Zustand messbar und A-11-konform; `opacity: .5` würde die
@@ -59,8 +67,9 @@ Keine Token-Änderung.
 
 **Optionen zur Owner-Entscheidung:**
 
-- **A (empfohlen, aktueller Stand):** Token-Paar mit `opacity: 1` beibehalten;
-  alle Disabled-Positionen bestehen die Kontrastmessung.
+- **A (empfohlen, aktueller Stand):** Tokenbasierte Disabled-Farben mit
+  `opacity: 1` beibehalten; alle Disabled-Positionen bestehen die
+  Kontrastmessung.
 - **B:** Master-`opacity: .5` übernehmen; die Disabled-Kontrastwerte müssten
   neu bewertet und die Prüferwartung angepasst werden.
 - **C:** Neues/geändertes Disabled-Tokenpaar; nur mit gesonderter
@@ -103,15 +112,18 @@ nicht eingeführt.
 | Punkt | Option A | Option B | Option C | Entscheidung |
 | --- | --- | --- | --- | --- |
 | Fokusrahmen | 3 px / 2 px einheitlich (empfohlen) | Master je Komponente | anderes einheitliches Maß | **entschieden am 20.12.2026: Option A (verbindlich)** |
-| Disabled | Token-Paar, opacity 1 (empfohlen) | Master opacity .5 | neues Token (gesondert) | **entschieden am 20.12.2026: Option A (verbindlich)** |
+| Disabled | Tokenbasierte Farben, opacity 1 (empfohlen) | Master opacity .5 | neues Token (gesondert) | **entschieden am 20.12.2026: Option A (verbindlich)** |
 | Dialog-Schließen | sofort (empfohlen) | Master-Schließanimation | – | **entschieden am 20.12.2026: Option A (verbindlich)** |
 | BEO-01 | Master-Token `--fh-action-ink` (empfohlen, bereits umgesetzt) | andere Schalteroptik mit Token-Freigabe | – | **entschieden am 20.12.2026: Option A (verbindlich)** |
 
 **Entscheidung vom 20.12.2026 (verbindlich):** Der Owner hat alle vier Punkte
 ausdrücklich als **Option A** bestätigt. Der aktuelle Stand bleibt damit
-unverändert gültig: Fokusrahmen 3 px/Offset 2 px, Disabled Token-Paar mit
-`opacity: 1`, sofortiges Schließen des Dialogs, Schalter mit Master-Token
-`--fh-action-ink`. Es sind keine Token- oder Master-Änderungen erforderlich.
-Die Vergleichsaufnahmen bleiben Bestandteil des Nachweises. Die erneute
-Kontrolle ist im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) dokumentiert; die
-Owner-Abnahme der Komponenten steht aus.
+unverändert gültig: Fokusrahmen 3 px/Offset 2 px, tokenbasierte Disabled-Farben
+mit `opacity: 1` (Tabs/Kategorien: umgebender bzw. transparenter Hintergrund,
+`--fh-on-panel-muted`), sofortiges Schließen des Dialogs, Schalter mit
+Master-Token `--fh-action-ink`. Es sind keine Token- oder Master-Änderungen
+erforderlich. Die Vergleichsaufnahmen bleiben Bestandteil des Nachweises. Die
+unabhängige Gegenprüfung ist abgeschlossen (technisch bestätigt, redaktionelle
+Auflagen umgesetzt; [Abnahmebericht](P04-04-ABNAHMEBERICHT.md),
+[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md)); die Owner-Abnahme der Komponenten
+steht aus.

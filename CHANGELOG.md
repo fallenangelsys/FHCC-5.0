@@ -9,11 +9,35 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 12 – P04-04 redaktionelle Auflagen aus der Gegenprüfung (20.12.2026)
+
+Die unabhängige Gegenprüfung von Draft-PR #24 (Head `e700745`) hat P04-04
+technisch bestätigt und zwei redaktionelle Auflagen benannt. Beide wurden
+ausschließlich in der Dokumentation umgesetzt; keine Änderung an
+Anwendungscode, Design-Master, Design-Tokens oder Prüfverfahren.
+
+- **Zustandsproben korrigiert:** Einheitlich 30 Zustandsproben je Theme
+  (26 interaktive Proben: 9 Hover, 9 Fokus, 8 Aktiv; 4 Flyout-Proben: 2 Hover,
+  2 Fokus) mit insgesamt 36 Zustandsmessungen je Theme.
+- **Disabled-Beschreibung präzisiert:** Button, Icon, Suche und Schalter nutzen
+  `--fh-soft`/`--fh-on-panel-muted` mit `opacity: 1`; Tabs und Kategorien
+  behalten ihren transparenten bzw. umgebenden Token-Hintergrund mit
+  `--fh-on-panel-muted` und `opacity: 1`; alle Disabled-Positionen bestehen die
+  Kontrastmessung.
+- **Nachweise/Status:** Alle betroffenen Berichte und Statusstellen, Patch und
+  Dateimanifest aktualisiert; Abnahmevorlage
+  `reports/phase-04/P04-04-ABNAHMEVORLAGE.md` erstellt.
+- **Unverändert:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
+  Owner-Abnahme der Komponenten ausstehend; F3-FOLLOW-01/02 sowie VIS-/ACC-/
+  Performance-/Tauri-/WebView2-/DPI-Prüfungen offen; **P04-05+ gesperrt**.
+
 ### Runde 11 – P04-04 Owner-Entscheidungen und erneute Kontrolle (20.12.2026)
 
 Der Owner hat die vier offenen P04-04-Punkte am 20.12.2026 verbindlich als
 **Option A** bestätigt: Fokusrahmen einheitlich 3 px/Offset 2 px, deaktivierte
-Schaltflächen mit Token-Paar und `opacity: 1`, sofortiges Schließen des Dialogs,
+Schaltflächen mit tokenbasierten Farben und `opacity: 1` (Button/Icon/Suche/
+Schalter: `--fh-soft`/`--fh-on-panel-muted`; Tabs/Kategorien: umgebender bzw.
+transparenter Hintergrund, `--fh-on-panel-muted`), sofortiges Schließen des Dialogs,
 Schalter-Thumb mit Master-Token `--fh-action-ink`. Die Umsetzung bleibt
 unverändert; keine Token-/Master-Änderung. Die Entscheidungen sind in
 `reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md` verbindlich dokumentiert.
@@ -50,7 +74,8 @@ produktiven Discord-Aktionen; P04-05+ bleibt gesperrt.
   Fehler für ungültige/nicht unterstützte Farben und Gradients,
   Alpha-/Opacity-Komposition; Vollständigkeitsprüfung (leere/unvollständige/
   nicht endliche Mengen nie PASS); 7 Themes mit **1.512 Messungen** inkl.
-  25 Zustandsproben je Theme (Hover/Fokus/Aktiv), 0 Fehler, min. 4,58:1;
+  30 Zustandsproben je Theme (26 interaktive Hover-/Fokus-/Aktiv-Proben + 4
+  Flyout-Zustandsproben; 36 Zustandsmessungen), 0 Fehler, min. 4,58:1;
   BEO-01-Nichttextkontrast Schalter 6,54:1–14,37:1 (Master-Token
   `--fh-action-ink`, keine Token-Änderung).
 - **Screenshots/Qualität:** deterministischer Freeze inkl. `::backdrop`,

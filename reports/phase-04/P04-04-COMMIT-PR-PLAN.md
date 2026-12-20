@@ -12,8 +12,8 @@ Ausgangsstand `ffe87d018169a77cc36084d7c16c4ff2237134e5`, Basis
   Branch-Protection oder Repository-Einstellungen.**
 - Keine Datenbankmigration, keine produktiven Discord-Aktionen, keine
   Änderungen außerhalb des autorisierten P04-04-Umfangs; P04-05+ gesperrt.
-- Nach Vorlage der Nachweise wird angehalten; erneute unabhängige Kontrolle
-  und ausdrückliche Owner-Entscheidung folgen.
+- Nach Vorlage der Nachweise wird angehalten; die unabhängige Gegenprüfung
+  ist abgeschlossen, die ausdrückliche Owner-Entscheidung folgt.
 
 ## 2. Commit-Inhalt der Nachbesserung
 
@@ -64,6 +64,16 @@ und die Statusaktualisierungen werden auf demselben Branch dokumentiert und
 automatisch per CI geprüft; erneut ohne Force-Push, ohne Merge und bei
 unverändertem Draft-Status von PR #24.
 
+**Redaktioneller Folge-Commit (20.12.2026):** Die beiden Auflagen aus der
+unabhängigen Gegenprüfung von `e700745` werden ausschließlich in der
+Dokumentation umgesetzt: Korrektur der Zustandsproben-Zahl auf 30
+Zustandsproben mit 36 Zustandsmessungen je Theme und Präzisierung der
+Disabled-Beschreibung für Tabs/Kategorien. Zusätzlich werden
+[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md), Patch und Dateimanifest
+aktualisiert. Keine Änderung an Anwendungscode, Design-Master, Design-Tokens,
+Tests oder Prüfverfahren; derselbe Branch, kein Force-Push, PR #24 bleibt
+Draft und ungemergt.
+
 ## 4. Pull Request #24
 
 - **Status:** Draft (unverändert); keine Freigabe, kein Merge.
@@ -75,6 +85,7 @@ unverändertem Draft-Status von PR #24.
   [P04-04-MASTER-ABDECKUNG.md](P04-04-MASTER-ABDECKUNG.md),
   [P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md),
   [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md),
+  [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md),
   [P04-04-GIT-DIFF.patch](P04-04-GIT-DIFF.patch),
   [P04-04-DATEIMANIFEST.json](P04-04-DATEIMANIFEST.json),
   [P04-04-screenshot-repro.json](P04-04-screenshot-repro.json) und die
@@ -84,7 +95,8 @@ unverändertem Draft-Status von PR #24.
      unverändert; keine Token-/CI-/Repo-Änderung.
   2. `components:check` 19/19 und Repro-Protokoll 16/16 nachvollziehen;
      `P04-04-kontrastmessungen.json` 1.512 Positionen, 0 Fehler, min. 4,58:1,
-     25 Zustandsproben je Theme.
+     30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit 36
+     Zustandsmessungen.
   3. Funktionsregressionen N-04/N-05/REV-01..07/REV-15 in Vitest- und
      Browserprüfung prüfen; Dialog/Flyout/Tabs/Tabelle/Liste/Suche.
   4. Master-Abweichungsmatrix und die verbindlich als Option A bestätigten
@@ -93,7 +105,7 @@ unverändertem Draft-Status von PR #24.
   5. Offene F3-FOLLOW-01/02, VIS-/ACC-/Performance-/Tauri-/WebView2-Auflagen
      und P04-05+-Sperre anerkennen; keine Selbstfreigabe.
   6. CI-Läufe für den gepushten Head prüfen; PR bleibt Draft bis zur
-     unabhängigen Gegenprüfung und Owner-Abnahme.
+     Owner-Abnahme.
 
 ## 5. CI
 
@@ -101,4 +113,5 @@ Die bestehenden GitHub-Actions-Workflows prüfen Syntax/JSON/Lint/Docs/
 Node-Tests/Typecheck/Vitest/Prozess/SQLite sowie Windows-Tauri;
 `components:check` und `check-component-reproducibility.mjs` sind lokale
 Prüfskripte und nicht Teil der CI. Der CI-Status des gepushten Head-Stands wird nach dem Push geprüft und im
-Abschlussbericht im Chat sowie in PR #24 nachgewiesen.
+Abschlussbericht im Chat sowie in PR #24 nachgewiesen. Der redaktionelle
+Folge-Commit ändert nur Dokumentation, Patch und Manifest.

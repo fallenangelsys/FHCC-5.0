@@ -85,8 +85,10 @@ Tauri-Protokoll ohne Server-Rewrites funktioniert. Routen: `/`, `/modules`,
   Pfeiltasten, `Switch` auf Basis einer Checkbox mit `role="switch"`;
   `prefers-reduced-motion` und `html[data-motion="off"]` reduzieren Bewegung.
 - Verbindliche Owner-Entscheidungen vom 20.12.2026 (P04-04): Fokusrahmen
-  einheitlich 3 px/Offset 2 px, deaktivierte Schaltflächen mit Token-Paar und
-  `opacity: 1`, Dialog schließt sofort, Schalter-Thumb mit Master-Token
+  einheitlich 3 px/Offset 2 px, deaktivierte Schaltflächen mit tokenbasierten
+  Farben und `opacity: 1` (Button/Icon/Suche/Schalter: `--fh-soft`/
+  `--fh-on-panel-muted`; Tabs/Kategorien: umgebender bzw. transparenter
+  Hintergrund, `--fh-on-panel-muted`), Dialog schließt sofort, Schalter-Thumb mit Master-Token
   `--fh-action-ink` (jeweils Option A; Details in
   [P04-04-OWNER-ENTSCHEIDUNGEN.md](../../reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md)).
 - Die Route `/components` ist eine technische Showcase und Prüffläche, keine
@@ -222,7 +224,8 @@ nie als `0` dargestellt.
   Dialog-Modalität/Rerender-Fokus/Escape/Rückgabe, Flyout-Initialfokus/
   Kontextbindung/Fokus-Rückgabe/Rerender-Stabilität. Browser-/Kontrastprüfung:
   `npm run components:check` (19/19: 8 statisch, 11 Browser; 1.512
-  Textpositionen in 7 Themes inkl. 25 Zustandsproben je Theme, min. 4,58:1;
+  Textpositionen in 7 Themes inkl. 30 Zustandsproben je Theme (26 interaktive
+  + 4 Flyout; 36 Zustandsmessungen), min. 4,58:1;
   16 Screenshots; [Reproduzierbarkeit](../../reports/phase-04/P04-04-screenshot-repro.json)
   16/16); Details im
   [P04-04-Prüfbericht](../../reports/phase-04/P04-04-PRUEFBERICHT.md).

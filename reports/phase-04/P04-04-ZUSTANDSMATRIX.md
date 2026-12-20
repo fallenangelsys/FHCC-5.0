@@ -13,9 +13,10 @@ eine technische Prüffläche, keine endgültige Ansicht.
 Legende Zustände: **Std** = Standard, **Hov** = Hover, **Fok** = Tastaturfokus,
 **Akt** = gedrückt/aktiv/ausgewählt, **Dis** = deaktiviert, **Lad** = Laden/
 geschäftigt, **Feh** = Fehler, **Leer** = Leerzustand, **—** = nicht vorgesehen.
-Alle Hover-/Fokus-/Aktiv-Angaben sind, wo messbar, über die 25
-Zustandsproben je Theme im Browser gerendert und in den 1.512 Messungen
-enthalten.
+Alle Hover-/Fokus-/Aktiv-Angaben sind, wo messbar, über die 30
+Zustandsproben je Theme (26 interaktive Proben + 4 Flyout-Proben) im Browser
+gerendert und in den 1.512 Messungen enthalten; daraus entstehen 36
+Zustandsmessungen je Theme.
 
 | Komponente | Varianten | Std | Hov | Fok | Akt | Dis | Lad | Feh | Leer | Nachweis in Showcase/Tests/Browser |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +35,7 @@ enthalten.
 | `Card` | mit/ohne Titel, mit Aktionen, `section`/`article`/`div` | ja (Radius 22 px, Padding 24 px) | — | — | — | — | — | — | — | Showcase: alle Karten; Test 5; Kontrast; alle Theme-Screenshots |
 | `Metric` | Standard, `accent`, mit Icon/Detail | ja (min-height 142 px, Symbol 12/12 px) | — | — | — (Akzent ist Darstellung) | — | — | — | — | Showcase: 3 Kennzahlen (eine accent); Test 5; Kontrast |
 | `ModuleTile` | Karten-/Listenlayout, Status, Favorit, Öffnen | ja (Padding 17 px, Radius 19 px) | ja (Hover-Transform -3 px/Schatten; bei Bewegung aus ohne Transform) | ja (`:focus-visible` für Name/Öffnen/Favorit) | Favorit `aria-pressed` | Favorit möglich, Tile selbst nicht deaktivierbar | — | Status `error` möglich (Chip) | — | Showcase: Karten + Liste; Test 5; Hover/Fokus/Aktiv-Proben; Sichtprüfung |
-| `CategoryButton` | mit/ohne Icon/Zähler, aktiv/inaktiv, disabled | ja | ja | ja (`:focus-visible`) | ja (`aria-pressed=true`) | ja | — | — | — | Showcase: 4 Kategorien inkl. disabled; Test 5; Hover/Fokus/Aktiv-Proben |
+| `CategoryButton` | mit/ohne Icon/Zähler, aktiv/inaktiv, disabled | ja | ja | ja (`:focus-visible`) | ja (`aria-pressed=true`) | ja (transparenter/umgebender Hintergrund, `--fh-on-panel-muted`, `opacity: 1`) | — | — | — | Showcase: 4 Kategorien inkl. disabled; Test 5; Hover/Fokus/Aktiv-Proben |
 | `NoticeBox` | `info`, `warn`, `error`, `neutral`, Titel, Aktion | ja | — | Fokus nur auf Aktion (Button) | — | — | — | ja (`role="alert"` nur error; andere `role="status"`) | — | Showcase: alle vier Töne, Fehler mit RetryAction; Test 6; `state-error-base.png` |
 | `EmptyState` | Titel, Beschreibung, Icon, Aktion; Tabellen-Leerzustand | ja | — | Aktion per Button fokussierbar | — | — | — | — | ja | Showcase: Favoriten-Leerzustand + leere Tabelle; Tests 6, 7; `state-empty-base.png` |
 | `Toast` | offen/geschlossen, Timer 3,2 s, Schließen, Eingangsanimation `view-in` | ja (offen) | ja (`toast-close`) | ja (`:focus-visible` am Schließen-Button) | — | — | — | — | geschlossen = nicht gerendert | Showcase: offen + „Toast erneut anzeigen“; Test 6; `state-toast-base.png`; Bewegung aus: Animation `none` (COMP-BR-09) |
@@ -45,7 +46,7 @@ enthalten.
 | `List` | mit/ohne Label, native `ul` | ja | — | — | — | — | — | — | leere Liste rendert leer | Showcase + Test 7; COMP-BR-08: `UL` mit 3 `LI`, kein Rollen-Ersatz |
 | `ListRow` | Icon, Detail, Trailing, Aktion, native `li` | ja | — | Aktion per Button | — | — | — | — | — | Showcase: 3 Zeilen; Test 7; COMP-BR-08 |
 | `ViewToggle` | Karten/Liste, `label` | ja | ja | ja: Pfeil links/rechts wechselt und fokussiert | ja (`aria-pressed`) | — | — | — | — | Showcase + Test 8; Kontrast |
-| `Tabs` | segmentiert (`role=tablist`/`role=tab`), Navigation (`aria-current`), deaktivierte Register; manuelle Aktivierung | ja | ja | ja: Pfeile/Home/End bewegen nur Fokus; Roving-`tabIndex` | ja (`aria-selected`/`aria-current`); Enter/Leertaste aktivieren genau einmal | ja (Register disabled, übersprungen) | — | — | — | Showcase: beide Varianten inkl. disabled, echte `tabpanel` mit `aria-controls`/`aria-labelledby`; Test 9; COMP-BR-08 (`Aktivierungen` 1/2, 3 Tabs/3 Panels) |
+| `Tabs` | segmentiert (`role=tablist`/`role=tab`), Navigation (`aria-current`), deaktivierte Register; manuelle Aktivierung | ja | ja | ja: Pfeile/Home/End bewegen nur Fokus; Roving-`tabIndex` | ja (`aria-selected`/`aria-current`); Enter/Leertaste aktivieren genau einmal | ja (Register disabled, übersprungen; umgebender/transparenter Hintergrund, `--fh-on-panel-muted`, `opacity: 1`) | — | — | — | Showcase: beide Varianten inkl. disabled, echte `tabpanel` mit `aria-controls`/`aria-labelledby`; Test 9; COMP-BR-08 (`Aktivierungen` 1/2, 3 Tabs/3 Panels) |
 | `FileUpload` | Standard, disabled, Fehler, Hinweis, Auswahl-Callback | ja | Button-Token-Hover | ja: `:focus-within .btn` (3 px sichtbarer Rahmen) | — | ja (`input.disabled`, `is-disabled`) | — | ja (`role="alert"`, `aria-invalid`) | keine Datei = Standard | Showcase: Standard + Fehler/disabled; Test 4; COMP-BR-11; `state-focus-upload-base.png`, `state-error-base.png` |
 | `Icon` | 20 Pfade, Größe, Klasse | ja | — | — | — | — | — | — | — | in allen Komponenten; statisch als Export/`aria-hidden` geprüft (COMP-STAT-03) |
 
@@ -98,9 +99,10 @@ enthalten.
   Einzelzustände und die Variante `TextArea`/`Select` im Fehler-/Disabled-Zustand
   sind in der Showcase bzw. über Tests/Kontrast abgedeckt, aber nicht als
   eigene Aufnahme isoliert. VIS-06/VIS-08 auf App-Ebene bleiben offen.
-- **Kontrast:** 1.512 Messungen inkl. 25 Zustandsproben je Theme; spätere
-  App-Positionen (Rahmen, Navigation, Detailseiten, Editoren, Studios,
-  Accounts, System, Footer) bleiben offen (VIS-02/ACC-07).
+- **Kontrast:** 1.512 Messungen inkl. 30 Zustandsproben je Theme (26
+  interaktive + 4 Flyout) mit 36 Zustandsmessungen; spätere App-Positionen
+  (Rahmen, Navigation, Detailseiten, Editoren, Studios, Accounts, System,
+  Footer) bleiben offen (VIS-02/ACC-07).
 - **Master-Abweichungen:** Fokusmaß, Disabled-Opacity und Dialog-Schließphase
   sind am 20.12.2026 als Option A verbindlich
   [Owner-entschieden](P04-04-OWNER-ENTSCHEIDUNGEN.md);

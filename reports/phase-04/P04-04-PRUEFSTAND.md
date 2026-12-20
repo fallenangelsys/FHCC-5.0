@@ -4,8 +4,10 @@ Stand: 20.12.2026 · Basis `main` = `c2ea925b115af58cc23719ecd6dc46913f1ebaed` �
 Branch `feat/phase-04-p04-04-komponentenbibliothek` (vorhandener
 P04-04-Review-Branch, Ausgangsstand `ffe87d0`, PR #24 bleibt Draft) ·
 **P04-04 nachgebessert; Owner-Entscheidungen verbindlich als Option A
-bestätigt; erneute Kontrolle im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
-dokumentiert; Owner-Abnahme nicht erteilt; P04-05+ gesperrt.**
+bestätigt; unabhängige Gegenprüfung abgeschlossen (technisch bestätigt);
+redaktionelle Auflagen umgesetzt; [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
+und [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegen vor; Owner-Abnahme nicht
+erteilt; P04-05+ gesperrt.**
 
 Dieser Index bündelt die Nachweise für die erneute unabhängige Kontrolle.
 Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
@@ -20,9 +22,10 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
 | 6 | Vollständige Rohdaten der 1.512 Kontrastmessungen | [P04-04-kontrastmessungen.json](P04-04-kontrastmessungen.json): 1.512 Einträge, je Theme 216 (162 Showcase, 5 Dialog, 13 Flyout, 2 Flyout-Hover, 2 Flyout-Fokus, 11 Hover, 11 Fokus, 10 Aktiv), 0 Fehler, min. 4,58:1; je Messung Text, Tag, Klasse, Kontext, Farben, Größe/Gewicht, `ratio`/`ratioRaw`, Grenze, `pass`, `errors`; strenge Normalisierung F2-AUD-01, Transparenz-/Gradient-Fehler; Methode/Browser/Viewport im Kopf | bereitgestellt |
 | 7 | Grenzen der Browser-Prüf-Bridge gegenüber Tauri/WebView2 | [P04-04-BRIDGE-GRENZEN.md](P04-04-BRIDGE-GRENZEN.md): simulierte Kommandos, belegte Aussagen, 11 Grenzen (Rust/IPC, Engine, Dateisystem, WebView2, CSP/Custom-Protocol, native Fenster/DPI, Screenreader, Showcase-Positionen, keine endgültige Ansicht, Sichtprüfung, Master-Vergleich) | bereitgestellt |
 | 8 | Erhalt aller offenen F3-FOLLOW-, VIS-, ACC- und Performance-Auflagen | [FHCC-5.0-OFFENE-PUNKTE.md](../../docs/FHCC-5.0-OFFENE-PUNKTE.md), [FHCC-5.0-PHASE-04-PRUEFPLAN.md](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md), [CONFIGURATION.md](../../docs/architecture/CONFIGURATION.md) §3; F3-FOLLOW-01/02 offen, F3-FOLLOW-03 umgesetzt; VIS-01..08, ACC-01..12, P-01..08, T-01/T-02, SEC-10 offen | erhalten, keine Abnahme vorweggenommen |
-| 9 | Keine unbeabsichtigten Änderungen außerhalb des Arbeitspakets | [P04-04-UMFANGSAUDIT.md](P04-04-UMFANGSAUDIT.md): Änderungen ausschließlich auf dem P04-04-Branch im autorisierten Umfang; `design/`, `packages/`, `apps/engine/`, `apps/desktop/src-tauri/`, CI-Workflows, Token-Artefakte unverändert; Master-Hash unverändert | lokal geprüft; unabhängige Bestätigung ausstehend |
+| 9 | Keine unbeabsichtigten Änderungen außerhalb des Arbeitspakets | [P04-04-UMFANGSAUDIT.md](P04-04-UMFANGSAUDIT.md): Änderungen ausschließlich auf dem P04-04-Branch im autorisierten Umfang; `design/`, `packages/`, `apps/engine/`, `apps/desktop/src-tauri/`, CI-Workflows, Token-Artefakte unverändert; Master-Hash unverändert | lokal geprüft; durch unabhängige Gegenprüfung bestätigt; redaktioneller Folge-Commit nur Dokumentation/Patch/Manifest |
 | 10 | Commit-/PR-/CI-Nachweis | [P04-04-COMMIT-PR-PLAN.md](P04-04-COMMIT-PR-PLAN.md); Commit und Push auf vorhandenem Branch; PR #24 bleibt Draft; CI-Nachweis für den neuen Head-Stand siehe Prüfbericht §10 und GitHub-Check | Nachweis nach Push in §10 des Prüfberichts |
-| 11 | Abnahmebericht mit Einzelprüfung und Sichtprüfung aller 7 Themes | [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md): verbindliche Owner-Entscheidungen Option A, Einzelstatus REV-01..15/N-04..07/BEO-01, Kontrast-/Repro-Auswertung, vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen, offene Auflagen | bereitgestellt; Owner-Abnahme ausstehend, keine Selbstfreigabe |
+| 11 | Abnahmebericht mit Einzelprüfung und Sichtprüfung aller 7 Themes | [P04-04-ABNAHMEBERICHT.md](P04-04-ABNAHMEBERICHT.md): verbindliche Owner-Entscheidungen Option A, Einzelstatus REV-01..15/N-04..07/BEO-01, Kontrast-/Repro-Auswertung, vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen, offene Auflagen, umgesetzte redaktionelle Auflagen | bereitgestellt; Gegenprüfung abgeschlossen, Owner-Abnahme ausstehend, keine Selbstfreigabe |
+| 12 | Abschließende Abnahmevorlage für den Owner | [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md): Gegenstand, bestätigte Nachweise, offene Auflagen, Entscheidungsoptionen und Unterschriftsfelder | bereitgestellt; keine Freigabe |
 
 ## Offene Auflagen (nicht erledigt, ausdrücklich erhalten)
 
@@ -40,9 +43,10 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
 - **Owner-Entscheidungen** zu Fokusmaß, Disabled-Opacity, Dialog-Schließphase
   und BEO-01-Optionen sind am 20.12.2026 **verbindlich als Option A bestätigt**
   ([P04-04-OWNER-ENTSCHEIDUNGEN.md](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
-- **Unabhängige Gegenprüfung und Owner-Abnahme der Komponenten** stehen aus;
-  die erneute Kontrolle ist im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
-  dokumentiert.
+- **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt); die beiden
+  redaktionellen Auflagen sind umgesetzt. **Owner-Abnahme der Komponenten steht
+  aus;** [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
+  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand.
 - **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
   Owner-Freigabe gesperrt.**
 
@@ -50,9 +54,9 @@ Alle Pfade sind relativ zu `reports/phase-04/` bzw. wie angegeben.
 
 - `npm run components:check`: **19/19 bestanden** (8 statisch, 11 Browser;
   COMP-STAT-01..08, COMP-BR-01..11); **1.512 Kontrastpositionen**, 0 Fehler,
-  min. **4,58:1**; 25 Zustandsproben je Theme; 16 Screenshots; Rohdaten 1.512
-  Messungen; Nicht-Text-Kontrast Schalter 6,54:1–14,37:1 (ein) /
-  8,00:1–11,06:1 (aus).
+  min. **4,58:1**; 30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit
+  36 Zustandsmessungen; 16 Screenshots; Rohdaten 1.512 Messungen;
+  Nicht-Text-Kontrast Schalter 6,54:1–14,37:1 (ein) / 8,00:1–11,06:1 (aus).
 - `node scripts/check-component-reproducibility.mjs`: **OK**, 16/16
   Screenshots byte-identisch über zwei aufeinanderfolgende Läufe; Dateibestand,
   Manifest, Prüfungen und Kontrast stabil.

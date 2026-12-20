@@ -1,9 +1,10 @@
 # FHCC 5.0 – Prüfbericht P04-04 Komponentenbibliothek
 
 Stand: 20.12.2026 · Phase 04 · **P04-04 nachgebessert; Owner-Entscheidungen
-verbindlich als Option A bestätigt; erneute Kontrolle vorgelegt** ·
-**Owner-Abnahme ausstehend** · **P04-05 und alle nachfolgenden Arbeitspakete
-gesperrt**
+verbindlich als Option A bestätigt; unabhängige Gegenprüfung abgeschlossen
+(technisch bestätigt); redaktionelle Auflagen umgesetzt; Abnahmevorlage
+erstellt** · **Owner-Abnahme ausstehend** · **P04-05 und alle nachfolgenden
+Arbeitspakete gesperrt**
 
 Bezug: [Phase-04-Plan](../../docs/FHCC-5.0-PHASE-04-PLAN.md) §3.5/§4,
 [Prüfplan](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md) (VIS-01, VIS-02, VIS-06,
@@ -13,8 +14,9 @@ F-17, F-18, F-19, ACC-01, ACC-04, ACC-05, ACC-06, ACC-07, ACC-09, ACC-12),
 [Kontrastrohdaten](P04-04-kontrastmessungen.json),
 [Reproduzierbarkeit](P04-04-screenshot-repro.json),
 [Master-Abdeckung](P04-04-MASTER-ABDECKUNG.md),
-[Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md) und
-[Abnahmebericht](P04-04-ABNAHMEBERICHT.md).
+[Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
+[Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
+[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md).
 
 ## 1. Grundlage und Umfang der Nachbesserung
 
@@ -97,8 +99,10 @@ Prozent-Alpha/strenge Parserfälle).
 
 Je Theme entfallen 216 Messungen auf: 162 Showcase, 5 Dialog, 13 Flyout,
 2 Flyout-Hover, 2 Flyout-Fokus, 11 Hover-Proben, 11 Fokus-Proben und
-10 Aktiv-Proben (25 Zustandsproben je Theme, alle mit mindestens einer
-Textmessung). Grenze: 4,5:1 normal, 3:1 für großen Text (≥ 24 px oder
+10 Aktiv-Proben. Die 36 Zustandsmessungen stammen aus 30 Zustandsproben je
+Theme: 26 interaktive Proben (9 Hover, 9 Fokus, 8 Aktiv; erzeugen 11/11/10
+Messungen, alle mit mindestens einer Textmessung) und 4 Flyout-Proben
+(2 Hover, 2 Fokus). Grenze: 4,5:1 normal, 3:1 für großen Text (≥ 24 px oder
 ≥ 18,66 px fett). Rohdaten mit Text, Tag, Klasse, Kontext, Farben, Größe,
 Gewicht, `ratio`/`ratioRaw`, Grenze und `pass`:
 [P04-04-kontrastmessungen.json](P04-04-kontrastmessungen.json).
@@ -184,11 +188,13 @@ eigenmächtige Änderung):**
    generische Buttons 3 px/3 px und für viele übrige Bedienelemente 2 px/3 px.
    Begründung: einheitlich kräftige, tokenbasierte Fokuskennzeichnung.
    Vergleich: `master-fokus.png` / `bibliothek-fokus.png`.
-2. **Disabled-Darstellung (Option A):** Bibliothek Token-Paar `--fh-soft`/
-   `--fh-on-panel-muted` mit `opacity:1`; Master `.btn[disabled]` mit
-   `opacity:.5`. Begründung: messbarer Textkontrast auch im deaktivierten
-   Zustand. Vergleich: `master-deaktiviert.png` /
-   `bibliothek-deaktiviert.png`.
+2. **Disabled-Darstellung (Option A):** Bibliothek mit tokenbasierten
+   Disabled-Farben und `opacity: 1`; Button, Icon, Suche und Schalter nutzen
+   `--fh-soft`/`--fh-on-panel-muted`, Tabs und Kategorien behalten ihren
+   transparenten bzw. umgebenden Token-Hintergrund mit `--fh-on-panel-muted`
+   und `opacity: 1`. Master `.btn[disabled]` mit `opacity: .5`. Begründung:
+   messbarer Textkontrast auch im deaktivierten Zustand. Vergleich:
+   `master-deaktiviert.png` / `bibliothek-deaktiviert.png`.
 3. **Schließanimation des Dialogs (Option A):** Master definiert
    `dialog-out`/`veil-out` mit einer `closing`-Klasse; die Bibliothek schließt
    sofort (Fokus-Rückgabe, geschlossene Overlays unsichtbar, keine laufende
@@ -219,11 +225,11 @@ und Toast-Animationen tatsächlich (COMP-BR-09: `transitionsOff:true`,
 | `npm test` (Node) | **30/30 bestanden** | inkl. 3 neuer Regressionstests `tests/p04-04-component-check.test.mjs` |
 | `npm run test:process` | **5/5 bestanden** | Phase-03-Prozess-/IPC-Tests (unverändert) |
 | `npm run theme:check` | **13/13 bestanden** | P04-03-Regression; erzeugte Theme-Dateien danach auf den committeten Stand zurückgesetzt |
-| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 69 MD/665 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber |
+| `npm run verify` | grün | Syntax 47 JS, JSON 60, Docs 70 MD/708 relative Links, Lint 0 Fehler/4 vorbestehende Warnungen, Node-Tests, Prototypen, Secret-Scan sauber |
 | Design-Master | unverändert | SHA-256 `44ee7baa…c202d`, 348.905 Bytes (COMP-STAT-01 und `sha256sum`) |
 
 `npm run check:docs` wurde nach Abschluss der Dokumentenaktualisierung
-erneut ausgeführt: **OK – 50 Pflichtdateien, 69 Markdown-Dateien, 665 relative
+erneut ausgeführt: **OK – 50 Pflichtdateien, 70 Markdown-Dateien, 708 relative
 Links, 21 Kriterien, 12 ADRs, 5 Mermaid-Diagramme, 23 Abschluss-Abschnitte**.
 `npm run check:json`: **60 JSON-Dateien gültig**. Die vier Lint-Warnungen liegen
 in unveränderten Dateien vor P04-04 (`prototypes/...`,
@@ -266,13 +272,13 @@ verbindlich als Option A bestätigt.
 | REV-09 | behoben | `validateContrastCompleteness`; COMP-BR-03; Node-Tests |
 | REV-10 | behoben | Alpha-/Opacity-/Gradient-Fehlerbehandlung; COMP-BR-03/07; Rohdaten `errors` |
 | REV-11 | behoben | Freeze inkl. `::backdrop`; COMP-BR-10; 16/16 byte-identische Screenshots in `P04-04-screenshot-repro.json` |
-| REV-12 | behoben | Prüfbericht/Matrizen auf tatsächlichen Umfang korrigiert (19/19, 1.512, 16 Screenshots, Zustandsproben) |
+| REV-12 | behoben; redaktionell korrigiert | Prüfbericht/Matrizen/Statusstellen auf tatsächlichen Umfang korrigiert (19/19, 1.512, 16 Screenshots, 30 Zustandsproben mit 36 Zustandsmessungen je Theme) |
 | REV-13 | Master angeglichen; Restpunkte durch Owner als Option A entschieden | Abweichungsmatrix `P04-04-MASTER-ABDECKUNG.md`; Vergleichsaufnahmen in `komponenten-owner-vergleich/`; Owner-Entscheidungen vom 20.12.2026 verbindlich; keine Master-/Token-Änderung |
 | REV-14 | behoben | `html[data-motion="off"]`-Regeln; COMP-BR-09 inkl. Dialog/Backdrop/Toast |
 | REV-15 | behoben | Native `ul`/`li`; COMP-BR-08; Vitest Test 7 |
 | N-04 | behoben | `.searchbtn:disabled`; COMP-BR-08 `searchDisabledDistinct` |
 | N-05 | behoben | Zeilenaktion + Interaktiv-Guard; COMP-BR-08; Vitest Test 8 |
-| N-06 | behoben | 25 Zustandsproben je Theme in 1.512 Messungen; COMP-BR-03 |
+| N-06 | behoben | 30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit 36 Zustandsmessungen in 1.512 Messungen; COMP-BR-03 |
 | N-07 | behoben | 7 Zustands-Screenshots (16 gesamt), visuell kontrolliert, Manifest/Repro |
 | BEO-01 | behoben/eingeordnet; Option A verbindlich | Master-Token `--fh-action-ink`, Nicht-Text-Kontrast 6,54:1–14,37:1 in allen Themes; Option A am 20.12.2026 bestätigt (`P04-04-OWNER-ENTSCHEIDUNGEN.md`) |
 
@@ -292,9 +298,12 @@ verbindlich als Option A bestätigt.
 - **Owner-Entscheidungen zu Fokusmaß, Disabled-Darstellung, Dialog-Schließphase
   und BEO-01 sind am 20.12.2026 verbindlich als Option A bestätigt**
   ([Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md)).
-- **Unabhängige Gegenprüfung und Owner-Abnahme der Komponenten stehen aus;**
-  die erneute Kontrolle ist im [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
-  dokumentiert (keine Selbstfreigabe).
+- **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt); beide
+  redaktionellen Auflagen sind umgesetzt (Zustandsproben-Zahl, Disabled-
+  Beschreibung Tabs/Kategorien). **Owner-Abnahme der Komponenten steht aus;**
+  [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) und
+  [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) dokumentieren den Stand (keine
+  Selbstfreigabe).
 - **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
   Owner-Freigabe gesperrt.**
 
@@ -318,7 +327,10 @@ Tauri-/WebView2-Prüfung.
   keine Änderung an Branch-Protection oder Repository-Einstellungen.
 - Änderungen werden auf diesem Branch committet und gepusht; der
   GitHub-Actions-Lauf für den neuen Head-Stand wird nach dem Push geprüft und
-  im Chat/PR nachgewiesen. `components:check` und
+  im Chat/PR nachgewiesen. Der redaktionelle Folge-Commit vom 20.12.2026
+  (Zustandsproben-Zahl, Disabled-Beschreibung Tabs/Kategorien,
+  Abnahmevorlage, Patch/Manifest) ändert ausschließlich Dokumentation und
+  Nachweise; derselbe Branch, kein Force-Push, PR #24 bleibt Draft. `components:check` und
   `check-component-reproducibility.mjs` sind lokale Prüfskripte und nicht Teil
   der CI-Workflows; die CI prüft Syntax/JSON/Lint/Docs/Node-Tests/Typecheck/
   Vitest/Prozess/SQLite sowie Windows-Tauri.
@@ -332,6 +344,8 @@ P04-04 – Komponentenbibliothek ist **nachgebessert und erneut vorgelegt**.
 Die vier Owner-Entscheidungen sind verbindlich als Option A bestätigt; die
 Befunde REV-01..REV-15, N-04..N-07 und BEO-01 sind einzeln geprüft und im
 [Abnahmebericht](P04-04-ABNAHMEBERICHT.md) dokumentiert. Die unabhängige
-Gegenprüfung und die anschließende **Owner-Abnahme der Komponenten** stehen
-aus. **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
+Gegenprüfung ist abgeschlossen und bestätigt P04-04 technisch; die beiden
+redaktionellen Auflagen sind umgesetzt. Die anschließende **Owner-Abnahme der
+Komponenten** steht aus; die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegt
+vor. **P04-05 und alle nachfolgenden Arbeitspakete bleiben bis zur gesonderten
 Owner-Freigabe gesperrt.**

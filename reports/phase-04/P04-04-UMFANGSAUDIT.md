@@ -61,7 +61,8 @@ gegenüber `ffe87d0`.
 | `reports/phase-04/KOMPONENTENMATRIX.md` | aktualisierte Komponentenmatrix | Nachweis |
 | `reports/phase-04/P04-04-MASTER-ABDECKUNG.md` | vollständige Abweichungsmatrix, korrigierte 24-px-Kaskade | REV-13 |
 | `reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md` | Owner-Optionen mit Vergleichsaufnahmen (Fokus, Disabled, Schließphase, BEO-01); am 20.12.2026 verbindlich als Option A bestätigt | REV-13, BEO-01 |
-| `reports/phase-04/P04-04-ABNAHMEBERICHT.md` | Abnahmebericht mit Einzelstatus REV-01..15/N-04..07/BEO-01, Owner-Entscheidungen Option A, Auswertung der Nachweise und Sichtprüfung aller 7 Theme-Gesamtaufnahmen | Nachweis erneute Kontrolle |
+| `reports/phase-04/P04-04-ABNAHMEBERICHT.md` | Abnahmebericht mit Einzelstatus REV-01..15/N-04..07/BEO-01, Owner-Entscheidungen Option A, Auswertung der Nachweise, Sichtprüfung aller 7 Theme-Gesamtaufnahmen und umgesetzten redaktionellen Auflagen | Nachweis erneute Kontrolle |
+| `reports/phase-04/P04-04-ABNAHMEVORLAGE.md` | abschließende Abnahmevorlage für den Owner mit Gegenstand, Nachweisen, offenen Auflagen und Entscheidungsoptionen | Owner-Abnahme |
 | `reports/phase-04/P04-04-BRIDGE-GRENZEN.md` | aktualisierte Bridge-Grenzen | Nachweis |
 | `reports/phase-04/P04-04-PRUEFSTAND.md` | Prüfstand-Index | Nachweis |
 | `reports/phase-04/P04-04-COMMIT-PR-PLAN.md` | Commit-/PR-/CI-Nachweis | Nachweis |
@@ -84,6 +85,27 @@ geändert; ihre Änderungen gegenüber `c2ea925` stammen aus dem Ausgangsstand
 `ffe87d0`. Die P04-04-spezifischen Nachweise liegen in den oben genannten
 Berichten.
 
+### 2.4 Redaktioneller Folge-Commit nach unabhängiger Gegenprüfung (20.12.2026)
+
+Die unabhängige Gegenprüfung von `e700745` hat P04-04 technisch bestätigt und
+zwei redaktionelle Auflagen benannt. Umgesetzt wurden ausschließlich:
+
+- Korrektur sämtlicher Angaben zu den Zustandsproben in den P04-04-Berichten
+  und Statusstellen auf 30 Zustandsproben je Theme (26 interaktive + 4 Flyout)
+  mit 36 Zustandsmessungen;
+- Präzisierung der Disabled-Beschreibung für Tabs und Kategorien
+  (transparenter/umgebender Token-Hintergrund, `--fh-on-panel-muted`,
+  `opacity: 1`);
+- neue Abnahmevorlage `reports/phase-04/P04-04-ABNAHMEVORLAGE.md`;
+- NeuErzeugung von `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json` sowie
+  Aktualisierung der Statusstellen in `CHANGELOG.md`,
+  `docs/FHCC-5.0-OFFENE-PUNKTE.md`, `docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md` und
+  `docs/architecture/FRONTEND.md`.
+
+Keine Änderung an Anwendungscode, Design-Master, Design-Tokens, Tests oder
+Prüfverfahren. Die Änderungen liegen auf demselben Review-Branch; PR #24
+bleibt Draft und ungemergt; P04-05+ bleibt gesperrt.
+
 ## 3. Prüfbefehle für die Unversehrtheit
 
 | Prüfung | Ergebnis |
@@ -97,5 +119,8 @@ Berichten.
 | `npm run theme:check` | 13/13, danach P04-03-Theme-Dateien auf committeten Stand zurückgesetzt |
 
 **Grenze dieser Prüfung:** Sie ist eine lokale Datei-/Diff-Prüfung, keine
-unabhängige Kontrolle. Der Commit-/Push-/CI-Nachweis wird nach Ausführung im
+unabhängige Kontrolle. Die unabhängige Gegenprüfung hat die Unverändertheit
+von Design-Master und Anwendungscode auf `e700745` bestätigt; der redaktionelle
+Folge-Commit ändert nur Dokumentation, Patch und Manifest. Der
+Commit-/Push-/CI-Nachweis wird nach Ausführung im
 [Prüfbericht §10](P04-04-PRUEFBERICHT.md) und im PR #24 dokumentiert.

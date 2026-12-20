@@ -119,7 +119,8 @@ Engine-Verbindung und keine externen Hosts (COMP-BR-05: 7 Anfragen, alle an
     Sichtprüfung am 20.12.2026, siehe [Abnahmebericht](P04-04-ABNAHMEBERICHT.md)
     §5); Sichtprüfung nur unter Chrome Headless, keine Tauri-/WebView2-
     Darstellung und keine echte DPI-Skalierung. Die unabhängige Gegenprüfung
-    steht aus.
+    ist abgeschlossen (technisch bestätigt); die redaktionellen Auflagen sind
+    umgesetzt.
 11. **Master-Vergleich nur statisch/ausschnitthaft:** Die
     Owner-Vergleichsaufnahmen (`reports/screenshots/komponenten-owner-vergleich/`)
     zeigen Fokus, Disabled und Schalter als Ausschnitte unter Chrome; sie sind
@@ -133,6 +134,8 @@ Die Browserprüfung ist ein **Nachweis für Komponentenverhalten, Tokenbindung,
 Kontrast an Showcase-Positionen inkl. Zuständen, DOM-Fokusführung,
 Bewegungs-ab-Regeln und Screenshot-Erzeugung** in Chromium. Sie ersetzt weder
 die P04-03-Rust-/Prozesstests noch eine spätere praktische Tauri-/WebView2-
-Prüfung der App. Für P04-04 gilt weiterhin: erneute Kontrolle dokumentiert
-([Abnahmebericht](P04-04-ABNAHMEBERICHT.md)), unabhängige Gegenprüfung und
-Owner-Abnahme der Komponenten ausstehend; **P04-05+ gesperrt**.
+Prüfung der App. Für P04-04 gilt weiterhin: unabhängige Gegenprüfung
+abgeschlossen (technisch bestätigt), redaktionelle Auflagen umgesetzt
+([Abnahmebericht](P04-04-ABNAHMEBERICHT.md)),
+[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) erstellt; Owner-Abnahme der
+Komponenten ausstehend; **P04-05+ gesperrt**.

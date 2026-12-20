@@ -46,7 +46,7 @@ bestätigt.
 | `Card` | `.card` (`--radius` = 22 px, Padding 24 px), `.card h2` (21 px, -0,035em), `.card-head`, box-shadow/backdrop none | `<section>`/Optionen, Titel-ID, Aktionsbereich; Radius 22 px, Padding 24 px, Überschrift 21 px | **angepasst:** Radius 18→22 px, Padding 22→24 px, Überschrift 19→21 px; konform |
 | `Metric` | `.metric` (Radius 20 px, min-height 142 px, Padding 21/22), `.metric strong` (900, -0,07em), `.metric small/.metric-foot` (opacity 1, muted), `.metric .symbol` (12/12 px, `--fh-soft`/`--fh-action-soft-ink`) | Icon/Detail/Akzent; min-height 142 px, 900/-0,07em, Symbol 12/12 px, Tokens; `vivid`-Vollflächen nicht übernommen | **angepasst:** min-height 132→142 px, Schrift 800/-0,05→900/-0,07em, Symbolposition; Abweichung: `vivid`-Vollflächen entfallen (keine eigenen Farbwerte/Tokenbindung) |
 | `ModuleTile` | `.module-tile` (Padding 17 px, Radius 19 px, min-height 180 px, Hover `translateY(-3px)`/Schatten), `.as-list .module-tile` | Karten-/Listenlayout (`tile-list`), Padding 17 px, Radius 19 px, Hover-Transform/Schatten, Status/Favorit/Öffnen | **angepasst:** Padding 19→17 px, Hover-Transform/Schatten ergänzt; Listenklasse `.tile-list` statt `.as-list` (funktional gleich) |
-| `CategoryButton` | `.category-btn`, `aria-pressed`, `.category-mark`, `.category-count` | Icon/Label/Zähler, aktiv/inaktiv, disabled | konform + Erweiterung (Disabled); Fokusmaß Owner-Entscheidung |
+| `CategoryButton` | `.category-btn`, `aria-pressed`, `.category-mark`, `.category-count` | Icon/Label/Zähler, aktiv/inaktiv, disabled | konform + Erweiterung (Disabled: transparenter/umgebender Token-Hintergrund, `--fh-on-panel-muted`, `opacity: 1`); Fokusmaß Owner-Entscheidung |
 | `NoticeBox` | `.notice` | info/warn/error/neutral, Titel/Aktion, Rollen | konform + Erweiterung (Töne/Aktion/Rollen) |
 | `EmptyState` | `.empty`, `.empty h3`, `.empty-action` | Titel/Beschreibung/Icon/Aktion | konform + Erweiterung (Icon, kompakter Abstand) |
 | `Toast` | `.toast` (Position unten rechts, 3,2 s), `.toast:not([hidden])` (`view-in .26s`) | `role="status"`, Timer 3,2 s, Schließen-Button, `view-in .26s`, Token-Schatten | **angepasst:** `view-in` ergänzt; Abweichung: `.toast-close` als Tastatur-Ergänzung; Schatten per Token-`color-mix` |
@@ -57,7 +57,7 @@ bestätigt.
 | `List` | `.list` | native `<ul>` mit optionalem `aria-label` | **angepasst:** native Liste statt `role="list"`-Ersatz (REV-15); konform |
 | `ListRow` | `.line`, `.line-icon`, `.line-tail`, `.grow strong/small` | native `<li>`, Icon/Titel/Detail/Trailing/Aktion | **angepasst:** `<li>` statt `<div>`; konform |
 | `ViewToggle` | `.view-toggle`, Buttons mit `aria-label`/`aria-pressed` | `role="group"`, Pfeiltasten wechseln und fokussieren | konform + Erweiterung (Pfeiltasten/Group) |
-| `Tabs` | `.tabs`, `.tab`, `.tab.active`, `.admin-nav` | segmentiert (`tablist`/`tab`/`selected`, manuelle Aktivierung, echte `tabpanel` mit `aria-controls`/`aria-labelledby`) und Navigation (`aria-current`) | **angepasst:** manuelle Aktivierung + echte Panels/ARIA (REV-06/07); konform |
+| `Tabs` | `.tabs`, `.tab`, `.tab.active`, `.admin-nav` | segmentiert (`tablist`/`tab`/`selected`, manuelle Aktivierung, echte `tabpanel` mit `aria-controls`/`aria-labelledby`) und Navigation (`aria-current`) | **angepasst:** manuelle Aktivierung + echte Panels/ARIA (REV-06/07); konform; Disabled: umgebender/transparenter Hintergrund, `--fh-on-panel-muted`, `opacity: 1` |
 | `FileUpload` | `.bp-file-button` (Label + verstecktes `input[type=file]`, `accept` png/jpeg/webp/gif, `:focus-within .btn`) | Label/Input/`accept`/Hinweis/Fehler/Disabled, Klassen `.file-upload-*`, Fokusrahmen `:focus-within .btn` | konform + Erweiterung (Fehler/Disabled/ARIA); Fokusmaß Owner-Entscheidung |
 | `Icon` | `uiIcon`/`UI_ICONS`, `aria-hidden`, `focusable="false"` | 20 typisierte Pfade, `currentColor` | konform (Teilsatz der für P04-04 nötigen Pfade); Abweichung: nicht alle 36 Master-Icons übernommen |
 
@@ -70,10 +70,14 @@ bestätigt.
    `reports/screenshots/komponenten-owner-vergleich/master-fokus.png` und
    `bibliothek-fokus.png`; Begründung: einheitliche kräftige
    Barrierefreiheits-Kennzeichnung.
-2. **Disabled-Opacity – Option A (verbindlich):** Bibliothek Token-Paar mit
-   `opacity:1`; Master `.btn[disabled] { opacity:.5 }`. Vergleich:
-   `master-deaktiviert.png` / `bibliothek-deaktiviert.png`; Begründung:
-   messbarer Kontrast im deaktivierten Zustand.
+2. **Disabled-Opacity – Option A (verbindlich):** Bibliothek mit
+   tokenbasierten Disabled-Farben und `opacity:1`; Master
+   `.btn[disabled] { opacity:.5 }`. Button, Icon, Suche und Schalter nutzen
+   `--fh-soft`/`--fh-on-panel-muted`; Tabs und Kategorien behalten ihren
+   transparenten bzw. umgebenden Token-Hintergrund mit `--fh-on-panel-muted`
+   und `opacity: 1`. Vergleich: `master-deaktiviert.png` /
+   `bibliothek-deaktiviert.png`; Begründung: messbarer Kontrast im
+   deaktivierten Zustand.
 3. **Dialog-Schließphase – Option A (verbindlich):** Master
    `dialog-out`/`veil-out` mit `closing`-Klasse; Bibliothek schließt sofort
    (Fokus-Rückgabe und Unsichtbarkeit unmittelbar). Vergleichsbezug:

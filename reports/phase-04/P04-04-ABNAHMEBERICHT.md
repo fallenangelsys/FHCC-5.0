@@ -2,11 +2,14 @@
 
 Stand: 20.12.2026 · Phase 04 · **Owner-Entscheidungen verbindlich bestätigt
 (Option A)** · **erneute Kontrolle durchgeführt und dokumentiert** ·
+**unabhängige Gegenprüfung abgeschlossen (technisch bestätigt); redaktionelle
+Auflagen umgesetzt; Abnahmevorlage erstellt** ·
 **Owner-Abnahme der Komponenten ausstehend** · **keine Selbstfreigabe** ·
 **PR #24 bleibt Draft; kein Merge** · **P04-05 und alle nachfolgenden
 Arbeitspakete gesperrt**
 
 Bezug: [P04-04-Prüfbericht](P04-04-PRUEFBERICHT.md),
+[Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md),
 [Owner-Entscheidungen](P04-04-OWNER-ENTSCHEIDUNGEN.md),
 [Prüfstand](P04-04-PRUEFSTAND.md),
 [Master-Abdeckung](P04-04-MASTER-ABDECKUNG.md),
@@ -27,7 +30,7 @@ bleibt unverändert. Weitere Angaben und Vergleichsaufnahmen stehen in
 | Punkt | Verbindliche Entscheidung | Umsetzung |
 | --- | --- | --- |
 | Fokusrahmen | **Option A:** einheitlich 3 px / Offset 2 px (`--fh-action-outline`) | unverändert umgesetzt; statisch und im Browser geprüft; Datei-Upload über `:focus-within` mit 3 px |
-| Deaktivierte Schaltflächen | **Option A:** Token-Paar (`--fh-soft` / `--fh-on-panel-muted`), `opacity: 1` | unverändert umgesetzt; Disabled-Kontraste in allen 7 Themes gemessen, 0 Fehler |
+| Deaktivierte Schaltflächen | **Option A:** tokenbasierte Disabled-Farben, `opacity: 1` (Button/Icon/Suche/Schalter: `--fh-soft` / `--fh-on-panel-muted`; Tabs/Kategorien: transparenter bzw. umgebender Token-Hintergrund, `--fh-on-panel-muted`) | unverändert umgesetzt; Disabled-Kontraste in allen 7 Themes gemessen, 0 Fehler |
 | Dialog-Schließen | **Option A:** Schließen sofort, ohne `dialog-out`/`veil-out` | unverändert umgesetzt; Fokus-Rückgabe und Unsichtbarkeit sofort, geschlossene Overlays unsichtbar |
 | BEO-01 Schalteroptik | **Option A:** Master-Token `--fh-action-ink` | bereits umgesetzt; Track/Thumb wie Master; Nicht-Text-Kontrast 6,54:1–14,37:1 (ein) / 8,00:1–11,06:1 (aus) |
 
@@ -61,10 +64,12 @@ Geprüft wurden:
    Owner-Vergleichsaufnahmen wurden bereits in der Nachbesserungsrunde gesichtet
    und sind über die Repro-Prüfung byte-identisch.
 
-**Abgrenzung:** Diese Kontrolle ist eine erneute Prüfung und Zusammenstellung
-durch die Umsetzungsseite zur Vorlage an die unabhängige Kontrolle und den
-Owner. Sie ersetzt weder eine externe Gegenprüfung noch die Owner-Abnahme und
-enthält keine Selbstfreigabe.
+**Abgrenzung:** Diese Zusammenstellung dokumentiert die erneute Prüfung durch
+die Umsetzungsseite. Die unabhängige Gegenprüfung wurde am 20.12.2026 in einer
+getrennten Arbeitskopie auf `e700745543f075968a50604ff88cd536a9d1925c`
+durchgeführt; sie bestätigte P04-04 technisch und benannte zwei redaktionelle
+Auflagen. Beide Auflagen wurden umgesetzt (§8). Die Owner-Abnahme steht aus;
+diese Dokumentation enthält keine Selbstfreigabe.
 
 ## 3. Einzelstatus aller Befunde
 
@@ -81,13 +86,13 @@ enthält keine Selbstfreigabe.
 | REV-09 | bestätigt behoben | `validateContrastCompleteness`: 7 Themes erwartet, exakte Sollzahlen je Kontext, Endlichkeit, `pass`-Konsistenz, Pflichtzustände; leere/unvollständige/nicht endliche Mengen nie PASS (Node-Tests); Lauf: `validation.ok: true`, 0 Fehler |
 | REV-10 | bestätigt behoben | Ungültige/nicht unterstützte Farben, `background-image`/Gradients und fehlende solide Hintergründe werden als Fehler erfasst; Alpha-/Opacity-Komposition; Rohdaten: 0 Fehler in 1.512 Messungen |
 | REV-11 | bestätigt behoben | Freeze für `*, *::before, *::after, *::backdrop`; geschlossene Overlays unsichtbar (`visibility: hidden`, `opacity: 0`, `aria-hidden="true"`, `inert`) in allen 7 Themes und am Ende; zwei Läufe: **16/16 Screenshots byte-identisch**, Manifest konsistent, Prüfungen/Kontrast stabil |
-| REV-12 | bestätigt behoben | Prüfbericht, Zustandsmatrix, Komponentenmatrix und Prüfstand nennen exakt 19/19 Prüfungen, 1.512 Messungen, 16 Screenshots und die 25 Zustandsproben je Theme; Sichtprüfungsumfang ist benannt |
-| REV-13 | bestätigt; Abweichungen durch Owner entschieden | Vollständige Abweichungsmatrix in `P04-04-MASTER-ABDECKUNG.md`; verbleibende Punkte Fokusrahmen, Disabled-Darstellung und Dialog-Schließphase am 20.12.2026 als Option A bestätigt; BEO-01 ohne Abweichung; keine Master-/Token-Änderung; Vergleichsaufnahmen vorhanden |
+| REV-12 | bestätigt behoben; redaktionell korrigiert | Prüfbericht, Zustandsmatrix, Komponentenmatrix und Prüfstand nennen exakt 19/19 Prüfungen, 1.512 Messungen, 16 Screenshots und 30 Zustandsproben je Theme (26 interaktive + 4 Flyout) mit 36 Zustandsmessungen; Sichtprüfungsumfang ist benannt |
+| REV-13 | bestätigt; Abweichungen durch Owner entschieden | Vollständige Abweichungsmatrix in `P04-04-MASTER-ABDECKUNG.md`; verbleibende Punkte Fokusrahmen, Disabled-Darstellung und Dialog-Schließphase am 20.12.2026 als Option A bestätigt; Disabled-Beschreibung für Tabs/Kategorien präzisiert; BEO-01 ohne Abweichung; keine Master-/Token-Änderung; Vergleichsaufnahmen vorhanden |
 | REV-14 | bestätigt behoben | Bei `html[data-motion="off"]`: Übergänge `0s` für Button/Icon/Suche/Tab/Kategorie/Kachel/Flyout/Flyout-Link/Schalter (`::after`); Hover-/Aktiv-Transformationen `none`; Dialog-, Backdrop- und Toast-Animation `none`; Browser `motionOff: true` |
 | REV-15 | bestätigt behoben | `List`/`ListRow` rendern `UL` mit 3 `LI` ohne Rollen-Ersatz; Browser `listSemantics: {tag: "UL", role: null, items: ["LI","LI","LI"]}`; Vitest Test 7 |
 | N-04 | bestätigt behoben | Deaktivierte Suche: `backgroundColor: rgb(15, 24, 40)` statt `rgb(48, 61, 80)`, `color: rgb(173, 181, 189)` statt Weiß, `cursor: not-allowed`, `opacity: 1`; `searchDisabledDistinct: true`; Vitest Test 1 |
 | N-05 | bestätigt behoben | Zeilenaktion je Zeile als zugängliche Schaltfläche (`rowActionLabel`), keine Doppelauslösung bei verschachtelten Bedienelementen; Browserzähler und `controlsReal` bestätigt; Vitest Test 8 |
-| N-06 | bestätigt behoben | 25 Zustandsproben je Theme (11 Hover, 11 Fokus, 10 Aktiv + 2 Flyout-Hover + 2 Flyout-Fokus), alle im Browser mit `CSS.forcePseudoState` gerendert und gemessen; je Theme 216 Messungen |
+| N-06 | bestätigt behoben | 30 Zustandsproben je Theme (26 interaktive: 9 Hover, 9 Fokus, 8 Aktiv; 4 Flyout: 2 Hover, 2 Fokus) mit 36 Zustandsmessungen (11 Hover, 11 Fokus, 10 Aktiv, 2 Flyout-Hover, 2 Flyout-Fokus), alle im Browser mit `CSS.forcePseudoState` gerendert und gemessen; je Theme 216 Messungen |
 | N-07 | bestätigt behoben | 7 Zustandsaufnahmen (zusammen 16 Screenshots) mit Manifest v2 und Galerie; Zustände in `P04-04-ZUSTANDSMATRIX.md` dokumentiert; vollständige Sichtprüfung der 7 Theme-Gesamtaufnahmen in dieser Runde nachgeholt |
 | BEO-01 | bestätigt behoben/eingeordnet; Option A verbindlich | Schalter-Thumb nutzt Master-Token `--fh-action-ink`; Nicht-Text-Kontrast je Theme (ein/aus): Base 6,54/8,57, Cotton Candy 10,71/8,00, Forest 7,48/9,46, Galaxy 7,85/8,62, Orange 11,92/8,88, Sky 14,37/9,51, Sunrise 9,92/11,06; alle ≥ 3:1, keine Fehler |
 
@@ -110,7 +115,9 @@ direkten Textknoten in der gerenderten Showcase, im geöffneten Dialog, im
 geöffneten Flyout, in Flyout-Hover/Fokus sowie in den Hover-/Fokus-/Aktiv-
 Proben. Grundlage sind 1.512 Messungen (7 Themes × 216), davon je Theme 162
 Showcase, 5 Dialog, 13 Flyout, 2 Flyout-Hover, 2 Flyout-Fokus, 11 Hover,
-11 Fokus und 10 Aktiv. Unabhängig ausgewertet: **0 Fehler**, alle Werte endlich,
+11 Fokus und 10 Aktiv. Die 36 Zustandsmessungen stammen aus 30 Zustandsproben:
+26 interaktive Proben (9 Hover, 9 Fokus, 8 Aktiv) und 4 Flyout-Proben
+(2 Hover, 2 Fokus). Unabhängig ausgewertet: **0 Fehler**, alle Werte endlich,
 `validation.ok: true`. Kleinster Wert je Theme: Base 4,9637:1, Cotton Candy
 4,6340:1, Forest 5,0376:1, Galaxy 4,5807:1, Orange 4,6693:1, Sky 4,7309:1,
 Sunrise 5,1154:1. Grenze bleibt: nur Showcase-Positionen; spätere
@@ -163,8 +170,10 @@ Tauri-/WebView2-Darstellung, keine echte DPI-Skalierung, kein Screenreader.
 
 ## 6. Weiter offene Auflagen (nicht bestanden gewertet)
 
-- **Unabhängige Gegenprüfung und Owner-Abnahme der Komponenten** stehen aus;
-  dieser Bericht ist eine Vorlage, keine Freigabe.
+- **Unabhängige Gegenprüfung abgeschlossen** (technisch bestätigt; zwei
+  redaktionelle Auflagen umgesetzt, §8). **Owner-Abnahme der Komponenten steht
+  aus;** die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) liegt vor. Keine
+  Freigabe.
 - **F3-FOLLOW-01/02** bleiben offen (F3-FOLLOW-03 umgesetzt).
 - **VIS-01..VIS-08, S-01..S-06, ACC-01..ACC-12** (insbesondere Screenreader
   ACC-10, Zoom/Reflow ACC-11, vollständige App-Kontraste ACC-07),
@@ -181,6 +190,43 @@ Tauri-/WebView2-Darstellung, keine echte DPI-Skalierung, kein Screenreader.
 
 Die bestätigten Owner-Entscheidungen sind verbindlich dokumentiert. Die
 Befunde REV-01..REV-15, N-04..N-07 und BEO-01 sind einzeln mit Nachweis
-bestätigt; die sieben Theme-Gesamtaufnahmen sind vollständig gesichtet. P04-04
-liegt damit zur **Owner-Abnahme** vor. Es wird **keine Selbstfreigabe** erteilt.
-Der Ablauf wartet auf die ausdrückliche Freigabe des Owners.
+bestätigt; die sieben Theme-Gesamtaufnahmen sind vollständig gesichtet. Die
+unabhängige Gegenprüfung hat P04-04 technisch bestätigt und zwei redaktionelle
+Auflagen benannt; beide sind umgesetzt (§8). P04-04 liegt damit zur
+**Owner-Abnahme** vor; die [Abnahmevorlage](P04-04-ABNAHMEVORLAGE.md) ist
+vorbereitet. Es wird **keine Selbstfreigabe** erteilt. Der Ablauf wartet auf
+die ausdrückliche Freigabe des Owners.
+
+## 8. Redaktionelle Korrekturen nach unabhängiger Gegenprüfung (20.12.2026)
+
+Ausschließlich Dokumentation, Patch und Dateimanifest wurden geändert; kein
+Anwendungscode, kein Design-Master, keine Design-Tokens und kein
+Prüfverfahren.
+
+1. **Zustandsproben-Zahl korrigiert:** Alle betroffenen Stellen nennen jetzt
+   einheitlich **30 Zustandsproben je Theme** (26 interaktive Proben: 9 Hover,
+   9 Fokus, 8 Aktiv; 4 Flyout-Proben: 2 Hover, 2 Fokus) mit **36
+   Zustandsmessungen je Theme** (11 Hover, 11 Fokus, 10 Aktiv, 2 Flyout-Hover,
+   2 Flyout-Fokus). Die Rohdaten (216 Messungen je Theme, 1.512 gesamt) sind
+   unverändert. Aktualisiert wurden
+   [P04-04-PRUEFBERICHT.md](P04-04-PRUEFBERICHT.md),
+   [P04-04-PRUEFSTAND.md](P04-04-PRUEFSTAND.md),
+   [P04-04-ZUSTANDSMATRIX.md](P04-04-ZUSTANDSMATRIX.md),
+   [KOMPONENTENMATRIX.md](KOMPONENTENMATRIX.md),
+   [P04-04-MASTER-ABDECKUNG.md](P04-04-MASTER-ABDECKUNG.md),
+   [P04-04-COMMIT-PR-PLAN.md](P04-04-COMMIT-PR-PLAN.md),
+   [P04-04-UMFANGSAUDIT.md](P04-04-UMFANGSAUDIT.md),
+   [P04-04-BRIDGE-GRENZEN.md](P04-04-BRIDGE-GRENZEN.md), `CHANGELOG.md`,
+   [FHCC-5.0-OFFENE-PUNKTE.md](../../docs/FHCC-5.0-OFFENE-PUNKTE.md),
+   [FHCC-5.0-PHASE-04-PRUEFPLAN.md](../../docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md)
+   und [FRONTEND.md](../../docs/architecture/FRONTEND.md).
+2. **Disabled-Beschreibung präzisiert:** Button, Icon, Suche und Schalter
+   nutzen `--fh-soft`/`--fh-on-panel-muted` mit `opacity: 1`. Tabs und
+   Kategorien behalten ihren transparenten bzw. umgebenden Token-Hintergrund
+   mit `color: var(--fh-on-panel-muted)` und `opacity: 1`. Alle
+   Disabled-Positionen bestehen die Kontrastmessung.
+3. **Nachweise:** `P04-04-GIT-DIFF.patch` und `P04-04-DATEIMANIFEST.json`
+   wurden konsistent neu erzeugt; die Abnahmevorlage
+   [P04-04-ABNAHMEVORLAGE.md](P04-04-ABNAHMEVORLAGE.md) wurde erstellt.
+4. **Grenzen:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
+   P04-05+ bleibt bis zur ausdrücklichen Owner-Freigabe gesperrt.
