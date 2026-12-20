@@ -43,8 +43,9 @@ unverändert (SHA-256 `44ee7baa…c202d`, 348.905 Bytes).
   Owner-Abnahme (20.12.2026, Grundlage `d1dd798`) und des Merges in `main`
   (Merge-Commit `10b7990`) als F3-abgenommen und gemergt; die historischen
   P04-04-Nachweise bleiben unverändert.
-- **Abgrenzung:** P04-05 ist als Draft-Pull-Request zur unabhängigen Kontrolle
-  vorgelegt; keine Selbstabnahme, kein Merge nach `main`, keine Abnahme von
+- **Abgrenzung:** P04-05 ist als Draft-Pull-Request #25 zur unabhängigen Kontrolle
+  vorgelegt (<https://github.com/fallenangelsys/FHCC-5.0/pull/25>); CI 6/6
+  erfolgreich für `50b1d87`; keine Selbstabnahme, kein Merge nach `main`, keine Abnahme von
   F4 und keine Freigabe von P04-06 oder späteren Arbeitspaketen. Das alte
   FHCC-4.2-Projekt und die Windows-Systemeinstellungen blieben unangetastet.
 

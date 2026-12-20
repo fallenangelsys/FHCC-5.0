@@ -309,11 +309,27 @@ Test-Engine, liefert aber keine Pixel-/Kontrastrohdaten.
 ## 10. GitHub-/CI-Status und Abgrenzung
 
 Der Branch `feat/phase-04-p04-05-starrynight-animationen` wurde mit dem
-verifizierten Basisstand `45cfe6390f224dfc7db66a7a01f9c8af9a726e4e` erstellt.
-Lokaler `npm run verify`-Lauf vor dem Commit: **bestanden** (Abschnitt 8).
-Der Draft-Pull-Request gegen `main` wird nach dem Commit/Push erstellt; der
-GitHub-Actions-Status wird dann hier und im Pull-Request ergänzt. **Kein
-Merge, kein Auto-Merge, keine Selbstfreigabe.**
+verifizierten Basisstand `45cfe6390f224dfc7db66a7a01f9c8af9a726e4e` erstellt
+und als **Draft-Pull-Request #25** gegen `main` vorgelegt:
+<https://github.com/fallenangelsys/FHCC-5.0/pull/25>. Head zum Zeitpunkt der
+CI-Prüfung: `50b1d87a73f9dace4e696f7aec50b870b82e4737`.
+
+- **Lokaler `npm run verify`-Lauf vor dem Commit:** bestanden (Abschnitt 8).
+- **GitHub Actions für `50b1d87`:** **6/6 Checks erfolgreich** (je 3 Checks in
+  Push-Lauf [50679807185](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50679807185)
+  und PR-Lauf [50679917974](https://github.com/fallenangelsys/FHCC-5.0/actions/runs/50679917974)):
+  „Syntax, JSON, Lint, Doku, Phase-01/02-Tests, Phase-03-Node-Tests“,
+  „Secret-Scan (Gitleaks + eigene Regeln)“ und „Tauri-Desktop (Rust-Tests,
+  Release-Build)“ jeweils erfolgreich.
+- **Draft-Status:** PR #25 ist `draft: true`, `state: open`, Basis `main`.
+  Ein nachfolgender reiner Dokumentations-Commit (PR-/CI-Nachtrag) ändert
+  keinen Anwendungs-/Prüfcode; der jeweilige CI-Status des finalen Heads ist im
+  PR sichtbar.
+
+**Kein Merge, kein Auto-Merge, keine Selbstabnahme, keine Freigabe von
+P04-06+.** Der Owner entscheidet nach unabhängiger Kontrolle über F4 und –
+wegen der offenen Budgetüberschreitungen – über das weitere Vorgehen nach
+A-08.
 
 ## 11. Status
 
@@ -339,3 +355,5 @@ Merge, kein Auto-Merge, keine Selbstfreigabe.**
   [P04-05-DATEIMANIFEST.json](P04-05-DATEIMANIFEST.json),
   [P04-05-GIT-DIFF.patch](P04-05-GIT-DIFF.patch) und
   `reports/screenshots/starrynight/`.
+- **Draft-PR #25:** <https://github.com/fallenangelsys/FHCC-5.0/pull/25>.
+  **Nicht gemergt; F4 nicht abnahmefähig; P04-06+ gesperrt.**

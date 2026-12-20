@@ -8,8 +8,8 @@ Auflagen AUD-01 bis AUD-05) · **F2-Abnahme P04-02 am 19.12.2026 erteilt**
 P04-03 am 20.12.2026 erteilt** (Grundlage `c2ea925`, §3.5; Folgeauflagen
 F3-FOLLOW-01..03) · **F3-Abnahme P04-04 am 20.12.2026 erteilt und PR #24 in
 `main` gemergt** (Grundlage `d1dd798`, Merge-Commit `10b7990`, §3.5) ·
-**P04-05 am 20.12.2026 durch Owner freigegeben, umgesetzt und als Draft-PR zur
-unabhängigen Kontrolle vorgelegt** (§3.6; F4-Abnahme ausstehend) · **P04-06 ff.
+**P04-05 am 20.12.2026 durch Owner freigegeben, umgesetzt und als Draft-PR #25
+zur unabhängigen Kontrolle vorgelegt** (§3.6; F4-Abnahme ausstehend) · **P04-06 ff.
 gesperrt**
 
 Dieser Plan ersetzt den bisherigen Phase-04-Plan. Grundlage ist nicht mehr die
@@ -289,8 +289,8 @@ bestätigt.
   `reports/phase-04/P04-05-kontrastmessungen.json`,
   `reports/phase-04/P04-05-screenshot-repro.json` und
   `reports/screenshots/starrynight/`.
-- **Abgrenzung:** P04-05 ist als Draft-Pull-Request zur unabhängigen Kontrolle
-  vorgelegt. **Keine Selbstabnahme, kein Merge nach `main`, keine Abnahme von
+- **Abgrenzung:** P04-05 ist als Draft-Pull-Request #25 zur unabhängigen Kontrolle
+  vorgelegt (<https://github.com/fallenangelsys/FHCC-5.0/pull/25>). **Keine Selbstabnahme, kein Merge nach `main`, keine Abnahme von
   F4 und keine Freigabe von P04-06 oder späteren Arbeitspaketen.** Die native
   Leistungsmessung besteht 11 von 21 Budgetprüfungen; überschritten bzw. nicht
   erfüllt sind P-01 (CPU), P-04 (GPU), P-05 (Frame-P95), P-07 (Reduced-Motion-
