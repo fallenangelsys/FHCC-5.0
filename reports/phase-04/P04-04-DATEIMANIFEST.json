@@ -1,27 +1,27 @@
 {
-  "schema": "fhcc5.p04-04.file-manifest/v1",
-  "generatedAt": "2026-12-20T02:03:07.928Z",
+  "schema": "fhcc5.p04-04.file-manifest/v2",
+  "generatedAt": "2026-12-20T15:07:52.060Z",
   "baseSha": "c2ea925b115af58cc23719ecd6dc46913f1ebaed",
-  "scope": "P04-04 inkl. F3-FOLLOW-03 und Prüfvorbereitung; Arbeitsbaum ohne Commit",
+  "branch": "feat/phase-04-p04-04-komponentenbibliothek",
+  "headBeforeRemediation": "ffe87d018169a77cc36084d7c16c4ff2237134e5",
+  "scope": "P04-04 Nachbesserung nach unabhängiger Kontrolle (N-04..N-07, REV-01..REV-15, BEO-01); Änderungen auf vorhandenem Review-Branch",
   "summary": {
-    "files": 45,
+    "files": 64,
     "modified": 11,
-    "added": 34
+    "added": 53
   },
   "gitDiff": {
     "path": "reports/phase-04/P04-04-GIT-DIFF.patch",
-    "bytes": 801420,
-    "sha256": "65eb2bb92edbe9bb7dd132efe6002099eee2ae2bfff87ae263afb8fbbd56b1bc",
-    "note": "Vollständiger Text-Patch aller Textdateien inkl. neuer Dateien; Binärdateien (PNG) nur als Binary-Diff; die Diff-Datei selbst und dieses Manifest sind nicht im Patch enthalten."
+    "bytes": 1241045,
+    "sha256": "2d532c2b7d9c1954d93293ef6e99ac880eb60f5f0b68c721f58ce208f8108e1c",
+    "note": "Vollständiger Text-Patch aller P04-04-Änderungen gegenüber c2ea925 inkl. neuer Dateien; Binärdateien (PNG) sind als Git-Binary-Diff-Marker (Binary files differ) enthalten, ihre Größen/SHA-256 stehen in diesem Manifest; die Diff-Datei selbst und dieses Manifest sind nicht im Patch enthalten."
   },
   "manifestSelfExcluded": true,
+  "manifest": {
+    "path": "reports/phase-04/P04-04-DATEIMANIFEST.json",
+    "note": "Dieses Manifest ist nicht im Patch und nicht in der eigenen Dateiliste enthalten."
+  },
   "files": [
-    {
-      "path": "CHANGELOG.md",
-      "status": "modified",
-      "bytes": 33665,
-      "sha256": "6b12562822e5ec55e18acec0330eb37705bc3d10ffa58acba554a3f0cf1f5c19"
-    },
     {
       "path": "apps/desktop/src/App.tsx",
       "status": "modified",
@@ -29,16 +29,10 @@
       "sha256": "01d440951e97ffcd05019e13bc3c019c23e5b7b26830890b58ff35d6f4eb6387"
     },
     {
-      "path": "apps/desktop/src/Komponenten.test.tsx",
-      "status": "added",
-      "bytes": 13623,
-      "sha256": "cefc56f4e13f425fc307adc0adda04a334cf776d249503745379107b7aa63d12"
-    },
-    {
       "path": "apps/desktop/src/components/ui-kit/Button.tsx",
       "status": "added",
-      "bytes": 2649,
-      "sha256": "9ba2c4b75aa9f218d728cb1c8d3f56d0cc4f16a5802915e26d0b1a605134ef4b"
+      "bytes": 2709,
+      "sha256": "457e6ce97fd0bd9995ea9f06de68c0131a35962b85e80786e0c04f6f63487cbc"
     },
     {
       "path": "apps/desktop/src/components/ui-kit/Card.tsx",
@@ -49,8 +43,8 @@
     {
       "path": "apps/desktop/src/components/ui-kit/DataDisplay.tsx",
       "status": "added",
-      "bytes": 8663,
-      "sha256": "a0e02eaf4d54c34be2a6b1fb3dc4b6eff93d17f7226a139eb4780d3a811f79be"
+      "bytes": 11537,
+      "sha256": "ced2080e33ebdcbbd086a00ee5c7929a481089438a18d834e4bcff21879caeb6"
     },
     {
       "path": "apps/desktop/src/components/ui-kit/Feedback.tsx",
@@ -71,10 +65,16 @@
       "sha256": "7680be0e2a1375a644d61d8323ecdd9114ed78804db94c3702ad32f15bdd0418"
     },
     {
+      "path": "apps/desktop/src/components/ui-kit/index.ts",
+      "status": "added",
+      "bytes": 1343,
+      "sha256": "58277a07a0c918ae7e176b4df3cd6d055e7774fe5772a9e06a907100a81d38e3"
+    },
+    {
       "path": "apps/desktop/src/components/ui-kit/Overlay.tsx",
       "status": "added",
-      "bytes": 7041,
-      "sha256": "740429bed18c539d995832dadaade724dc7e0ebbf54927918d326ed2324002b3"
+      "bytes": 9102,
+      "sha256": "5550cf3e19d1c2e6d881fa4f44956a3104301e0827ed51835399fe93faf98638"
     },
     {
       "path": "apps/desktop/src/components/ui-kit/Status.tsx",
@@ -83,22 +83,22 @@
       "sha256": "b206498e65aad9cd192d59c7d32f49b3d94ede08b494ac83feab53c94f52fde3"
     },
     {
-      "path": "apps/desktop/src/components/ui-kit/index.ts",
-      "status": "added",
-      "bytes": 1343,
-      "sha256": "58277a07a0c918ae7e176b4df3cd6d055e7774fe5772a9e06a907100a81d38e3"
-    },
-    {
       "path": "apps/desktop/src/components/ui-kit/ui-kit.css",
       "status": "added",
-      "bytes": 25235,
-      "sha256": "13ce923b0f7fe885522b552d511807436a4e758e765cf659f7cc6116eb45652a"
+      "bytes": 28881,
+      "sha256": "e21dfc7bb584f4be5188e377a839555c9e7a1571d54680377d5b9fb90e04348c"
     },
     {
       "path": "apps/desktop/src/components/ui.tsx",
       "status": "modified",
       "bytes": 314,
       "sha256": "de2bd53b75c49b7081c08a9483c5d67cc9589c4bbd159532b1c53d407244c832"
+    },
+    {
+      "path": "apps/desktop/src/Komponenten.test.tsx",
+      "status": "added",
+      "bytes": 20110,
+      "sha256": "92706e4fd10600d7545c4d423632ef84075742910a2e643a0a70b8aaf7e008f0"
     },
     {
       "path": "apps/desktop/src/main.tsx",
@@ -109,26 +109,14 @@
     {
       "path": "apps/desktop/src/pages/ComponentsPage.tsx",
       "status": "added",
-      "bytes": 18113,
-      "sha256": "83d722dea407c4f82f5d3a698fb9a93f68e741fcfc4349a110c6413a7058f75b"
+      "bytes": 19530,
+      "sha256": "71a01c57ccfa092d495e25396ec0c79cfb12db60faa227cf3dee7496648342c1"
     },
     {
-      "path": "docs/FHCC-5.0-OFFENE-PUNKTE.md",
+      "path": "CHANGELOG.md",
       "status": "modified",
-      "bytes": 22294,
-      "sha256": "b5a03e696d0c48c7cfb3e95b681ef86363059488f941a71f4c5418c129207dc9"
-    },
-    {
-      "path": "docs/FHCC-5.0-PHASE-04-PLAN.md",
-      "status": "modified",
-      "bytes": 43657,
-      "sha256": "907f11375de0c6a0f2e7da3b77926932a09244ec199906bac2d697b99714d602"
-    },
-    {
-      "path": "docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md",
-      "status": "modified",
-      "bytes": 47187,
-      "sha256": "1d1f200ad1d4f8deab25a7d3aa47eca5a8d8b94594f92779aebd689a6bf3fefb"
+      "bytes": 36494,
+      "sha256": "d4246d6c20eaf87f155be278554f9b8f04dcb238d7de7d6b17eb2d1c355e4e75"
     },
     {
       "path": "docs/architecture/CONFIGURATION.md",
@@ -139,8 +127,26 @@
     {
       "path": "docs/architecture/FRONTEND.md",
       "status": "modified",
-      "bytes": 14820,
-      "sha256": "4fff916de1bfd2207c785d4bded9e21c31b0f393ea1bfc096f13f3958f831a27"
+      "bytes": 15621,
+      "sha256": "5047abc3d7598461e5661cbfa8171f2aa251209e37fb188b4c67403b8b2ee82c"
+    },
+    {
+      "path": "docs/FHCC-5.0-OFFENE-PUNKTE.md",
+      "status": "modified",
+      "bytes": 22636,
+      "sha256": "3a977418106e733288cd2eb902eb2ba87d3bcd4193cdf81a558300a8ff5247be"
+    },
+    {
+      "path": "docs/FHCC-5.0-PHASE-04-PLAN.md",
+      "status": "modified",
+      "bytes": 43657,
+      "sha256": "907f11375de0c6a0f2e7da3b77926932a09244ec199906bac2d697b99714d602"
+    },
+    {
+      "path": "docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md",
+      "status": "modified",
+      "bytes": 47609,
+      "sha256": "7a50af79016043fbad69c74c5006604d802c86cb0d3b47b4b8b784f8917a6d69"
     },
     {
       "path": "package.json",
@@ -149,10 +155,16 @@
       "sha256": "5300cc6be572bf83de08e2865376f83b16ab459cc30bd40e46f1ec7aff1551f8"
     },
     {
+      "path": "reports/phase-04/komponenten-checks.json",
+      "status": "added",
+      "bytes": 108180,
+      "sha256": "9a07c263c9d38f519296ba1b4b1955482202d9e9898ed7bab0678991883368bf"
+    },
+    {
       "path": "reports/phase-04/KOMPONENTENMATRIX.md",
       "status": "added",
-      "bytes": 7423,
-      "sha256": "434b0c5b75bbe93dc79a0e0c6ddf5bb7c10caca7f94ba8327db16eb26130879d"
+      "bytes": 9649,
+      "sha256": "1b72d1419c6a72c2caf4af31088911c435bc0581682e9c83d8b0e37c9ebdb9ee"
     },
     {
       "path": "reports/phase-04/P04-03-PRUEFBERICHT.md",
@@ -163,128 +175,236 @@
     {
       "path": "reports/phase-04/P04-04-BRIDGE-GRENZEN.md",
       "status": "added",
-      "bytes": 7575,
-      "sha256": "878fcb71dfa41b3980a93e1729f3ad9bb537686eeb182532a9cabceb1cfe4e67"
+      "bytes": 9130,
+      "sha256": "6fd808e536cfe995cfef7772c95d978d04ffb66cf3bdbdb76c0440479fc6e101"
     },
     {
       "path": "reports/phase-04/P04-04-COMMIT-PR-PLAN.md",
       "status": "added",
-      "bytes": 7468,
-      "sha256": "f34f1015dca52ad91c3906f98bbad1b999a026f782bb0678cebc48af534ea5b3"
-    },
-    {
-      "path": "reports/phase-04/P04-04-MASTER-ABDECKUNG.md",
-      "status": "added",
-      "bytes": 13285,
-      "sha256": "4d364851f82acd2dde8ae0c32504776bf3fb0e3a2da6f829c68ba6ddec503476"
-    },
-    {
-      "path": "reports/phase-04/P04-04-PRUEFBERICHT.md",
-      "status": "added",
-      "bytes": 19399,
-      "sha256": "6fb554c3004ee378a78f06b307a8a47966bd9c68ed807019d454606bcb6d48fc"
-    },
-    {
-      "path": "reports/phase-04/P04-04-PRUEFSTAND.md",
-      "status": "added",
-      "bytes": 6113,
-      "sha256": "3103f719fd7cfbaf730592ccab8ca2296a39992f7abb330fd450088d4e127ab4"
-    },
-    {
-      "path": "reports/phase-04/P04-04-UMFANGSAUDIT.md",
-      "status": "added",
-      "bytes": 5824,
-      "sha256": "0ed5eeed660ba6c148afb9b9adfd1b3daeca70adc52c33f64fc148627170c326"
-    },
-    {
-      "path": "reports/phase-04/P04-04-ZUSTANDSMATRIX.md",
-      "status": "added",
-      "bytes": 11183,
-      "sha256": "d220c3670c030bd6e46e648f20029e358f2d49159b58d29a85af1d12bc3ef9bc"
+      "bytes": 4655,
+      "sha256": "a659cfc46f82838a6af4dadf4793e7e603138c79bbd5fbb7572b9bc70f7ea3f4"
     },
     {
       "path": "reports/phase-04/P04-04-kontrastmessungen.json",
       "status": "added",
-      "bytes": 460546,
-      "sha256": "47f4bf030a76a841ae2f5e001e35e2bf7045e96a568a69ff8b6abf04e840897c"
+      "bytes": 697475,
+      "sha256": "e1f12a77fd38cbef62737d2c1bf7770b8e662d43889da123aa27b07545a8ff01"
     },
     {
-      "path": "reports/phase-04/komponenten-checks.json",
+      "path": "reports/phase-04/P04-04-MASTER-ABDECKUNG.md",
       "status": "added",
-      "bytes": 30540,
-      "sha256": "2789533f883aacaee8b71088a3dd79fb73724ed28298672ded04b4cc32ef2408"
+      "bytes": 11740,
+      "sha256": "992df51f2ab1766710a958ef614e4005ba10628d8ca22572ea22085408e68e50"
+    },
+    {
+      "path": "reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md",
+      "status": "added",
+      "bytes": 6896,
+      "sha256": "1a6a42052cf83f92ac10db2d091245c56385330e5db8d13daddd1f1c4e24086b"
+    },
+    {
+      "path": "reports/phase-04/P04-04-PRUEFBERICHT.md",
+      "status": "added",
+      "bytes": 20258,
+      "sha256": "8dc4f1e33f9f6e5dee8a5bc03a20fe0cb7584c0d4fb13182b1e7887dd34f8dbf"
+    },
+    {
+      "path": "reports/phase-04/P04-04-PRUEFSTAND.md",
+      "status": "added",
+      "bytes": 7286,
+      "sha256": "273e7797f46b3f78752eff8d820c70f08027a6c5d2f0230cbdc5c23eeb37b1db"
+    },
+    {
+      "path": "reports/phase-04/P04-04-screenshot-repro.json",
+      "status": "added",
+      "bytes": 7014,
+      "sha256": "9af317a1c917538bf80202f5ee4f3af787581d46d691b990419b997e819494b7"
+    },
+    {
+      "path": "reports/phase-04/P04-04-UMFANGSAUDIT.md",
+      "status": "added",
+      "bytes": 7008,
+      "sha256": "d601863c0bdb15d350821d8f4ce2eb785d732b3ac6ea59dc5823f826c7c090ef"
+    },
+    {
+      "path": "reports/phase-04/P04-04-ZUSTANDSMATRIX.md",
+      "status": "added",
+      "bytes": 13039,
+      "sha256": "345dfac0bc471bfa9e3525b002b85bcda1ff841a147c7f749134807ea3183fd5"
+    },
+    {
+      "path": "reports/screenshots/komponenten-owner-vergleich/bibliothek-deaktiviert.png",
+      "status": "added",
+      "bytes": 2431,
+      "sha256": "34fd65d91daf39e93bd7e25e72b620cc22f8dcfd7ad111e4ef67c5c3c2001a87"
+    },
+    {
+      "path": "reports/screenshots/komponenten-owner-vergleich/bibliothek-fokus.png",
+      "status": "added",
+      "bytes": 3019,
+      "sha256": "b118672bc6bbb82c23d8894b74b345f0ec211c0abca21f11234bc62082a3b22e"
+    },
+    {
+      "path": "reports/screenshots/komponenten-owner-vergleich/bibliothek-schalter.png",
+      "status": "added",
+      "bytes": 1077,
+      "sha256": "11081f21114bcb042214a80a85f4a352b5112e5c8d19e254e830011efe4223cb"
+    },
+    {
+      "path": "reports/screenshots/komponenten-owner-vergleich/manifest.json",
+      "status": "added",
+      "bytes": 4760,
+      "sha256": "7a3a9256796f259c54773868b2389cdfa4ce4dbd03e3f3a1e73f38ef35247f7b"
+    },
+    {
+      "path": "reports/screenshots/komponenten-owner-vergleich/master-deaktiviert.png",
+      "status": "added",
+      "bytes": 5715,
+      "sha256": "813e88b636e7704aa6a3026e36e5ed17ecf320cf834a99dba237989d6cb28ac7"
+    },
+    {
+      "path": "reports/screenshots/komponenten-owner-vergleich/master-fokus.png",
+      "status": "added",
+      "bytes": 6728,
+      "sha256": "0b7a50d8c3795a43fde4212f07537cbcba50396b4483f11f6e32c9ea0483a025"
+    },
+    {
+      "path": "reports/screenshots/komponenten-owner-vergleich/master-schalter.png",
+      "status": "added",
+      "bytes": 1950,
+      "sha256": "773c5edf90f1b4a061c7ac858fedd917a5e5c2c9caf7212be51fc93d81dcc069"
     },
     {
       "path": "reports/screenshots/komponenten/base.png",
       "status": "added",
-      "bytes": 451268,
-      "sha256": "2ac5bb22efc5080a9c446803c0e3f08ba881165914d8201431849a4aca83c1d2"
+      "bytes": 437072,
+      "sha256": "270a552e7d13248501de92b8796f69a324ea17bbd1cb3aa544796865edcf0f20"
     },
     {
       "path": "reports/screenshots/komponenten/cotton-candy.png",
       "status": "added",
-      "bytes": 454347,
-      "sha256": "9608f8db24f7528a566a9bae2d842d30941735fa252ad5a872d0931a2cbc04ab"
+      "bytes": 440486,
+      "sha256": "7730db3622bc8ea5d91e35c398e4c90381c2a7df0ac10eb0445a568003b91a81"
     },
     {
       "path": "reports/screenshots/komponenten/dialog-base.png",
       "status": "added",
-      "bytes": 152941,
-      "sha256": "d092af574e152477099d41a22ba0bff6f522db180f67713e0ee2c7d18f2e8edd"
+      "bytes": 75284,
+      "sha256": "6d5c2d6bc3ffa84d6a577705977b2497858947193dd180fed144fb82ade9b0fd"
     },
     {
       "path": "reports/screenshots/komponenten/flyout-base.png",
       "status": "added",
-      "bytes": 98064,
-      "sha256": "8aedda7b68807f9caefe533be2f2ec181e0ed0f8e734bdd83c81ce54ea87dc26"
+      "bytes": 99314,
+      "sha256": "5eedd1737aa66fc633516c60e1845a58069bd05b21e5448e3cd9654642cebb8f"
     },
     {
       "path": "reports/screenshots/komponenten/forest.png",
       "status": "added",
-      "bytes": 440908,
-      "sha256": "2e4b5f81929f8f8cf8975c1cb01c4856469f7293a68a0a54a474d02dd24e34fc"
+      "bytes": 426270,
+      "sha256": "74635d2e509521bf255085c015a9127c9d8baa89dbfc02415dd7f2628d7db4a9"
     },
     {
       "path": "reports/screenshots/komponenten/galaxy.png",
       "status": "added",
-      "bytes": 450532,
-      "sha256": "1d374b85b9ed1c7dce1903f007b10b01519544e45484b8e4b864370fb9b98b00"
+      "bytes": 438254,
+      "sha256": "8ee04be08d83694f7463f8c6b0f1b12344d49becf1794d3724a288e45e6afbf5"
     },
     {
       "path": "reports/screenshots/komponenten/index.html",
       "status": "added",
-      "bytes": 1899,
-      "sha256": "1b1d17018f5a4fa4d2dea2c542520790b8cabd0d4e5960336f50756592c30ad8"
+      "bytes": 3496,
+      "sha256": "ae29146c7287f9567a8e1709194cf3919c1d2cfaafa029866d1d7aecf3c23a25"
     },
     {
       "path": "reports/screenshots/komponenten/manifest.json",
       "status": "added",
-      "bytes": 2571,
-      "sha256": "254dfdcbd822ff755e03eeb959c28ea2b2f336bbc8a5e2b4074ce70ed06e02ce"
+      "bytes": 5037,
+      "sha256": "5814339596bf8999a57558e2a7f2916c56b7fcde0ef895a1d61ce7f95aafdcd2"
     },
     {
       "path": "reports/screenshots/komponenten/orange.png",
       "status": "added",
-      "bytes": 445588,
-      "sha256": "71525fb69484db0c872c2f9a1231c05829d3b06fe9637980124ef85b012eabc8"
+      "bytes": 434570,
+      "sha256": "40b132e0c502f894e61108b316e68178914f3b875e865cde02cfbcc4933e5dd5"
     },
     {
       "path": "reports/screenshots/komponenten/sky.png",
       "status": "added",
-      "bytes": 456759,
-      "sha256": "d1b21b2ecb82ba3967d1a8e21f82955a62fb19e26d39ecea6e1f76080aab2328"
+      "bytes": 443766,
+      "sha256": "40a49c1f986ebf74cf34dad5fa4e0ef41033f2fd7dd2fd58e1a151caad53d5f8"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-disabled-base.png",
+      "status": "added",
+      "bytes": 23414,
+      "sha256": "f7738b255acd27cf65839e091bd7c7a201d1b57c6f07102e8ca2db6e241689de"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-empty-base.png",
+      "status": "added",
+      "bytes": 10605,
+      "sha256": "4775d3ee5c63b685bffdda7685c0576ddc505641299d879b5d9c94e3d3c8f40e"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-error-base.png",
+      "status": "added",
+      "bytes": 26621,
+      "sha256": "dd68a8db2b4e0ab3265b73a50e9cf1cd663f57bb756d56a5aa4011aeb93acb62"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-focus-upload-base.png",
+      "status": "added",
+      "bytes": 19649,
+      "sha256": "b8d506ebd8c09daaa1c2eb4b6323c4e24f5770c8935fe8c591e59acdae4a6af1"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-hover-base.png",
+      "status": "added",
+      "bytes": 23919,
+      "sha256": "9bcd6a8db2e62a79abd83580f59de1933ba6bdb8e7d007c05e247e6be2302e86"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-loading-base.png",
+      "status": "added",
+      "bytes": 22542,
+      "sha256": "860e4f20f9b639f9fe2fce73f81b03ff923a5b61d6b8f3500f0724583237e0c4"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-toast-base.png",
+      "status": "added",
+      "bytes": 16755,
+      "sha256": "262acf31d3fc79e7e0a25e37001a22097ac180edcd1bc62d530c94652be5cb4d"
     },
     {
       "path": "reports/screenshots/komponenten/sunrise.png",
       "status": "added",
-      "bytes": 449737,
-      "sha256": "48c22976164f8bb982f99dab9fe44fa66be007e76aa3fa9155ce30b7c715b1d3"
+      "bytes": 438288,
+      "sha256": "f0d8e7053a7a3e084d6660508fa46c7ccfd0a5782159869f44b15f2408bdd26a"
+    },
+    {
+      "path": "scripts/check-component-reproducibility.mjs",
+      "status": "added",
+      "bytes": 5699,
+      "sha256": "b58482ba9e3410fd189eb09c97f4f5fb55cf6d842aec92fb46a36cabe745e317"
     },
     {
       "path": "scripts/check-components.mjs",
       "status": "added",
-      "bytes": 34922,
-      "sha256": "417164d574d8fcc63218d65c937d46c41b95c8fc24d64a1efd85ead1d5f52903"
+      "bytes": 78928,
+      "sha256": "a2ee6e23af029809be2440d5916e87820e26f8f185a44601f93df397017670ca"
+    },
+    {
+      "path": "scripts/lib/component-check-validation.mjs",
+      "status": "added",
+      "bytes": 3669,
+      "sha256": "206929afdad268335377a62469c7429d45081e6d1435caa4d30ce611262cae47"
+    },
+    {
+      "path": "tests/p04-04-component-check.test.mjs",
+      "status": "added",
+      "bytes": 3768,
+      "sha256": "7434109110267f03efb197909d888e178ef26352e0cb62f91b952ac26f956912"
     }
   ]
 }

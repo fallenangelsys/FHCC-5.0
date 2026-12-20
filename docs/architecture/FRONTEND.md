@@ -193,23 +193,33 @@ nie als `0` dargestellt.
 - Alle interaktiven Elemente sind per Tastatur erreichbar (native Buttons,
   Selects, Checkboxen, Links); Fokusreihenfolge folgt der DOM-Reihenfolge.
 - **P04-04-Komponenten:** sichtbarer Fokus (`outline: 3px solid
-  var(--fh-action-outline)`, Offset 2 px), Pflicht-Label bei `IconButton`,
-  `aria-pressed`/`aria-selected`/`aria-current`/`aria-sort`, Dialog-Fokusfalle
-  mit Escape und Fokus-Rückgabe, Flyout-Tastaturbedienung mit `inert` im
-  Ruhezustand, Pfeiltasten/Home/End für Tabs und ViewToggle.
+  var(--fh-action-outline)`, Offset 2 px; Abweichung zum Master als
+  Owner-Entscheidung dokumentiert), Pflicht-Label bei `IconButton`,
+  `aria-pressed`/`aria-selected`/`aria-current`/`aria-sort`, echte
+  `<dialog>`-Modalität mit `showModal()`/`:modal`, Hintergrundsperre, Backdrop,
+  Fokusfalle, Rerender-Fokus, Escape und Fokus-Rückgabe,
+  Flyout-Tastaturbedienung nur im Kontext mit Initialfokus, Fokus-Rückgabe und
+  `inert` im Ruhezustand, manuelle Tab-Aktivierung mit echten `tabpanel` und
+  vollständigen `aria-controls`/`aria-labelledby`-Beziehungen,
+  Pfeiltasten/Home/End für Tabs und ViewToggle, `ul`/`li`-Listen, sichtbar
+  deaktivierte Suche, `html[data-motion="off"]` deaktiviert Übergänge,
+  Animationen und Transformationen einschließlich Dialog/Backdrop/Toast.
 - Die endgültige visuelle Gestaltung, der vollständige Accessibility-Audit
   (inkl. Screenreader ACC-10 und Zoom ACC-11) und die Kontraste an späteren
   App-Positionen folgen in P04-05 bis P04-11.
 
 ## 7. Tests
 
-- `src/Komponenten.test.tsx` (10 Tests, P04-04): Button-Varianten und
+- `src/Komponenten.test.tsx` (12 Tests, P04-04): Button-Varianten und
   Zustände, Status/Favorit, beschriftete Felder/Fehler/`role="switch"`,
   Datei-Upload, Karten/Kennzahlen/Modulkacheln, Hinweisbox/Leerzustand/Toast,
-  Tabelle/Liste, Tabs/ViewToggle, Dialog-Fokusfalle/Escape/Rückgabe,
-  Flyout-Inert/Pfeiltasten/Escape. Browser-/Kontrastprüfung:
-  `npm run components:check` (13/13, 1.190 Textpositionen in 7 Themes,
-  9 Screenshots); Details im
+  native Tabelle/Liste, Zeilenaktion ohne Doppelauslösung, Tabs manuell/ARIA,
+  Dialog-Modalität/Rerender-Fokus/Escape/Rückgabe, Flyout-Initialfokus/
+  Kontextbindung/Fokus-Rückgabe/Rerender-Stabilität. Browser-/Kontrastprüfung:
+  `npm run components:check` (19/19: 8 statisch, 11 Browser; 1.512
+  Textpositionen in 7 Themes inkl. 25 Zustandsproben je Theme, min. 4,58:1;
+  16 Screenshots; [Reproduzierbarkeit](../../reports/phase-04/P04-04-screenshot-repro.json)
+  16/16); Details im
   [P04-04-Prüfbericht](../../reports/phase-04/P04-04-PRUEFBERICHT.md).
 - `src/api/desktop.test.ts`: Schema-Validierung, Fehlerabbildung,
   Eingabevalidierung ohne invoke, ungültige Antworten.
@@ -227,8 +237,9 @@ nie als `0` dargestellt.
 - P04-04 liefert Komponenten und eine technische Showcase; die endgültige
   Einbindung in Rahmen/Navigation/Ansichten, StarryNight/Animationen sowie der
   Pixel-/Zustandsvergleich gegen den Master stehen aus (P04-05 bis P04-11).
-- Die Kontrastprüfung P04-04 deckt die Showcase-Positionen in allen sieben
-  Themes ab (1.190 Positionen), nicht die späteren App-Positionen.
+- Die Kontrastprüfung P04-04 deckt die Showcase-Positionen inklusive Dialog,
+  Flyout und Zustandsproben in allen sieben Themes ab (1.512 Positionen),
+  nicht die späteren App-Positionen.
 - Keine Diagramme/Charts; keine echte Tauri-/WebView2-Prüfung in der
   Browserprüfung (dort lokale Prüf-Bridge); Screenreader nicht geprüft.
 - Keine Formularentwürfe über Seitenwechsel hinweg (Entwurf bewusst lokal).

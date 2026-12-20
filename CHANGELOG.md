@@ -9,6 +9,49 @@ Vorabstände ohne Produktrelease.
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
 
+### Runde 10 – P04-04 Nachbesserung nach unabhängiger Kontrolle (20.12.2026)
+
+Die unabhängige Kontrolle von Draft-PR #24 (Stand `ffe87d0`) hat P04-04 nicht
+abnahmereif bewertet (N-04..N-07, REV-01..REV-15, BEO-01). Die autorisierten
+Nachbesserungen wurden ausschließlich innerhalb P04-04 auf dem vorhandenen
+Branch `feat/phase-04-p04-04-komponentenbibliothek` umgesetzt. Keine Änderung
+an Design-Master, Tokens, CI-Workflows, Branch-Protection, Datenbank oder
+produktiven Discord-Aktionen; P04-05+ bleibt gesperrt.
+
+- **Funktional:** native `<dialog>`-Modalität (`showModal()`/`:modal`,
+  Hintergrundsperre, Backdrop, Fokusfalle, Rerender-Fokus, Escape/Rückgabe);
+  Flyout-Initialfokus, Kontextbindung und Fokus-Rückgabe; DataTable-Zeilenaktion
+  als echte Schaltfläche ohne Doppelauslösung; Tabs manuell mit genau einer
+  Aktivierung und echten `tabpanel`/ARIA-Beziehungen; native `ul`/`li`-Listen;
+  sichtbar deaktivierte Suche.
+- **Kontrast:** gemeinsame strenge Farbnormalisierung F2-AUD-01, Prozent-Alpha,
+  Fehler für ungültige/nicht unterstützte Farben und Gradients,
+  Alpha-/Opacity-Komposition; Vollständigkeitsprüfung (leere/unvollständige/
+  nicht endliche Mengen nie PASS); 7 Themes mit **1.512 Messungen** inkl.
+  25 Zustandsproben je Theme (Hover/Fokus/Aktiv), 0 Fehler, min. 4,58:1;
+  BEO-01-Nichttextkontrast Schalter 6,54:1–14,37:1 (Master-Token
+  `--fh-action-ink`, keine Token-Änderung).
+- **Screenshots/Qualität:** deterministischer Freeze inkl. `::backdrop`,
+  geschlossene Overlays unsichtbar, **16 Screenshots** (7 Themes, Dialog,
+  Flyout, 7 Zustände), Manifest v2/Galerie, **16/16 byte-identisch** über zwei
+  aufeinanderfolgende Läufe (`P04-04-screenshot-repro.json`).
+- **Master/Bewegung:** Abweichungsmatrix vollständig
+  (`P04-04-MASTER-ABDECKUNG.md`, Dialog-Radius-Kaskade final 24 px korrigiert);
+  Kartenradius 22 px, Modulkachel-Padding 17 px, Dialog-/Toast-Eingangs-
+  animationen und weitere Master-Werte angeglichen; verbleibende Punkte
+  (Fokusmaß, Disabled-Opacity, Dialog-Schließphase, BEO-01-Optionen) mit
+  Vergleichsaufnahmen zur Owner-Entscheidung vorgelegt
+  (`P04-04-OWNER-ENTSCHEIDUNGEN.md`). `html[data-motion="off"]` deaktiviert
+  Übergänge/Animationen/Transformationen inklusive Dialog/Backdrop/Toast.
+- **Tests/Nachweise:** `components:check` **19/19** (8 statisch, 11 Browser);
+  Vitest **103/103** (12 P04-04-Tests); Node **30/30** (3 neue
+  Validierungs-Regressionstests); Prozess 5/5; `theme:check` 13/13 (danach
+  zurückgesetzt); Typecheck/Build/Verify grün; Lint 0 Fehler/4 vorbestehende
+  Warnungen; Master-Hash unverändert.
+- **Offen:** erneute unabhängige Kontrolle, Owner-Abnahme und
+  Owner-Entscheidungen; F3-FOLLOW-01/02; VIS-/ACC-/Performance-/Tauri-/
+  WebView2-Prüfungen; **P04-05+ gesperrt**. PR #24 bleibt Draft; kein Merge.
+
 ### Runde 9 – F3-Teilabnahme P04-03, Folgeauflagen und P04-04 Komponentenbibliothek (20.12.2026)
 
 Der Owner hat die **F3-Teilabnahme ausschließlich für P04-03** auf Grundlage

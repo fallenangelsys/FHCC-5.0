@@ -1,10 +1,11 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { Icon, type IconName } from './Icon.js';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'text';
 export type ButtonSize = 'md' | 'sm';
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+  ref?: Ref<HTMLButtonElement>;
   children?: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -24,6 +25,7 @@ function buttonClass(variant: ButtonVariant, size: ButtonSize, extra?: string) {
 }
 
 export function Button({
+  ref,
   children,
   variant = 'primary',
   size = 'md',
@@ -38,6 +40,7 @@ export function Button({
   return (
     <button
       {...rest}
+      ref={ref}
       type={type}
       className={buttonClass(variant, size, className)}
       disabled={disabled || busy}

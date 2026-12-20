@@ -1,0 +1,190 @@
+{
+  "schema": "fhcc5.p04-04.screenshot-repro/v1",
+  "generatedAt": "2026-12-20T14:56:49.113Z",
+  "source": "scripts/check-component-reproducibility.mjs",
+  "method": "Zwei aufeinanderfolgende vollständige Läufe von scripts/check-components.mjs (Chrome Headless/CDP, eingefrorene Übergänge/Animationen, gleicher Viewport/DSF). Verglichen werden Dateibestand, Bytes, SHA-256 je Screenshot, Manifest-Konsistenz sowie Prüf- und Kontrastzusammenfassung.",
+  "runs": [
+    {
+      "label": "lauf1",
+      "startedAt": "2026-12-20T14:55:56.231Z",
+      "finishedAt": "2026-12-20T14:56:22.686Z",
+      "exitCode": 0,
+      "manifestSchema": "fhcc5.p04-04.component-screenshots/v2",
+      "shotCount": 16,
+      "checks": {
+        "summary": {
+          "total": 19,
+          "passed": 19,
+          "failed": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "contrast": {
+        "schema": "fhcc5.p04-04.contrast-raw/v2",
+        "total": 1512,
+        "failures": 0,
+        "validationOk": true
+      }
+    },
+    {
+      "label": "lauf2",
+      "startedAt": "2026-12-20T14:56:22.694Z",
+      "finishedAt": "2026-12-20T14:56:49.106Z",
+      "exitCode": 0,
+      "manifestSchema": "fhcc5.p04-04.component-screenshots/v2",
+      "shotCount": 16,
+      "checks": {
+        "summary": {
+          "total": 19,
+          "passed": 19,
+          "failed": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "contrast": {
+        "schema": "fhcc5.p04-04.contrast-raw/v2",
+        "total": 1512,
+        "failures": 0,
+        "validationOk": true
+      }
+    }
+  ],
+  "fileSetMatches": true,
+  "manifestConsistent": true,
+  "checksStable": true,
+  "contrastStable": true,
+  "allMatch": true,
+  "screenshots": [
+    {
+      "file": "reports/screenshots/komponenten/base.png",
+      "bytesRun1": 437072,
+      "bytesRun2": 437072,
+      "sha256Run1": "270a552e7d13248501de92b8796f69a324ea17bbd1cb3aa544796865edcf0f20",
+      "sha256Run2": "270a552e7d13248501de92b8796f69a324ea17bbd1cb3aa544796865edcf0f20",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/cotton-candy.png",
+      "bytesRun1": 440486,
+      "bytesRun2": 440486,
+      "sha256Run1": "7730db3622bc8ea5d91e35c398e4c90381c2a7df0ac10eb0445a568003b91a81",
+      "sha256Run2": "7730db3622bc8ea5d91e35c398e4c90381c2a7df0ac10eb0445a568003b91a81",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/dialog-base.png",
+      "bytesRun1": 75284,
+      "bytesRun2": 75284,
+      "sha256Run1": "6d5c2d6bc3ffa84d6a577705977b2497858947193dd180fed144fb82ade9b0fd",
+      "sha256Run2": "6d5c2d6bc3ffa84d6a577705977b2497858947193dd180fed144fb82ade9b0fd",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/flyout-base.png",
+      "bytesRun1": 99314,
+      "bytesRun2": 99314,
+      "sha256Run1": "5eedd1737aa66fc633516c60e1845a58069bd05b21e5448e3cd9654642cebb8f",
+      "sha256Run2": "5eedd1737aa66fc633516c60e1845a58069bd05b21e5448e3cd9654642cebb8f",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/forest.png",
+      "bytesRun1": 426270,
+      "bytesRun2": 426270,
+      "sha256Run1": "74635d2e509521bf255085c015a9127c9d8baa89dbfc02415dd7f2628d7db4a9",
+      "sha256Run2": "74635d2e509521bf255085c015a9127c9d8baa89dbfc02415dd7f2628d7db4a9",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/galaxy.png",
+      "bytesRun1": 438254,
+      "bytesRun2": 438254,
+      "sha256Run1": "8ee04be08d83694f7463f8c6b0f1b12344d49becf1794d3724a288e45e6afbf5",
+      "sha256Run2": "8ee04be08d83694f7463f8c6b0f1b12344d49becf1794d3724a288e45e6afbf5",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/orange.png",
+      "bytesRun1": 434570,
+      "bytesRun2": 434570,
+      "sha256Run1": "40b132e0c502f894e61108b316e68178914f3b875e865cde02cfbcc4933e5dd5",
+      "sha256Run2": "40b132e0c502f894e61108b316e68178914f3b875e865cde02cfbcc4933e5dd5",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/sky.png",
+      "bytesRun1": 443766,
+      "bytesRun2": 443766,
+      "sha256Run1": "40a49c1f986ebf74cf34dad5fa4e0ef41033f2fd7dd2fd58e1a151caad53d5f8",
+      "sha256Run2": "40a49c1f986ebf74cf34dad5fa4e0ef41033f2fd7dd2fd58e1a151caad53d5f8",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/state-disabled-base.png",
+      "bytesRun1": 23414,
+      "bytesRun2": 23414,
+      "sha256Run1": "f7738b255acd27cf65839e091bd7c7a201d1b57c6f07102e8ca2db6e241689de",
+      "sha256Run2": "f7738b255acd27cf65839e091bd7c7a201d1b57c6f07102e8ca2db6e241689de",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/state-empty-base.png",
+      "bytesRun1": 10605,
+      "bytesRun2": 10605,
+      "sha256Run1": "4775d3ee5c63b685bffdda7685c0576ddc505641299d879b5d9c94e3d3c8f40e",
+      "sha256Run2": "4775d3ee5c63b685bffdda7685c0576ddc505641299d879b5d9c94e3d3c8f40e",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/state-error-base.png",
+      "bytesRun1": 26621,
+      "bytesRun2": 26621,
+      "sha256Run1": "dd68a8db2b4e0ab3265b73a50e9cf1cd663f57bb756d56a5aa4011aeb93acb62",
+      "sha256Run2": "dd68a8db2b4e0ab3265b73a50e9cf1cd663f57bb756d56a5aa4011aeb93acb62",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/state-focus-upload-base.png",
+      "bytesRun1": 19649,
+      "bytesRun2": 19649,
+      "sha256Run1": "b8d506ebd8c09daaa1c2eb4b6323c4e24f5770c8935fe8c591e59acdae4a6af1",
+      "sha256Run2": "b8d506ebd8c09daaa1c2eb4b6323c4e24f5770c8935fe8c591e59acdae4a6af1",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/state-hover-base.png",
+      "bytesRun1": 23919,
+      "bytesRun2": 23919,
+      "sha256Run1": "9bcd6a8db2e62a79abd83580f59de1933ba6bdb8e7d007c05e247e6be2302e86",
+      "sha256Run2": "9bcd6a8db2e62a79abd83580f59de1933ba6bdb8e7d007c05e247e6be2302e86",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/state-loading-base.png",
+      "bytesRun1": 22542,
+      "bytesRun2": 22542,
+      "sha256Run1": "860e4f20f9b639f9fe2fce73f81b03ff923a5b61d6b8f3500f0724583237e0c4",
+      "sha256Run2": "860e4f20f9b639f9fe2fce73f81b03ff923a5b61d6b8f3500f0724583237e0c4",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/state-toast-base.png",
+      "bytesRun1": 16755,
+      "bytesRun2": 16755,
+      "sha256Run1": "262acf31d3fc79e7e0a25e37001a22097ac180edcd1bc62d530c94652be5cb4d",
+      "sha256Run2": "262acf31d3fc79e7e0a25e37001a22097ac180edcd1bc62d530c94652be5cb4d",
+      "match": true
+    },
+    {
+      "file": "reports/screenshots/komponenten/sunrise.png",
+      "bytesRun1": 438288,
+      "bytesRun2": 438288,
+      "sha256Run1": "f0d8e7053a7a3e084d6660508fa46c7ccfd0a5782159869f44b15f2408bdd26a",
+      "sha256Run2": "f0d8e7053a7a3e084d6660508fa46c7ccfd0a5782159869f44b15f2408bdd26a",
+      "match": true
+    }
+  ],
+  "mismatches": []
+}

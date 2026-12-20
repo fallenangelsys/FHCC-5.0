@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Button,
   IconButton,
@@ -73,11 +73,29 @@ export function ComponentsPage() {
   const [uploadName, setUploadName] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [searchText, setSearchText] = useState('');
+  const [tabActivations, setTabActivations] = useState(0);
+  const [rowClicks, setRowClicks] = useState(0);
+  const [nestedClicks, setNestedClicks] = useState(0);
+  const flyoutTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const columns: DataTableColumn<DemoRow>[] = [
     { key: 'name', header: 'Modul', render: (row) => row.name, sort: 'ascending' },
     { key: 'status', header: 'Status', render: (row) => <Pill tone={row.status === 'Aktiv' ? 'ok' : 'neutral'}>{row.status}</Pill> },
     { key: 'fields', header: 'Felder', render: (row) => row.fields },
+    {
+      key: 'details',
+      header: 'Details',
+      render: (row) => (
+        <Button
+          variant="text"
+          size="sm"
+          aria-label={`Details zu ${row.name}`}
+          onClick={() => setNestedClicks((n) => n + 1)}
+        >
+          Details
+        </Button>
+      ),
+    },
   ];
 
   return (
@@ -267,12 +285,20 @@ export function ComponentsPage() {
               <Tabs
                 label="Bereiche"
                 value={tab}
-                onChange={setTab}
+                onChange={(id) => {
+                  setTab(id);
+                  setTabActivations((n) => n + 1);
+                }}
                 items={[
                   { id: 'overview', label: 'Übersicht', icon: 'grid' },
                   { id: 'modules', label: 'Module', icon: 'diamond' },
                   { id: 'disabled', label: 'Deaktiviert', icon: 'close', disabled: true },
                 ]}
+                panels={{
+                  overview: <p className="showcase-note">Aktives Register: Übersicht · Aktivierungen: {tabActivations}</p>,
+                  modules: <p className="showcase-note">Aktives Register: Module · Aktivierungen: {tabActivations}</p>,
+                  disabled: <p className="showcase-note">Deaktiviertes Register</p>,
+                }}
               />
               <Tabs
                 label="Serververwaltung"
@@ -300,7 +326,15 @@ export function ComponentsPage() {
 
         <div className="showcase-grid">
           <Card title="Tabelle" headingId="sc-table">
-            <DataTable columns={columns} rows={DEMO_ROWS} caption="Synthetische Moduldaten" getRowKey={(row) => row.id} />
+            <DataTable
+              columns={columns}
+              rows={DEMO_ROWS}
+              caption="Synthetische Moduldaten"
+              getRowKey={(row) => row.id}
+              onRowClick={() => setRowClicks((n) => n + 1)}
+              rowActionLabel={(row) => `${row.name} öffnen`}
+            />
+            <p className="showcase-note" data-table-counters>Zeilenaktionen: {rowClicks} · Details: {nestedClicks}</p>
           </Card>
           <Card title="Leere Tabelle" headingId="sc-empty-table">
             <DataTable
@@ -354,7 +388,7 @@ export function ComponentsPage() {
         <Card title="Dialog und Flyout" headingId="sc-overlays">
           <div className="showcase-overlay-stage">
             <Button variant="secondary" onClick={() => setDialogOpen(true)}>Dialog öffnen</Button>
-            <Button variant="secondary" onClick={() => setFlyoutOpen((v) => !v)} aria-expanded={flyoutOpen}>
+            <Button ref={flyoutTriggerRef} variant="secondary" onClick={() => setFlyoutOpen((v) => !v)} aria-expanded={flyoutOpen}>
               {flyoutOpen ? 'Flyout schließen' : 'Flyout öffnen'}
             </Button>
             <Flyout
@@ -363,14 +397,15 @@ export function ComponentsPage() {
               items={FLYOUT_ITEMS}
               onSelect={() => setFlyoutOpen(false)}
               onClose={() => setFlyoutOpen(false)}
+              returnFocusRef={flyoutTriggerRef}
             />
           </div>
         </Card>
 
-        <Card title="Datei-Upload" headingId="sc-upload">
+        <Card title="Datei-Upload" headingId="sc-upload-section">
           <div className="showcase-stack">
             <FileUpload
-              id="sc-upload"
+              id="sc-upload-input"
               label="Bild auswählen"
               hint="PNG, JPEG, WebP oder GIF (nur lokale Dateiauswahl, kein Upload)."
               buttonLabel="Bild auswählen"

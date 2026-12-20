@@ -1,4 +1,4 @@
-import { useId, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
 import { Icon, type IconName } from './Icon.js';
 import { EmptyState } from './Feedback.js';
 
@@ -19,10 +19,23 @@ export interface DataTableProps<T> {
   emptyDescription?: ReactNode;
   getRowKey?: (row: T, index: number) => string | number;
   onRowClick?: (row: T, index: number) => void;
+  /** Beschriftung der tastaturbedienbaren Zeilenaktion; Standard: „Zeile N öffnen“. */
+  rowActionLabel?: (row: T, index: number) => string;
   className?: string;
 }
 
-/** Semantische Tabelle mit Beschriftung, Sortierangaben und Leerzustand. */
+const INTERACTIVE_DESCENDANT = 'button, a[href], input, select, textarea, label, summary, [role="button"], [role="link"], [contenteditable="true"]';
+
+function isInteractiveDescendant(target: EventTarget | null): boolean {
+  return target instanceof Element && Boolean(target.closest(INTERACTIVE_DESCENDANT));
+}
+
+/**
+ * Semantische Tabelle mit Beschriftung, Sortierangaben und Leerzustand.
+ * Eine Zeilenaktion (`onRowClick`) wird zusätzlich als echte Schaltfläche je
+ * Zeile angeboten; Klicks auf verschachtelte Bedienelemente lösen die
+ * Zeilenaktion nicht noch einmal aus.
+ */
 export function DataTable<T>({
   columns,
   rows,
@@ -31,10 +44,16 @@ export function DataTable<T>({
   emptyDescription,
   getRowKey,
   onRowClick,
+  rowActionLabel,
   className,
 }: DataTableProps<T>) {
   if (rows.length === 0) {
     return <EmptyState title={emptyTitle} description={emptyDescription} />;
+  }
+  function handleRowClick(event: ReactMouseEvent<HTMLTableRowElement>, row: T, index: number) {
+    if (!onRowClick) return;
+    if (isInteractiveDescendant(event.target)) return;
+    onRowClick(row, index);
   }
   return (
     <div className={['tablewrap', className ?? ''].filter(Boolean).join(' ')}>
@@ -47,17 +66,30 @@ export function DataTable<T>({
                 {col.header}
               </th>
             ))}
+            {onRowClick ? <th scope="col">Aktion</th> : null}
           </tr>
         </thead>
         <tbody>
           {rows.map((row, index) => (
             <tr
               key={getRowKey ? getRowKey(row, index) : index}
-              onClick={onRowClick ? () => onRowClick(row, index) : undefined}
+              onClick={onRowClick ? (event) => handleRowClick(event, row, index) : undefined}
             >
               {columns.map((col) => (
                 <td key={col.key}>{col.render(row, index)}</td>
               ))}
+              {onRowClick ? (
+                <td>
+                  <button
+                    type="button"
+                    className="btn secondary small row-action"
+                    aria-label={rowActionLabel ? rowActionLabel(row, index) : `Zeile ${index + 1} öffnen`}
+                    onClick={() => onRowClick(row, index)}
+                  >
+                    Öffnen
+                  </button>
+                </td>
+              ) : null}
             </tr>
           ))}
         </tbody>
@@ -74,10 +106,10 @@ export interface ListRowProps {
   action?: ReactNode;
 }
 
-/** Listenzeile (Master: .line). */
+/** Listenzeile (Master: .line) als natives Listenelement. */
 export function ListRow({ icon, title, detail, trailing, action }: ListRowProps) {
   return (
-    <div className="line">
+    <li className="line">
       {icon ? <span className="line-icon" aria-hidden="true"><Icon name={icon} size={17} /></span> : null}
       <div className="grow">
         <strong>{title}</strong>
@@ -85,7 +117,7 @@ export function ListRow({ icon, title, detail, trailing, action }: ListRowProps)
       </div>
       {action}
       {trailing ? <span className="line-tail">{trailing}</span> : null}
-    </div>
+    </li>
   );
 }
 
@@ -94,8 +126,9 @@ export interface ListProps {
   label?: string;
 }
 
+/** Native Liste (ul/li) mit optionaler zugänglicher Beschriftung. */
 export function List({ children, label }: ListProps) {
-  return <div className="list" role="list" aria-label={label}>{children}</div>;
+  return <ul className="list" aria-label={label}>{children}</ul>;
 }
 
 export interface ViewToggleProps {
@@ -106,7 +139,7 @@ export interface ViewToggleProps {
 
 /** Ansichtsumschalter Karten/Liste mit aria-pressed und Pfeiltasten. */
 export function ViewToggle({ value, onChange, label = 'Ansicht' }: ViewToggleProps) {
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       const next = value === 'cards' ? 'list' : 'cards';
@@ -155,70 +188,102 @@ export interface TabsProps {
   onChange: (id: string) => void;
   label: string;
   variant?: 'segmented' | 'navigation';
+  /** Panels je Register-ID; werden als role="tabpanel" mit aria-labelledby gerendert. */
+  panels?: Readonly<Record<string, ReactNode>>;
 }
 
-/** Registerleiste; Pfeiltasten/Home/End bewegen den Fokus, Enter/Leertaste wählt. */
-export function Tabs({ items, value, onChange, label, variant = 'segmented' }: TabsProps) {
+/**
+ * Registerleiste: Pfeiltasten/Home/End bewegen nur den Fokus; Enter/Leertaste
+ * wählen das fokussierte Register über die native Schaltflächenaktivierung
+ * genau einmal aus. Im segmentierten Modus werden die Register über
+ * aria-controls/aria-labelledby mit ihren tabpanels verbunden.
+ */
+export function Tabs({ items, value, onChange, label, variant = 'segmented', panels }: TabsProps) {
   const baseId = useId();
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const enabled = items.filter((item) => !item.disabled);
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const enabled = items.filter((item) => !item.disabled);
+  const hasPanels = variant !== 'navigation' && panels !== undefined;
+  const tabId = (item: TabsItem) => `${baseId}-tab-${item.id}`;
+  const panelId = (item: TabsItem) => `${baseId}-panel-${item.id}`;
+  const activeEnabled = enabled.some((item) => item.id === value);
+  const tabStopId = enabled.some((item) => item.id === focusedId)
+    ? focusedId
+    : (activeEnabled ? value : enabled[0]?.id);
+
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (enabled.length === 0) return;
-    const currentIndex = enabled.findIndex((item) => item.id === value);
+    const targetId = (event.target as HTMLElement | null)?.id;
+    const currentIndex = enabled.findIndex((item) => tabId(item) === targetId);
+    if (currentIndex < 0) return;
     let next: TabsItem | undefined;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = enabled[(currentIndex + 1 + enabled.length) % enabled.length];
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = enabled[(currentIndex + 1) % enabled.length];
     else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = enabled[(currentIndex - 1 + enabled.length) % enabled.length];
     else if (event.key === 'Home') next = enabled[0];
     else if (event.key === 'End') next = enabled[enabled.length - 1];
-    if (!next && (event.key === ' ' || event.key === 'Enter')) {
-      const active = items.find((item) => item.id === value);
-      if (active && !active.disabled) onChange(active.id);
-      return;
-    }
-    if (next) {
-      event.preventDefault();
-      onChange(next.id);
-      const el = document.getElementById(`${baseId}-tab-${next.id}`);
-      el?.focus();
-    }
+    if (!next) return;
+    event.preventDefault();
+    setFocusedId(next.id);
+    document.getElementById(tabId(next))?.focus();
   };
+
   return (
-    <div
-      className={variant === 'navigation' ? 'tabs admin-nav' : 'tabs'}
-      role={variant === 'navigation' ? 'navigation' : 'tablist'}
-      aria-label={label}
-      onKeyDown={onKeyDown}
-    >
-      {items.map((item) => {
-        const active = item.id === value;
-        const common = {
-          id: `${baseId}-tab-${item.id}`,
-          type: 'button' as const,
-          className: active ? 'tab active' : 'tab',
-          disabled: item.disabled,
-          onClick: () => onChange(item.id),
-        };
-        if (variant === 'navigation') {
+    <>
+      <div
+        className={variant === 'navigation' ? 'tabs admin-nav' : 'tabs'}
+        role={variant === 'navigation' ? 'navigation' : 'tablist'}
+        aria-label={label}
+        onKeyDown={onKeyDown}
+      >
+        {items.map((item) => {
+          const active = item.id === value;
+          const common = {
+            id: tabId(item),
+            type: 'button' as const,
+            className: active ? 'tab active' : 'tab',
+            disabled: item.disabled,
+            onClick: () => {
+              if (item.disabled) return;
+              setFocusedId(item.id);
+              onChange(item.id);
+            },
+          };
+          if (variant === 'navigation') {
+            return (
+              <button key={item.id} {...common} aria-current={active ? 'page' : undefined}>
+                {item.icon ? <span aria-hidden="true"><Icon name={item.icon} size={16} /></span> : null}
+                {item.label}
+              </button>
+            );
+          }
           return (
-            <button key={item.id} {...common} aria-current={active ? 'page' : undefined}>
+            <button
+              key={item.id}
+              {...common}
+              role="tab"
+              aria-selected={active}
+              aria-controls={hasPanels ? panelId(item) : undefined}
+              tabIndex={item.id === tabStopId ? 0 : -1}
+            >
               {item.icon ? <span aria-hidden="true"><Icon name={item.icon} size={16} /></span> : null}
               {item.label}
             </button>
           );
-        }
-        return (
-          <button
-            key={item.id}
-            {...common}
-            role="tab"
-            aria-selected={active}
-            tabIndex={active ? 0 : -1}
-          >
-            {item.icon ? <span aria-hidden="true"><Icon name={item.icon} size={16} /></span> : null}
-            {item.label}
-          </button>
-        );
-      })}
-    </div>
+        })}
+      </div>
+      {hasPanels ? items.map((item) => (
+        <div
+          key={`${item.id}-panel`}
+          id={panelId(item)}
+          className="tabpanel"
+          role="tabpanel"
+          aria-labelledby={tabId(item)}
+          hidden={item.id !== value}
+          tabIndex={0}
+        >
+          {panels?.[item.id] ?? null}
+        </div>
+      )) : null}
+    </>
   );
 }
 
