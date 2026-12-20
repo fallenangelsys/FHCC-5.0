@@ -105,6 +105,18 @@ beschädigten oder ungültigen Stands.
   versuchen, und das Backup enthält weiterhin ausschließlich gültigen Inhalt.
   Die automatische Wiederherstellung wird nicht automatisch ausgelöst, um
   beschädigte Dateien nicht ungefragt zu ersetzen.
+  **Grenzen der Backup-Garantie (F3-FOLLOW-03, präzisiert):** Gesichert wird
+  genau **eine** Datei `config.json.bak`; es gibt keine Versionierung und keine
+  Aufbewahrung älterer Stände (ein späterer gültiger Sicherungsvorgang
+  überschreibt die vorherige Sicherung). Die Atomik-Garantie setzt die
+  Rename-Semantik des jeweiligen Dateisystems/Windows-Verhaltens voraus. Es
+  gibt keinen Schutz gegen Hardware-/Medienfehler, Viren, externe
+  Dateimanipulation oder Stromausfall während eines Betriebssystem-Schreibcaches.
+  Der Fehler zwischen erfolgreichem Backup-Schreiben und fehlgeschlagenem
+  Hauptschreiben ist statisch begründet und über die getesteten Fehlerpfade
+  abgedeckt, aber **nicht deterministisch als Zwischenfehler injiziert**
+  getestet; das ist Gegenstand von **F3-FOLLOW-02** vor produktiver Freigabe
+  der Konfigurationsarchitektur.
 - **Nebenläufigkeit:** `save(values, expectedRevision)` lädt den aktuellen
   Stand, vergleicht `revision` mit `expectedRevision` und schreibt nur bei
   Gleichheit mit `revision + 1`. Abweichung → `conflict` mit

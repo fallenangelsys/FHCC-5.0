@@ -12,12 +12,14 @@ import { ModuleDetailPage, ModulesPage } from './pages/ModulesPage.js';
 import { DiagnosticsPage } from './pages/DiagnosticsPage.js';
 import { SettingsPage } from './pages/SettingsPage.js';
 import { AboutPage } from './pages/AboutPage.js';
+import { ComponentsPage } from './pages/ComponentsPage.js';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Systemzustand', end: true },
   { to: '/modules', label: 'Module', end: false },
   { to: '/diagnostics', label: 'Diagnose', end: false },
   { to: '/settings', label: 'Einstellungen', end: false },
+  { to: '/components', label: 'Komponenten', end: false },
   { to: '/about', label: 'Über', end: false },
 ];
 
@@ -72,6 +74,7 @@ function AppShell() {
             <Route path="/modules/:moduleId" element={<ModuleDetailPage />} />
             <Route path="/diagnostics" element={<DiagnosticsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/components" element={<ComponentsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

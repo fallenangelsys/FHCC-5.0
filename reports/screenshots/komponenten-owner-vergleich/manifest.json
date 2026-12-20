@@ -1,0 +1,152 @@
+{
+  "schema": "fhcc5.p04-04.owner-comparison/v1",
+  "generatedAt": "2026-12-20T14:48:39.782Z",
+  "source": "temporäre Aufnahme mit Chrome Headless/CDP; keine Änderung an Design-Master oder Tokens",
+  "note": "Zustände für die Aufnahme im Browser gesetzt (Fokus forciert, Deaktiviert gesetzt, Schalter ein); statische Aufnahmen mit deaktivierten Übergängen/Animationen. Werte aus getComputedStyle.",
+  "master": {
+    "focus": {
+      "text": "Module verwalten",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(133, 145, 158)",
+      "outlineOffset": "3px",
+      "opacity": "1",
+      "background": "rgb(133, 145, 158)",
+      "color": "rgb(0, 0, 0)"
+    },
+    "disabled": {
+      "text": "Module verwalten",
+      "disabled": true,
+      "opacity": "0.5",
+      "background": "rgb(133, 145, 158)",
+      "color": "rgb(0, 0, 0)",
+      "cursor": "not-allowed"
+    },
+    "switch": {
+      "checked": true,
+      "track": "rgb(133, 145, 158)",
+      "thumb": "rgb(0, 0, 0)",
+      "wrapClass": "setting",
+      "wrapWidth": 665.46875
+    }
+  },
+  "library": {
+    "focus": {
+      "text": "Primär",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(133, 145, 158)",
+      "outlineOffset": "2px",
+      "opacity": "1",
+      "background": "rgb(255, 243, 196)",
+      "color": "rgb(0, 0, 0)"
+    },
+    "disabled": {
+      "text": "Deaktiviert",
+      "disabled": true,
+      "opacity": "1",
+      "background": "rgb(15, 24, 40)",
+      "color": "rgb(173, 181, 189)",
+      "cursor": "not-allowed"
+    },
+    "switch": {
+      "checked": true,
+      "track": "rgb(133, 145, 158)",
+      "thumb": "rgb(0, 0, 0)",
+      "wrapClass": "setting",
+      "wrapWidth": 624
+    }
+  },
+  "images": [
+    {
+      "file": "reports/screenshots/komponenten-owner-vergleich/master-fokus.png",
+      "label": "Master: Fokusrahmen (2 px / Offset 3 px, --fh-action-outline)",
+      "selector": ".btn:not(.secondary)",
+      "bytes": 6728,
+      "sha256": "0b7a50d8c3795a43fde4212f07537cbcba50396b4483f11f6e32c9ea0483a025",
+      "width": 251,
+      "height": 105,
+      "rect": {
+        "x": 1194.15625,
+        "y": 209.5,
+        "width": 194.65625,
+        "height": 49
+      }
+    },
+    {
+      "file": "reports/screenshots/komponenten-owner-vergleich/master-deaktiviert.png",
+      "label": "Master: deaktivierte Schaltfläche (opacity .5)",
+      "selector": ".btn:not(.secondary)",
+      "bytes": 5715,
+      "sha256": "813e88b636e7704aa6a3026e36e5ed17ecf320cf834a99dba237989d6cb28ac7",
+      "width": 251,
+      "height": 105,
+      "rect": {
+        "x": 1194.15625,
+        "y": 209.5,
+        "width": 194.65625,
+        "height": 49
+      }
+    },
+    {
+      "file": "reports/screenshots/komponenten-owner-vergleich/master-schalter.png",
+      "label": "Master: Schalter ein (Track/Thumb)",
+      "selector": "input.switch",
+      "bytes": 1950,
+      "sha256": "773c5edf90f1b4a061c7ac858fedd917a5e5c2c9caf7212be51fc93d81dcc069",
+      "width": 117,
+      "height": 97,
+      "rect": {
+        "x": 688.65625,
+        "y": 649.34375,
+        "width": 45,
+        "height": 25
+      }
+    },
+    {
+      "file": "reports/screenshots/komponenten-owner-vergleich/bibliothek-fokus.png",
+      "label": "Bibliothek: Fokusrahmen (3 px / Offset 2 px, --fh-action-outline)",
+      "selector": "#component-showcase .card .btn:not(.secondary):not(.text-btn):not(:disabled)",
+      "bytes": 3019,
+      "sha256": "b118672bc6bbb82c23d8894b74b345f0ec211c0abca21f11234bc62082a3b22e",
+      "width": 137,
+      "height": 99,
+      "rect": {
+        "x": 64,
+        "y": 346.734375,
+        "width": 81.265625,
+        "height": 42.890625
+      }
+    },
+    {
+      "file": "reports/screenshots/komponenten-owner-vergleich/bibliothek-deaktiviert.png",
+      "label": "Bibliothek: deaktivierte Schaltfläche (Token-Paar, opacity 1)",
+      "selector": "#component-showcase .card .btn:disabled",
+      "bytes": 2431,
+      "sha256": "34fd65d91daf39e93bd7e25e72b620cc22f8dcfd7ad111e4ef67c5c3c2001a87",
+      "width": 168,
+      "height": 99,
+      "rect": {
+        "x": 653.640625,
+        "y": 346.734375,
+        "width": 112.484375,
+        "height": 42.890625
+      }
+    },
+    {
+      "file": "reports/screenshots/komponenten-owner-vergleich/bibliothek-schalter.png",
+      "label": "Bibliothek: Schalter ein (Track/Thumb, Master-Token --fh-action-ink)",
+      "selector": "#component-showcase .switch:not(:disabled):checked",
+      "bytes": 1077,
+      "sha256": "11081f21114bcb042214a80a85f4a352b5112e5c8d19e254e830011efe4223cb",
+      "width": 117,
+      "height": 97,
+      "rect": {
+        "x": 1331,
+        "y": 581.90625,
+        "width": 45,
+        "height": 25
+      }
+    }
+  ]
+}

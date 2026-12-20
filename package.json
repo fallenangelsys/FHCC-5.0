@@ -25,6 +25,7 @@
     "tokens:preview": "node scripts/build-token-preview.mjs",
     "tokens:check": "node scripts/check-design-tokens.mjs",
     "theme:check": "node scripts/check-theme-mechanism.mjs",
+    "components:check": "node scripts/check-components.mjs",
     "bench": "node scripts/benchmarks.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "hooks:install": "node scripts/install-hooks.mjs",

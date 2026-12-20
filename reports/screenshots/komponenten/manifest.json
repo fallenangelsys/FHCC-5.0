@@ -1,0 +1,155 @@
+{
+  "schema": "fhcc5.p04-04.component-screenshots/v2",
+  "generatedAt": "2026-12-20T16:44:45.239Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "note": "Gebaute Desktop-Oberfläche (#/components) mit lokaler Prüf-Bridge; synthetische Daten, keine echten Engine-/Discord-Daten. Screenshots bei eingefrorenen Übergängen/Animationen; geschlossene Overlays sind unsichtbar.",
+  "shots": [
+    {
+      "scheme": "Base Showcase",
+      "kind": "theme",
+      "file": "reports/screenshots/komponenten/base.png",
+      "width": 1440,
+      "height": 4275,
+      "bytes": 437072,
+      "sha256": "270a552e7d13248501de92b8796f69a324ea17bbd1cb3aa544796865edcf0f20"
+    },
+    {
+      "scheme": "Cotton-candy Showcase",
+      "kind": "theme",
+      "file": "reports/screenshots/komponenten/cotton-candy.png",
+      "width": 1440,
+      "height": 4275,
+      "bytes": 440486,
+      "sha256": "7730db3622bc8ea5d91e35c398e4c90381c2a7df0ac10eb0445a568003b91a81"
+    },
+    {
+      "scheme": "Forest Showcase",
+      "kind": "theme",
+      "file": "reports/screenshots/komponenten/forest.png",
+      "width": 1440,
+      "height": 4275,
+      "bytes": 426270,
+      "sha256": "74635d2e509521bf255085c015a9127c9d8baa89dbfc02415dd7f2628d7db4a9"
+    },
+    {
+      "scheme": "Galaxy Showcase",
+      "kind": "theme",
+      "file": "reports/screenshots/komponenten/galaxy.png",
+      "width": 1440,
+      "height": 4275,
+      "bytes": 438254,
+      "sha256": "8ee04be08d83694f7463f8c6b0f1b12344d49becf1794d3724a288e45e6afbf5"
+    },
+    {
+      "scheme": "Orange Showcase",
+      "kind": "theme",
+      "file": "reports/screenshots/komponenten/orange.png",
+      "width": 1440,
+      "height": 4275,
+      "bytes": 434570,
+      "sha256": "40b132e0c502f894e61108b316e68178914f3b875e865cde02cfbcc4933e5dd5"
+    },
+    {
+      "scheme": "Sky Showcase",
+      "kind": "theme",
+      "file": "reports/screenshots/komponenten/sky.png",
+      "width": 1440,
+      "height": 4275,
+      "bytes": 443766,
+      "sha256": "40a49c1f986ebf74cf34dad5fa4e0ef41033f2fd7dd2fd58e1a151caad53d5f8"
+    },
+    {
+      "scheme": "Sunrise Showcase",
+      "kind": "theme",
+      "file": "reports/screenshots/komponenten/sunrise.png",
+      "width": 1440,
+      "height": 4275,
+      "bytes": 438288,
+      "sha256": "f0d8e7053a7a3e084d6660508fa46c7ccfd0a5782159869f44b15f2408bdd26a"
+    },
+    {
+      "scheme": "Hover-Zustände Schaltflächen (Base)",
+      "kind": "state",
+      "file": "reports/screenshots/komponenten/state-hover-base.png",
+      "width": 1386,
+      "height": 219,
+      "bytes": 23919,
+      "sha256": "9bcd6a8db2e62a79abd83580f59de1933ba6bdb8e7d007c05e247e6be2302e86"
+    },
+    {
+      "scheme": "Tastaturfokus Datei-Upload (Base)",
+      "kind": "state",
+      "file": "reports/screenshots/komponenten/state-focus-upload-base.png",
+      "width": 1386,
+      "height": 252,
+      "bytes": 19649,
+      "sha256": "b8d506ebd8c09daaa1c2eb4b6323c4e24f5770c8935fe8c591e59acdae4a6af1"
+    },
+    {
+      "scheme": "Deaktivierte Zustände (Base)",
+      "kind": "state",
+      "file": "reports/screenshots/komponenten/state-disabled-base.png",
+      "width": 1386,
+      "height": 219,
+      "bytes": 23414,
+      "sha256": "f7738b255acd27cf65839e091bd7c7a201d1b57c6f07102e8ca2db6e241689de"
+    },
+    {
+      "scheme": "Fehlerzustände (Base)",
+      "kind": "state",
+      "file": "reports/screenshots/komponenten/state-error-base.png",
+      "width": 698,
+      "height": 476,
+      "bytes": 26621,
+      "sha256": "dd68a8db2b4e0ab3265b73a50e9cf1cd663f57bb756d56a5aa4011aeb93acb62"
+    },
+    {
+      "scheme": "Ladezustände (Base)",
+      "kind": "state",
+      "file": "reports/screenshots/komponenten/state-loading-base.png",
+      "width": 698,
+      "height": 372,
+      "bytes": 22542,
+      "sha256": "860e4f20f9b639f9fe2fce73f81b03ff923a5b61d6b8f3500f0724583237e0c4"
+    },
+    {
+      "scheme": "Leerzustand Tabelle (Base)",
+      "kind": "state",
+      "file": "reports/screenshots/komponenten/state-empty-base.png",
+      "width": 698,
+      "height": 279,
+      "bytes": 10605,
+      "sha256": "4775d3ee5c63b685bffdda7685c0576ddc505641299d879b5d9c94e3d3c8f40e"
+    },
+    {
+      "scheme": "Toast (Base)",
+      "kind": "state",
+      "file": "reports/screenshots/komponenten/state-toast-base.png",
+      "width": 698,
+      "height": 224,
+      "bytes": 16755,
+      "sha256": "262acf31d3fc79e7e0a25e37001a22097ac180edcd1bc62d530c94652be5cb4d"
+    },
+    {
+      "scheme": "Dialog (Base)",
+      "kind": "overlay",
+      "file": "reports/screenshots/komponenten/dialog-base.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 75284,
+      "sha256": "6d5c2d6bc3ffa84d6a577705977b2497858947193dd180fed144fb82ade9b0fd"
+    },
+    {
+      "scheme": "Flyout (Base)",
+      "kind": "overlay",
+      "file": "reports/screenshots/komponenten/flyout-base.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 99314,
+      "sha256": "5eedd1737aa66fc633516c60e1845a58069bd05b21e5448e3cd9654642cebb8f"
+    }
+  ]
+}

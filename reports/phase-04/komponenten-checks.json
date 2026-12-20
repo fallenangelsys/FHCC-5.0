@@ -1,0 +1,3620 @@
+{
+  "schema": "fhcc5.p04-04.component-checks/v2",
+  "generatedAt": "2026-12-20T16:44:45.239Z",
+  "master": {
+    "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
+    "expectedSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "actualSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
+    "unchanged": true
+  },
+  "checks": [
+    {
+      "id": "COMP-STAT-01",
+      "area": "Statik",
+      "title": "Design-Master unverändert (SHA-256)",
+      "pass": true,
+      "details": {
+        "sha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d"
+      }
+    },
+    {
+      "id": "COMP-STAT-02",
+      "area": "Statik",
+      "title": "Zentrale Komponentendateien vollständig vorhanden",
+      "pass": true,
+      "details": {
+        "expected": 10,
+        "missing": []
+      }
+    },
+    {
+      "id": "COMP-STAT-03",
+      "area": "Statik",
+      "title": "Alle geforderten Komponenten zentral exportiert",
+      "pass": true,
+      "details": {
+        "required": [
+          "Button",
+          "IconButton",
+          "SearchButton",
+          "Field",
+          "TextInput",
+          "TextArea",
+          "Select",
+          "Switch",
+          "Pill",
+          "StatusChip",
+          "FavoriteButton",
+          "Card",
+          "Metric",
+          "ModuleTile",
+          "CategoryButton",
+          "NoticeBox",
+          "EmptyState",
+          "Toast",
+          "Dialog",
+          "Flyout",
+          "DataTable",
+          "List",
+          "ListRow",
+          "ViewToggle",
+          "Tabs",
+          "FileUpload",
+          "Icon"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "COMP-STAT-04",
+      "area": "Statik",
+      "title": "Komponenten-CSS nutzt ausschließlich Design-Tokens (keine Farbwerte, keine externen Ressourcen)",
+      "pass": true,
+      "details": {
+        "hardcodedHex": [],
+        "hardcodedRgb": [],
+        "external": [],
+        "unknownVars": [],
+        "usedVariables": 26
+      }
+    },
+    {
+      "id": "COMP-STAT-05",
+      "area": "Statik",
+      "title": "Keine parallele Ablage und keine Netzwerkaufrufe in der Komponentenbibliothek",
+      "pass": true,
+      "details": {
+        "storageHits": false,
+        "networkHits": false
+      }
+    },
+    {
+      "id": "COMP-STAT-06",
+      "area": "Statik",
+      "title": "Sichtbarer Fokus, reduzierte Bewegung und deaktivierte Suche sind in der Bibliothek geregelt",
+      "pass": true,
+      "details": {
+        "focusOk": true,
+        "reducedOk": true,
+        "searchDisabledOk": true
+      }
+    },
+    {
+      "id": "COMP-STAT-07",
+      "area": "Statik",
+      "title": "Master-nahe Komponentenklassen sind abgedeckt",
+      "pass": true,
+      "details": {
+        "required": 24,
+        "missing": []
+      }
+    },
+    {
+      "id": "COMP-STAT-08",
+      "area": "Statik",
+      "title": "Browser-Kontrastprüfung verwendet die gemeinsame strenge Farbnormalisierung (F2-AUD-01)",
+      "pass": true,
+      "details": {
+        "usesSharedColorParser": true
+      }
+    },
+    {
+      "id": "COMP-BR-01",
+      "area": "Browser",
+      "title": "Alle 7 Themes: Komponenten nutzen die jeweiligen Design-Tokens (Panel, Karte, Kachel, Kennzahl, Primärbutton)",
+      "pass": true,
+      "details": [
+        {
+          "scheme": "Base",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Cotton-candy",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Forest",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Galaxy",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Orange",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Sky",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        },
+        {
+          "scheme": "Sunrise",
+          "stylesOk": true,
+          "overflowX": false,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COMP-BR-02",
+      "area": "Browser",
+      "title": "Schrift DM ist geladen; Showcase zeigt alle Kernkomponenten ohne waagerechten Überlauf",
+      "pass": true,
+      "details": {
+        "fontLoaded": true,
+        "screenshots": [
+          {
+            "scheme": "Base",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Cotton-candy",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Forest",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Galaxy",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Orange",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Sky",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          },
+          {
+            "scheme": "Sunrise",
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "COMP-BR-03",
+      "area": "Browser",
+      "title": "Kontrast A-11/VIS-02/ACC-07: alle gerenderten Textpositionen bestehen in allen 7 Themes (inkl. Hover/Fokus/Aktiv, strenge Farbprüfung, vollständige Messmenge)",
+      "pass": true,
+      "details": {
+        "positions": 1512,
+        "minContrast": 4.580661,
+        "expectedPerScheme": {
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyout-hover": 2,
+          "flyout-focus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10
+        },
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "failures": 0,
+          "total": 1512,
+          "perScheme": {
+            "Base": {
+              "total": 216,
+              "contexts": {
+                "showcase": 162,
+                "dialog": 5,
+                "flyout": 13,
+                "flyout-hover": 2,
+                "flyout-focus": 2,
+                "hover": 11,
+                "focus": 11,
+                "active": 10
+              }
+            },
+            "Cotton-candy": {
+              "total": 216,
+              "contexts": {
+                "showcase": 162,
+                "dialog": 5,
+                "flyout": 13,
+                "flyout-hover": 2,
+                "flyout-focus": 2,
+                "hover": 11,
+                "focus": 11,
+                "active": 10
+              }
+            },
+            "Forest": {
+              "total": 216,
+              "contexts": {
+                "showcase": 162,
+                "dialog": 5,
+                "flyout": 13,
+                "flyout-hover": 2,
+                "flyout-focus": 2,
+                "hover": 11,
+                "focus": 11,
+                "active": 10
+              }
+            },
+            "Galaxy": {
+              "total": 216,
+              "contexts": {
+                "showcase": 162,
+                "dialog": 5,
+                "flyout": 13,
+                "flyout-hover": 2,
+                "flyout-focus": 2,
+                "hover": 11,
+                "focus": 11,
+                "active": 10
+              }
+            },
+            "Orange": {
+              "total": 216,
+              "contexts": {
+                "showcase": 162,
+                "dialog": 5,
+                "flyout": 13,
+                "flyout-hover": 2,
+                "flyout-focus": 2,
+                "hover": 11,
+                "focus": 11,
+                "active": 10
+              }
+            },
+            "Sky": {
+              "total": 216,
+              "contexts": {
+                "showcase": 162,
+                "dialog": 5,
+                "flyout": 13,
+                "flyout-hover": 2,
+                "flyout-focus": 2,
+                "hover": 11,
+                "focus": 11,
+                "active": 10
+              }
+            },
+            "Sunrise": {
+              "total": 216,
+              "contexts": {
+                "showcase": 162,
+                "dialog": 5,
+                "flyout": 13,
+                "flyout-hover": 2,
+                "flyout-focus": 2,
+                "hover": 11,
+                "focus": 11,
+                "active": 10
+              }
+            }
+          }
+        },
+        "perScheme": [
+          {
+            "scheme": "Base",
+            "measured": 216,
+            "showcase": 162,
+            "dialog": 5,
+            "flyout": 13,
+            "flyoutHover": 2,
+            "flyoutFocus": 2,
+            "hover": 11,
+            "focus": 11,
+            "active": 10,
+            "failures": 0,
+            "minRatio": 4.963716,
+            "failureSamples": [],
+            "dialogBackdrop": {
+              "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+              "backdropFilter": "blur(14px)"
+            }
+          },
+          {
+            "scheme": "Cotton-candy",
+            "measured": 216,
+            "showcase": 162,
+            "dialog": 5,
+            "flyout": 13,
+            "flyoutHover": 2,
+            "flyoutFocus": 2,
+            "hover": 11,
+            "focus": 11,
+            "active": 10,
+            "failures": 0,
+            "minRatio": 4.634035,
+            "failureSamples": [],
+            "dialogBackdrop": {
+              "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+              "backdropFilter": "blur(14px)"
+            }
+          },
+          {
+            "scheme": "Forest",
+            "measured": 216,
+            "showcase": 162,
+            "dialog": 5,
+            "flyout": 13,
+            "flyoutHover": 2,
+            "flyoutFocus": 2,
+            "hover": 11,
+            "focus": 11,
+            "active": 10,
+            "failures": 0,
+            "minRatio": 5.037551,
+            "failureSamples": [],
+            "dialogBackdrop": {
+              "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+              "backdropFilter": "blur(14px)"
+            }
+          },
+          {
+            "scheme": "Galaxy",
+            "measured": 216,
+            "showcase": 162,
+            "dialog": 5,
+            "flyout": 13,
+            "flyoutHover": 2,
+            "flyoutFocus": 2,
+            "hover": 11,
+            "focus": 11,
+            "active": 10,
+            "failures": 0,
+            "minRatio": 4.580661,
+            "failureSamples": [],
+            "dialogBackdrop": {
+              "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+              "backdropFilter": "blur(14px)"
+            }
+          },
+          {
+            "scheme": "Orange",
+            "measured": 216,
+            "showcase": 162,
+            "dialog": 5,
+            "flyout": 13,
+            "flyoutHover": 2,
+            "flyoutFocus": 2,
+            "hover": 11,
+            "focus": 11,
+            "active": 10,
+            "failures": 0,
+            "minRatio": 4.669292,
+            "failureSamples": [],
+            "dialogBackdrop": {
+              "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+              "backdropFilter": "blur(14px)"
+            }
+          },
+          {
+            "scheme": "Sky",
+            "measured": 216,
+            "showcase": 162,
+            "dialog": 5,
+            "flyout": 13,
+            "flyoutHover": 2,
+            "flyoutFocus": 2,
+            "hover": 11,
+            "focus": 11,
+            "active": 10,
+            "failures": 0,
+            "minRatio": 4.73089,
+            "failureSamples": [],
+            "dialogBackdrop": {
+              "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+              "backdropFilter": "blur(14px)"
+            }
+          },
+          {
+            "scheme": "Sunrise",
+            "measured": 216,
+            "showcase": 162,
+            "dialog": 5,
+            "flyout": 13,
+            "flyoutHover": 2,
+            "flyoutFocus": 2,
+            "hover": 11,
+            "focus": 11,
+            "active": 10,
+            "failures": 0,
+            "minRatio": 5.115423,
+            "failureSamples": [],
+            "dialogBackdrop": {
+              "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+              "backdropFilter": "blur(14px)"
+            }
+          }
+        ],
+        "stateProbesComplete": true
+      }
+    },
+    {
+      "id": "COMP-BR-04",
+      "area": "Browser",
+      "title": "Dialog (echte Modalität, Backdrop, Hintergrundsperre, Fokusfalle, Rerender-Fokus, Escape/Fokus-Rückgabe) und Flyout (Initialfokus, Kontextbindung, Fokus-Rückgabe)",
+      "pass": true,
+      "details": {
+        "dialog": {
+          "modal": true,
+          "ariaModal": "true",
+          "focusInside": true,
+          "activeText": "",
+          "backdropColor": "color(srgb 0 0 0 / 0.66)",
+          "backdropFilter": "blur(14px)",
+          "triggerFocusedBeforeOpen": true,
+          "backgroundNotFocusable": true,
+          "tabTrap": {
+            "before": "Bestätigen",
+            "afterTab": true,
+            "afterShiftTab": true
+          },
+          "rerenderFocus": {
+            "before": true,
+            "after": true,
+            "fieldFocused": true,
+            "rerendered": true
+          },
+          "escapeClosed": true,
+          "focusReturned": true,
+          "focusReturnedText": "Dialog öffnen",
+          "backdropParsed": {
+            "ok": false,
+            "error": "unsupported-format"
+          },
+          "backgroundBlocked": true
+        },
+        "flyout": {
+          "initialFocusInside": true,
+          "initialFocusText": "ÜbersichtSystemzustand und Kennzahlen",
+          "externalArrowIgnored": true,
+          "externalEscapeIgnored": true,
+          "arrowMoved": true,
+          "homeMoved": true,
+          "escapeClosed": true,
+          "focusReturned": true,
+          "focusReturnedText": "Flyout öffnen"
+        }
+      }
+    },
+    {
+      "id": "COMP-BR-05",
+      "area": "Browser",
+      "title": "Keine externen Netzwerkanfragen und keine Browserfehler im Prüflauf",
+      "pass": true,
+      "details": {
+        "network": {
+          "requestCount": 7,
+          "hosts": [
+            "127.0.0.1:61069"
+          ],
+          "external": []
+        },
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "COMP-BR-06",
+      "area": "Browser",
+      "title": "Screenshots: 7 Themes + Dialog + Flyout + 7 Zustandsaufnahmen erzeugt",
+      "pass": true,
+      "details": {
+        "count": 16,
+        "expected": 16,
+        "stateShots": [
+          "state-hover-base.png",
+          "state-focus-upload-base.png",
+          "state-disabled-base.png",
+          "state-error-base.png",
+          "state-loading-base.png",
+          "state-empty-base.png",
+          "state-toast-base.png"
+        ],
+        "files": [
+          "reports/screenshots/komponenten/base.png",
+          "reports/screenshots/komponenten/cotton-candy.png",
+          "reports/screenshots/komponenten/forest.png",
+          "reports/screenshots/komponenten/galaxy.png",
+          "reports/screenshots/komponenten/orange.png",
+          "reports/screenshots/komponenten/sky.png",
+          "reports/screenshots/komponenten/sunrise.png",
+          "reports/screenshots/komponenten/state-hover-base.png",
+          "reports/screenshots/komponenten/state-focus-upload-base.png",
+          "reports/screenshots/komponenten/state-disabled-base.png",
+          "reports/screenshots/komponenten/state-error-base.png",
+          "reports/screenshots/komponenten/state-loading-base.png",
+          "reports/screenshots/komponenten/state-empty-base.png",
+          "reports/screenshots/komponenten/state-toast-base.png",
+          "reports/screenshots/komponenten/dialog-base.png",
+          "reports/screenshots/komponenten/flyout-base.png"
+        ]
+      }
+    },
+    {
+      "id": "COMP-BR-07",
+      "area": "Browser",
+      "title": "Strenge Farbnormalisierung (F2-AUD-01) im Browser: Prozent-Alpha korrekt, ungültige/unterstützte Formate als Fehler",
+      "pass": true,
+      "details": {
+        "pass": true,
+        "cases": [
+          {
+            "input": "rgb(0 0 0 / 50%)",
+            "expectedOk": true,
+            "expectedAlpha": 0.5,
+            "parsed": {
+              "ok": true,
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.5,
+              "normalized": "rgba(0,0,0,0.5)",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "rgba(255, 255, 255, 0.5)",
+            "expectedOk": true,
+            "expectedAlpha": 0.5,
+            "parsed": {
+              "ok": true,
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 0.5,
+              "normalized": "rgba(255,255,255,0.5)",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "#ffffff",
+            "expectedOk": true,
+            "expectedAlpha": 1,
+            "parsed": {
+              "ok": true,
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1,
+              "normalized": "rgba(255,255,255,1)",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "transparent",
+            "expectedOk": true,
+            "expectedAlpha": 0,
+            "parsed": {
+              "ok": true,
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0,
+              "normalized": "transparent",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "color(srgb 1 0 0)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "unsupported-format"
+            },
+            "pass": true
+          },
+          {
+            "input": "oklch(0.6 0.1 20)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "unsupported-format"
+            },
+            "pass": true
+          },
+          {
+            "input": "garbage",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "unsupported-format"
+            },
+            "pass": true
+          },
+          {
+            "input": "rgb(0 0 0 / abc)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "invalid-alpha"
+            },
+            "pass": true
+          },
+          {
+            "input": "rgb(NaN 0 0)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "invalid-channel"
+            },
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "COMP-BR-08",
+      "area": "Browser",
+      "title": "Interaktionsregressionen: Tabs genau einmal/richtiges Register, Tabellenaktionen ohne Doppelauslösung, deaktivierte Suche sichtbar unterschieden, native Listensemantik",
+      "pass": true,
+      "details": {
+        "tabs": {
+          "arrowFocusOnly": {
+            "activeText": "Module",
+            "activeRole": "tab",
+            "selectedText": "Übersicht",
+            "count": true
+          },
+          "afterEnter": {
+            "selected": "Module",
+            "panel": "Aktives Register: Module · Aktivierungen: 1"
+          },
+          "afterSpace": {
+            "selected": "Übersicht",
+            "panel": "Aktives Register: Übersicht · Aktivierungen: 2",
+            "count": 2
+          },
+          "aria": {
+            "tabs": 3,
+            "panels": 3,
+            "linksOk": true,
+            "selectedControlsExistingPanel": true,
+            "hiddenInactive": 2,
+            "disabledSkipped": true
+          },
+          "countAfter": 2,
+          "exactlyOnce": true
+        },
+        "table": {
+          "before": {
+            "rowClicks": 0,
+            "nestedClicks": 0,
+            "text": "Zeilenaktionen: 0 · Details: 0"
+          },
+          "afterNested": {
+            "rowClicks": 0,
+            "nestedClicks": 1,
+            "text": "Zeilenaktionen: 0 · Details: 1"
+          },
+          "afterRowAction": {
+            "rowClicks": 1,
+            "nestedClicks": 1,
+            "text": "Zeilenaktionen: 1 · Details: 1"
+          },
+          "afterCell": {
+            "rowClicks": 2,
+            "nestedClicks": 1,
+            "text": "Zeilenaktionen: 2 · Details: 1"
+          },
+          "afterKeyboard": {
+            "rowClicks": 3,
+            "nestedClicks": 1,
+            "text": "Zeilenaktionen: 3 · Details: 1"
+          },
+          "actionFocusable": true,
+          "controlsReal": {
+            "nestedTag": "BUTTON",
+            "actionTag": "BUTTON",
+            "actionType": "button"
+          },
+          "ok": true
+        },
+        "listSemantics": {
+          "tag": "UL",
+          "role": null,
+          "items": [
+            "LI",
+            "LI",
+            "LI"
+          ]
+        },
+        "searchStyles": {
+          "enabled": {
+            "backgroundColor": "rgb(48, 61, 80)",
+            "color": "rgb(255, 255, 255)",
+            "borderColor": "rgba(255, 255, 255, 0.16)",
+            "cursor": "pointer",
+            "opacity": "1"
+          },
+          "disabled": {
+            "backgroundColor": "rgb(15, 24, 40)",
+            "color": "rgb(173, 181, 189)",
+            "borderColor": "rgba(255, 255, 255, 0.16)",
+            "cursor": "not-allowed",
+            "opacity": "1"
+          }
+        },
+        "searchDisabledDistinct": true
+      }
+    },
+    {
+      "id": "COMP-BR-09",
+      "area": "Browser",
+      "title": "Bewegung aus (REV-14): Übergänge und Hover-/Aktiv-Transformationen der Komponenten deaktiviert",
+      "pass": true,
+      "details": {
+        "motion": "off",
+        "styles": {
+          "motion": "off",
+          "btn": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "iconbtn": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "searchbtn": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "tab": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "category": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "tile": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "flyout": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "flyoutLink": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "switchAfter": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          }
+        },
+        "transitionsOff": true,
+        "transformsOff": true,
+        "tileTransform": "none",
+        "btnActiveTransform": "none",
+        "flyoutLinkTransform": "none",
+        "dialogMotion": {
+          "animationName": "none",
+          "transform": "none",
+          "backdropAnimationName": "none"
+        },
+        "toastMotion": {
+          "animationName": "none",
+          "transform": "none"
+        }
+      }
+    },
+    {
+      "id": "COMP-BR-10",
+      "area": "Browser",
+      "title": "Screenshots deterministisch vorbereitet: geschlossene Overlays unsichtbar, keine laufenden Übergänge/Animationen während der Aufnahme",
+      "pass": true,
+      "details": {
+        "closedOverlays": [
+          {
+            "scheme": "Base",
+            "dialogOpen": false,
+            "flyoutOpen": false,
+            "flyoutVisibility": "hidden",
+            "flyoutOpacity": "0",
+            "flyoutAriaHidden": "true",
+            "flyoutInert": true
+          },
+          {
+            "scheme": "Cotton-candy",
+            "dialogOpen": false,
+            "flyoutOpen": false,
+            "flyoutVisibility": "hidden",
+            "flyoutOpacity": "0",
+            "flyoutAriaHidden": "true",
+            "flyoutInert": true
+          },
+          {
+            "scheme": "Forest",
+            "dialogOpen": false,
+            "flyoutOpen": false,
+            "flyoutVisibility": "hidden",
+            "flyoutOpacity": "0",
+            "flyoutAriaHidden": "true",
+            "flyoutInert": true
+          },
+          {
+            "scheme": "Galaxy",
+            "dialogOpen": false,
+            "flyoutOpen": false,
+            "flyoutVisibility": "hidden",
+            "flyoutOpacity": "0",
+            "flyoutAriaHidden": "true",
+            "flyoutInert": true
+          },
+          {
+            "scheme": "Orange",
+            "dialogOpen": false,
+            "flyoutOpen": false,
+            "flyoutVisibility": "hidden",
+            "flyoutOpacity": "0",
+            "flyoutAriaHidden": "true",
+            "flyoutInert": true
+          },
+          {
+            "scheme": "Sky",
+            "dialogOpen": false,
+            "flyoutOpen": false,
+            "flyoutVisibility": "hidden",
+            "flyoutOpacity": "0",
+            "flyoutAriaHidden": "true",
+            "flyoutInert": true
+          },
+          {
+            "scheme": "Sunrise",
+            "dialogOpen": false,
+            "flyoutOpen": false,
+            "flyoutVisibility": "hidden",
+            "flyoutOpacity": "0",
+            "flyoutAriaHidden": "true",
+            "flyoutInert": true
+          }
+        ],
+        "finalClosed": {
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        }
+      }
+    },
+    {
+      "id": "COMP-BR-11",
+      "area": "Browser",
+      "title": "Datei-Upload-Fokusrahmen sichtbar (focus-within)",
+      "pass": true,
+      "details": {
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(133, 145, 158)"
+      }
+    }
+  ],
+  "results": {
+    "browser": {
+      "schemes": [
+        {
+          "scheme": "Base",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Base",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(19, 31, 50)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(21, 34, 56)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(21, 34, 56)",
+            "metricBg": "rgb(21, 34, 56)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true,
+            "dialogBackdrop": null
+          },
+          "contrast": {
+            "measured": 216,
+            "failures": 0,
+            "minRatio": 4.963716
+          }
+        },
+        {
+          "scheme": "Cotton-candy",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Cotton-candy",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(143, 62, 158)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(159, 69, 176)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(211, 233, 255)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(159, 69, 176)",
+            "metricBg": "rgb(159, 69, 176)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true,
+            "dialogBackdrop": null
+          },
+          "contrast": {
+            "measured": 216,
+            "failures": 0,
+            "minRatio": 4.634035
+          }
+        },
+        {
+          "scheme": "Forest",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Forest",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(1, 19, 2)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(1, 21, 2)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(196, 198, 255)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(1, 21, 2)",
+            "metricBg": "rgb(1, 21, 2)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true,
+            "dialogBackdrop": null
+          },
+          "contrast": {
+            "measured": 216,
+            "failures": 0,
+            "minRatio": 5.037551
+          }
+        },
+        {
+          "scheme": "Galaxy",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Galaxy",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(143, 62, 158)",
+            "showcaseColor": "rgb(255, 255, 255)",
+            "cardBg": "rgb(159, 69, 176)",
+            "cardColor": "rgb(255, 255, 255)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(159, 69, 176)",
+            "metricBg": "rgb(159, 69, 176)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true,
+            "dialogBackdrop": null
+          },
+          "contrast": {
+            "measured": 216,
+            "failures": 0,
+            "minRatio": 4.580661
+          }
+        },
+        {
+          "scheme": "Orange",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Orange",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(201, 133, 62)",
+            "showcaseColor": "rgb(0, 0, 0)",
+            "cardBg": "rgb(195, 119, 40)",
+            "cardColor": "rgb(0, 0, 0)",
+            "primaryBg": "rgb(251, 227, 155)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(195, 119, 40)",
+            "metricBg": "rgb(195, 119, 40)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true,
+            "dialogBackdrop": null
+          },
+          "contrast": {
+            "measured": 216,
+            "failures": 0,
+            "minRatio": 4.669292
+          }
+        },
+        {
+          "scheme": "Sky",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Sky",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(122, 159, 246)",
+            "showcaseColor": "rgb(0, 0, 0)",
+            "cardBg": "rgb(107, 148, 245)",
+            "cardColor": "rgb(0, 0, 0)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(107, 148, 245)",
+            "metricBg": "rgb(107, 148, 245)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true,
+            "dialogBackdrop": null
+          },
+          "contrast": {
+            "measured": 216,
+            "failures": 0,
+            "minRatio": 4.73089
+          }
+        },
+        {
+          "scheme": "Sunrise",
+          "stylesOk": true,
+          "colorChecks": {
+            "showcaseBg": true,
+            "cardBg": true,
+            "tileBg": true,
+            "metricBg": true,
+            "primaryBg": true,
+            "primaryColor": true,
+            "cardColor": true
+          },
+          "style": {
+            "scheme": "Sunrise",
+            "fontRegularLoaded": true,
+            "fontBoldLoaded": true,
+            "showcaseBg": "rgb(202, 166, 90)",
+            "showcaseColor": "rgb(0, 0, 0)",
+            "cardBg": "rgb(196, 156, 72)",
+            "cardColor": "rgb(0, 0, 0)",
+            "primaryBg": "rgb(255, 243, 196)",
+            "primaryColor": "rgb(0, 0, 0)",
+            "tileBg": "rgb(196, 156, 72)",
+            "metricBg": "rgb(196, 156, 72)",
+            "overflowX": false,
+            "headings": [
+              "Schaltflächen",
+              "Eingabefelder",
+              "Schalter",
+              "Status, Pillen und Favoriten",
+              "Kennzahlen",
+              "Modulkacheln",
+              "Kategorien, Register und Ansicht",
+              "Tabelle",
+              "Leere Tabelle",
+              "Liste",
+              "Rückmeldungen",
+              "Leerzustand",
+              "Toast",
+              "Dialog und Flyout",
+              "Navigation",
+              "Datei-Upload"
+            ],
+            "requiredButtons": true,
+            "dialogBackdrop": null
+          },
+          "contrast": {
+            "measured": 216,
+            "failures": 0,
+            "minRatio": 5.115423
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "scheme": "Base Showcase",
+          "kind": "theme",
+          "file": "reports/screenshots/komponenten/base.png",
+          "width": 1440,
+          "height": 4275,
+          "bytes": 437072,
+          "sha256": "270a552e7d13248501de92b8796f69a324ea17bbd1cb3aa544796865edcf0f20"
+        },
+        {
+          "scheme": "Cotton-candy Showcase",
+          "kind": "theme",
+          "file": "reports/screenshots/komponenten/cotton-candy.png",
+          "width": 1440,
+          "height": 4275,
+          "bytes": 440486,
+          "sha256": "7730db3622bc8ea5d91e35c398e4c90381c2a7df0ac10eb0445a568003b91a81"
+        },
+        {
+          "scheme": "Forest Showcase",
+          "kind": "theme",
+          "file": "reports/screenshots/komponenten/forest.png",
+          "width": 1440,
+          "height": 4275,
+          "bytes": 426270,
+          "sha256": "74635d2e509521bf255085c015a9127c9d8baa89dbfc02415dd7f2628d7db4a9"
+        },
+        {
+          "scheme": "Galaxy Showcase",
+          "kind": "theme",
+          "file": "reports/screenshots/komponenten/galaxy.png",
+          "width": 1440,
+          "height": 4275,
+          "bytes": 438254,
+          "sha256": "8ee04be08d83694f7463f8c6b0f1b12344d49becf1794d3724a288e45e6afbf5"
+        },
+        {
+          "scheme": "Orange Showcase",
+          "kind": "theme",
+          "file": "reports/screenshots/komponenten/orange.png",
+          "width": 1440,
+          "height": 4275,
+          "bytes": 434570,
+          "sha256": "40b132e0c502f894e61108b316e68178914f3b875e865cde02cfbcc4933e5dd5"
+        },
+        {
+          "scheme": "Sky Showcase",
+          "kind": "theme",
+          "file": "reports/screenshots/komponenten/sky.png",
+          "width": 1440,
+          "height": 4275,
+          "bytes": 443766,
+          "sha256": "40a49c1f986ebf74cf34dad5fa4e0ef41033f2fd7dd2fd58e1a151caad53d5f8"
+        },
+        {
+          "scheme": "Sunrise Showcase",
+          "kind": "theme",
+          "file": "reports/screenshots/komponenten/sunrise.png",
+          "width": 1440,
+          "height": 4275,
+          "bytes": 438288,
+          "sha256": "f0d8e7053a7a3e084d6660508fa46c7ccfd0a5782159869f44b15f2408bdd26a"
+        },
+        {
+          "scheme": "Hover-Zustände Schaltflächen (Base)",
+          "kind": "state",
+          "file": "reports/screenshots/komponenten/state-hover-base.png",
+          "width": 1386,
+          "height": 219,
+          "bytes": 23919,
+          "sha256": "9bcd6a8db2e62a79abd83580f59de1933ba6bdb8e7d007c05e247e6be2302e86"
+        },
+        {
+          "scheme": "Tastaturfokus Datei-Upload (Base)",
+          "kind": "state",
+          "file": "reports/screenshots/komponenten/state-focus-upload-base.png",
+          "width": 1386,
+          "height": 252,
+          "bytes": 19649,
+          "sha256": "b8d506ebd8c09daaa1c2eb4b6323c4e24f5770c8935fe8c591e59acdae4a6af1"
+        },
+        {
+          "scheme": "Deaktivierte Zustände (Base)",
+          "kind": "state",
+          "file": "reports/screenshots/komponenten/state-disabled-base.png",
+          "width": 1386,
+          "height": 219,
+          "bytes": 23414,
+          "sha256": "f7738b255acd27cf65839e091bd7c7a201d1b57c6f07102e8ca2db6e241689de"
+        },
+        {
+          "scheme": "Fehlerzustände (Base)",
+          "kind": "state",
+          "file": "reports/screenshots/komponenten/state-error-base.png",
+          "width": 698,
+          "height": 476,
+          "bytes": 26621,
+          "sha256": "dd68a8db2b4e0ab3265b73a50e9cf1cd663f57bb756d56a5aa4011aeb93acb62"
+        },
+        {
+          "scheme": "Ladezustände (Base)",
+          "kind": "state",
+          "file": "reports/screenshots/komponenten/state-loading-base.png",
+          "width": 698,
+          "height": 372,
+          "bytes": 22542,
+          "sha256": "860e4f20f9b639f9fe2fce73f81b03ff923a5b61d6b8f3500f0724583237e0c4"
+        },
+        {
+          "scheme": "Leerzustand Tabelle (Base)",
+          "kind": "state",
+          "file": "reports/screenshots/komponenten/state-empty-base.png",
+          "width": 698,
+          "height": 279,
+          "bytes": 10605,
+          "sha256": "4775d3ee5c63b685bffdda7685c0576ddc505641299d879b5d9c94e3d3c8f40e"
+        },
+        {
+          "scheme": "Toast (Base)",
+          "kind": "state",
+          "file": "reports/screenshots/komponenten/state-toast-base.png",
+          "width": 698,
+          "height": 224,
+          "bytes": 16755,
+          "sha256": "262acf31d3fc79e7e0a25e37001a22097ac180edcd1bc62d530c94652be5cb4d"
+        },
+        {
+          "scheme": "Dialog (Base)",
+          "kind": "overlay",
+          "file": "reports/screenshots/komponenten/dialog-base.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 75284,
+          "sha256": "6d5c2d6bc3ffa84d6a577705977b2497858947193dd180fed144fb82ade9b0fd"
+        },
+        {
+          "scheme": "Flyout (Base)",
+          "kind": "overlay",
+          "file": "reports/screenshots/komponenten/flyout-base.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 99314,
+          "sha256": "5eedd1737aa66fc633516c60e1845a58069bd05b21e5448e3cd9654642cebb8f"
+        }
+      ],
+      "contrast": [
+        {
+          "scheme": "Base",
+          "measured": 216,
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyoutHover": 2,
+          "flyoutFocus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10,
+          "failures": 0,
+          "minRatio": 4.963716,
+          "failureSamples": [],
+          "dialogBackdrop": {
+            "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+            "backdropFilter": "blur(14px)"
+          }
+        },
+        {
+          "scheme": "Cotton-candy",
+          "measured": 216,
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyoutHover": 2,
+          "flyoutFocus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10,
+          "failures": 0,
+          "minRatio": 4.634035,
+          "failureSamples": [],
+          "dialogBackdrop": {
+            "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+            "backdropFilter": "blur(14px)"
+          }
+        },
+        {
+          "scheme": "Forest",
+          "measured": 216,
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyoutHover": 2,
+          "flyoutFocus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10,
+          "failures": 0,
+          "minRatio": 5.037551,
+          "failureSamples": [],
+          "dialogBackdrop": {
+            "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+            "backdropFilter": "blur(14px)"
+          }
+        },
+        {
+          "scheme": "Galaxy",
+          "measured": 216,
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyoutHover": 2,
+          "flyoutFocus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10,
+          "failures": 0,
+          "minRatio": 4.580661,
+          "failureSamples": [],
+          "dialogBackdrop": {
+            "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+            "backdropFilter": "blur(14px)"
+          }
+        },
+        {
+          "scheme": "Orange",
+          "measured": 216,
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyoutHover": 2,
+          "flyoutFocus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10,
+          "failures": 0,
+          "minRatio": 4.669292,
+          "failureSamples": [],
+          "dialogBackdrop": {
+            "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+            "backdropFilter": "blur(14px)"
+          }
+        },
+        {
+          "scheme": "Sky",
+          "measured": 216,
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyoutHover": 2,
+          "flyoutFocus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10,
+          "failures": 0,
+          "minRatio": 4.73089,
+          "failureSamples": [],
+          "dialogBackdrop": {
+            "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+            "backdropFilter": "blur(14px)"
+          }
+        },
+        {
+          "scheme": "Sunrise",
+          "measured": 216,
+          "showcase": 162,
+          "dialog": 5,
+          "flyout": 13,
+          "flyoutHover": 2,
+          "flyoutFocus": 2,
+          "hover": 11,
+          "focus": 11,
+          "active": 10,
+          "failures": 0,
+          "minRatio": 5.115423,
+          "failureSamples": [],
+          "dialogBackdrop": {
+            "backgroundColor": "color(srgb 0 0 0 / 0.66)",
+            "backdropFilter": "blur(14px)"
+          }
+        }
+      ],
+      "stateProbes": [
+        {
+          "scheme": "Base",
+          "probes": [
+            {
+              "state": "hover",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            }
+          ]
+        },
+        {
+          "scheme": "Cotton-candy",
+          "probes": [
+            {
+              "state": "hover",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            }
+          ]
+        },
+        {
+          "scheme": "Forest",
+          "probes": [
+            {
+              "state": "hover",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            }
+          ]
+        },
+        {
+          "scheme": "Galaxy",
+          "probes": [
+            {
+              "state": "hover",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            }
+          ]
+        },
+        {
+          "scheme": "Orange",
+          "probes": [
+            {
+              "state": "hover",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            }
+          ]
+        },
+        {
+          "scheme": "Sky",
+          "probes": [
+            {
+              "state": "hover",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            }
+          ]
+        },
+        {
+          "scheme": "Sunrise",
+          "probes": [
+            {
+              "state": "hover",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "hover",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "hover",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "focus",
+              "label": "Tab inaktiv",
+              "selector": ".tab:not(.active):not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "focus",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button primär",
+              "selector": ".btn:not(.secondary):not(.text-btn):not(:disabled):not([aria-busy])",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button sekundär",
+              "selector": ".btn.secondary:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Button Text",
+              "selector": ".btn.text-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "SearchButton",
+              "selector": ".searchbtn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "CategoryButton",
+              "selector": ".category-btn:not(:disabled)",
+              "matched": true,
+              "measurements": 2
+            },
+            {
+              "state": "active",
+              "label": "Tab aktiv",
+              "selector": ".tab.active:not(:disabled)",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "Tile öffnen",
+              "selector": ".tile-open",
+              "matched": true,
+              "measurements": 1
+            },
+            {
+              "state": "active",
+              "label": "ModuleName",
+              "selector": ".module-name",
+              "matched": true,
+              "measurements": 1
+            }
+          ]
+        }
+      ],
+      "keyboard": {},
+      "regression": {},
+      "motionOff": {
+        "motion": "off",
+        "styles": {
+          "motion": "off",
+          "btn": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "iconbtn": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "searchbtn": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "tab": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "category": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "tile": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "flyout": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "flyoutLink": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          },
+          "switchAfter": {
+            "transitionDuration": "0s",
+            "transitionProperty": "none",
+            "animationName": "none"
+          }
+        },
+        "transitionsOff": true,
+        "transformsOff": true,
+        "tileTransform": "none",
+        "btnActiveTransform": "none",
+        "flyoutLinkTransform": "none",
+        "dialogMotion": {
+          "animationName": "none",
+          "transform": "none",
+          "backdropAnimationName": "none"
+        },
+        "toastMotion": {
+          "animationName": "none",
+          "transform": "none"
+        }
+      },
+      "parserSelfTest": {
+        "pass": true,
+        "cases": [
+          {
+            "input": "rgb(0 0 0 / 50%)",
+            "expectedOk": true,
+            "expectedAlpha": 0.5,
+            "parsed": {
+              "ok": true,
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.5,
+              "normalized": "rgba(0,0,0,0.5)",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "rgba(255, 255, 255, 0.5)",
+            "expectedOk": true,
+            "expectedAlpha": 0.5,
+            "parsed": {
+              "ok": true,
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 0.5,
+              "normalized": "rgba(255,255,255,0.5)",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "#ffffff",
+            "expectedOk": true,
+            "expectedAlpha": 1,
+            "parsed": {
+              "ok": true,
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1,
+              "normalized": "rgba(255,255,255,1)",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "transparent",
+            "expectedOk": true,
+            "expectedAlpha": 0,
+            "parsed": {
+              "ok": true,
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0,
+              "normalized": "transparent",
+              "error": null
+            },
+            "pass": true
+          },
+          {
+            "input": "color(srgb 1 0 0)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "unsupported-format"
+            },
+            "pass": true
+          },
+          {
+            "input": "oklch(0.6 0.1 20)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "unsupported-format"
+            },
+            "pass": true
+          },
+          {
+            "input": "garbage",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "unsupported-format"
+            },
+            "pass": true
+          },
+          {
+            "input": "rgb(0 0 0 / abc)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "invalid-alpha"
+            },
+            "pass": true
+          },
+          {
+            "input": "rgb(NaN 0 0)",
+            "expectedOk": false,
+            "expectedAlpha": null,
+            "parsed": {
+              "ok": false,
+              "error": "invalid-channel"
+            },
+            "pass": true
+          }
+        ]
+      },
+      "nonText": {
+        "switch": [
+          {
+            "scheme": "Base",
+            "checked": {
+              "ratio": 6.54,
+              "ratioRaw": 6.541193,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(133, 145, 158)",
+              "thumb": "rgb(0, 0, 0)"
+            },
+            "off": {
+              "ratio": 8.57,
+              "ratioRaw": 8.565652,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(15, 24, 40)",
+              "thumb": "rgb(173, 181, 189)"
+            }
+          },
+          {
+            "scheme": "Cotton-candy",
+            "checked": {
+              "ratio": 10.71,
+              "ratioRaw": 10.708267,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(255, 154, 200)",
+              "thumb": "rgb(0, 0, 0)"
+            },
+            "off": {
+              "ratio": 8,
+              "ratioRaw": 7.999096,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(113, 49, 125)",
+              "thumb": "rgb(255, 244, 244)"
+            }
+          },
+          {
+            "scheme": "Forest",
+            "checked": {
+              "ratio": 7.48,
+              "ratioRaw": 7.479818,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(135, 160, 147)",
+              "thumb": "rgb(0, 0, 0)"
+            },
+            "off": {
+              "ratio": 9.46,
+              "ratioRaw": 9.458569,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(1, 15, 1)",
+              "thumb": "rgb(173, 181, 189)"
+            }
+          },
+          {
+            "scheme": "Galaxy",
+            "checked": {
+              "ratio": 7.85,
+              "ratioRaw": 7.847968,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(207, 129, 222)",
+              "thumb": "rgb(0, 0, 0)"
+            },
+            "off": {
+              "ratio": 8.62,
+              "ratioRaw": 8.615028,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(113, 49, 125)",
+              "thumb": "rgb(255, 255, 255)"
+            }
+          },
+          {
+            "scheme": "Orange",
+            "checked": {
+              "ratio": 11.92,
+              "ratioRaw": 11.921432,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(239, 185, 128)",
+              "thumb": "rgb(0, 0, 0)"
+            },
+            "off": {
+              "ratio": 8.88,
+              "ratioRaw": 8.882016,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(212, 158, 102)",
+              "thumb": "rgb(0, 0, 0)"
+            }
+          },
+          {
+            "scheme": "Sky",
+            "checked": {
+              "ratio": 14.37,
+              "ratioRaw": 14.372185,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(153, 224, 248)",
+              "thumb": "rgb(0, 0, 0)"
+            },
+            "off": {
+              "ratio": 9.51,
+              "ratioRaw": 9.512722,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(150, 179, 248)",
+              "thumb": "rgb(4, 10, 24)"
+            }
+          },
+          {
+            "scheme": "Sunrise",
+            "checked": {
+              "ratio": 9.92,
+              "ratioRaw": 9.917784,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(251, 150, 152)",
+              "thumb": "rgb(0, 0, 0)"
+            },
+            "off": {
+              "ratio": 11.06,
+              "ratioRaw": 11.064945,
+              "pass": true,
+              "errors": [],
+              "track": "rgb(213, 185, 125)",
+              "thumb": "rgb(0, 0, 0)"
+            }
+          }
+        ]
+      },
+      "screenshotsClosedOverlays": [
+        {
+          "scheme": "Base",
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        },
+        {
+          "scheme": "Cotton-candy",
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        },
+        {
+          "scheme": "Forest",
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        },
+        {
+          "scheme": "Galaxy",
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        },
+        {
+          "scheme": "Orange",
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        },
+        {
+          "scheme": "Sky",
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        },
+        {
+          "scheme": "Sunrise",
+          "dialogOpen": false,
+          "flyoutOpen": false,
+          "flyoutVisibility": "hidden",
+          "flyoutOpacity": "0",
+          "flyoutAriaHidden": "true",
+          "flyoutInert": true
+        }
+      ],
+      "network": {
+        "requestCount": 7,
+        "hosts": [
+          "127.0.0.1:61069"
+        ],
+        "external": []
+      },
+      "consoleErrors": []
+    },
+    "browserChecks": {
+      "parserSelfTest": true,
+      "sevenSchemes": true,
+      "tokenBinding": true,
+      "fontLoaded": true,
+      "contrastValidation": {
+        "ok": true,
+        "errors": [],
+        "failures": 0,
+        "total": 1512,
+        "perScheme": {
+          "Base": {
+            "total": 216,
+            "contexts": {
+              "showcase": 162,
+              "dialog": 5,
+              "flyout": 13,
+              "flyout-hover": 2,
+              "flyout-focus": 2,
+              "hover": 11,
+              "focus": 11,
+              "active": 10
+            }
+          },
+          "Cotton-candy": {
+            "total": 216,
+            "contexts": {
+              "showcase": 162,
+              "dialog": 5,
+              "flyout": 13,
+              "flyout-hover": 2,
+              "flyout-focus": 2,
+              "hover": 11,
+              "focus": 11,
+              "active": 10
+            }
+          },
+          "Forest": {
+            "total": 216,
+            "contexts": {
+              "showcase": 162,
+              "dialog": 5,
+              "flyout": 13,
+              "flyout-hover": 2,
+              "flyout-focus": 2,
+              "hover": 11,
+              "focus": 11,
+              "active": 10
+            }
+          },
+          "Galaxy": {
+            "total": 216,
+            "contexts": {
+              "showcase": 162,
+              "dialog": 5,
+              "flyout": 13,
+              "flyout-hover": 2,
+              "flyout-focus": 2,
+              "hover": 11,
+              "focus": 11,
+              "active": 10
+            }
+          },
+          "Orange": {
+            "total": 216,
+            "contexts": {
+              "showcase": 162,
+              "dialog": 5,
+              "flyout": 13,
+              "flyout-hover": 2,
+              "flyout-focus": 2,
+              "hover": 11,
+              "focus": 11,
+              "active": 10
+            }
+          },
+          "Sky": {
+            "total": 216,
+            "contexts": {
+              "showcase": 162,
+              "dialog": 5,
+              "flyout": 13,
+              "flyout-hover": 2,
+              "flyout-focus": 2,
+              "hover": 11,
+              "focus": 11,
+              "active": 10
+            }
+          },
+          "Sunrise": {
+            "total": 216,
+            "contexts": {
+              "showcase": 162,
+              "dialog": 5,
+              "flyout": 13,
+              "flyout-hover": 2,
+              "flyout-focus": 2,
+              "hover": 11,
+              "focus": 11,
+              "active": 10
+            }
+          }
+        }
+      },
+      "contrast": true,
+      "contrastPositions": 1512,
+      "minContrast": 4.580661,
+      "screenshotsClosed": true,
+      "stateProbesComplete": true,
+      "dialogModal": true,
+      "dialogFocus": true,
+      "flyout": true,
+      "tabs": true,
+      "dataTable": true,
+      "listSemantics": true,
+      "motionOff": true,
+      "closedOverlaysHidden": true,
+      "noExternalRequests": true,
+      "noBrowserErrors": true
+    }
+  },
+  "screenshotDir": "reports/screenshots/komponenten",
+  "limitations": [
+    "Browser-Prüfung nutzt die gebaute Oberfläche mit lokaler Prüf-Bridge anstelle der Rust-Tauri-Brücke.",
+    "Die Komponenten sind in einer Showcase-Route dargestellt; die endgültige Einbindung in Rahmen/Navigation/Ansichten folgt P04-05 ff. (F4/F5).",
+    "Die Kontrastmessung prüft die dargestellten Komponentenpositionen inklusive Hover-, Fokus-, Aktiv-, Dialog- und Flyout-Zuständen; weitere App-Positionen folgen in P04-06 bis P04-11.",
+    "Hover-, Fokus- und Aktivzustände werden im Browser über erzwungene Pseudozustände (CSS.forcePseudoState) gerendert und gemessen; echte Maus-/Tastaturinteraktionen prüfen zusätzlich die funktionalen Regressionen.",
+    "Keine Aussage zu echter Windows-DPI-Skalierung (T-02), Tray (T-01) oder Screenreader (ACC-10)."
+  ],
+  "browser": {
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "browser": "Chrome/159.0.8154.112"
+  },
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": [],
+    "ok": true
+  }
+}

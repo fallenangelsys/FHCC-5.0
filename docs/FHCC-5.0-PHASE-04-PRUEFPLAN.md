@@ -1,6 +1,6 @@
 # FHCC 5.0 – Prüfplan Phase 04
 
-Stand: 19.12.2026 · Phase 04 · **P04-02 F2-abgenommen, P04-03 vorgelegt, P04-04 ff. gesperrt** ·
+Stand: 20.12.2026 · Phase 04 · **P04-02 F2-abgenommen, P04-03 F3-teilabgenommen, P04-04 vorgelegt, P04-05 ff. gesperrt** ·
 Bezug: [verbindlicher Design-Master](../design/design-master/README.md),
 [überarbeiteter Phase-04-Plan](FHCC-5.0-PHASE-04-PLAN.md),
 [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md)
@@ -185,11 +185,11 @@ freigegeben, gebaut und geprüft ist. Jede Prüfung erhält einen Nachweis unter
 | ID | Prüfung | Vorgehen | Nachweis | Status |
 | --- | --- | --- | --- | --- |
 | VIS-01 | Token-Gleichheit | Für alle 7 Schemes 23 `--spice-*`- und 29 `--fh-*`-Werte der App gegen den Master vergleichen; Abweichungen nur gemäß A-01/A-10 | `visual-diff.json` (Tokens) | **teilweise:** Token-Modul/Vorschau 364/364 Werte exakt (P04-02); P04-03: gebaute Oberfläche spiegelt 364/364 Variablen + `--fh-label-scrim` je Scheme exakt (`theme-mechanik-checks.json`); Pixelvergleich App-Ebene offen (ab F5/P04-11); F3-AUD-01..04 und F3-NK-01/02 ändern keine Token-Werte |
-| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); P04-03 prüft nur Theme-Spiegelung, **keine** Kontrastabnahme der Phase-03-Testoberfläche; echte App-Positionen inkl. Sternenfeld/Dialoge/Flyouts **verpflichtend offen** (VIS-02 und ACC-07, F2-AUD-03) |
+| VIS-02 | Kontrast an gerenderter Position | Text über dem Himmel (Marke, Brotkrume, Label, Hero, Seitenkopf, Fußzeile) in allen 7 Schemes an der tatsächlichen Position messen; Grenze aus §5.1 beachten | Messwerte je Scheme | **teilweise:** Token-Vorschau 63/63 Positionsprüfungen + 63/63 Token-Paare + 21/21 Fokusprüfungen bestanden (P04-02); P04-03 prüft nur Theme-Spiegelung, **keine** Kontrastabnahme der Phase-03-Testoberfläche; **P04-04:** Komponenten-Showcase 1.512/1.512 gerenderte Textpositionen in allen 7 Themes bestanden (je Theme 216: 162 Showcase, 5 Dialog, 13 Flyout und 36 Zustandsmessungen aus 30 Zustandsproben [26 interaktive + 4 Flyout]; 7 × 216 = 1.512 Messungen; 0 Fehler; kleinster Wert 4,58:1 in Galaxy; [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md) §4, [komponenten-checks.json](../reports/phase-04/komponenten-checks.json)); echte App-Positionen inkl. Sternenfeld/Rahmen/Module **verpflichtend offen** (VIS-02 und ACC-07, F2-AUD-03) |
 | VIS-03 | Pixelvergleich Standardansichten | App und Master bei identischem Viewport (1440 × 900, 1280 × 820, 940 × 740, 600 × 900, 390 × 844), DPR 1, frischem Profil, gestoppter Animation, fixierter Uhrzeit und identischen Inhalten aufnehmen; Pixel-/Struktur-Diff mit Toleranz und Begründung je Abweichung | `visual-diff.json`, Screenshot-Paare | offen |
 | VIS-04 | Pixelvergleich Detailansichten | 33 Moduldetails (Stichprobe mindestens 4 Beispielmodule vollständig, alle 33 auf korrekte Registerzahl), Bot-Profil (5 Register), Serververwaltung (9 Register), Halo, Embed, Website, Accounts, System | Screenshot-Paare | offen |
 | VIS-05 | Farb- und Typografievergleich | 7 Schemes im Vollbild, DM Sans geladen (kein Fallback sichtbar), Überschriftengrößen und Radien stichprobenartig messen | Messprotokoll | offen |
-| VIS-06 | Zustandsvergleich | Fokus, Hover, gedrückt, deaktiviert, Fehler, Leerzustand, Toast, Dialog, Flyout gegen Master-Aufnahmen | Screenshot-Paare | offen |
+| VIS-06 | Zustandsvergleich | Fokus, Hover, gedrückt, deaktiviert, Fehler, Leerzustand, Toast, Dialog, Flyout gegen Master-Aufnahmen | Screenshot-Paare | **teilweise:** P04-04 zeigt alle Zustände in der Komponenten-Showcase und belegt 16 Screenshots (7 Themes, Dialog, Flyout, 7 Zustandsaufnahmen, 16/16 reproduzierbar) sowie 12 Komponententests; Hover/Fokus/Aktiv sind im Browser gerendert und gemessen; Owner-Vergleichsaufnahmen für Fokus/Disabled/Schalter liegen vor; ein Zustands-/Pixelvergleich gegen Master-Aufnahmen auf App-Ebene steht aus |
 | VIS-07 | Abweichungsklassifikation | Jede Pixeldifferenz einer Ursache zuordnen: genehmigte Abweichung (A-01 bis A-11), technisch begründet und freigegeben, oder Fehler (Nacharbeit) | Abweichungsliste mit Freigabebezug | offen |
 | VIS-08 | Sichtprüfung | Alle Aufnahmen durch Owner/Prüfer gesichtet; Ergebnis schriftlich | Prüfprotokoll | offen |
 
@@ -272,9 +272,9 @@ bis F-20 ab; F-21 bis F-24 sind ausschließlich App-Prüfungen.
 | F-14 | Accounts und System | Leerzustand ohne Zugangsdaten, Offline-Hinweis, Diagnose ohne Live-Werte | offen |
 | F-15 | Dialogverhalten | `<dialog>`, Fokusfalle, Escape, Klick außerhalb, 180-ms-Schließanimation, Fokus zurück | offen |
 | F-16 | Toasts | 3,2 s, `role="status"`, Meldungen wie Master | offen |
-| F-17 | Deaktivierte und Fehlerzustände | `disabled`, Fehlermeldungen, Fokus auf Fehlerfeld | offen |
-| F-18 | Leerzustände | Module, Favoriten, Serverregister, Accounts mit klaren Hinweisen | offen |
-| F-19 | Tastaturbedienung gesamt | alle Bedienelemente per Tab/Enter/Leertaste/Pfeiltasten bedienbar | offen |
+| F-17 | Deaktivierte und Fehlerzustände | `disabled`, Fehlermeldungen, Fokus auf Fehlerfeld | **teilweise:** P04-04-Komponenten zeigen/beschreiben deaktivierte, geschäftige und Fehlerzustände (Tests, `role="alert"`, `aria-invalid`, Styles); vollständige App-Positionen offen |
+| F-18 | Leerzustände | Module, Favoriten, Serverregister, Accounts mit klaren Hinweisen | **teilweise:** P04-04 stellt `EmptyState` (inkl. Tabellen-Leerzustand) bereit und prüft ihn; Einbindung in Module/Favoriten/Serverregister/Accounts offen |
+| F-19 | Tastaturbedienung gesamt | alle Bedienelemente per Tab/Enter/Leertaste/Pfeiltasten bedienbar | **teilweise:** P04-04-Tests und Browserprüfung belegen native Bedienung, Pfeiltasten/Home/End (Tabs, ViewToggle, Flyout), Escape und Fokusfalle (Dialog); vollständige App-Tastaturprüfung offen |
 | F-20 | Keine Live-Aktionen | keine Discord-, Engine- oder Netzwerkaufrufe in Phase 04; Offline-Kennzeichnung sichtbar | offen |
 | F-21 | Echte Datenquelle (App) | Module/Titel/Kategorien/Felder/Beschreibungen aus Registry/Funktionsmatrix gemäß A-01; alle 521 Felder gemäß Abdeckungsmatrix berücksichtigt | offen |
 | F-22 | Laufzeitzustände (App) | echte Aktiv-/Inaktiv-/Fehlerzustände ehrlich angezeigt (A-02); simulierte Zustände eindeutig gekennzeichnet | offen |
@@ -315,18 +315,18 @@ wie „A-06“ verweisen auf den Plan.
 
 | ID | Prüfung | Erwartung | Status |
 | --- | --- | --- | --- |
-| ACC-01 | Fokus sichtbar | `:focus-visible` auf allen fokussierbaren Elementen, 2 px Outline, ausreichender Kontrast in allen 7 Schemes | offen |
+| ACC-01 | Fokus sichtbar | `:focus-visible` auf allen fokussierbaren Elementen, 2 px Outline, ausreichender Kontrast in allen 7 Schemes | **teilweise:** P04-04-Bibliothek regelt sichtbaren Fokus (`outline: 3px solid var(--fh-action-outline)`, Offset 2 px) statisch und in der Showcase; Abweichung zum Master (dort teils 2 px/3 px bzw. 3 px/3 px) wurde am 20.12.2026 vom Owner als Option A (einheitlich 3 px/Offset 2 px) verbindlich bestätigt; vollständige App-Abdeckung offen |
 | ACC-02 | Tab-Reihenfolge | logische Reihenfolge in Kopfleiste, Flyout, Katalog, Detail, Editor, Dialog | offen |
 | ACC-03 | Skip-Link (F-A11Y-02) | nur nach Freigabe A-06: Sprung zum Hauptinhalt, im Ruhezustand unsichtbar, bei Fokus sichtbar | offen |
-| ACC-04 | Dialog-Fokusfalle | permanenter Fokus im `<dialog>`, Escape schließt, Fokus kehrt zum Auslöser zurück | offen |
-| ACC-05 | Fokus nach Neuzeichnen | Favoriten, Filter, Register- und Ansichtswechsel verlieren den Fokus nicht | offen |
-| ACC-06 | Namen, Rollen, Zustände | Schaltflächen benannt, Felder beschriftet, `aria-pressed`/`aria-expanded`/`aria-current` korrekt, keine doppelten IDs | offen |
-| ACC-07 | Kontrast | alle Text-/Hintergrund-Paare ≥ 4,5:1 (groß ≥ 3:1) in allen 7 Schemes an gerenderter Position (VIS-02) | **offen, verpflichtend** (P04-02 nur Token-Vorschau-Teilnachweis; P04-03 prüft Theme-Spiegelung, keine Kontrastabnahme der Phase-03-Testoberfläche; App-Positionen ab P04-04 ff.) |
+| ACC-04 | Dialog-Fokusfalle | permanenter Fokus im `<dialog>`, Escape schließt, Fokus kehrt zum Auslöser zurück | **teilweise:** P04-04-Dialog in Vitest und Browserprüfung COMP-BR-04 bestanden (Fokusfalle, Escape, Rückgabe); Einbindung in spätere App-Dialoge offen |
+| ACC-05 | Fokus nach Neuzeichnen | Favoriten, Filter, Register- und Ansichtswechsel verlieren den Fokus nicht | **teilweise:** P04-04-`Tabs`/`ViewToggle` erhalten den Fokus bei Pfeiltasten-/Ansichtswechsel (Test 8); Favoriten/Filter auf App-Ebene offen |
+| ACC-06 | Namen, Rollen, Zustände | Schaltflächen benannt, Felder beschriftet, `aria-pressed`/`aria-expanded`/`aria-current` korrekt, keine doppelten IDs | **teilweise:** P04-04-Komponenten mit Pflicht-Label (`IconButton`), `aria-pressed`, `aria-selected`, `aria-current`, `role="switch"`, `role="alert"`/`role="status"`, `aria-sort`; vollständige App-Prüfung (inkl. `aria-expanded`) offen |
+| ACC-07 | Kontrast | alle Text-/Hintergrund-Paare ≥ 4,5:1 (groß ≥ 3:1) in allen 7 Schemes an gerenderter Position (VIS-02) | **teilweise, verpflichtend:** P04-02 Token-Vorschau-Teilnachweis; P04-03 nur Theme-Spiegelung; **P04-04:** 1.512/1.512 Textpositionen der Komponenten-Showcase inkl. Dialog/Flyout sowie Hover-/Fokus-/Aktivzuständen in allen 7 Themes bestanden (30 Zustandsproben je Theme: 26 interaktive + 4 Flyout, 36 Zustandsmessungen, strenge Farbnormalisierung, Alpha-/Opacity-Komposition, Gradients gesperrt), 0 Fehler, kleinster Wert 4,58:1; BEO-01-Nichttextkontrast Schalter 6,54:1–14,37:1; Kontraste an späteren App-Positionen (Rahmen, Sternenfeld, Modul-/Editor-/Studio-Ansichten) **weiter verpflichtend offen** |
 | ACC-08 | Reduzierte Bewegung | `prefers-reduced-motion` stoppt Animationen, Schalter gesperrt, keine Bewegung bei Seiten-/Dialogwechsel | **teilweise:** P04-03 Mechanik umgesetzt/getestet (`data-motion=off`, Schalter deaktiviert mit Systemhinweis, keine Speicherung; CSS pausiert Animationen/Transitions); vollständige Animationen und Seiten-/Dialogwechsel folgen P04-05/P04-11 |
-| ACC-09 | Formulare | sichtbare Labels, Fehlermeldungen mit `role="alert"`, Fehlerfokus, Pflichtwerte erklärt | offen |
+| ACC-09 | Formulare | sichtbare Labels, Fehlermeldungen mit `role="alert"`, Fehlerfokus, Pflichtwerte erklärt | **teilweise:** P04-04-`Field`/`TextInput`/`Select` mit Label, Hinweis, `role="alert"`-Fehler und `aria-invalid` (Test 3); Fehlerfokus und vollständige App-Formulare offen |
 | ACC-10 | Screenreader | NVDA oder Windows Narrator: Übersicht, Modulkatalog, Detailansicht, Dialog, Bot-Editor stichprobenartig; Ergebnis protokolliert (NP-04) | offen |
 | ACC-11 | Zoom/Vergrößerung | 200 % Zoom ohne Informationsverlust (siehe R-06) | offen |
-| ACC-12 | Tastatur vollständig | alle Funktionen ohne Maus erreichbar, keine Tastaturfallen | offen |
+| ACC-12 | Tastatur vollständig | alle Funktionen ohne Maus erreichbar, keine Tastaturfallen | **teilweise:** P04-04-Komponenten (Buttons, Felder, Schalter, Tabs, ViewToggle, Dialog, Flyout) getestet; vollständige App-Funktionen offen |
 
 ### 6.7 CPU-, RAM- und GPU-Auslastung (P)
 
@@ -364,7 +364,7 @@ Effekt nach Plan §6 vereinfacht (A-08); danach erneute Messung.
 | SEC-06 | Speicher-Validierung | `localStorage`-/App-Konfigurationsdaten werden beim Laden validiert (Bad Data führt nicht zu Fehlern/Injektion) | offen |
 | SEC-07 | Keine Discord-/Engine-Aktionen | Phase 04 löst keine Discord-Aufrufe, Nachrichten oder Konfigurationsänderungen an der Engine aus | offen |
 | SEC-08 | Abhängigkeiten | keine neue Laufzeitabhängigkeit mit wesentlicher Auswirkung ohne O-10 | offen |
-| SEC-09 | Secret-Scan und Doku-Prüfung | `npm run check:secrets`, `npm run check:docs`, `npm run check:json`, `npm run check:syntax`, `npm run lint` grün | offen |
+| SEC-09 | Secret-Scan und Doku-Prüfung | `npm run check:secrets`, `npm run check:docs`, `npm run check:json`, `npm run check:syntax`, `npm run lint` grün | **lokal bestanden** (P04-03 §8.5, P04-04 §3; `npm run verify` grün, Lint 0 Fehler/4 vorbestehende Warnungen); CI-/GitHub-Bestätigung für P04-04 ausstehend |
 | SEC-10 | WebView2-Härtung/Penetrationstest | Prüfung der gebauten App (NP-06), spätestens Phase 09 | offen |
 | SEC-11 | Regression Phase 03 | `npm run verify:phase03` und CI (Ubuntu + Windows) grün; 52 Vitest-, 20 Rust-, 5 Prozess-/IPC-Tests, 8 SQLite-Prüfungen unverändert | offen |
 | SEC-12 | Keine Produktivwirkung | produktive FHCC-4.2-Installation unverändert; keine Systemänderungen ohne Freigabe; synthetische Daten | offen |

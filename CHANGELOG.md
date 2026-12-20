@@ -4,10 +4,192 @@ Alle wichtigen Änderungen an diesem Repository. Format orientiert sich an
 *Keep a Changelog*; Versionen vor der Technologieentscheidung sind
 Vorabstände ohne Produktrelease.
 
-## [Unveröffentlicht] – 2026-12-19
+## [Unveröffentlicht] – 2026-12-20
 
 Phase-03-Abschluss und Phase-04-Entwurf. **Kein Produktrelease, keine
 Designabnahme, keine produktive Installation, keine Migration.**
+
+### Runde 13 – P04-04 Prüfplan VIS-02 redaktionell bereinigt (20.12.2026)
+
+Der in der Gegenprüfung bemerkte Widerspruch in Prüfplan VIS-02 wurde anhand
+der Rohdaten korrigiert. Je Theme gelten 216 Messungen: 162 Showcase, 5 Dialog,
+13 Flyout und 36 Zustandsmessungen aus 30 Zustandsproben (26 interaktive +
+4 Flyout); über sieben Themes sind das 7 × 216 = **1.512 Messungen**.
+Abnahmevorlage, Patch und Dateimanifest sowie die betroffenen Berichte und
+Statusstellen wurden aktualisiert. Keine Änderung an Anwendungscode,
+Design-Master, Design-Tokens oder Prüfverfahren. PR #24 bleibt Draft und
+ungemergt; keine Selbstfreigabe; Owner-Abnahme ausstehend; **P04-05+ gesperrt**.
+
+### Runde 12 – P04-04 redaktionelle Auflagen aus der Gegenprüfung (20.12.2026)
+
+Die unabhängige Gegenprüfung von Draft-PR #24 (Head `e700745`) hat P04-04
+technisch bestätigt und zwei redaktionelle Auflagen benannt. Beide wurden
+ausschließlich in der Dokumentation umgesetzt; keine Änderung an
+Anwendungscode, Design-Master, Design-Tokens oder Prüfverfahren.
+
+- **Zustandsproben korrigiert:** Einheitlich 30 Zustandsproben je Theme
+  (26 interaktive Proben: 9 Hover, 9 Fokus, 8 Aktiv; 4 Flyout-Proben: 2 Hover,
+  2 Fokus) mit insgesamt 36 Zustandsmessungen je Theme.
+- **Disabled-Beschreibung präzisiert:** Button, Icon, Suche und Schalter nutzen
+  `--fh-soft`/`--fh-on-panel-muted` mit `opacity: 1`; Tabs und Kategorien
+  behalten ihren transparenten bzw. umgebenden Token-Hintergrund mit
+  `--fh-on-panel-muted` und `opacity: 1`; alle Disabled-Positionen bestehen die
+  Kontrastmessung.
+- **Nachweise/Status:** Alle betroffenen Berichte und Statusstellen, Patch und
+  Dateimanifest aktualisiert; Abnahmevorlage
+  `reports/phase-04/P04-04-ABNAHMEVORLAGE.md` erstellt.
+- **Unverändert:** PR #24 bleibt Draft und ungemergt; keine Selbstfreigabe;
+  Owner-Abnahme der Komponenten ausstehend; F3-FOLLOW-01/02 sowie VIS-/ACC-/
+  Performance-/Tauri-/WebView2-/DPI-Prüfungen offen; **P04-05+ gesperrt**.
+
+### Runde 11 – P04-04 Owner-Entscheidungen und erneute Kontrolle (20.12.2026)
+
+Der Owner hat die vier offenen P04-04-Punkte am 20.12.2026 verbindlich als
+**Option A** bestätigt: Fokusrahmen einheitlich 3 px/Offset 2 px, deaktivierte
+Schaltflächen mit tokenbasierten Farben und `opacity: 1` (Button/Icon/Suche/
+Schalter: `--fh-soft`/`--fh-on-panel-muted`; Tabs/Kategorien: umgebender bzw.
+transparenter Hintergrund, `--fh-on-panel-muted`), sofortiges Schließen des Dialogs,
+Schalter-Thumb mit Master-Token `--fh-action-ink`. Die Umsetzung bleibt
+unverändert; keine Token-/Master-Änderung. Die Entscheidungen sind in
+`reports/phase-04/P04-04-OWNER-ENTSCHEIDUNGEN.md` verbindlich dokumentiert.
+
+- **Erneute Kontrolle:** Alle Befunde REV-01..REV-15, N-04..N-07 und BEO-01
+  einzeln geprüft; vollständiger Bericht in
+  `reports/phase-04/P04-04-ABNAHMEBERICHT.md`.
+- **Nachweise erneut ausgeführt:** Build und Typecheck grün; `components:check`
+  19/19; `check-component-reproducibility.mjs` **16/16 Screenshots
+  byte-identisch**; 1.512 Kontrastmessungen, 0 Fehler, min. 4,5807:1; Vitest
+  103/103; Node 30/30; Master unverändert.
+- **Sichtprüfung:** Alle sieben Theme-Gesamtaufnahmen wurden in voller Länge
+  gesichtet; keine Darstellungsfehler oder Reste geschlossener Overlays.
+- **Offen:** unabhängige Gegenprüfung und Owner-Abnahme der Komponenten;
+  F3-FOLLOW-01/02; VIS-/ACC-/Performance-/Tauri-/WebView2-/DPI- und
+  vollständige App-Prüfungen; **P04-05+ gesperrt**; PR #24 bleibt Draft.
+
+### Runde 10 – P04-04 Nachbesserung nach unabhängiger Kontrolle (20.12.2026)
+
+Die unabhängige Kontrolle von Draft-PR #24 (Stand `ffe87d0`) hat P04-04 nicht
+abnahmereif bewertet (N-04..N-07, REV-01..REV-15, BEO-01). Die autorisierten
+Nachbesserungen wurden ausschließlich innerhalb P04-04 auf dem vorhandenen
+Branch `feat/phase-04-p04-04-komponentenbibliothek` umgesetzt. Keine Änderung
+an Design-Master, Tokens, CI-Workflows, Branch-Protection, Datenbank oder
+produktiven Discord-Aktionen; P04-05+ bleibt gesperrt.
+
+- **Funktional:** native `<dialog>`-Modalität (`showModal()`/`:modal`,
+  Hintergrundsperre, Backdrop, Fokusfalle, Rerender-Fokus, Escape/Rückgabe);
+  Flyout-Initialfokus, Kontextbindung und Fokus-Rückgabe; DataTable-Zeilenaktion
+  als echte Schaltfläche ohne Doppelauslösung; Tabs manuell mit genau einer
+  Aktivierung und echten `tabpanel`/ARIA-Beziehungen; native `ul`/`li`-Listen;
+  sichtbar deaktivierte Suche.
+- **Kontrast:** gemeinsame strenge Farbnormalisierung F2-AUD-01, Prozent-Alpha,
+  Fehler für ungültige/nicht unterstützte Farben und Gradients,
+  Alpha-/Opacity-Komposition; Vollständigkeitsprüfung (leere/unvollständige/
+  nicht endliche Mengen nie PASS); 7 Themes mit **1.512 Messungen** inkl.
+  30 Zustandsproben je Theme (26 interaktive Hover-/Fokus-/Aktiv-Proben + 4
+  Flyout-Zustandsproben; 36 Zustandsmessungen), 0 Fehler, min. 4,58:1;
+  BEO-01-Nichttextkontrast Schalter 6,54:1–14,37:1 (Master-Token
+  `--fh-action-ink`, keine Token-Änderung).
+- **Screenshots/Qualität:** deterministischer Freeze inkl. `::backdrop`,
+  geschlossene Overlays unsichtbar, **16 Screenshots** (7 Themes, Dialog,
+  Flyout, 7 Zustände), Manifest v2/Galerie, **16/16 byte-identisch** über zwei
+  aufeinanderfolgende Läufe (`P04-04-screenshot-repro.json`).
+- **Master/Bewegung:** Abweichungsmatrix vollständig
+  (`P04-04-MASTER-ABDECKUNG.md`, Dialog-Radius-Kaskade final 24 px korrigiert);
+  Kartenradius 22 px, Modulkachel-Padding 17 px, Dialog-/Toast-Eingangs-
+  animationen und weitere Master-Werte angeglichen; verbleibende Punkte
+  (Fokusmaß, Disabled-Opacity, Dialog-Schließphase, BEO-01-Optionen) mit
+  Vergleichsaufnahmen zur Owner-Entscheidung vorgelegt
+  (`P04-04-OWNER-ENTSCHEIDUNGEN.md`). `html[data-motion="off"]` deaktiviert
+  Übergänge/Animationen/Transformationen inklusive Dialog/Backdrop/Toast.
+- **Tests/Nachweise:** `components:check` **19/19** (8 statisch, 11 Browser);
+  Vitest **103/103** (12 P04-04-Tests); Node **30/30** (3 neue
+  Validierungs-Regressionstests); Prozess 5/5; `theme:check` 13/13 (danach
+  zurückgesetzt); Typecheck/Build/Verify grün; Lint 0 Fehler/4 vorbestehende
+  Warnungen; Master-Hash unverändert.
+- **Offen:** erneute unabhängige Kontrolle, Owner-Abnahme und
+  Owner-Entscheidungen; F3-FOLLOW-01/02; VIS-/ACC-/Performance-/Tauri-/
+  WebView2-Prüfungen; **P04-05+ gesperrt**. PR #24 bleibt Draft; kein Merge.
+
+### Runde 9 – F3-Teilabnahme P04-03, Folgeauflagen und P04-04 Komponentenbibliothek (20.12.2026)
+
+Der Owner hat die **F3-Teilabnahme ausschließlich für P04-03** auf Grundlage
+von `c2ea925b115af58cc23719ecd6dc46913f1ebaed` erteilt (F3-AUD-01..04 sowie
+F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 für den begrenzten
+Entwicklungsumfang akzeptiert und verbindlich nachzuverfolgen) und
+**ausschließlich P04-04 – Komponentenbibliothek** freigegeben. **F3-FOLLOW-01**
+(serverseitige Absicherung gegen Inhaltsänderungen bei identischer Revision vor
+produktiver Modulkonfigurationsspeicherung) und **F3-FOLLOW-02**
+(deterministische Tests für Backup-Zwischenfehler, parallele Speichervorgänge
+und Verbindungsabbrüche vor produktiver Freigabe der Konfigurationsarchitektur)
+bleiben verbindlich offen und sind nicht Teil von P04-04. **F3-FOLLOW-03** ist
+umgesetzt: P04-03-Prüfbericht korrigiert (10 Screenshots, 534 relative Links
+im damaligen Lauf), Backup-Garantien und ihre Grenzen in
+[CONFIGURATION.md](docs/architecture/CONFIGURATION.md) §3 präzisiert.
+**P04-05 und alle nachfolgenden Arbeitspakete bleiben gesperrt.** Keine
+Änderung am Design-Master, keine produktiven Discord-Aktionen,
+Datenbankoptimierung, Legacy-Migration oder Änderung der produktiven
+FHCC-4.2-Installation.
+
+#### Hinzugefügt
+
+- **Zentrale Komponentenbibliothek `apps/desktop/src/components/ui-kit/`:**
+  typisierte und zentral exportierte Bausteine (`Icon`, `Button`/`IconButton`/
+  `SearchButton`, `Field`/`TextInput`/`TextArea`/`Select`/`Switch`, `Pill`/
+  `StatusChip`/`FavoriteButton`/`StatusDot`, `Card`/`Metric`/`ModuleTile`/
+  `CategoryButton`, `NoticeBox`/`EmptyState`/`Toast`/`RetryAction`, `Dialog`/
+  `Flyout`, `DataTable`/`List`/`ListRow`/`ViewToggle`/`Tabs`/`FileUpload`),
+  tokenbasiertes `ui-kit.css` (24 Tokens, keine Farbwerte, keine externen
+  Ressourcen), `ui.tsx` als Re-Export; alle sieben Themes berücksichtigt.
+- **Showcase-Route `/components`** mit allen Komponenten und Zuständen
+  (Standard, deaktiviert, Busy/Laden, Fehler, Leerzustand) als technische
+  Prüffläche, ausdrücklich keine endgültige Ansicht; Nav-Eintrag
+  „Komponenten“.
+- **Zustände, Tastatur/Fokus, Barrierefreiheit:** sichtbarer Fokus
+  (`:focus-visible`), `aria-busy`, `role="status"`/`role="alert"`,
+  `aria-invalid`, `aria-pressed`/`aria-selected`/`aria-current`/`aria-sort`,
+  Dialog-Fokusfalle/Escape/Fokus-Rückgabe, Flyout mit Pfeiltasten/Home/End/
+  Escape und `inert`/`aria-hidden`, Tabs/ViewToggle mit Pfeiltasten, Switch als
+  Checkbox mit `role="switch"`, reduzierte Bewegung.
+- **Tests:** `apps/desktop/src/Komponenten.test.tsx` (10 Tests);
+  `scripts/check-components.mjs` (`npm run components:check`, 13/13: 7
+  statische + 6 Browserprüfungen mit Chrome Headless, Kontrast A-11 an 1.190
+  gerenderten Textpositionen in 7 Themes, 0 Fehler, kleinster Wert 4,58:1 in
+  Galaxy, Fokus-/Escape-Prüfungen Dialog/Flyout, keine externen Anfragen,
+  9 Screenshots unter `reports/screenshots/komponenten/` inkl. `manifest.json`
+  und Galerie).
+- **Nachweise/Dokumentation:**
+  [P04-04-Prüfbericht](reports/phase-04/P04-04-PRUEFBERICHT.md),
+  [Komponentenmatrix](reports/phase-04/KOMPONENTENMATRIX.md),
+  [komponenten-checks.json](reports/phase-04/komponenten-checks.json);
+  Phase-04-Plan (§3.5, §4, §11), Prüfplan (Teilnachweise VIS-02, VIS-06,
+  F-17..F-19, ACC-01/04/05/06/07/09/12, SEC-09),
+  [OFFENE-PUNKTE](docs/FHCC-5.0-OFFENE-PUNKTE.md) (O-04, O-19, O-20, O-22,
+  neu O-23) und [FRONTEND.md](docs/architecture/FRONTEND.md) aktualisiert.
+
+#### Prüfungen (lokal, 20.12.2026)
+
+- `npm run components:check` **13/13 bestanden** (1.190 Kontrastpositionen,
+  min. 4,58:1, 9 Screenshots); Vitest **101/101** (11 Dateien, inkl.
+  `Komponenten.test.tsx` 10/10); Node **27/27**; Prozess **5/5**;
+  `theme:check` **13/13** (P04-03-Regression, 10 Screenshots, danach
+  Nachweise auf committeten Stand zurückgesetzt); `typecheck`, Vite-Build und
+  `npm run verify` grün; Lint 0 Fehler, 4 vorbestehende Warnungen;
+  Syntax/JSON/Docs/Prototypen/Secret-Scan grün; Design-Master unverändert
+  (SHA-256 `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+  348.905 Bytes).
+- **GitHub/CI:** Für P04-04 liegt noch kein Commit/Pull Request/CI-Nachweis
+  vor; die Änderungen sind lokal im Arbeitsbaum auf Basis `c2ea925`.
+- **Prüfvorbereitung (20.12.2026):** P04-04 vorläufig zur unabhängigen
+  Kontrolle entgegengenommen, keine fachliche Abnahme/Freigabe; Prüfstand
+  gebündelt in [P04-04-PRUEFSTAND.md](reports/phase-04/P04-04-PRUEFSTAND.md)
+  (Git-Diff, Dateimanifest, Master-Abdeckung, Zustandsmatrix, Bridge-Grenzen,
+  Umfangsaudit, Commit-/PR-Plan); Prüfskript um Rohdaten der 1.190
+  Kontrastmessungen erweitert ([P04-04-kontrastmessungen.json](reports/phase-04/P04-04-kontrastmessungen.json));
+  keine App-/Komponentenänderung, kein Commit/Push/PR, P04-05+ gesperrt.
+- **Weiterhin offen:** unabhängige Kontrolle und Owner-Abnahme der
+  Komponenten (F3); F3-FOLLOW-01/02; VIS-01..VIS-08 und ACC-01..ACC-12 auf
+  App-Ebene; Kontraste an späteren App-Positionen (VIS-02/ACC-07); T-01/T-02;
+  echte Tauri-/WebView2- und Screenreader-Prüfung; **P04-05+ gesperrt**.
 
 ### Runde 8 – Nachkontrollen F3-NK-01/02 zu P04-03 (19.12.2026)
 
