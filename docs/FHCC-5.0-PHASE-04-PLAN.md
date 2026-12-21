@@ -6,8 +6,10 @@ durch den Owner freigegeben** (Original-HTML als verbindlicher Design-Master) ·
 Auflagen AUD-01 bis AUD-05) · **F2-Abnahme P04-02 am 19.12.2026 erteilt**
 (Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`, §3.4) · **F3-Teilabnahme
 P04-03 am 20.12.2026 erteilt** (Grundlage `c2ea925`, §3.5; Folgeauflagen
-F3-FOLLOW-01..03) · **P04-04 Komponentenbibliothek umgesetzt und vorgelegt;
-unabhängige Kontrolle und Owner-Abnahme der Komponenten ausstehend; P04-05 ff.
+F3-FOLLOW-01..03) · **F3-Abnahme P04-04 am 20.12.2026 erteilt und PR #24 in
+`main` gemergt** (Grundlage `d1dd798`, Merge-Commit `10b7990`, §3.5) ·
+**P04-05 am 20.12.2026 durch Owner freigegeben, umgesetzt und als Draft-PR #25
+zur unabhängigen Kontrolle vorgelegt** (§3.6; F4-Abnahme ausstehend) · **P04-06 ff.
 gesperrt**
 
 Dieser Plan ersetzt den bisherigen Phase-04-Plan. Grundlage ist nicht mehr die
@@ -97,7 +99,7 @@ Daraus folgt:
 | F0 | **Bedingte Freigabe des überarbeiteten Plans, Designvergleichs, Modulabgleichs, Prüfplans und der Abweichungen A-01 bis A-11 unter Auflagen AUD-01 bis AUD-05** (unabhängige Prüfung + Owner) | dieses Dokument, [Designvergleich](../reports/phase-04/DESIGNVERGLEICH.md), [Modulabgleich](../reports/phase-04/MODUL-ABGLEICH-DESIGN-MASTER.md), [Prüfplan](FHCC-5.0-PHASE-04-PRUEFPLAN.md), [F0-Abschlussbericht](../reports/phase-04/F0-ABSCHLUSSBERICHT.md) | **bestätigt am 19.12.2026 durch Owner nach unabhängiger Kontrolle von PR #13/Merge `d4c8a89`; ergänzende Auflage AUD-01; Entwicklungsfreigabe ausschließlich P04-02** (§3.3) |
 | F1 | Designrichtung annehmen | Original-HTML als Design-Master | **erteilt am 19.12.2026** (nur Designrichtung) |
 | F2 | Tokens (7 Schemes, DM Sans, Abstände, Radien, Fokus, Bewegung) freigeben | Token-Übersicht, Kontrastwerte inkl. VIS-02 (A-11) | **abgenommen am 19.12.2026 durch Owner** auf Grundlage `9d6dd588b106594a8dcf2a6dc571f0c9a3d1260c`; F2-AUD-01..03 erledigt, VIS-02/ACC-07 an App-Positionen bleiben verpflichtend offen (§3.4) |
-| F3 | Komponenten einzeln freigeben | Komponentenübersicht in der App | **P04-03 Theme-Mechanik am 20.12.2026 F3-teilabgenommen** (Grundlage `c2ea925`; F3-AUD-01..04, F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 nachzuverfolgen; Folgeauflagen F3-FOLLOW-01..03). **P04-04-Komponenten vorgelegt** ([P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md)); unabhängige Kontrolle und Owner-Abnahme der Komponenten ausstehend; P04-05+ gesperrt |
+| F3 | Komponenten einzeln freigeben | Komponentenübersicht in der App | **P04-03 Theme-Mechanik am 20.12.2026 F3-teilabgenommen** (Grundlage `c2ea925`; F3-AUD-01..04, F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 nachzuverfolgen; Folgeauflagen F3-FOLLOW-01..03). **P04-04-Komponenten am 20.12.2026 F3-abgenommen** (Grundlage `d1dd798`, Owner-Abnahme; PR #24 in `main` gemergt, Merge-Commit `10b7990`; Abnahme nur P04-04). **P04-05 am 20.12.2026 durch Owner freigegeben, umgesetzt und als Draft-PR vorgelegt** ([P04-05-Prüfbericht](../reports/phase-04/P04-05-PRUEFBERICHT.md)); F4-Abnahme ausstehend; P04-06+ gesperrt |
 | F4 | Rahmen, Navigation, Suche, Modulverwaltung, Detailseiten, Editoren, Studios, Serververwaltung, Accounts, System freigeben | Screenshot-Vergleich (S-01 bis S-06), Funktionsprüfungen | ausstehend |
 | F5 | Einbau in `apps/desktop` freigeben | P04-02 bis P04-09 geprüft | ausstehend |
 | F6 | Tray- und DPI-Prüfungen abnehmen (T-01, T-02) | Prüfprotokoll | ausstehend |
@@ -241,17 +243,61 @@ Erhalt aller offenen Prüfanforderungen).
 - **P04-04 vorgelegt:** [P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md),
   [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md),
   [`komponenten-checks.json`](../reports/phase-04/komponenten-checks.json),
-  Screenshots unter `reports/screenshots/komponenten/`; **unabhängige
-  Kontrolle und Owner-Abnahme der Komponenten ausstehend**. Die Änderungen
-  liegen lokal im Arbeitsbaum (kein Commit/PR/CI-Nachweis).
-- **P04-05 und sämtliche nachfolgenden Arbeitspakete bleiben bis zur
-gesonderten Owner-Freigabe gesperrt.**
+  Screenshots unter `reports/screenshots/komponenten/`; der damalige Vorlage-Stand
+  ist durch die nachfolgende unabhängige Gegenprüfung, die Owner-Abnahme und den
+  Merge abgeschlossen (siehe Nachtrag).
+- **Nachtrag 20.12.2026:** P04-04 wurde nach unabhängiger Gegenprüfung und
+  Nachbesserung am 20.12.2026 durch den Owner fachlich abgenommen (Grundlage
+  `d1dd798ed1bba6e50994181c69645db6a012add0`; [Owner-Abnahme](../reports/phase-04/P04-04-OWNER-ABNAHME.md))
+  und in `main` gemergt (Merge-Commit
+  `10b7990bb27459e856c3f4c1f35e3b94182a8ec7`). Die Abnahme gilt nur für
+  P04-04. P04-05 wurde anschließend gesondert durch den Owner freigegeben
+  (§3.6); **P04-06 und sämtliche nachfolgenden Arbeitspakete bleiben gesperrt.**
 - Weiterhin **verbindlich offen:** F3-FOLLOW-01/02, VIS-01 bis VIS-08 auf
   Komponenten-/App-Ebene, VIS-02/ACC-07 an späteren App-Positionen, T-01/T-02,
   echte Tauri-/WebView2-Prüfung, Screenreader ACC-10.
 - Keine Umsetzung der parallel entwickelten IAM-, Core-Engine- oder
   Modulkonzepte; keine produktiven Discord-Aktionen, Datenbankoptimierung,
   Legacy-Migration oder Änderungen an der produktiven FHCC-Installation.
+
+### 3.6 Freigabe und Vorlage P04-05 – StarryNight und Animationen (20.12.2026)
+
+Nach der Owner-Abnahme von P04-04 hat der Owner **P04-05 – StarryNight und
+Animationen** am 20.12.2026 ausdrücklich freigegeben und den vollständigen
+Agentenauftrag mit den bestehenden Owner-Entscheidungen A-01 bis A-11,
+Leistungsbudgets P-01 bis P-08, Sicherheitsanforderungen und Testmatrizen
+bestätigt.
+
+- **Grundlage:** Branch `feat/phase-04-p04-05-starrynight-animationen` vom
+  verifizierten `main`-Stand `45cfe6390f224dfc7db66a7a01f9c8af9a726e4e`.
+- **Umfang:** ausschließlich P04-05 (gekapselte StarryNight-Komponente,
+  Controller, Master-Formeln, Canvas/DPR/Resize, vier Twinkle-Ebenen, vier
+  WAAPI-Sternschnuppen, Pause bei verborgener/minimierter Oberfläche,
+  `prefers-reduced-motion`, deterministischer Testmodus, Prüfwerkzeuge und
+  Nachweise). Design-Master unverändert; keine eigenmächtigen visuellen
+  Animationsänderungen; ThemeProvider bleibt alleinige Autorität; keine zweite
+  Ablage.
+- **Nachweise:** [P04-05-Prüfbericht](../reports/phase-04/P04-05-PRUEFBERICHT.md),
+  [Master-Abdeckung](../reports/phase-04/P04-05-MASTER-ABDECKUNG.md),
+  [Zustandsmatrix](../reports/phase-04/P04-05-ZUSTANDSMATRIX.md),
+  [Testmatrix](../reports/phase-04/P04-05-TESTMATRIX.md),
+  [Bridge-Grenzen](../reports/phase-04/P04-05-BRIDGE-GRENZEN.md),
+  [Umfangsprüfung](../reports/phase-04/P04-05-UMFANGSAUDIT.md),
+  [Owner-Entscheidungen](../reports/phase-04/P04-05-OWNER-ENTSCHEIDUNGEN.md),
+  [`animation-budget.json`](../reports/phase-04/animation-budget.json),
+  [`starrynight-checks.json`](../reports/phase-04/starrynight-checks.json),
+  `reports/phase-04/P04-05-kontrastmessungen.json`,
+  `reports/phase-04/P04-05-screenshot-repro.json` und
+  `reports/screenshots/starrynight/`.
+- **Abgrenzung:** P04-05 ist als Draft-Pull-Request #25 zur unabhängigen Kontrolle
+  vorgelegt (<https://github.com/fallenangelsys/FHCC-5.0/pull/25>). **Keine Selbstabnahme, kein Merge nach `main`, keine Abnahme von
+  F4 und keine Freigabe von P04-06 oder späteren Arbeitspaketen.** Die native
+  Leistungsmessung besteht 11 von 21 Budgetprüfungen; überschritten bzw. nicht
+  erfüllt sind P-01 (CPU), P-04 (GPU), P-05 (Frame-P95), P-07 (Reduced-Motion-
+  CPU) und P-08 (native Minimierung pausiert nicht); P-02/P-03 sind nur
+  kurzfristig bestanden, der 1-h-Soak bleibt offen. Die Befunde sind im
+  Prüfbericht ausdrücklich benannt und nicht durch eigenmächtige visuelle
+  Änderungen verdeckt; **F4 ist auf dieser Grundlage nicht abnahmefähig.**
 
 ## 4. Arbeitspakete
 
@@ -261,8 +307,8 @@ gesonderten Owner-Freigabe gesperrt.**
 | P04-01 | Planprüfung und Freigabe F0 | unabhängige Prüfung dieses Plans; Owner entscheidet F0 und A-01 bis A-11; Auflagen AUD-01 bis AUD-05 vorbereiten; unabhängige Kontrolle bestätigt F0-Erfüllung | Freigabevermerk | **abgeschlossen** – F0 am 19.12.2026 bestätigt, P04-02 freigegeben (§3.3) |
 | P04-02 | Design-Tokens aus dem Master | 7 StarryNight-Schemes (je 23 `--spice-*`, 29 `--fh-*`), DM Sans Regular/Bold inkl. Lizenzhinweis, Abstände, Radien, Schatten, Fokus, Bewegungsstufen; Kontrastprüfung an tatsächlich gerenderten Positionen in allen 7 Themes (A-11, VIS-01, VIS-02) | Token-Modul `packages/design-tokens`, Token-Matrix, Vorschau, Screenshots, Prüfbericht | **abgeschlossen; F2 am 19.12.2026 durch Owner abgenommen** (Grundlage `9d6dd58`; F2-AUD-01..03 erledigt, VIS-02/ACC-07 App-Ebene verpflichtend offen) |
 | P04-03 | Scheme- und Bewegungsmechanik | Theme-Auswahlfeld „Design“ mit 7 Schemes, Persistenz, CSS-Spiegelung/Fallback, „Animation an/aus“ inkl. **Persistenz gemäß A-05 Variante B** (dauerhaft speichern und nach Neustart wiederherstellen) über die bestehende Konfigurationsschicht mit Validierung (A-04), `prefers-reduced-motion`, Verhalten gemäß A-09 | Theme-Steuerung mit Tests (F-24, VIS-01) | **F3-Teilabnahme am 20.12.2026 erteilt** (Grundlage `c2ea925`; F3-AUD-01..04 und F3-NK-01/02 akzeptiert; Restrisiken R-01..R-03 nachzuverfolgen; Folgeauflagen F3-FOLLOW-01..03) ([P04-03-Prüfbericht](../reports/phase-04/P04-03-PRUEFBERICHT.md)) |
-| P04-04 | Komponentenbibliothek | Button (primär/sekundär/klein/Icon/Suche/Text), Eingabefelder, Auswahl, Schalter, Status-Chip, Pill, Favoritenstern, Karten, Kacheln, Kategorie-/Register-Schaltfläche, Flyout, Dialog, Toast, Hinweisbox, Leerzustand, Kennzahlen, Listen/Tabellen, Ansichtsumschalter, Datei-Upload | wiederverwendbare Komponenten inkl. Tests | **umgesetzt und vorgelegt; unabhängige Kontrolle und Owner-Abnahme der Komponenten ausstehend; P04-05+ gesperrt** ([P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md)) |
-| P04-05 | StarryNight und Animationen | Himmelverlauf, Canvas-Sterne (`ceil(w×h/4000)`, DPR), 4 Twinkle-Ebenen, Glows, 4 WAAPI-Sternschnuppen, Pause bei verborgenem Tab, ResizeObserver, Schalter, reduzierte Bewegung; Leistungsmessung nach §6; **deterministischer Testmodus AUD-02** (Seed, Animationen bei definierter Zeit eingefroren, keine Änderung am regulären Erscheinungsbild) für Screenshot-Vergleiche | Animationsbausteine, `reports/phase-04/animation-budget.json`, deterministischer Screenshot-Nachweis | Owner (F4) |
+| P04-04 | Komponentenbibliothek | Button (primär/sekundär/klein/Icon/Suche/Text), Eingabefelder, Auswahl, Schalter, Status-Chip, Pill, Favoritenstern, Karten, Kacheln, Kategorie-/Register-Schaltfläche, Flyout, Dialog, Toast, Hinweisbox, Leerzustand, Kennzahlen, Listen/Tabellen, Ansichtsumschalter, Datei-Upload | wiederverwendbare Komponenten inkl. Tests | **abgeschlossen; F3-Abnahme am 20.12.2026 durch Owner erteilt (Grundlage `d1dd798`), PR #24 in `main` gemergt (Merge-Commit `10b7990`)** ([P04-04-Prüfbericht](../reports/phase-04/P04-04-PRUEFBERICHT.md), [Komponentenmatrix](../reports/phase-04/KOMPONENTENMATRIX.md)) |
+| P04-05 | StarryNight und Animationen | Himmelverlauf, Canvas-Sterne (`ceil(w×h/4000)`, DPR), 4 Twinkle-Ebenen, Glows, 4 WAAPI-Sternschnuppen, Pause bei verborgenem Tab, ResizeObserver, Schalter, reduzierte Bewegung; Leistungsmessung nach §6; **deterministischer Testmodus AUD-02** (Seed, Animationen bei definierter Zeit eingefroren, keine Änderung am regulären Erscheinungsbild) für Screenshot-Vergleiche | Animationsbausteine, `reports/phase-04/animation-budget.json`, deterministischer Screenshot-Nachweis | **umgesetzt und als Draft-PR vorgelegt; unabhängige Kontrolle und F4-Abnahme ausstehend; P04-06+ gesperrt** ([P04-05-Prüfbericht](../reports/phase-04/P04-05-PRUEFBERICHT.md)) |
 | P04-06 | Rahmen, Navigation und Suche | Horizontale Kopfleiste mit Marke, 6 Hauptnavigationseinträge, 3 Flyouts (9/6/2 Einträge, Hover/Klick/Pfeiltaste/Escape/Schleier), Brotkrume, Kopfzeile „DESIGNVORSCHAU“ + „Suchen Strg K“, Fußzeile **mit dynamischer Version (AUD-03)**, Globalsuche (49 Ziele, max. 25 Treffer), Alt+1…Alt+5, Fokusführung, barrierefreier Skip-Link nach A-06 (ohne Änderung des regulären Erscheinungsbilds) | Navigationsrahmen mit Tests (VER-01 bis VER-05) | Owner (F4) |
 | P04-07 | Modulverwaltung, Favoriten und Detailseiten | Katalog (33 Module, Binding-Daten gemäß A-01, alle 521 Katalogfelder gemäß [Abdeckungsmatrix](../reports/phase-04/FELDABDECKUNGSMATRIX.md) berücksichtigen, Zusammenfassung 24/9, Kategorienleiste, Suche/Status/Sortierung, Karten-/Listenansicht), Favoriten (Fokus bleibt erhalten, Persistenz), 33 Detailseiten mit 105 Registern, 24 Beispielschaltern in 4 Modulen, Standardschalter, Entwurf/Speichern/Zurücksetzen über bestehende Konfigurationsschicht mit Validierung (A-04), Seitenkarten und Querverweise; **tatsächliche Modulstatus anzeigen, simulierte Zustände eindeutig kennzeichnen (A-02)** | Katalog, Favoriten und Detailansichten; Feldabdeckung 521/521 nachgewiesen | Owner (F4) |
 | P04-08 | Bot-Profil-Editor, Serververwaltung, Halo, Studios, Accounts, System | Bot-Profil (5 Register, 6 Assets, Validierung, Vorschau, Speichern), Serververwaltung (9 Register inkl. Aufbewahrung 1–3650), Halo-Testlabor (DE/EN, 100er-Limit, Offline-Antwort), Embed Studio (6 Vorlagen × DE/EN), Website Studio (100/75/45 %), Account-Verwaltung, System & Diagnose | Offline-Ansichten mit Tests | Owner (F4) |
@@ -401,7 +447,7 @@ Der vollständige Prüfplan mit IDs, Status und Nachweisen steht in
 | Responsive | R-01 bis R-06 | Master-Baseline bestanden; App offen |
 | Windows-DPI/Tray | D-01 bis D-04, T-01/T-02 | **nicht durchgeführt** |
 | Barrierefreiheit/Tastatur | ACC-01 bis ACC-12 | Grundprüfung bestanden; Screenreader nicht durchgeführt |
-| Leistungsbudget | P-01 bis P-08, `animation-budget.json` | **nicht durchgeführt** |
+| Leistungsbudget | P-01 bis P-08, `animation-budget.json` | **nativ gemessen (Release-EXE): 11/21 Prüfungen bestanden, 10 überschritten/nicht erfüllt** (P-01, P-04, P-05-p95, P-07-CPU, P-08-Minimierung; P-02/P-03 kurzfristig bestanden, 1-h-Soak offen; P-06-Teil bestanden) – offen ausgewiesen, keine eigenmächtige Vereinfachung (A-08) |
 | Sicherheit/Regression | SEC-01 bis SEC-12, `npm run verify:phase03`, CI | statische Master-Prüfung bestanden; App offen |
 
 ## 10. Technische Leitplanken und Risiken

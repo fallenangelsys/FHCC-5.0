@@ -4,6 +4,7 @@ import { App } from './App.js';
 import '@fhcc5/design-tokens/tokens.css';
 import './styles.css';
 import './components/ui-kit/ui-kit.css';
+import './components/starrynight/starrynight.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

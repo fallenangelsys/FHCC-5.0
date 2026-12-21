@@ -5,6 +5,7 @@
  * das Engine-Token, keine Ports und keine freien Shell-/SQL-Schnittstellen.
  */
 import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import { z } from 'zod';
 import {
   ConfigResponseSchema,
@@ -40,6 +41,17 @@ export const AppInfoSchema = z
   .strict();
 export type AppInfo = z.infer<typeof AppInfoSchema>;
 
+export const WindowActivitySchema = z
+  .object({
+    minimized: z.boolean(),
+    visible: z.boolean(),
+    focused: z.boolean(),
+    hidden: z.boolean(),
+  })
+  .strict();
+export type WindowActivity = z.infer<typeof WindowActivitySchema>;
+const WINDOW_STATE_EVENT = 'fhcc://window-state';
+
 export type InvokeFn = (command: string, args?: Record<string, unknown>) => Promise<unknown>;
 
 export interface DesktopApi {
@@ -52,6 +64,8 @@ export interface DesktopApi {
   saveConfig(request: ConfigUpdateRequest): Promise<ConfigDocument>;
   sendTestEvent(type: TestEventType): Promise<TestEventData>;
   stopTestEngine(confirm: string): Promise<ShutdownData>;
+  getWindowActivity(): Promise<WindowActivity>;
+  subscribeWindowActivity(listener: (activity: WindowActivity) => void): Promise<() => void>;
   windowMinimize(): Promise<void>;
   windowToggleMaximize(): Promise<boolean>;
   windowToggleFullscreen(): Promise<boolean>;
@@ -92,6 +106,16 @@ export function createDesktopApi(invokeFn: InvokeFn = invoke): DesktopApi {
 
   return {
     getAppInfo: () => call('app_info', undefined, (raw) => parseOrThrow(AppInfoSchema, raw, 'bridge')),
+
+    getWindowActivity: () => call('window_get_state', undefined, (raw) => parseOrThrow(WindowActivitySchema, raw, 'bridge')),
+
+    subscribeWindowActivity: async (listener) => {
+      const unlisten = await listen<unknown>(WINDOW_STATE_EVENT, (event) => {
+        const parsed = WindowActivitySchema.safeParse(event.payload);
+        if (parsed.success) listener(parsed.data);
+      });
+      return () => { unlisten(); };
+    },
 
     getStatus: () => call('engine_get_status', undefined, (raw) => parseOrThrow(StatusResponseSchema, raw, 'engine').data),
 

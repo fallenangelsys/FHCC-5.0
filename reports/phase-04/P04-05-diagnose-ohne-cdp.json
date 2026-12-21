@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-20T22:52:21.954Z",
+  "hostReducedMotion": true,
+  "note": "Diagnostische Prüfung, ob eine angehängte CDP-Verbindung oder Emulation die Last verursacht. Keine Produktänderung.",
+  "results": [
+    {
+      "name": "native-host-reduce-cdp-attached",
+      "state": {
+        "motion": "off",
+        "reduced": true,
+        "twinkle": [
+          "none:paused",
+          "none:paused",
+          "none:paused",
+          "none:paused"
+        ],
+        "anims": [],
+        "stars": "260"
+      },
+      "cpuMean": 0.8,
+      "cpuP95": 2.91,
+      "cpuMin": 0,
+      "cpuMax": 2.914,
+      "gpuMean": 0.09,
+      "gpuP95": 0.23,
+      "cpuSamples": [
+        1.406,
+        1.444,
+        0,
+        0,
+        2.914,
+        0,
+        0,
+        0,
+        1.471
+      ]
+    },
+    {
+      "name": "forced-twinkle-cdp-closed",
+      "cpuMean": 7.85,
+      "cpuP95": 12.82,
+      "cpuMin": 0,
+      "cpuMax": 12.821,
+      "gpuMean": 5.55,
+      "gpuP95": 7.29,
+      "cpuSamples": [
+        0,
+        5.703,
+        12.821,
+        11.657,
+        10.148,
+        4.32,
+        10.189,
+        10.056,
+        5.77
+      ]
+    },
+    {
+      "name": "tiny-waapi-cdp-closed",
+      "cpuMean": 8.61,
+      "cpuP95": 14.28,
+      "cpuMin": 5.766,
+      "cpuMax": 14.284,
+      "gpuMean": 1.57,
+      "gpuP95": 1.69,
+      "cpuSamples": [
+        11.314,
+        8.52,
+        7.217,
+        5.766,
+        7.251,
+        10.113,
+        5.794,
+        14.284,
+        7.217
+      ]
+    },
+    {
+      "name": "static-cdp-closed",
+      "cpuMean": 2.62,
+      "cpuP95": 7.3,
+      "cpuMin": 0,
+      "cpuMax": 7.302,
+      "gpuMean": 0.14,
+      "gpuP95": 0.29,
+      "cpuSamples": [
+        1.453,
+        0,
+        7.246,
+        7.302,
+        1.457,
+        0,
+        5.834,
+        1.468,
+        1.475,
+        0
+      ]
+    }
+  ]
+}

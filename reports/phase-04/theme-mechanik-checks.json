@@ -1,6 +1,6 @@
 {
   "schema": "fhcc5.p04-03.theme-mechanism-checks/v1",
-  "generatedAt": "2026-12-19T21:14:53.586Z",
+  "generatedAt": "2026-12-20T23:24:23.751Z",
   "master": {
     "path": "design/design-master/FHCC-DESIGN-ENTWURF-E-MODULE-VERWALTUNG.html",
     "expectedSha256": "44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d",
@@ -223,7 +223,7 @@
         "network": {
           "requestCount": 8,
           "hosts": [
-            "127.0.0.1:60393"
+            "127.0.0.1:57627"
           ],
           "external": []
         },
@@ -239,62 +239,62 @@
         {
           "scheme": "Base",
           "file": "reports/screenshots/theme-mechanik/base.png",
-          "bytes": 161423,
-          "sha256": "ef80d0cf7b73aef5831322eb8eb29dc7ef9aac16b4f64a7ed6fe53f39ee330ae"
+          "bytes": 179989,
+          "sha256": "7916b5df2b64cf41bd3e5bbad57fae87d60bfe11133485cd88d7a78b88413b94"
         },
         {
           "scheme": "Cotton-candy",
           "file": "reports/screenshots/theme-mechanik/cotton-candy.png",
-          "bytes": 159131,
-          "sha256": "da39a36adeb5aea2cd42be6b85d5f106a3f23536883159b24064f168b68a4d94"
+          "bytes": 174717,
+          "sha256": "378da46ece090849da3d2b0eaf4af717d31a2460f4ce5d1f36bbdfe401f2e55b"
         },
         {
           "scheme": "Forest",
           "file": "reports/screenshots/theme-mechanik/forest.png",
-          "bytes": 159740,
-          "sha256": "ce4bb6f9d5097e2784f2dc11beb2563f60c675ad11b2bead11b512dd9dd137d5"
+          "bytes": 180240,
+          "sha256": "b9b09674ab657fc37be73ef83120c957324c093879e10e6339d44c4747c5936d"
         },
         {
           "scheme": "Galaxy",
           "file": "reports/screenshots/theme-mechanik/galaxy.png",
-          "bytes": 155185,
-          "sha256": "399224c1df65808db68e91900d736082f664e0f22dbb5a194c496c6f8bf5c6d7"
+          "bytes": 170509,
+          "sha256": "503a16e553aaf8e11ccab13921eee5287bdc6ed29da90ff97c09ce4310ea43a9"
         },
         {
           "scheme": "Orange",
           "file": "reports/screenshots/theme-mechanik/orange.png",
-          "bytes": 155417,
-          "sha256": "e14dd3ca2e16abcc78f24ec96fc6477b5dcad62a54eddd35c6abf0fa73146408"
+          "bytes": 169583,
+          "sha256": "502c8f659f3e3623e09d4b52296d49036573e6b51f2be19c44772c24ee1fa2c3"
         },
         {
           "scheme": "Sky",
           "file": "reports/screenshots/theme-mechanik/sky.png",
-          "bytes": 159774,
-          "sha256": "677f387f7c900aff4ce113d6479b296941c66f88c90e6328c728a9d4ea414471"
+          "bytes": 176961,
+          "sha256": "2b1e21bfd1729e8642cfa35558e2870af9a4a2b58f616a52919c3817700befc9"
         },
         {
           "scheme": "Sunrise",
           "file": "reports/screenshots/theme-mechanik/sunrise.png",
-          "bytes": 155818,
-          "sha256": "25e4232a4c4f9730bfec4856f0e1e7bd77a2dbe7607054ce6d23b774e8169a4d"
+          "bytes": 171378,
+          "sha256": "4d81b923d2ae935773a2e1f12e9cf7ba29fd56bd1a22a2f4bfb7d430a637f851"
         },
         {
           "scheme": "Forest (Einstellungsseite)",
           "file": "reports/screenshots/theme-mechanik/einstellungen-forest.png",
-          "bytes": 149610,
-          "sha256": "b5355adc6a5488b73861271954b9d34016ec4a7de55b6baa996d33b80df99817"
+          "bytes": 164539,
+          "sha256": "d233e6f6fc3efc89c891543dbdf6d3ebb44d8be33b33a89e69a707fb7ecc8930"
         },
         {
           "scheme": "Forest (Offline-Anzeige)",
           "file": "reports/screenshots/theme-mechanik/offline.png",
-          "bytes": 135798,
-          "sha256": "610076243139e07ba348cb7b03077eefb59a9744ab6b004f4dda47671162f40e"
+          "bytes": 146489,
+          "sha256": "622f4c2fc44656ed147668200fcd76078067aef5245eff29da4dd47acc7ff2c8"
         },
         {
           "scheme": "Forest (Ladeanzeige/Neuvalidierung)",
           "file": "reports/screenshots/theme-mechanik/loading.png",
-          "bytes": 162555,
-          "sha256": "0796ffb540fc20856150b1165be870329d576d9fe4085fec1c6401c0d93ec117"
+          "bytes": 179611,
+          "sha256": "e89bb47301b3dd6f49ef393f94c234b2bc555ef1f3dc6e1173fcbfea3a4202a9"
         }
       ]
     },
@@ -1123,80 +1123,80 @@
           "file": "reports/screenshots/theme-mechanik/base.png",
           "width": 1440,
           "height": 900,
-          "bytes": 161423,
-          "sha256": "ef80d0cf7b73aef5831322eb8eb29dc7ef9aac16b4f64a7ed6fe53f39ee330ae"
+          "bytes": 179989,
+          "sha256": "7916b5df2b64cf41bd3e5bbad57fae87d60bfe11133485cd88d7a78b88413b94"
         },
         {
           "scheme": "Cotton-candy",
           "file": "reports/screenshots/theme-mechanik/cotton-candy.png",
           "width": 1440,
           "height": 900,
-          "bytes": 159131,
-          "sha256": "da39a36adeb5aea2cd42be6b85d5f106a3f23536883159b24064f168b68a4d94"
+          "bytes": 174717,
+          "sha256": "378da46ece090849da3d2b0eaf4af717d31a2460f4ce5d1f36bbdfe401f2e55b"
         },
         {
           "scheme": "Forest",
           "file": "reports/screenshots/theme-mechanik/forest.png",
           "width": 1440,
           "height": 900,
-          "bytes": 159740,
-          "sha256": "ce4bb6f9d5097e2784f2dc11beb2563f60c675ad11b2bead11b512dd9dd137d5"
+          "bytes": 180240,
+          "sha256": "b9b09674ab657fc37be73ef83120c957324c093879e10e6339d44c4747c5936d"
         },
         {
           "scheme": "Galaxy",
           "file": "reports/screenshots/theme-mechanik/galaxy.png",
           "width": 1440,
           "height": 900,
-          "bytes": 155185,
-          "sha256": "399224c1df65808db68e91900d736082f664e0f22dbb5a194c496c6f8bf5c6d7"
+          "bytes": 170509,
+          "sha256": "503a16e553aaf8e11ccab13921eee5287bdc6ed29da90ff97c09ce4310ea43a9"
         },
         {
           "scheme": "Orange",
           "file": "reports/screenshots/theme-mechanik/orange.png",
           "width": 1440,
           "height": 900,
-          "bytes": 155417,
-          "sha256": "e14dd3ca2e16abcc78f24ec96fc6477b5dcad62a54eddd35c6abf0fa73146408"
+          "bytes": 169583,
+          "sha256": "502c8f659f3e3623e09d4b52296d49036573e6b51f2be19c44772c24ee1fa2c3"
         },
         {
           "scheme": "Sky",
           "file": "reports/screenshots/theme-mechanik/sky.png",
           "width": 1440,
           "height": 900,
-          "bytes": 159774,
-          "sha256": "677f387f7c900aff4ce113d6479b296941c66f88c90e6328c728a9d4ea414471"
+          "bytes": 176961,
+          "sha256": "2b1e21bfd1729e8642cfa35558e2870af9a4a2b58f616a52919c3817700befc9"
         },
         {
           "scheme": "Sunrise",
           "file": "reports/screenshots/theme-mechanik/sunrise.png",
           "width": 1440,
           "height": 900,
-          "bytes": 155818,
-          "sha256": "25e4232a4c4f9730bfec4856f0e1e7bd77a2dbe7607054ce6d23b774e8169a4d"
+          "bytes": 171378,
+          "sha256": "4d81b923d2ae935773a2e1f12e9cf7ba29fd56bd1a22a2f4bfb7d430a637f851"
         },
         {
           "scheme": "Forest (Einstellungsseite)",
           "file": "reports/screenshots/theme-mechanik/einstellungen-forest.png",
           "width": 1440,
           "height": 900,
-          "bytes": 149610,
-          "sha256": "b5355adc6a5488b73861271954b9d34016ec4a7de55b6baa996d33b80df99817"
+          "bytes": 164539,
+          "sha256": "d233e6f6fc3efc89c891543dbdf6d3ebb44d8be33b33a89e69a707fb7ecc8930"
         },
         {
           "scheme": "Forest (Offline-Anzeige)",
           "file": "reports/screenshots/theme-mechanik/offline.png",
           "width": 1440,
           "height": 900,
-          "bytes": 135798,
-          "sha256": "610076243139e07ba348cb7b03077eefb59a9744ab6b004f4dda47671162f40e"
+          "bytes": 146489,
+          "sha256": "622f4c2fc44656ed147668200fcd76078067aef5245eff29da4dd47acc7ff2c8"
         },
         {
           "scheme": "Forest (Ladeanzeige/Neuvalidierung)",
           "file": "reports/screenshots/theme-mechanik/loading.png",
           "width": 1440,
           "height": 900,
-          "bytes": 162555,
-          "sha256": "0796ffb540fc20856150b1165be870329d576d9fe4085fec1c6401c0d93ec117"
+          "bytes": 179611,
+          "sha256": "e89bb47301b3dd6f49ef393f94c234b2bc555ef1f3dc6e1173fcbfea3a4202a9"
         }
       ],
       "motion": {
@@ -1255,7 +1255,7 @@
       "network": {
         "requestCount": 8,
         "hosts": [
-          "127.0.0.1:60393"
+          "127.0.0.1:57627"
         ],
         "external": []
       },

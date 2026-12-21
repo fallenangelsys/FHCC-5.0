@@ -1,0 +1,687 @@
+{
+  "schema": "fhcc5.p04-05.dateimanifest.v1",
+  "generatedAt": "2026-12-21T03:07:51.311Z",
+  "repository": "FHCC-5.0 (verifizierter Arbeitsordner)",
+  "branch": "feat/phase-04-p04-05-starrynight-animationen",
+  "baseCommit": "45cfe6390f224dfc7db66a7a01f9c8af9a726e4e",
+  "scope": "P04-05 StarryNight und Animationen einschließlich Nachbesserungsauftrag 01, P04-04-Statuskorrektur und Nachweisen",
+  "patch": {
+    "path": "reports/phase-04/P04-05-GIT-DIFF.patch",
+    "bytes": 2913404,
+    "sha256": "77dd222e2907214b2c15b9198f63a6512ec1e2986aec6b6866f4682f51fe3488",
+    "note": "Text-Patch aller Änderungen gegenüber 45cfe63 inklusive neuer Textdateien; Binärdateien (PNG) sind als Git-Binary-Diff-Marker enthalten; Manifest und Patch selbst sind ausgenommen."
+  },
+  "manifestSelfExcluded": true,
+  "manifest": {
+    "path": "reports/phase-04/P04-05-DATEIMANIFEST.json",
+    "note": "Dieses Manifest ist nicht in der eigenen Dateiliste und nicht im Patch enthalten."
+  },
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "status": "modified",
+      "bytes": 45784,
+      "sha256": "ce3e77fc0240dcfee897be77e7b9d3f1d71784233afe29c94f247a2c102f3948"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "bytes": 24234,
+      "sha256": "d765e6c1d40e5448f9d185a5e4be1346d96e7ef440d81f5a869084e1b590a919"
+    },
+    {
+      "path": "apps/desktop/src-tauri/src/lib.rs",
+      "status": "modified",
+      "bytes": 25017,
+      "sha256": "7e5e7fbe21b9e59d77d468167493d78ae59e68311534cc8e5c3becb6d60e3155"
+    },
+    {
+      "path": "apps/desktop/src/App.tsx",
+      "status": "modified",
+      "bytes": 4622,
+      "sha256": "8e310f70ca02a6a7ed7219cccf4fdf60d156950cfb674bdb9523da4d13295784"
+    },
+    {
+      "path": "apps/desktop/src/StarryNight.test.tsx",
+      "status": "added",
+      "bytes": 28282,
+      "sha256": "c37f7cca5809798c63e04cc5ba752c6c6e0cd082f1020c4f56f4a98b170ed97d"
+    },
+    {
+      "path": "apps/desktop/src/api/desktop.test.ts",
+      "status": "modified",
+      "bytes": 3232,
+      "sha256": "0e0393e4536a747b6cabefe189f02f1cd4d78041d0894ccc2cd361e2f8b06def"
+    },
+    {
+      "path": "apps/desktop/src/api/desktop.ts",
+      "status": "modified",
+      "bytes": 7333,
+      "sha256": "44ec9bcb03797a56d8f4b01c627c0ef829a28000d112a6b2fcfb297d1aa9013a"
+    },
+    {
+      "path": "apps/desktop/src/components/starrynight/StarryNight.tsx",
+      "status": "added",
+      "bytes": 3420,
+      "sha256": "7743fc34ea9b31bf5eb68d3aa36b4d9c352d53326b0e271197be45bd01d01715"
+    },
+    {
+      "path": "apps/desktop/src/components/starrynight/controller.ts",
+      "status": "added",
+      "bytes": 14365,
+      "sha256": "0b3521fe176686822f7d2911a31abc9cea105dc322a7f8aa15b3ef783e137905"
+    },
+    {
+      "path": "apps/desktop/src/components/starrynight/model.ts",
+      "status": "added",
+      "bytes": 3837,
+      "sha256": "498f04438f6dff575019b24ef1858cde3850151c6bbe5536ccdbaad311d64f4f"
+    },
+    {
+      "path": "apps/desktop/src/components/starrynight/starrynight.css",
+      "status": "added",
+      "bytes": 2345,
+      "sha256": "3e4d0f73519cd6508ada839d5ba0818d0ee26ad0a23a295c6ff459181b548e0a"
+    },
+    {
+      "path": "apps/desktop/src/main.tsx",
+      "status": "modified",
+      "bytes": 540,
+      "sha256": "1b77b740679bbb1a32af586bdaf23ecf258ea96d5e3834a9ced8a4511e8b1914"
+    },
+    {
+      "path": "apps/desktop/src/styles.css",
+      "status": "modified",
+      "bytes": 8855,
+      "sha256": "2771b27638eed5125c451f3663587dab83c91075996e8132c3fece7316aaff15"
+    },
+    {
+      "path": "apps/desktop/src/test/mockApi.ts",
+      "status": "modified",
+      "bytes": 4326,
+      "sha256": "bd909d5c0a1df56a99831e4d532b073394feaa15eca2a6ffd0b236abcbc12e9f"
+    },
+    {
+      "path": "docs/FHCC-5.0-OFFENE-PUNKTE.md",
+      "status": "modified",
+      "bytes": 27705,
+      "sha256": "e29200cbc7f8847e598b41185cb3e98a0cdf63f0fcc72232a30ee801b172d55d"
+    },
+    {
+      "path": "docs/FHCC-5.0-PHASE-04-PLAN.md",
+      "status": "modified",
+      "bytes": 47323,
+      "sha256": "ace493a15f48c7d720c828ab8af24d4835ef192f5c858f841aec9227f40a5c23"
+    },
+    {
+      "path": "docs/FHCC-5.0-PHASE-04-PRUEFPLAN.md",
+      "status": "modified",
+      "bytes": 48788,
+      "sha256": "978f9299113493bef8746f322fb25006e28f60512bd6c6cb4d28bcd46c454dc2"
+    },
+    {
+      "path": "docs/architecture/FRONTEND.md",
+      "status": "modified",
+      "bytes": 19684,
+      "sha256": "28aa8a2a4108b9562889edbb66418d1e0c31a78aff5405ab8ac09cb68af5eacc"
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "bytes": 2930,
+      "sha256": "78f0eaba3fff3ba52e072cd5f6be69ffe1e81c27552de773a72fb3e45fc98022"
+    },
+    {
+      "path": "reports/phase-04/P04-04-kontrastmessungen.json",
+      "status": "modified",
+      "bytes": 697475,
+      "sha256": "f12474abbfa4f4fb639e100c752e83367d75c53e14f08ea2934d8ade9c9e81c1"
+    },
+    {
+      "path": "reports/phase-04/P04-05-BRIDGE-GRENZEN.md",
+      "status": "added",
+      "bytes": 10031,
+      "sha256": "5700374de414909b2f8e4160ab4d0cd3f8418bd7680805e040e9746317106c99"
+    },
+    {
+      "path": "reports/phase-04/P04-05-MASTER-ABDECKUNG.md",
+      "status": "added",
+      "bytes": 7909,
+      "sha256": "157562aa321b5d0e931d93f7de654feeed19e04db767eb2343a215e92c04b25e"
+    },
+    {
+      "path": "reports/phase-04/P04-05-NACHLESSERUNG-01.md",
+      "status": "added",
+      "bytes": 49371,
+      "sha256": "8d3d393c1694212797d202170f29cdde1c7f2b370fd279d05daa39fe04794208"
+    },
+    {
+      "path": "reports/phase-04/P04-05-OWNER-ENTSCHEIDUNGEN.md",
+      "status": "added",
+      "bytes": 5790,
+      "sha256": "e4d9c46b9f1c15efe53ecfd50b0eb426b0233e2b5497757b4b3363bb7be27fdb"
+    },
+    {
+      "path": "reports/phase-04/P04-05-PRUEFBERICHT.md",
+      "status": "added",
+      "bytes": 25183,
+      "sha256": "0ec2bd001209670f7e5453576a9756122eeccb75b29995634caf4cc09947ac4b"
+    },
+    {
+      "path": "reports/phase-04/P04-05-TESTMATRIX.md",
+      "status": "added",
+      "bytes": 8439,
+      "sha256": "f71b5173faa4aa4cee85618f5ad97b69669fc96c68b82e4c52f0712e76c7cefa"
+    },
+    {
+      "path": "reports/phase-04/P04-05-UMFANGSAUDIT.md",
+      "status": "added",
+      "bytes": 9112,
+      "sha256": "a717a198eead0933edcd809282398e1c113abe9ce95f67b3949ff69079855dd2"
+    },
+    {
+      "path": "reports/phase-04/P04-05-ZUSTANDSMATRIX.md",
+      "status": "added",
+      "bytes": 8103,
+      "sha256": "c73ca0275e5ba203b9a7c6aad030b092056fff649ef9d9b72ce2bb9217e18eea"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-canvasglow.json",
+      "status": "added",
+      "bytes": 1403,
+      "sha256": "1d5ce8b2d4fe886211dd91dd69699a36b7bfa93ee842ec0f60f2026a8a936935"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-cssvarianten.json",
+      "status": "added",
+      "bytes": 3546,
+      "sha256": "f1f13be4c589b5febb2b02638cb758bdc0c5b181c6603cfb9134aa4c33117c93"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-isolation.json",
+      "status": "added",
+      "bytes": 6634,
+      "sha256": "52b8fa2af24fed85cad6e1f3fc32002e4954396b3b2074cc549b90fb7733d6f3"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-meteore.json",
+      "status": "added",
+      "bytes": 1650,
+      "sha256": "90c796b3e5cc48464c319192738c670258327744b472a470a2967164241f4771"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-ohne-cdp.json",
+      "status": "added",
+      "bytes": 1871,
+      "sha256": "9457cc72a58e7280532f93850756cb1627b8fc5dae422a166a37d4d057b8b8ed"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-perglow.json",
+      "status": "added",
+      "bytes": 2112,
+      "sha256": "b02b482db0a305a6443a52c3b8b74473b7412a890d1e94a64f42b5a420968af7"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-schichten.json",
+      "status": "added",
+      "bytes": 4489,
+      "sha256": "cf916cb227fa724217556a16f89e6ddec94c2bc2d911de4dc25f18d2c5e7a3c3"
+    },
+    {
+      "path": "reports/phase-04/P04-05-diagnose-umgebung.json",
+      "status": "added",
+      "bytes": 17366,
+      "sha256": "8b04f1074943c1b506441e76899327c20ddc8a32899a958d3c5bb8b299bea0fa"
+    },
+    {
+      "path": "reports/phase-04/P04-05-kontrastmessungen.json",
+      "status": "added",
+      "bytes": 166469,
+      "sha256": "c6429ecadb59d7c2b6b6f9aa8e11955014f0d82dce9e4014cf70151bba707d51"
+    },
+    {
+      "path": "reports/phase-04/P04-05-screenshot-repro.json",
+      "status": "added",
+      "bytes": 3666,
+      "sha256": "66ca33c5d3a6e1a6952abe4836a7000c17742fed4897f09994e54a66ad6ed53f"
+    },
+    {
+      "path": "reports/phase-04/P04-05-vorher-animation-budget.json",
+      "status": "added",
+      "bytes": 245198,
+      "sha256": "927abf6a8ea998425eae5ebf8c0ae88c5598544362704db3f7d7be8877ae53c6"
+    },
+    {
+      "path": "reports/phase-04/animation-budget.json",
+      "status": "added",
+      "bytes": 1793939,
+      "sha256": "4b4daaa4f690220f6822639d73fd1874333603d735f460c87352bb23d3a91eeb"
+    },
+    {
+      "path": "reports/phase-04/komponenten-checks.json",
+      "status": "modified",
+      "bytes": 108181,
+      "sha256": "5f9ea5f9811bfcce948b47033726e3fdcd4fc65fa3fc51ec1b2007858c5696c6"
+    },
+    {
+      "path": "reports/phase-04/starrynight-checks.json",
+      "status": "added",
+      "bytes": 78413,
+      "sha256": "ab8e8e8040a55b0d9bbb8e12a041b81c0cd5772e139f431ddbed87c60257d23e"
+    },
+    {
+      "path": "reports/phase-04/theme-mechanik-checks.json",
+      "status": "modified",
+      "bytes": 46102,
+      "sha256": "84bc7b1dcd4fedf5e10dcbd9f58f62acf072743ec77eba085210c5126478f98a"
+    },
+    {
+      "path": "reports/screenshots/komponenten/base.png",
+      "status": "modified",
+      "bytes": 463581,
+      "sha256": "34dcb855d37045140b96ebe8ec98f15f575d42cc6243421ea44001943ae4ba9e"
+    },
+    {
+      "path": "reports/screenshots/komponenten/cotton-candy.png",
+      "status": "modified",
+      "bytes": 460228,
+      "sha256": "f62a9854f53b7193a39be3e1059109a8845a12cd19809f0e95f6d667f972f89f"
+    },
+    {
+      "path": "reports/screenshots/komponenten/dialog-base.png",
+      "status": "modified",
+      "bytes": 75954,
+      "sha256": "133aa3b780f97c24431034127a32fd8f6bfdba6ace79422efa7817c1c68cee0a"
+    },
+    {
+      "path": "reports/screenshots/komponenten/flyout-base.png",
+      "status": "modified",
+      "bytes": 103736,
+      "sha256": "544bf1eba7a49b12207c22a3a4bc9cbd54631afa75fdfe42b2afc82574f3e8b9"
+    },
+    {
+      "path": "reports/screenshots/komponenten/forest.png",
+      "status": "modified",
+      "bytes": 457946,
+      "sha256": "996565fc6002fa696deae96a5890cff1aecdce7fcdaeeecb4d2a3fb48cd17a1a"
+    },
+    {
+      "path": "reports/screenshots/komponenten/galaxy.png",
+      "status": "modified",
+      "bytes": 456971,
+      "sha256": "e5f8ad1a462f7cc774b3809747d4b174ac9f97681c3fe2fb47d6b7dd567df63c"
+    },
+    {
+      "path": "reports/screenshots/komponenten/manifest.json",
+      "status": "modified",
+      "bytes": 5038,
+      "sha256": "64a230f8eec29a28a648df4761709c09e735c0704db0fd741a4893b2b518cc19"
+    },
+    {
+      "path": "reports/screenshots/komponenten/orange.png",
+      "status": "modified",
+      "bytes": 453890,
+      "sha256": "a62bb772c62347b5985f04647196d556cd32db3e1612b33cd811b8ce45504619"
+    },
+    {
+      "path": "reports/screenshots/komponenten/sky.png",
+      "status": "modified",
+      "bytes": 470953,
+      "sha256": "9c0a96d5527a2277bbd9e761dab3635a0bc3628d050c6d0e07335eacf88500a2"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-disabled-base.png",
+      "status": "modified",
+      "bytes": 24184,
+      "sha256": "a03428a3d4805a4c35dac2d190a60e10b49dd719a1ee77e90f55f73cfbaf1cb9"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-empty-base.png",
+      "status": "modified",
+      "bytes": 11130,
+      "sha256": "8c6d868608fa54914a0e5e71be12203748157300a43dadc4724feedeef362938"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-error-base.png",
+      "status": "modified",
+      "bytes": 28404,
+      "sha256": "5063888094956c4654745ccfc3573a2fdb17303c76d3cee7e244399e4b1f583c"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-focus-upload-base.png",
+      "status": "modified",
+      "bytes": 20636,
+      "sha256": "897f3dd72b3c2132e4f0c5347ba03ff46d240fdbb185fa7e625da34b3249f9c0"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-hover-base.png",
+      "status": "modified",
+      "bytes": 24656,
+      "sha256": "e67770ae17d4921803e674952b616dca52ecdb56805f16e946e991c494820d41"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-loading-base.png",
+      "status": "modified",
+      "bytes": 23821,
+      "sha256": "f859e2df75e9282da2f64c18262591ad7e777ee32f9075f4874d361f802e5756"
+    },
+    {
+      "path": "reports/screenshots/komponenten/state-toast-base.png",
+      "status": "modified",
+      "bytes": 17321,
+      "sha256": "9c64a8d4de9e9c6647003b872276a40944c48be6ef302502108ec1d96446e486"
+    },
+    {
+      "path": "reports/screenshots/komponenten/sunrise.png",
+      "status": "modified",
+      "bytes": 461679,
+      "sha256": "66846f13eb6669ec6757eb19431ed7525a95e3924d65a389fdb9153beb22e146"
+    },
+    {
+      "path": "reports/screenshots/starrynight/01-base-1440x900.png",
+      "status": "added",
+      "bytes": 184082,
+      "sha256": "aee12772f74ae1a2739c4367f486554881533ec6902def16666ee02a600c4201"
+    },
+    {
+      "path": "reports/screenshots/starrynight/02-cotton-candy-1440x900.png",
+      "status": "added",
+      "bytes": 178013,
+      "sha256": "f068d8856380501e70806c4b7befb67691a433c6f124523e96b60e0dd320d3fe"
+    },
+    {
+      "path": "reports/screenshots/starrynight/03-forest-1440x900.png",
+      "status": "added",
+      "bytes": 184608,
+      "sha256": "d3988daa9dfd99d34076061f9474cd7f7813d6ec81aab4262cf85a75b9fc00ee"
+    },
+    {
+      "path": "reports/screenshots/starrynight/04-galaxy-1440x900.png",
+      "status": "added",
+      "bytes": 176138,
+      "sha256": "7f4f0ea8c5b81dc5b2c088724172177de29e9cc476e67c3ce1086c527a654c90"
+    },
+    {
+      "path": "reports/screenshots/starrynight/05-orange-1440x900.png",
+      "status": "added",
+      "bytes": 175423,
+      "sha256": "35b484395e324192ea6a69d121866e5d7784b85cc6f8f8428f05c4b9fc9b5a76"
+    },
+    {
+      "path": "reports/screenshots/starrynight/06-sky-1440x900.png",
+      "status": "added",
+      "bytes": 182670,
+      "sha256": "138e9be53980067f665fdef821ef2805f30b717443dbd3fcc3fbd650ba26430a"
+    },
+    {
+      "path": "reports/screenshots/starrynight/07-sunrise-1440x900.png",
+      "status": "added",
+      "bytes": 176940,
+      "sha256": "9345aa8b1fe54e4373a31b4f57628fcc8a93b37eba0f8e861530b0223047cf28"
+    },
+    {
+      "path": "reports/screenshots/starrynight/08-base-animation-aus-1440x900.png",
+      "status": "added",
+      "bytes": 181967,
+      "sha256": "739a45083f95492d32601dec884f3661493afaa460c13bfb15936369ff4c262c"
+    },
+    {
+      "path": "reports/screenshots/starrynight/09-base-reduziert-1440x900.png",
+      "status": "added",
+      "bytes": 175788,
+      "sha256": "6076f493319406f7b84a1c5cdd529dd804dac72ba6c59559009b3f0aa310ca0f"
+    },
+    {
+      "path": "reports/screenshots/starrynight/10-base-1280x820.png",
+      "status": "added",
+      "bytes": 155419,
+      "sha256": "5ab51ebd903bf9847e4d1c01bfd026f7e477b0dcdc54426314588670afd625a2"
+    },
+    {
+      "path": "reports/screenshots/starrynight/11-base-940x740.png",
+      "status": "added",
+      "bytes": 124127,
+      "sha256": "2258fe303ebb9938a0657cf06ba0e9bc16269c3c73cf1389f89d8108244349fb"
+    },
+    {
+      "path": "reports/screenshots/starrynight/12-base-600x900.png",
+      "status": "added",
+      "bytes": 86221,
+      "sha256": "228ae97ee02eed4a265b40e932baf29fd177c92b6ba4a93a6f5aec52547b4450"
+    },
+    {
+      "path": "reports/screenshots/starrynight/13-base-390x844.png",
+      "status": "added",
+      "bytes": 75128,
+      "sha256": "be2b8ee31f99ccf04984235f33f1dcd9c2432492fff36c07530a870db49cd116"
+    },
+    {
+      "path": "reports/screenshots/starrynight/index.html",
+      "status": "added",
+      "bytes": 7819,
+      "sha256": "c83b0eef30fb994efda905a501edc231fd5e6b74ed491acd449afcd5695d7aa2"
+    },
+    {
+      "path": "reports/screenshots/starrynight/manifest.json",
+      "status": "added",
+      "bytes": 34408,
+      "sha256": "6f2809f976f9fae046b82a3ce6ecb45f5f09cf66e7eb39cde855aa4ff5aa74d3"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-1280x820.png",
+      "status": "added",
+      "bytes": 39973,
+      "sha256": "a915203a4962324618d9c19823ce12281faaac37dca755b91d980b72962d073e"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-1440x900.png",
+      "status": "added",
+      "bytes": 55697,
+      "sha256": "4893aebc31547ea8c57545ea781a9e2ea7d21892fa0dd7238dbc1700d8c31220"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-390x844.png",
+      "status": "added",
+      "bytes": 17198,
+      "sha256": "9bd3d256df5b123c49e5e442937b24581d71dde4f80b489dc9f9759fb3061041"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-600x900.png",
+      "status": "added",
+      "bytes": 27124,
+      "sha256": "760f9634632015ac3c7bb60418ab5c051ae395aae7efd13fd064ecafc34ed273"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-base-940x740.png",
+      "status": "added",
+      "bytes": 32610,
+      "sha256": "a0024f25f7e83f73088a46a080d33006806caecd317740ac74c9161f1a1f9635"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-cotton-candy-1440x900.png",
+      "status": "added",
+      "bytes": 49877,
+      "sha256": "c6a8c47539411fc1e54f606983fc4c51176df68acb1cff8d510e4f8dc4adbeb0"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-forest-1440x900.png",
+      "status": "added",
+      "bytes": 55708,
+      "sha256": "f7beb2b5717cc155f87de69cf1b4975e9cca344a069bb9e33e03e6b9259a80ee"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-galaxy-1440x900.png",
+      "status": "added",
+      "bytes": 57298,
+      "sha256": "fc91fffc467d6ed5125f4624c3dab7d73ca0732e8457a9fd7e7d50141928f521"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-orange-1440x900.png",
+      "status": "added",
+      "bytes": 55866,
+      "sha256": "60341e001e46278347279688805ab200dee1b5b1cf158d3141c9e68021fb1b55"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-sky-1440x900.png",
+      "status": "added",
+      "bytes": 54297,
+      "sha256": "103955f5a2c821a1990f33f6d922a1acaecda7a3b4742f51ea552fa72e023dc0"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-app-sky-sunrise-1440x900.png",
+      "status": "added",
+      "bytes": 49328,
+      "sha256": "9a648cd48779db8e6a1f8bb4edaedfd4a752fd0dea67fc7df022b4ef1972d6b0"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-1280x820.png",
+      "status": "added",
+      "bytes": 39973,
+      "sha256": "a915203a4962324618d9c19823ce12281faaac37dca755b91d980b72962d073e"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-1440x900.png",
+      "status": "added",
+      "bytes": 55697,
+      "sha256": "4893aebc31547ea8c57545ea781a9e2ea7d21892fa0dd7238dbc1700d8c31220"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-390x844.png",
+      "status": "added",
+      "bytes": 17198,
+      "sha256": "9bd3d256df5b123c49e5e442937b24581d71dde4f80b489dc9f9759fb3061041"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-600x900.png",
+      "status": "added",
+      "bytes": 27124,
+      "sha256": "760f9634632015ac3c7bb60418ab5c051ae395aae7efd13fd064ecafc34ed273"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-base-940x740.png",
+      "status": "added",
+      "bytes": 32610,
+      "sha256": "a0024f25f7e83f73088a46a080d33006806caecd317740ac74c9161f1a1f9635"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-cotton-candy-1440x900.png",
+      "status": "added",
+      "bytes": 49877,
+      "sha256": "c6a8c47539411fc1e54f606983fc4c51176df68acb1cff8d510e4f8dc4adbeb0"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-forest-1440x900.png",
+      "status": "added",
+      "bytes": 55708,
+      "sha256": "f7beb2b5717cc155f87de69cf1b4975e9cca344a069bb9e33e03e6b9259a80ee"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-galaxy-1440x900.png",
+      "status": "added",
+      "bytes": 57298,
+      "sha256": "fc91fffc467d6ed5125f4624c3dab7d73ca0732e8457a9fd7e7d50141928f521"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-orange-1440x900.png",
+      "status": "added",
+      "bytes": 55866,
+      "sha256": "60341e001e46278347279688805ab200dee1b5b1cf158d3141c9e68021fb1b55"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-sky-1440x900.png",
+      "status": "added",
+      "bytes": 54297,
+      "sha256": "103955f5a2c821a1990f33f6d922a1acaecda7a3b4742f51ea552fa72e023dc0"
+    },
+    {
+      "path": "reports/screenshots/starrynight/vergleich-master-sky-sunrise-1440x900.png",
+      "status": "added",
+      "bytes": 49328,
+      "sha256": "9a648cd48779db8e6a1f8bb4edaedfd4a752fd0dea67fc7df022b4ef1972d6b0"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/base.png",
+      "status": "modified",
+      "bytes": 179989,
+      "sha256": "7916b5df2b64cf41bd3e5bbad57fae87d60bfe11133485cd88d7a78b88413b94"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/cotton-candy.png",
+      "status": "modified",
+      "bytes": 174717,
+      "sha256": "378da46ece090849da3d2b0eaf4af717d31a2460f4ce5d1f36bbdfe401f2e55b"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/einstellungen-forest.png",
+      "status": "modified",
+      "bytes": 164539,
+      "sha256": "d233e6f6fc3efc89c891543dbdf6d3ebb44d8be33b33a89e69a707fb7ecc8930"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/forest.png",
+      "status": "modified",
+      "bytes": 180240,
+      "sha256": "b9b09674ab657fc37be73ef83120c957324c093879e10e6339d44c4747c5936d"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/galaxy.png",
+      "status": "modified",
+      "bytes": 170509,
+      "sha256": "503a16e553aaf8e11ccab13921eee5287bdc6ed29da90ff97c09ce4310ea43a9"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/loading.png",
+      "status": "modified",
+      "bytes": 179611,
+      "sha256": "e89bb47301b3dd6f49ef393f94c234b2bc555ef1f3dc6e1173fcbfea3a4202a9"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/manifest.json",
+      "status": "modified",
+      "bytes": 2862,
+      "sha256": "1655d26e0118e5a8de2eabb9b599f63b8bc1cfad4f3342f22792e4924617b617"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/offline.png",
+      "status": "modified",
+      "bytes": 146489,
+      "sha256": "622f4c2fc44656ed147668200fcd76078067aef5245eff29da4dd47acc7ff2c8"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/orange.png",
+      "status": "modified",
+      "bytes": 169583,
+      "sha256": "502c8f659f3e3623e09d4b52296d49036573e6b51f2be19c44772c24ee1fa2c3"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/sky.png",
+      "status": "modified",
+      "bytes": 176961,
+      "sha256": "2b1e21bfd1729e8642cfa35558e2870af9a4a2b58f616a52919c3817700befc9"
+    },
+    {
+      "path": "reports/screenshots/theme-mechanik/sunrise.png",
+      "status": "modified",
+      "bytes": 171378,
+      "sha256": "4d81b923d2ae935773a2e1f12e9cf7ba29fd56bd1a22a2f4bfb7d430a637f851"
+    },
+    {
+      "path": "scripts/check-starrynight.mjs",
+      "status": "added",
+      "bytes": 61040,
+      "sha256": "d001affdc65f6a2e8a00eaeaafe5850a3d1433e92fc65652593cbd5075d9f069"
+    },
+    {
+      "path": "scripts/measure-animation-budget.mjs",
+      "status": "added",
+      "bytes": 58168,
+      "sha256": "a1d7b539caf3f7d4baa5cce55f291a142603d424d310538c8d4f0a39895935ac"
+    },
+    {
+      "path": "scripts/measure-animation-window.ps1",
+      "status": "added",
+      "bytes": 9798,
+      "sha256": "c6ae2d9f81bb2ffe30fe6629fc5b93d4bab4aeb252c35389d6ff223b9ad1a131"
+    }
+  ]
+}

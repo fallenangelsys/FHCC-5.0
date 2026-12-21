@@ -1,0 +1,114 @@
+{
+  "schema": "fhcc5.p04-05.screenshot-repro/v1",
+  "generatedAt": "2026-12-20T23:22:25.943Z",
+  "deterministic": {
+    "mode": "deterministic-visual-test",
+    "seed": 20261219,
+    "prng": "Mulberry32 (Math.random vor App-Start im Prüflauf überschrieben)",
+    "frozenAtMs": 1250,
+    "freezeMethod": "CSS-Übergänge deaktiviert; alle Animationen via getAnimations() pausiert und auf 1250 ms gesetzt",
+    "regularAppearanceUnchanged": true,
+    "duplicateCaptures": {
+      "Base": {
+        "firstSha256": "aee12772f74ae1a2739c4367f486554881533ec6902def16666ee02a600c4201",
+        "rerunSha256": "aee12772f74ae1a2739c4367f486554881533ec6902def16666ee02a600c4201",
+        "identical": true
+      },
+      "Orange": {
+        "firstSha256": "35b484395e324192ea6a69d121866e5d7784b85cc6f8f8428f05c4b9fc9b5a76",
+        "rerunSha256": "35b484395e324192ea6a69d121866e5d7784b85cc6f8f8428f05c4b9fc9b5a76",
+        "identical": true
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "label": "sky-base-1440x900",
+      "appFile": "vergleich-app-sky-base-1440x900.png",
+      "masterFile": "vergleich-master-sky-base-1440x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-cotton-candy-1440x900",
+      "appFile": "vergleich-app-sky-cotton-candy-1440x900.png",
+      "masterFile": "vergleich-master-sky-cotton-candy-1440x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-forest-1440x900",
+      "appFile": "vergleich-app-sky-forest-1440x900.png",
+      "masterFile": "vergleich-master-sky-forest-1440x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-galaxy-1440x900",
+      "appFile": "vergleich-app-sky-galaxy-1440x900.png",
+      "masterFile": "vergleich-master-sky-galaxy-1440x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-orange-1440x900",
+      "appFile": "vergleich-app-sky-orange-1440x900.png",
+      "masterFile": "vergleich-master-sky-orange-1440x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-sky-1440x900",
+      "appFile": "vergleich-app-sky-sky-1440x900.png",
+      "masterFile": "vergleich-master-sky-sky-1440x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-sunrise-1440x900",
+      "appFile": "vergleich-app-sky-sunrise-1440x900.png",
+      "masterFile": "vergleich-master-sky-sunrise-1440x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-base-1280x820",
+      "appFile": "vergleich-app-sky-base-1280x820.png",
+      "masterFile": "vergleich-master-sky-base-1280x820.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-base-940x740",
+      "appFile": "vergleich-app-sky-base-940x740.png",
+      "masterFile": "vergleich-master-sky-base-940x740.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-base-600x900",
+      "appFile": "vergleich-app-sky-base-600x900.png",
+      "masterFile": "vergleich-master-sky-base-600x900.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    },
+    {
+      "label": "sky-base-390x844",
+      "appFile": "vergleich-app-sky-base-390x844.png",
+      "masterFile": "vergleich-master-sky-base-390x844.png",
+      "differingPixels": 0,
+      "overallPercent": 0,
+      "pass": true
+    }
+  ]
+}

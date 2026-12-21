@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-20T23:07:43.551Z",
+  "hostReducedMotion": true,
+  "note": "Diagnostische Isolation mit geschlossener CDP-Verbindung während der Messung; erzwungene Inline-Styles nur zur Diagnose, keine Produktänderung.",
+  "results": [
+    {
+      "name": "static",
+      "state": {
+        "name": "static",
+        "anims": 0
+      },
+      "cpuMean": 0.63,
+      "cpuP95": 2.84,
+      "cpuMin": 0,
+      "cpuMax": 2.839,
+      "gpuMean": 0.12,
+      "gpuP95": 0.28,
+      "cpuSamples": [
+        2.839,
+        0,
+        0,
+        0,
+        0,
+        1.429,
+        1.443,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "waapi",
+      "state": {
+        "name": "waapi",
+        "anims": [
+          "running:5000:0:shootingstar diag-meteor",
+          "running:5000:1200:shootingstar diag-meteor",
+          "running:5000:2400:shootingstar diag-meteor",
+          "running:5000:3600:shootingstar diag-meteor"
+        ]
+      },
+      "cpuMean": 7.33,
+      "cpuP95": 21.63,
+      "cpuMin": 0,
+      "cpuMax": 21.631,
+      "gpuMean": 1.51,
+      "gpuP95": 3.98,
+      "cpuSamples": [
+        12.696,
+        5.607,
+        21.631,
+        10.168,
+        7.204,
+        2.932,
+        4.341,
+        0,
+        1.435
+      ]
+    },
+    {
+      "name": "css",
+      "state": {
+        "name": "css",
+        "anims": []
+      },
+      "cpuMean": 1.92,
+      "cpuP95": 10.04,
+      "cpuMin": 0,
+      "cpuMax": 10.042,
+      "gpuMean": 0.08,
+      "gpuP95": 0.22,
+      "cpuSamples": [
+        10.042,
+        0,
+        0,
+        0,
+        1.447,
+        0,
+        2.875,
+        0,
+        2.954
+      ]
+    }
+  ]
+}

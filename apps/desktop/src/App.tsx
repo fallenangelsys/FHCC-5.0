@@ -6,6 +6,7 @@ import { createDesktopApi, type DesktopApi } from './api/desktop.js';
 import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { WindowControls } from './components/WindowControls.js';
 import { ThemeControl } from './components/ThemeControl.js';
+import { StarryNight } from './components/starrynight/StarryNight.js';
 import { ThemeProvider } from './state/ThemeProvider.js';
 import { DashboardPage } from './pages/DashboardPage.js';
 import { ModuleDetailPage, ModulesPage } from './pages/ModulesPage.js';
@@ -46,7 +47,9 @@ function AppShell() {
 
   const versionLabel = appInfo.state === 'ready' ? `v${appInfo.data.appVersion}` : 'Version unbekannt';
   return (
-    <div className="app-shell">
+    <>
+      <StarryNight />
+      <div className="app-shell">
       <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
       <header className="app-header">
         <div className="brand-block">
@@ -87,7 +90,8 @@ function AppShell() {
         <span>FHCC 5.0 · Phase 03 · Technisches Fundament</span>
         <span>Keine produktive Nutzung · Lizenz nicht gewählt (UNLICENSED)</span>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }
 

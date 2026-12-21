@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-20T23:06:03.685Z",
+  "hostReducedMotion": true,
+  "note": "Diagnostische Isolation mit geschlossener CDP-Verbindung während der Messung; erzwungene Inline-Styles nur zur Diagnose, keine Produktänderung.",
+  "results": [
+    {
+      "name": "control-twinkle",
+      "state": {
+        "name": "control-twinkle",
+        "tw": [
+          "twinkle1:11",
+          "twinkle2:10",
+          "twinkle3:13",
+          "twinkle4:5"
+        ],
+        "canvases": 0,
+        "glows": 39
+      },
+      "cpuMean": 8.16,
+      "cpuP95": 11.45,
+      "cpuMin": 4.286,
+      "cpuMax": 11.452,
+      "gpuMean": 4.95,
+      "gpuP95": 6.37,
+      "cpuSamples": [
+        8.598,
+        4.286,
+        8.655,
+        10.065,
+        8.664,
+        10.144,
+        5.8,
+        11.452,
+        5.789
+      ]
+    },
+    {
+      "name": "canvas-glows",
+      "state": {
+        "name": "canvas-glows",
+        "tw": [
+          "twinkle1:1",
+          "twinkle2:1",
+          "twinkle3:1",
+          "twinkle4:1"
+        ],
+        "canvases": 4,
+        "glows": 0
+      },
+      "cpuMean": 7.58,
+      "cpuP95": 11.83,
+      "cpuMin": 4.307,
+      "cpuMax": 11.826,
+      "gpuMean": 4.71,
+      "gpuP95": 6.14,
+      "cpuSamples": [
+        4.322,
+        4.307,
+        7.249,
+        10.113,
+        5.794,
+        4.418,
+        11.826,
+        10.164,
+        10.05
+      ]
+    }
+  ]
+}

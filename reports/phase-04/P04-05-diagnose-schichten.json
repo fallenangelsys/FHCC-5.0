@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-12-20T23:01:02.499Z",
+  "hostReducedMotion": true,
+  "note": "Diagnostische Isolation mit geschlossener CDP-Verbindung während der Messung; erzwungene Inline-Styles nur zur Diagnose, keine Produktänderung.",
+  "results": [
+    {
+      "name": "four-empty-anim",
+      "state": {
+        "name": "four-empty-anim",
+        "tw": [
+          "block:twinkle1:auto:0",
+          "block:twinkle2:auto:0",
+          "block:twinkle3:auto:0",
+          "block:twinkle4:auto:0"
+        ],
+        "anims": [
+          "running:starrynight-twinkle starrynight-twinkle-1",
+          "running:starrynight-twinkle starrynight-twinkle-2",
+          "running:starrynight-twinkle starrynight-twinkle-3",
+          "running:starrynight-twinkle starrynight-twinkle-4"
+        ],
+        "glows": 0
+      },
+      "cpuMean": 3.2,
+      "cpuP95": 5.92,
+      "cpuMin": 0,
+      "cpuMax": 5.915,
+      "gpuMean": 0.15,
+      "gpuP95": 0.3,
+      "cpuSamples": [
+        1.439,
+        0,
+        5.776,
+        5.83,
+        1.458,
+        1.473,
+        5.915,
+        4.356,
+        5.802,
+        0
+      ]
+    },
+    {
+      "name": "one-empty-anim",
+      "state": {
+        "name": "one-empty-anim",
+        "tw": [
+          "block:twinkle1:auto:0",
+          "none:none:auto:0",
+          "none:none:auto:0",
+          "none:none:auto:0"
+        ],
+        "anims": [
+          "running:starrynight-twinkle starrynight-twinkle-1"
+        ],
+        "glows": 0
+      },
+      "cpuMean": 2.73,
+      "cpuP95": 7.19,
+      "cpuMin": 0,
+      "cpuMax": 7.191,
+      "gpuMean": 0.1,
+      "gpuP95": 0.31,
+      "cpuSamples": [
+        4.372,
+        7.191,
+        1.436,
+        0,
+        2.897,
+        2.91,
+        2.887,
+        1.458,
+        1.442
+      ]
+    },
+    {
+      "name": "four-empty-static",
+      "state": {
+        "name": "four-empty-static",
+        "tw": [
+          "block:none:auto:0",
+          "block:none:auto:0",
+          "block:none:auto:0",
+          "block:none:auto:0"
+        ],
+        "anims": [],
+        "glows": 0
+      },
+      "cpuMean": 0.87,
+      "cpuP95": 4.3,
+      "cpuMin": 0,
+      "cpuMax": 4.302,
+      "gpuMean": 0.09,
+      "gpuP95": 0.28,
+      "cpuSamples": [
+        4.302,
+        0,
+        1.455,
+        0,
+        1.465,
+        0,
+        1.463,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "one-normal-anim",
+      "state": {
+        "name": "one-normal-anim",
+        "tw": [
+          "block:twinkle1:auto:0",
+          "none:none:auto:0",
+          "none:none:auto:0",
+          "none:none:auto:0"
+        ],
+        "anims": [
+          "running:starrynight-twinkle starrynight-twinkle-1"
+        ],
+        "glows": 0
+      },
+      "cpuMean": 4.17,
+      "cpuP95": 8.73,
+      "cpuMin": 0,
+      "cpuMax": 8.726,
+      "gpuMean": 0.06,
+      "gpuP95": 0.23,
+      "cpuSamples": [
+        7.199,
+        4.346,
+        8.726,
+        4.283,
+        2.942,
+        0,
+        1.439,
+        1.429,
+        7.162
+      ]
+    },
+    {
+      "name": "four-normal-anim",
+      "state": {
+        "name": "four-normal-anim",
+        "tw": [
+          "block:twinkle1:auto:0",
+          "block:twinkle2:auto:0",
+          "block:twinkle3:auto:0",
+          "block:twinkle4:auto:0"
+        ],
+        "anims": [
+          "running:starrynight-twinkle starrynight-twinkle-1",
+          "running:starrynight-twinkle starrynight-twinkle-2",
+          "running:starrynight-twinkle starrynight-twinkle-3",
+          "running:starrynight-twinkle starrynight-twinkle-4"
+        ],
+        "glows": 0
+      },
+      "cpuMean": 2.17,
+      "cpuP95": 7.21,
+      "cpuMin": 0,
+      "cpuMax": 7.212,
+      "gpuMean": 0.07,
+      "gpuP95": 0.23,
+      "cpuSamples": [
+        1.458,
+        2.869,
+        4.377,
+        1.467,
+        0,
+        1.451,
+        0,
+        0,
+        2.911,
+        7.212
+      ]
+    },
+    {
+      "name": "one-transform-anim",
+      "state": {
+        "name": "one-transform-anim",
+        "tw": [
+          "block:diagmove:auto:0",
+          "none:none:auto:0",
+          "none:none:auto:0",
+          "none:none:auto:0"
+        ],
+        "anims": [],
+        "glows": 0
+      },
+      "cpuMean": 0.8,
+      "cpuP95": 1.45,
+      "cpuMin": 0,
+      "cpuMax": 1.452,
+      "gpuMean": 0.04,
+      "gpuP95": 0.1,
+      "cpuSamples": [
+        1.441,
+        1.446,
+        0,
+        1.436,
+        0,
+        0,
+        1.452,
+        1.438,
+        0
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createDesktopApi, type InvokeFn } from './desktop.js';
+import { createDesktopApi, WindowActivitySchema, type InvokeFn } from './desktop.js';
 import { sampleConfig, sampleStatus } from '../test/mockApi.js';
 
 const envelope = (data: unknown, requestId = 'req-12345678') => ({ requestId, protocolVersion: 1, data });
@@ -38,6 +38,13 @@ describe('desktop API bridge', () => {
     const input = { general: { language: 'en' as const, minimizeToTray: true, startEngineWithUi: false as const }, modules: { enabledIds: [] }, appearance: { scheme: 'Galaxy' as const, motion: true } };
     await expect(api.saveConfig({ expectedRevision: 0, values: input })).rejects.toMatchObject({ code: 'ENGINE_BAD_RESPONSE' });
     expect(calls).toBe(1);
+  });
+
+  it('validates native window activity and rejects malformed payloads', async () => {
+    const activity = await createDesktopApi(async () => ({ minimized: false, visible: true, focused: false, hidden: false })).getWindowActivity();
+    expect(activity).toEqual({ minimized: false, visible: true, focused: false, hidden: false });
+    expect(() => WindowActivitySchema.parse({ minimized: true, visible: true })).toThrow();
+    await expect(createDesktopApi(async () => ({ minimized: true, visible: 'yes' })).getWindowActivity()).rejects.toMatchObject({ code: 'ENGINE_BAD_RESPONSE' });
   });
 
   it('rejects invalid test events and missing shutdown confirmations before invoking Rust', async () => {
