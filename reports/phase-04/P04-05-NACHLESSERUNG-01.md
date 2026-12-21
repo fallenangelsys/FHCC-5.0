@@ -479,20 +479,29 @@ unbrauchbare/irreführende Zwischenläufe wurden entfernt.
 
 ## 8. Commit, PR und CI
 
-- **Code-/Messstand:** Die Produkt-, Skript- und Nachweisänderungen werden
-  auf dem bestehenden Branch `feat/phase-04-p04-05-starrynight-animationen`
-  als Nachbesserungs-Commit festgehalten; der frühere PR-Kopf `597f4dd…` und
-  der Draft-Status von PR #25 bleiben erhalten (kein Force-Push).
-  Der endgültige Commit-Hash des geprüften Stands und der CI-Status werden im
-  Draft-PR #25 und in der Abschlussantwort ausgewiesen; eine
-  Dokumentations-/CI-Nachbesserung kann als Folgeschritt folgen.
+- **Code-/Messstand (Commit A):** `6fbb2d1e8d09a524dc6434654f9dbcf867103fa9`
+  („feat(phase-04): P04-05 Nachbesserung 01 (Variante B) umsetzen“) auf dem
+  bestehenden Branch `feat/phase-04-p04-05-starrynight-animationen`; der
+  frühere PR-Kopf `597f4dd…` und der Draft-Status von PR #25 bleiben erhalten
+  (kein Force-Push). Der Commit enthält Produktcode, Tests, Messskripte,
+  Rohdaten und Berichte.
+- **CI-Lauf zu Commit A:** Die beiden Workflow-Läufe (`push` 50718203909,
+  `pull_request` 50718210588) liefen am 21.12.2026. Der Doku-Job
+  („Syntax, JSON, Lint, Doku, …“) schlug fehl, weil
+  `P04-05-DATEIMANIFEST.json` und `P04-05-GIT-DIFF.patch` in Commit A noch
+  nicht versioniert waren und `check:docs` die Verweise darauf als tote Links
+  meldete (lokal vorhanden, in CI nicht). Ursache und Behebung: Commit B legt
+  Manifest und Patch im Repository ab und dokumentiert Commit A sowie den
+  CI-Status; die übrigen Prüfungen des Jobs (Syntax/JSON/Lint/Tests) waren
+  lokal bestanden. Secret-Scan war erfolgreich; Tauri-Job siehe PR/CI.
+- **Dokumentations-Commit (Commit B):** Ergänzt diesen Abschnitt um
+  Commit A und den CI-Status, aktualisiert Manifest/Patch und committet
+  beides; das endgültige CI-Ergebnis für den finalen Head wird zusätzlich in
+  PR #25 und in der Abschlussantwort ausgewiesen. Grüne CI allein ist keine
+  Abnahme.
 - **Draft-PR #25:** <https://github.com/fallenangelsys/FHCC-5.0/pull/25>
   bleibt `open`/`draft`; kein Merge, kein Auto-Merge, keine Änderung an
   `main`, keine F4-Freigabe.
-- **GitHub Actions:** Für den finalen geprüften Head werden die bestehenden
-  Workflows (Syntax/JSON/Lint/Doku/Tests, Secret-Scan, Tauri/Rust/Release)
-  geprüft; das Ergebnis wird nach dem Push in PR #25 nachgetragen. Grüne CI
-  allein ist keine Abnahme.
 
 ## 9. Prüftabelle SN-REV01–12 und P-01–08
 
