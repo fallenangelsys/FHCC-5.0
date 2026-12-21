@@ -58,7 +58,14 @@ beeinflusst keine Fokus- oder Dialogregeln.
 - F3-FOLLOW-01/02, VIS-01..VIS-08/S-01..S-06/ACC-01..ACC-12/F-01..F-24/
   R-01..R-06/T-01/T-02/SEC-10 und die offenen Leistungsnachweise bleiben
   erhalten.
-- Die native Messung überschreitet mehrere Leistungsbudgets (P-01, P-04,
+- **Nachbesserung 01 (20.12.2026):** Der Owner hat den vorgelegten Stand nicht
+  abgenommen und **Variante B** freigegeben: technische Ursachenanalyse und
+  visuell gleichwertige Leistungsoptimierung unter vollständiger Beibehaltung
+  des Design-Masters; keine eigenmächtige visuelle Vereinfachung, keine
+  Abschwächung der Budgets P-01..P-08, kein Merge, keine Selbstabnahme, keine
+  F4-Freigabe, P04-06+ gesperrt. Umsetzung und Ergebnisse stehen im
+  [Nachbesserungsbericht](P04-05-NACHLESSERUNG-01.md).
+- Die ursprüngliche native Messung überschreitet mehrere Leistungsbudgets (P-01, P-04,
   P-05-p95, P-07-CPU) und zeigt einen funktionalen Minimierungsbefund (P-08:
   WebView2 meldet bei minimiertem Fenster `document.hidden=false`, Animation
   lief weiter). Eine Vereinfachung oder sonstige visuelle Animationsänderung

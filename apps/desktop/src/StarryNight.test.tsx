@@ -313,6 +313,40 @@ describe('P04-05 StarryNight – Controller, Lebenszyklus und Fehlerzustände', 
     controller.destroy();
   });
 
+  it('SN-REV02: nativer Fensterzustand pausiert unabhängig von document.hidden und ist idempotent', () => {
+    const { root, canvas } = createRoot(1440, 900, 1);
+    const controller = createController(root, canvas, true);
+    controller.start();
+    expect(root.dataset.nativeWindowHidden).toBe('false');
+    expect(root.dataset.skyPaused).toBe('false');
+    expect(root.dataset.meteorState).toBe('active');
+
+    // Minimiert/verborgen bei weiterhin document.hidden=false.
+    controller.setNativeWindowHidden(true);
+    expect(root.dataset.nativeWindowHidden).toBe('true');
+    expect(root.dataset.skyPaused).toBe('true');
+    expect(root.dataset.meteorState).toBe('paused');
+    expect(animations.every((a) => a.pause.mock.calls.length === 1)).toBe(true);
+    // Doppelte Meldung erzeugt keine zusätzliche Aktion.
+    controller.setNativeWindowHidden(true);
+    expect(animations.every((a) => a.pause.mock.calls.length === 1)).toBe(true);
+
+    // Wiederherstellung nimmt die bestehenden Ketten wieder auf.
+    controller.setNativeWindowHidden(false);
+    expect(root.dataset.skyPaused).toBe('false');
+    expect(root.dataset.meteorState).toBe('active');
+    expect(animations.every((a) => a.play.mock.calls.length === 2)).toBe(true);
+    expect(animateMock).toHaveBeenCalledTimes(4);
+
+    // Schnelle Zustandswechsel: letzter Zustand gewinnt.
+    controller.setNativeWindowHidden(true);
+    controller.setNativeWindowHidden(false);
+    controller.setNativeWindowHidden(true);
+    expect(root.dataset.skyPaused).toBe('true');
+    expect(root.dataset.meteorState).toBe('paused');
+    controller.destroy();
+  });
+
   it('ANIM-16: schnelle Größenänderungen werden entprellt; 0-Abmessungen und DPI-Wechsel sind sicher', () => {
     vi.useFakeTimers();
     const { root, canvas } = createRoot(1280, 820, 1);
@@ -483,6 +517,63 @@ describe('P04-05 StarryNight – Controller, Lebenszyklus und Fehlerzustände', 
     unmount();
     await waitFor(() => expect(document.querySelector('.sky')).toBeNull());
     expect(document.querySelectorAll('.shootingstar')).toHaveLength(0);
+    if (originalClientWidth) Object.defineProperty(HTMLElement.prototype, 'clientWidth', originalClientWidth);
+    else Reflect.deleteProperty(HTMLElement.prototype, 'clientWidth');
+    if (originalClientHeight) Object.defineProperty(HTMLElement.prototype, 'clientHeight', originalClientHeight);
+    else Reflect.deleteProperty(HTMLElement.prototype, 'clientHeight');
+  });
+
+  it('SN-REV01/02: genau ein nativer Fenster-Listener unter StrictMode; Initialzustand und Cleanup vollständig', async () => {
+    const listeners = new Set<(activity: { minimized: boolean; visible: boolean; focused: boolean; hidden: boolean }) => void>();
+    const subscribe = vi.fn(async (listener: (activity: { minimized: boolean; visible: boolean; focused: boolean; hidden: boolean }) => void) => {
+      listeners.add(listener);
+      return () => { listeners.delete(listener); };
+    });
+    const getWindowActivity = vi.fn(async () => ({ minimized: true, visible: true, focused: false, hidden: true }));
+    const api = createMockApi({
+      getConfig: async () => sampleConfig(0, sampleValues({ appearance: { scheme: 'Base', motion: true } })),
+      getWindowActivity,
+      subscribeWindowActivity: subscribe,
+    });
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <StrictMode>
+        <ApiContext.Provider value={{ api }}>
+          <EngineProvider api={api} pollIntervalMs={60_000} maxPollIntervalMs={60_000}>
+            <MemoryRouter initialEntries={['/']}>{children}</MemoryRouter>
+          </EngineProvider>
+        </ApiContext.Provider>
+      </StrictMode>
+    );
+    const originalClientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+    const originalClientHeight = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientHeight');
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get() { return (this as HTMLElement).classList?.contains('sky') ? window.innerWidth : 0; } });
+    Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, get() { return (this as HTMLElement).classList?.contains('sky') ? window.innerHeight : 0; } });
+    const { unmount } = render(<AppContent />, { wrapper });
+    const sky = await waitFor(() => {
+      const node = document.querySelector('.sky');
+      expect(node).toBeTruthy();
+      return node as HTMLElement;
+    });
+    await waitFor(() => expect(listeners.size).toBe(1));
+    // Initialzustand kommt aus der nativen Abfrage und pausiert den Hintergrund.
+    await waitFor(() => expect(sky.dataset.nativeWindowHidden).toBe('true'));
+    expect(sky.dataset.skyPaused).toBe('true');
+    expect(sky.dataset.meteorState).toBe('paused');
+    expect(subscribe).toHaveBeenCalled();
+    // Fokusverlust allein (focused=false, visible=true, minimized=false) pausiert nicht.
+    for (const listener of listeners) listener({ minimized: false, visible: true, focused: false, hidden: false });
+    expect(sky.dataset.nativeWindowHidden).toBe('false');
+    expect(sky.dataset.skyPaused).toBe('false');
+    expect(sky.dataset.meteorState).toBe('active');
+    // Schnelle Wechsel: letzter nativer Zustand gewinnt.
+    for (const listener of listeners) listener({ minimized: false, visible: false, focused: false, hidden: true });
+    for (const listener of listeners) listener({ minimized: false, visible: true, focused: true, hidden: false });
+    for (const listener of listeners) listener({ minimized: true, visible: true, focused: false, hidden: true });
+    expect(sky.dataset.skyPaused).toBe('true');
+    expect(sky.dataset.meteorState).toBe('paused');
+    unmount();
+    await waitFor(() => expect(listeners.size).toBe(0));
+    expect(document.querySelector('.sky')).toBeNull();
     if (originalClientWidth) Object.defineProperty(HTMLElement.prototype, 'clientWidth', originalClientWidth);
     else Reflect.deleteProperty(HTMLElement.prototype, 'clientWidth');
     if (originalClientHeight) Object.defineProperty(HTMLElement.prototype, 'clientHeight', originalClientHeight);

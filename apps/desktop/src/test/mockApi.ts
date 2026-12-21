@@ -92,6 +92,8 @@ export function createMockApi(overrides: Partial<DesktopApi> = {}): DesktopApi {
       if (confirm !== 'STOP_TEST_ENGINE') throw { code: 'SHUTDOWN_CONFIRMATION_REQUIRED', message: 'Bestätigung fehlt' };
       return { stopping: true };
     },
+    getWindowActivity: async () => ({ minimized: false, visible: true, focused: true, hidden: false }),
+    subscribeWindowActivity: async () => () => undefined,
     windowMinimize: async () => undefined,
     windowToggleMaximize: async () => true,
     windowToggleFullscreen: async () => true,

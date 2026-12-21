@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-12-20T23:04:47.931Z",
+  "hostReducedMotion": true,
+  "note": "Diagnostische Isolation mit geschlossener CDP-Verbindung während der Messung; erzwungene Inline-Styles nur zur Diagnose, keine Produktänderung.",
+  "results": [
+    {
+      "name": "tw-original",
+      "state": {
+        "name": "tw-original",
+        "sky": "strict:none",
+        "tw": [
+          "sky:twinkle1:opacity:none",
+          "sky:twinkle2:opacity:none",
+          "sky:twinkle3:opacity:none",
+          "sky:twinkle4:opacity:none"
+        ],
+        "anims": 4
+      },
+      "cpuMean": 9.72,
+      "cpuP95": 15.87,
+      "cpuMin": 4.293,
+      "cpuMax": 15.866,
+      "gpuMean": 4.65,
+      "gpuP95": 6.18,
+      "cpuSamples": [
+        14.428,
+        11.385,
+        7.066,
+        4.293,
+        5.696,
+        8.654,
+        7.222,
+        12.892,
+        15.866
+      ]
+    },
+    {
+      "name": "tw-contain-none",
+      "state": {
+        "name": "tw-contain-none",
+        "sky": "none:none",
+        "tw": [
+          "sky:twinkle1:opacity:none",
+          "sky:twinkle2:opacity:none",
+          "sky:twinkle3:opacity:none",
+          "sky:twinkle4:opacity:none"
+        ],
+        "anims": 4
+      },
+      "cpuMean": 8.1,
+      "cpuP95": 15.57,
+      "cpuMin": 4.3,
+      "cpuMax": 15.575,
+      "gpuMean": 5.04,
+      "gpuP95": 6.41,
+      "cpuSamples": [
+        4.342,
+        7.126,
+        7.161,
+        15.575,
+        4.3,
+        5.778,
+        14.371,
+        5.713,
+        8.523
+      ]
+    },
+    {
+      "name": "tw-layer-transform",
+      "state": {
+        "name": "tw-layer-transform",
+        "sky": "strict:none",
+        "tw": [
+          "sky:twinkle1:opacity:matrix(1, 0, 0, 1, 0, 0)",
+          "sky:twinkle2:opacity:matrix(1, 0, 0, 1, 0, 0)",
+          "sky:twinkle3:opacity:matrix(1, 0, 0, 1, 0, 0)",
+          "sky:twinkle4:opacity:matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        "anims": 4
+      },
+      "cpuMean": 9.27,
+      "cpuP95": 15.88,
+      "cpuMin": 0,
+      "cpuMax": 15.875,
+      "gpuMean": 5.02,
+      "gpuP95": 6.44,
+      "cpuSamples": [
+        12.998,
+        7.099,
+        11.455,
+        10.117,
+        15.875,
+        0,
+        5.739,
+        8.607,
+        11.573
+      ]
+    },
+    {
+      "name": "tw-moved-shell",
+      "state": {
+        "name": "tw-moved-shell",
+        "sky": "strict:none",
+        "tw": [
+          ":twinkle1:opacity:none",
+          ":twinkle2:opacity:none",
+          ":twinkle3:opacity:none",
+          ":twinkle4:opacity:none"
+        ],
+        "anims": 4
+      },
+      "cpuMean": 8.3,
+      "cpuP95": 14.34,
+      "cpuMin": 2.899,
+      "cpuMax": 14.339,
+      "gpuMean": 5.08,
+      "gpuP95": 6.47,
+      "cpuSamples": [
+        10.044,
+        8.516,
+        10.018,
+        7.265,
+        7.199,
+        2.899,
+        4.344,
+        14.339,
+        10.116
+      ]
+    },
+    {
+      "name": "tw-sky-transform",
+      "state": {
+        "name": "tw-sky-transform",
+        "sky": "strict:matrix(1, 0, 0, 1, 0, 0)",
+        "tw": [
+          "sky:twinkle1:opacity:none",
+          "sky:twinkle2:opacity:none",
+          "sky:twinkle3:opacity:none",
+          "sky:twinkle4:opacity:none"
+        ],
+        "anims": 4
+      },
+      "cpuMean": 10.25,
+      "cpuP95": 17.29,
+      "cpuMin": 1.464,
+      "cpuMax": 17.288,
+      "gpuMean": 4.88,
+      "gpuP95": 6.36,
+      "cpuSamples": [
+        5.771,
+        17.182,
+        5.681,
+        14.366,
+        17.288,
+        1.464,
+        7.313,
+        10.145,
+        13.077
+      ]
+    }
+  ]
+}

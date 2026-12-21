@@ -9,7 +9,10 @@
  * minimiert. CPU/RAM/GPU werden aus dem Prozessbaum (Tauri + WebView2)
  * gelesen; Bildrate und Theme-Reaktionszeit über die WebView2-Debug-Schnittstelle.
  *
- * Aufruf: node scripts/measure-animation-budget.mjs [--quick]
+ * Aufruf: node scripts/measure-animation-budget.mjs [--quick] [--soak-minutes=N]
+ *   QUICK: 1 kurzer Lauf je Modus, kein Reduced/Hidden/Soak.
+ *   Standard: 3 × 60 s an, 3 × 60 s aus, 60 s native Reduced Motion ohne
+ *   Emulation, 60 s minimiert, 60 s nach Wiederherstellung, 1-h-Soak.
  * Ausgabe: reports/phase-04/animation-budget.json
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -26,12 +29,21 @@ const ENGINE = join(ROOT, 'apps', 'engine', 'dist', 'main.js');
 const OUT = join(ROOT, 'reports', 'phase-04', 'animation-budget.json');
 const RUN_TAG = 'fhcc5-p04-05-animation-budget';
 const QUICK = process.argv.includes('--quick');
-const RUNS = QUICK ? 1 : 3;
-const WARMUP_MS = QUICK ? 2000 : 10000;
-const WINDOW_MS = QUICK ? 3000 : 60000;
-const FPS_MS = QUICK ? 1000 : 5000;
+const argNumber = (name, fallback) => {
+  const arg = process.argv.find((a) => a.startsWith(`--${name}=`));
+  if (!arg) return fallback;
+  const value = Number(arg.split('=')[1]);
+  return Number.isFinite(value) ? value : fallback;
+};
+const RUNS = QUICK ? 1 : Math.max(1, Math.trunc(argNumber('runs', 3)));
+const WARMUP_MS = QUICK ? 2000 : Math.max(0, Math.trunc(argNumber('warmup-ms', 10000)));
+const WINDOW_MS = QUICK ? 3000 : Math.max(1000, Math.trunc(argNumber('window-ms', 60000)));
+const FPS_MS = QUICK ? 1000 : Math.max(1000, Math.trunc(argNumber('fps-ms', 5000)));
 const HIDDEN_RUNS = QUICK ? 0 : 1;
 const REDUCED_RUNS = QUICK ? 0 : 1;
+const RESTORE_RUNS = QUICK ? 0 : 1;
+const SOAK_MINUTES = QUICK ? 0 : Math.max(0, argNumber('soak-minutes', 60));
+const SOAK_MS = Math.max(0, Math.round((Number.isFinite(SOAK_MINUTES) ? SOAK_MINUTES : 60) * 60000));
 const SIZE = [1280, 820];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const round = (n, d = 2) => (typeof n === 'number' && Number.isFinite(n) ? Number(n.toFixed(d)) : null);
@@ -43,27 +55,30 @@ const report = {
   status: 'laufend',
   scope: {
     target: 'Tauri-2-Release-Build der Anwendung (custom-protocol), Windows 11, WebView2',
-    animationControl: 'appearance.motion über die Engine-Konfiguration (Animation an/aus); reduzierte Bewegung nicht Teil der nativen Messung',
-    window: '1280 × 820 (Test-Harness), sichtbar im Vordergrund; tatsächliche Clientgröße wird je Lauf ausgelesen',
+    animationControl: 'appearance.motion über die Engine-Konfiguration (Animation an/aus); native Reduced-Motion-Präferenz des Hosts ohne CDP-Emulation',
+    window: '1280 × 820 (Test-Harness), sichtbar im Vordergrund; minimiert und nach Wiederherstellung; tatsächliche Clientgröße wird je Lauf ausgelesen',
     warmup: '10 s Aufwärmzeit, danach 60 s Messfenster, drei Läufe je Modus, Median',
-    processes: 'Prozessbaum des Tauri-Fensters inklusive WebView2-Prozesse; synthetische Test-Engine nicht enthalten (in A/B identisch)',
-    measurement: 'scripts/measure-animation-window.ps1: CPU (Prozent eines Kerns), Working Set, Private Bytes und GPU-Zähler je 1-s-Probe; GPU-Indikatoren können systembedingt nicht verfügbar sein und werden dann als null mit Status ausgewiesen.',
+    processes: 'Prozessbaum des Tauri-Fensters inklusive WebView2-Prozesse; Rollen und GPU-Engines werden je Probe aufgeschlüsselt; synthetische Test-Engine nicht enthalten (in A/B identisch)',
+    measurement: 'scripts/measure-animation-window.ps1: CPU (Prozent eines Kerns, Win32_Process-Zeitdeltas) mit lokalisierungsunabhängiger Gegenprüfung (Win32_PerfFormattedData_PerfProc_Process), Working Set, Private Bytes, dedizierter und gemeinsam genutzter GPU-Speicher sowie GPU-Engine-Auslastung je 1-s-Probe; fehlende Werte bleiben null mit Status.',
     frameRate: 'requestAnimationFrame über 5 s in der WebView2 des Release-Builds, gemessen über die WebView2-Debug-Schnittstelle.',
-    uiReaction: 'Theme-Wechsel (Base ↔ Orange) bis zum nächsten gerenderten Frame in WebView2; die frühere Prototypen-Benchmark-Suite (Dialog/Akzent) ist nicht Teil der App und bleibt offen.',
-    soak: '1-h-Soak nicht durchgeführt und ausdrücklich offen.',
-    reducedMotionNative: 'Windows-Systemeinstellung für reduzierte Bewegung nicht verändert; nativer Reduced-Motion-Lauf offen, App-Schalter „Animationen aus“ gemessen.',
+    uiReaction: 'Theme-Wechsel (Base ↔ Orange) und Dialog öffnen/schließen bis zum nächsten gerenderten Frame in WebView2; Akzentwechsel ist in der P04-05-Oberfläche nicht als eigener Steuerdialog vorhanden und bleibt offen.',
+    soak: '1-h-Soak (60 min, 1-s-Proben) am selben Release-Build mit Animation an; RAM-Wachstum und Freigabe werden bewertet.',
+    reducedMotionNative: 'Lauf ohne CDP-Emulation bei unveränderter Windows-Systemeinstellung; der Host-Präferenzwert wird ausgelesen und dokumentiert.',
     limitations: [
       'Die synthetische Test-Engine läuft als eigener Node-Prozess und ist nicht Teil des UI-Prozessbaums; sie ist in beiden A/B-Modi identisch.',
       'GPU-Werte stammen aus Windows-GPU-Indikatoren und sind nur so zuverlässig wie der Herstellertreiber; fehlende Werte werden nicht als 0 gewertet.',
-      'Die Theme-Reaktionszeit ist ein Ersatz für die Prototypen-Benchmark-Suite und keine vollständige Dialog-/Akzent-Messung.',
-      'Windows-DPI-Skalierung, Tray und Screenreader bleiben gesonderte offene Prüfungen (T-01/T-02, ACC-10).',
+      'CPU-Zeitdeltas haben eine 15,6-ms-Quantisierung; der Mittelwert über das gesamte Messfenster ist robust, P95 einzelner 1-s-Proben ist dadurch verzerrt und wird nur nachrichtlich ausgewiesen.',
+      'Windows-DPI-Skalierung 125/150 %, Tray-Sichtprüfung und Screenreader bleiben gesonderte offene Prüfungen (T-01/T-02, ACC-10).',
     ],
   },
   environment: {},
   inputs: {},
   runs: [],
   hiddenRuns: [],
+  restoreRuns: [],
+  trayHiddenRuns: [],
   reducedRuns: [],
+  soak: null,
   summary: {},
 };
 
@@ -282,6 +297,8 @@ const STATE_JS = `(() => {
     motion: root.dataset.motion || null,
     scheme: root.dataset.fhScheme || null,
     skyPaused: sky ? sky.dataset.skyPaused : null,
+    nativeWindowHidden: sky ? sky.dataset.nativeWindowHidden : null,
+    webviewHidden: sky ? sky.dataset.webviewHidden : null,
     meteorState: sky ? sky.dataset.meteorState : null,
     starCount: sky ? Number(sky.dataset.starCount) : null,
     glowCount: sky ? Number(sky.dataset.glowCount) : null,
@@ -362,6 +379,55 @@ const THEME_REACTION_JS = `(async () => {
   };
 })()`;
 
+const DIALOG_REACTION_JS = `(async () => {
+  const waitUntil = async (fn, ms = 5000) => {
+    const start = performance.now();
+    while (performance.now() - start < ms) {
+      const v = fn();
+      if (v) return v;
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    return null;
+  };
+  const frames = async (n) => { for (let i = 0; i < n; i += 1) await new Promise((r) => requestAnimationFrame(r)); };
+  const previousHash = location.hash || '#/';
+  location.hash = '#/components';
+  const openBtn = await waitUntil(() => Array.from(document.querySelectorAll('button')).find((b) => (b.textContent || '').trim() === 'Dialog öffnen'), 6000);
+  if (!openBtn) return { error: 'dialog-button-fehlt', hash: location.hash };
+  await frames(2);
+  const times = [];
+  for (let i = 0; i < 10; i += 1) {
+    const start = performance.now();
+    openBtn.click();
+    const dialog = await waitUntil(() => {
+      const d = document.querySelector('dialog.dialog[open]');
+      return d && d.open ? d : null;
+    }, 3000);
+    if (!dialog) return { error: 'dialog-nicht-geoeffnet', samples: times.length };
+    await frames(2);
+    times.push(performance.now() - start);
+    const cancel = Array.from(dialog.querySelectorAll('button')).find((b) => (b.textContent || '').trim() === 'Abbrechen');
+    if (!cancel) return { error: 'dialog-abbrechen-fehlt', samples: times.length };
+    cancel.click();
+    await waitUntil(() => !document.querySelector('dialog.dialog[open]'), 3000);
+    await frames(1);
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  location.hash = previousHash;
+  await waitUntil(() => document.getElementById('theme'), 4000);
+  await frames(2);
+  const sorted = times.slice().sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  return {
+    samples: times.length,
+    medianMs: Number(median.toFixed(2)),
+    minMs: Number(sorted[0].toFixed(2)),
+    maxMs: Number(sorted[sorted.length - 1].toFixed(2)),
+    valuesMs: times.map((v) => Number(v.toFixed(2))),
+  };
+})()`;
+
 function stats(values) {
   const clean = values.filter((v) => typeof v === 'number' && Number.isFinite(v)).sort((a, b) => a - b);
   if (!clean.length) return null;
@@ -386,17 +452,50 @@ function summarizeSeries(raw) {
   const ws = series.map((s) => s.workingSetMB);
   const priv = series.map((s) => s.privateMB);
   const cpu = series.map((s) => s.cpuPercentOneCore);
+  const cpuWmi = series.map((s) => s.cpuPercentOneCoreWmi).filter((v) => typeof v === 'number' && Number.isFinite(v));
   const gpuMem = gpuSeries.map((s) => s.dedicatedMB).filter((v) => typeof v === 'number' && Number.isFinite(v));
+  const gpuShared = gpuSeries.map((s) => s.sharedMB).filter((v) => typeof v === 'number' && Number.isFinite(v));
   const gpuUtil = gpuSeries.map((s) => s.utilizationPercent).filter((v) => typeof v === 'number' && Number.isFinite(v));
   const gpuStatus = raw.gpuStatus === 'available' ? 'available' : (raw.gpuStatus || 'not_measured');
+
+  const roleNames = new Set();
+  for (const sample of series) {
+    for (const role of Object.keys(sample.roles || {})) roleNames.add(role);
+  }
+  const roleBreakdown = {};
+  for (const role of Array.from(roleNames).sort()) {
+    const entries = series.map((sample) => sample.roles?.[role]).filter(Boolean);
+    roleBreakdown[role] = {
+      samples: entries.length,
+      processesMax: entries.reduce((m, e) => Math.max(m, e.processes || 0), 0),
+      cpuPercentOneCore: stats(entries.map((e) => e.cpuPercentOneCore)),
+      workingSetMB: stats(entries.map((e) => e.workingSetMB)),
+    };
+  }
+
+  const engineNames = new Set();
+  for (const sample of gpuSeries) {
+    for (const engine of Object.keys(sample.engines || {})) engineNames.add(engine);
+  }
+  const gpuEngines = {};
+  for (const engine of Array.from(engineNames).sort()) {
+    const values = gpuSeries.map((sample) => Number(sample.engines?.[engine] || 0));
+    const nonzero = values.filter((v) => v > 0);
+    gpuEngines[engine] = { samples: values.length, activeSamples: nonzero.length, utilizationPercent: stats(values) };
+  }
+
   return {
     samples: series.length,
     gpuSamples: gpuSeries.length,
     workingSetMB: stats(ws),
     privateMB: stats(priv),
     cpuPercentOneCore: stats(cpu),
+    cpuPercentOneCoreWmiCrossCheck: stats(cpuWmi),
+    roleBreakdown,
     gpuDedicatedMB: stats(gpuMem),
+    gpuSharedMB: stats(gpuShared),
     gpuUtilizationPercent: stats(gpuUtil),
+    gpuEngines,
     gpuStatus,
     gpuNotes: raw.gpuNote ? [raw.gpuNote] : [],
   };
@@ -410,18 +509,35 @@ function windowInfo(ui) {
   }
 }
 
-async function measureResourceWindow(ui, label) {
-  log(`${label}: Messfenster ${WINDOW_MS} ms ...`);
-  const ps = psScript('scripts/measure-animation-window.ps1', [
-    '-RootPid', String(ui.pid), '-DurationMs', String(WINDOW_MS), '-IntervalMs', '1000',
-  ], Math.max(150000, WINDOW_MS + 120000));
+async function measureResourceWindow(ui, label, { windowMs = WINDOW_MS, intervalMs = 1000, noGpu = false } = {}) {
+  log(`${label}: Messfenster ${windowMs} ms ...`);
+  const args = [
+    '-RootPid', String(ui.pid), '-DurationMs', String(windowMs), '-IntervalMs', String(intervalMs),
+  ];
+  if (noGpu) args.push('-NoGpu');
+  const ps = psScript('scripts/measure-animation-window.ps1', args, Math.max(180000, windowMs + 180000));
   if (ps.error) throw new Error(`Messfenster ${label}: ${ps.error}`);
   const summary = summarizeSeries(ps);
   return { raw: ps, summary };
 }
 
-async function runScenario({ motion, run, phase = 'visible', hidden = false, reduced = false }) {
+async function waitState(cdp, label, predicate, timeoutMs = 15000, note = '') {
+  return waitFor(async () => {
+    const st = await cdp.eval(STATE_JS);
+    return predicate(st) ? st : false;
+  }, timeoutMs, 150, `${label}${note ? ` (${note})` : ''}`);
+}
+
+const pausedState = (st) => st.nativeWindowHidden === 'true' && st.skyPaused === 'true' && st.meteorState === 'paused'
+  && st.twinklePlayState?.length === 4 && st.twinklePlayState.every((p) => p === 'paused')
+  && st.meteorsPlaying?.length === 4 && st.meteorsPlaying.every((p) => p === 'paused');
+const runningState = (st) => st.nativeWindowHidden === 'false' && st.skyPaused === 'false' && st.meteorState === 'active'
+  && st.twinklePlayState?.length === 4 && st.twinklePlayState.every((p) => p === 'running')
+  && st.meteorsPlaying?.length === 4 && st.meteorsPlaying.every((p) => p === 'running');
+
+async function runScenario({ motion, run, phase = 'visible', hidden = false, reduced = false, nativeReduced = false, restoreCheck = false, tray = false, windowMs = WINDOW_MS }) {
   const label = `${phase}-${motion ? 'on' : 'off'}-run${run}`;
+  const effectiveNativeReduced = reduced || nativeReduced;
   await setMotion(motion);
   const ui = await launchUi(motion);
   let cdp = null;
@@ -429,52 +545,85 @@ async function runScenario({ motion, run, phase = 'visible', hidden = false, red
     const connected = await connectCdp(ui.debugPort);
     cdp = connected.cdp;
     log(`${label}: CDP-Ziel ${connected.target.url}`);
-    const expectedMotion = reduced ? 'off' : (motion ? 'on' : 'off');
-    // Der Host kann systemweit reduzierte Bewegung aktiv haben. Für die A/B-Messung
-    // wird die Medienpräferenz in der WebView2 auf no-preference emuliert (keine
-    // Änderung der Windows-Systemeinstellung); der Aus-Modus wird über die
-    // gespeicherte App-Einstellung appearance.motion=false gemessen, der
-    // Reduced-Motion-Lauf über prefers-reduced-motion: reduce.
+    const expectedMotion = effectiveNativeReduced ? 'off' : (motion ? 'on' : 'off');
     const hostReducedBefore = await cdp.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches");
     if (report.environment.hostPrefersReducedMotionReduce === undefined) {
       report.environment.hostPrefersReducedMotionReduce = hostReducedBefore;
     }
-    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
+    // Native Reduced-Motion wird ohne jede CDP-Emulation gemessen. Für die
+    // übrigen A/B-Läufe wird die Medienpräferenz in der WebView2 auf
+    // no-preference emuliert (keine Änderung der Windows-Systemeinstellung),
+    // damit der App-Schalter „Animationen an/aus“ unabhängig von der
+    // Host-Systempräferenz messbar ist.
+    if (effectiveNativeReduced) {
+      if (!hostReducedBefore) {
+        throw new Error('Native Reduced-Motion-Prüfung benötigt prefers-reduced-motion: reduce des Hosts; Windows-Systemeinstellung wird ohne Freigabe nicht verändert.');
+      }
+    } else {
+      await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    }
     await sleep(1200);
-    const probeState = await cdp.eval(STATE_JS);
-    log(`${label}: Zustand ${JSON.stringify(probeState)}`);
-    await waitFor(async () => {
-      const st = await cdp.eval(STATE_JS);
-      return st.motion === expectedMotion && st.starCount > 0 && st.reducedMotionMedia === reduced;
-    }, 15000, 150, `UI-Zustand ${label}`);
+    await waitState(cdp, label, (st) => st.starCount > 0 && st.motion === expectedMotion
+      && st.reducedMotionMedia === (effectiveNativeReduced ? true : false), 15000, 'Grundzustand');
     const initialState = await cdp.eval(STATE_JS);
     const win = windowInfo(ui);
-    log(`${label}: bereit (Client ${win.width}x${win.height}, Layout ${initialState.skyClientWidth}x${initialState.skyClientHeight}, Motion ${initialState.motion}, Sterne ${initialState.starCount}, Host-Reduced-Motion ${hostReducedBefore}).`);
+    log(`${label}: bereit (Client ${win.width}x${win.height}, Layout ${initialState.skyClientWidth}x${initialState.skyClientHeight}, Motion ${initialState.motion}, Sterne ${initialState.starCount}, Host-Reduced-Motion ${hostReducedBefore}, Emulation ${effectiveNativeReduced ? 'keine' : 'no-preference'}).`);
     await sleep(WARMUP_MS);
+
+    const states = {};
+    let action = null;
     if (hidden) {
-      const min = psScript('scripts/phase03-window.ps1', ['-RootPid', String(ui.pid), '-Action', 'minimize'], 30000);
-      await sleep(1800);
-      log(`${label}: minimiert (iconic=${min.iconic}); Messfenster läuft.`);
+      action = psScript('scripts/phase03-window.ps1', ['-RootPid', String(ui.pid), '-Action', 'minimize'], 30000);
+      states.minimized = await waitState(cdp, label, pausedState, 12000, 'nativ minimiert und pausiert');
+      log(`${label}: minimiert (iconic=${action.iconic}), nativeWindowHidden=${states.minimized.nativeWindowHidden}, skyPaused=${states.minimized.skyPaused}; Messfenster läuft.`);
     }
+    if (tray) {
+      action = await cdp.eval(`(() => { const b = Array.from(document.querySelectorAll('button')).find((x) => (x.textContent || '').includes('Fenster schließen (Tray)')); if (!b) return { found: false }; b.click(); return { found: true }; })()`);
+      if (!action?.found) throw new Error(`${label}: Tray-Schaltfläche nicht gefunden`);
+      states.trayHidden = await waitState(cdp, label, pausedState, 12000, 'nativ in Tray verborgen und pausiert');
+      log(`${label}: in Tray verborgen, nativeWindowHidden=${states.trayHidden.nativeWindowHidden}, skyPaused=${states.trayHidden.skyPaused}; Messfenster läuft.`);
+    }
+    if (restoreCheck) {
+      action = psScript('scripts/phase03-window.ps1', ['-RootPid', String(ui.pid), '-Action', 'minimize'], 30000);
+      states.minimizedBeforeRestore = await waitState(cdp, label, pausedState, 12000, 'minimiert vor Wiederherstellung');
+      await sleep(2000);
+      const restoreStart = Date.now();
+      action.restore = psScript('scripts/phase03-window.ps1', ['-RootPid', String(ui.pid), '-Action', 'restore'], 30000);
+      states.restored = await waitState(cdp, label, runningState, 12000, 'wiederhergestellt und aktiv');
+      action.restoreMs = Date.now() - restoreStart;
+      log(`${label}: wiederhergestellt in ${action.restoreMs} ms, nativeWindowHidden=${states.restored.nativeWindowHidden}, skyPaused=${states.restored.skyPaused}; Messfenster läuft.`);
+    }
+
     const stateBefore = await cdp.eval(STATE_JS);
-    const measured = await measureResourceWindow(ui, label);
+    const measured = await measureResourceWindow(ui, label, { windowMs });
     const stateAfter = await cdp.eval(STATE_JS);
     let fps = null;
     let reaction = null;
-    if (!hidden && !reduced && motion) {
+    let dialogReaction = null;
+    if ((phase === 'visible' || phase === 'restore') && motion && !effectiveNativeReduced) {
       log(`${label}: rAF-Bildrate (${FPS_MS} ms) ...`);
       fps = await cdp.eval(FPS_JS(FPS_MS));
     }
-    if (!hidden && !reduced) {
+    if (phase === 'visible' && !effectiveNativeReduced) {
       reaction = await cdp.eval(THEME_REACTION_JS);
       // Nach dem Theme-Wechsel wieder Base setzen (keine Auswirkung auf Motion).
       await cdp.eval(`(() => { const s = document.getElementById('theme'); if (!s) return false; const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; setter.call(s, 'Base'); s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+      log(`${label}: Dialogreaktion (Showcase-Route, 10 Proben) ...`);
+      dialogReaction = await cdp.eval(DIALOG_REACTION_JS);
     }
+    const limitations = [];
+    if (hidden) limitations.push('Minimierung über die native Fensteraktion; Pause über nativen Fensterzustand (Tauri-Ereignis) und PlayState in WebView2 geprüft; document.hidden bleibt in WebView2 false.');
+    if (tray) limitations.push('Verbergen über die Tray-Funktion der Oberfläche; keine Wiederherstellung über das Tray-Menü in diesem Lauf.');
+    if (restoreCheck) limitations.push('Minimierung und Wiederherstellung über native Fensteraktionen; Messfenster nach vollständiger Wiederaufnahme.');
+    if (effectiveNativeReduced) limitations.push('Native prefers-reduced-motion-Präferenz des Hosts ohne CDP-Emulation; Windows-Systemeinstellung nicht verändert.');
     return {
       label,
       phase,
       motion: motion ? 'on' : 'off',
       run,
+      windowMs,
+      emulatedMedia: effectiveNativeReduced ? null : 'no-preference',
+      nativeReducedMotion: effectiveNativeReduced,
       window: {
         requested: `${SIZE[0]}x${SIZE[1]}`,
         clientWidth: win.width ?? null,
@@ -487,18 +636,90 @@ async function runScenario({ motion, run, phase = 'visible', hidden = false, red
       },
       hostReducedMotionBeforeEmulation: hostReducedBefore,
       readyMs: ui.ready.readyMs ?? ui.ready.at ?? null,
+      action,
+      states,
       stateBefore,
       stateAfter,
       resources: measured.raw,
       summary: measured.summary,
       fps,
       themeReaction: reaction,
-      limitations: hidden ? ['Minimierung über die Fensteraktion; WebView2-Sichtbarkeit/Animation wurde über document.hidden/PlayState geprüft.'] : [],
+      dialogReaction,
+      accentReaction: { status: 'not_available', note: 'Die P04-05-Oberfläche enthält keinen eigenständigen Akzentwechsel-Steuerdialog; nicht gemessen.' },
+      limitations,
     };
   } finally {
     try { cdp?.close(); } catch { /* egal */ }
     closeUi();
     await sleep(600);
+  }
+}
+
+async function runSoak() {
+  log(`Starte 1-h-Soak: ${SOAK_MINUTES} min, 5-s-Proben, Animation an.`);
+  await setMotion(true);
+  const ui = await launchUi(true);
+  let cdp = null;
+  try {
+    const connected = await connectCdp(ui.debugPort);
+    cdp = connected.cdp;
+    const hostReducedBefore = await cdp.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches");
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await sleep(1200);
+    await waitState(cdp, 'soak', (st) => st.motion === 'on' && st.starCount > 0 && st.reducedMotionMedia === false && st.skyPaused === 'false', 15000, 'Grundzustand');
+    await sleep(WARMUP_MS);
+    const stateBefore = await cdp.eval(STATE_JS);
+    const win = windowInfo(ui);
+    const startedAt = new Date().toISOString();
+    const measured = await measureResourceWindow(ui, 'soak', { windowMs: SOAK_MS, intervalMs: 5000, noGpu: true });
+    const stateAfter = await cdp.eval(STATE_JS);
+    const ws = (measured.raw.series || []).map((s) => s.workingSetMB);
+    const n = ws.length;
+    const windowSize = Math.max(1, Math.min(n, Math.floor(n * 0.1)));
+    const first = ws.slice(0, windowSize);
+    const last = ws.slice(-windowSize);
+    const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
+    const firstAvg = avg(first);
+    const lastAvg = avg(last);
+    const growthMB = firstAvg !== null && lastAvg !== null ? lastAvg - firstAvg : null;
+    const growthPerHourMB = growthMB !== null ? growthMB * (60 / Math.max(1, SOAK_MINUTES)) : null;
+    let retained = false;
+    try {
+      const after = psInline(`$n = @(Get-Process -Name fhcc5-desktop -ErrorAction SilentlyContinue).Count; @{ exeProcesses = $n } | ConvertTo-Json -Compress`);
+      retained = (after.exeProcesses || 0) > 0;
+    } catch { retained = true; }
+    return {
+      requestedMinutes: SOAK_MINUTES,
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      elapsedMs: measured.raw.elapsedMs,
+      samples: measured.raw.samples,
+      intervalMs: measured.raw.intervalMs,
+      hostReducedMotionBeforeEmulation: hostReducedBefore,
+      window: { requested: `${SIZE[0]}x${SIZE[1]}`, clientWidth: win.width ?? null, clientHeight: win.height ?? null, dpr: stateBefore.dpr },
+      stateBefore,
+      stateAfter,
+      summary: measured.summary,
+      workingSetStartMB: ws[0] ?? null,
+      workingSetEndMB: n ? ws[n - 1] : null,
+      workingSetMinMB: n ? Math.min(...ws) : null,
+      workingSetMaxMB: n ? Math.max(...ws) : null,
+      firstWindowAvgMB: round(firstAvg),
+      lastWindowAvgMB: round(lastAvg),
+      growthMB: round(growthMB),
+      growthPerHourMB: round(growthPerHourMB),
+      release: {
+        checkedAfterClose: true,
+        retainedExeProcesses: retained,
+        released: !retained,
+        note: 'Nach Beenden der Mess-UI geprüft, ob noch fhcc5-desktop-Prozesse vorhanden sind; der Prozessbaum wird über taskkill /T beendet.',
+      },
+      resources: measured.raw,
+    };
+  } finally {
+    try { cdp?.close(); } catch { /* egal */ }
+    closeUi();
+    await sleep(1000);
   }
 }
 
@@ -534,6 +755,35 @@ async function main() {
           return psInline("$g = @(Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name); @{ names = $g } | ConvertTo-Json -Compress");
         } catch { return { names: [] }; }
       })(),
+      osInfo: await (async () => {
+        try {
+          return psInline("$o = Get-CimInstance Win32_OperatingSystem; $cs = Get-CimInstance Win32_ComputerSystem; @{ caption = $o.Caption; version = $o.Version; build = $o.BuildNumber; manufacturer = $cs.Manufacturer; model = $cs.Model } | ConvertTo-Json -Compress");
+        } catch { return {}; }
+      })(),
+      gpuDrivers: await (async () => {
+        try {
+          return psInline("$g = @(Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, CurrentBitsPerPixel); @{ controllers = $g } | ConvertTo-Json -Depth 4 -Compress");
+        } catch { return { controllers: [] }; }
+      })(),
+      powerPlan: await (async () => {
+        try {
+          const r = spawnSync('powercfg', ['/getactivescheme'], { encoding: 'utf8', timeout: 15000 });
+          return (r.stdout || '').trim();
+        } catch { return ''; }
+      })(),
+      tauriVersion: await (async () => {
+        try {
+          const lock = readFileSync(join(ROOT, 'apps', 'desktop', 'src-tauri', 'Cargo.lock'), 'utf8');
+          const m = lock.match(/name = "tauri"\r?\nversion = "([^"]+)"/);
+          return m ? m[1] : 'unbekannt';
+        } catch { return 'unbekannt'; }
+      })(),
+      backgroundLoadAtStart: await (async () => {
+        try {
+          return psInline("$p = @(Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | Where-Object { $_.Name -ne '_Total' -and $_.Name -ne 'Idle' -and [double]$_.PercentProcessorTime -gt 0 } | Sort-Object { [double]$_.PercentProcessorTime } -Descending | Select-Object -First 8 Name, IDProcess, PercentProcessorTime); @{ topProcesses = $p } | ConvertTo-Json -Depth 4 -Compress");
+        } catch { return { topProcesses: [] }; }
+      })(),
+      backgroundLoadAtEnd: null,
       buildMode: 'release, custom-protocol, aktuelle apps/desktop/dist eingebettet',
       timestampNote: 'Zeitstempel der Messung in lokaler Systemzeit/UTC gemäß Skript.',
     };
@@ -544,12 +794,15 @@ async function main() {
       windowMs: WINDOW_MS,
       fpsMeasurementMs: FPS_MS,
       hiddenRuns: HIDDEN_RUNS,
+      restoreRuns: RESTORE_RUNS,
+      trayHiddenRuns: QUICK ? 0 : 1,
       reducedRuns: REDUCED_RUNS,
+      soakMinutes: SOAK_MINUTES,
       executableSha256: report.environment.exe.sha256,
       executableBytes: report.environment.exe.bytes,
       engine: 'apps/engine/dist/main.js (Testmodus, isoliertes Temp-Datenverzeichnis)',
       config: 'appearance.scheme=Base; appearance.motion=true/false über Engine-Konfiguration',
-      mode: 'sichtbar im Vordergrund; ein zusätzlicher Lauf minimiert mit Animation an',
+      mode: 'sichtbar im Vordergrund (3× an, 3× aus), native Reduced Motion ohne Emulation, minimiert, nach Wiederherstellung, Tray-verborgen (kurz), 1-h-Soak',
     };
     log(`Starte native Messung: ${RUNS} Läufe je Modus, ${WARMUP_MS} ms Aufwärmen, ${WINDOW_MS} ms Fenster, ${FPS_MS} ms rAF${QUICK ? ', QUICK' : ''}.`);
     await startEngine();
@@ -561,11 +814,23 @@ async function main() {
       report.runs.push(await runScenario({ motion: false, run, phase: 'visible' }));
     }
     for (let run = 1; run <= REDUCED_RUNS; run += 1) {
-      report.reducedRuns.push(await runScenario({ motion: true, run, phase: 'reduced', reduced: true }));
+      report.reducedRuns.push(await runScenario({ motion: true, run, phase: 'reduced', reduced: true, nativeReduced: true }));
     }
     for (let run = 1; run <= HIDDEN_RUNS; run += 1) {
       report.hiddenRuns.push(await runScenario({ motion: true, run, phase: 'hidden', hidden: true }));
     }
+    for (let run = 1; run <= RESTORE_RUNS; run += 1) {
+      report.restoreRuns.push(await runScenario({ motion: true, run, phase: 'restore', restoreCheck: true }));
+    }
+    if (!QUICK) {
+      report.trayHiddenRuns.push(await runScenario({ motion: true, run: 1, phase: 'tray', tray: true, windowMs: 20000 }));
+    }
+    if (SOAK_MS > 0) {
+      report.soak = await runSoak();
+    }
+    try {
+      report.environment.backgroundLoadAtEnd = psInline("$p = @(Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | Where-Object { $_.Name -ne '_Total' -and $_.Name -ne 'Idle' -and [double]$_.PercentProcessorTime -gt 0 } | Sort-Object { [double]$_.PercentProcessorTime } -Descending | Select-Object -First 8 Name, IDProcess, PercentProcessorTime); @{ topProcesses = $p } | ConvertTo-Json -Depth 4 -Compress");
+    } catch { /* nachrichtlich */ }
     report.summary = buildSummary();
     report.status = 'abgeschlossen';
     log('Messung abgeschlossen.');
@@ -614,14 +879,25 @@ function buildSummary() {
   const fpsAvg = pick(on, (r) => r.fps?.fpsAvg);
   const fpsP95 = pick(on, (r) => r.fps?.frameMsP95);
   const fpsOver50 = pick(on, (r) => r.fps?.framesOver50Percent);
+  const restore = report.restoreRuns || [];
+  const trayRuns = report.trayHiddenRuns || [];
   const reactionOn = pick(on, (r) => r.themeReaction?.medianMs);
   const reactionOff = pick(off, (r) => r.themeReaction?.medianMs);
+  const dialogOn = pick(on, (r) => r.dialogReaction?.medianMs);
+  const dialogOff = pick(off, (r) => r.dialogReaction?.medianMs);
   const hiddenCpu = pick(hidden, (r) => r.summary.cpuPercentOneCore?.mean);
   const hiddenGpuUtil = pick(hidden, (r) => r.summary.gpuUtilizationPercent?.mean);
+  const trayCpu = pick(trayRuns, (r) => r.summary.cpuPercentOneCore?.mean);
+  const trayGpuUtil = pick(trayRuns, (r) => r.summary.gpuUtilizationPercent?.mean);
+  const restoreCpu = pick(restore, (r) => r.summary.cpuPercentOneCore?.mean);
   const reducedCpu = pick(reduced, (r) => r.summary.cpuPercentOneCore?.mean);
-  const hiddenStateOk = hidden.length > 0 && hidden.every((r) => r.stateBefore?.hidden === true && r.stateBefore?.skyPaused === 'true' && r.stateBefore?.meteorState === 'paused' && r.stateBefore?.twinklePlayState?.length === 4 && r.stateBefore.twinklePlayState.every((p) => p === 'paused') && r.stateBefore?.meteorsPlaying?.length === 4 && r.stateBefore.meteorsPlaying.every((p) => p === 'paused'));
-  const reducedStateOk = reduced.length > 0 && reduced.every((r) => r.stateBefore?.motion === 'off' && r.stateBefore?.skyPaused === 'true' && r.stateBefore?.meteorState === 'off' && r.stateBefore?.meteors === 0 && r.stateBefore?.twinkleAnimationNames?.length === 4 && r.stateBefore.twinkleAnimationNames.every((n) => n === 'none'));
+  const hiddenStateOk = hidden.length > 0 && hidden.every((r) => pausedState(r.stateBefore || {}) && r.stateBefore?.hidden === false);
+  const trayStateOk = trayRuns.length > 0 && trayRuns.every((r) => pausedState(r.stateBefore || {}));
+  const restoreStateOk = restore.length > 0 && restore.every((r) => runningState(r.stateBefore || {}) && pausedState(r.states?.minimizedBeforeRestore || {}) && runningState(r.states?.restored || {}));
+  const reducedStateOk = reduced.length > 0 && reduced.every((r) => r.nativeReducedMotion === true && r.emulatedMedia === null && r.hostReducedMotionBeforeEmulation === true && r.stateBefore?.reducedMotionMedia === true && r.stateBefore?.motion === 'off' && r.stateBefore?.skyPaused === 'true' && r.stateBefore?.meteorState === 'off' && r.stateBefore?.meteors === 0 && r.stateBefore?.twinkleAnimationNames?.length === 4 && r.stateBefore.twinkleAnimationNames.every((n) => n === 'none'));
   const gpuAvailable = report.runs.some((r) => r.summary.gpuStatus === 'available');
+  const soak = report.soak;
+  const roleCpu = (runs, role) => pick(runs, (r) => r.summary.roleBreakdown?.[role]?.cpuPercentOneCore?.mean);
 
   const med = (arr) => medianOf(arr);
   const check = (value, limit, op = 'le') => {
@@ -632,19 +908,52 @@ function buildSummary() {
   const ramGrowth = med(onRamAvg) !== null && med(offRamAvg) !== null ? round(med(onRamAvg) - med(offRamAvg)) : null;
   const gpuMemGrowth = med(onGpuMemAvg) !== null && med(offGpuMemAvg) !== null ? round(med(onGpuMemAvg) - med(offGpuMemAvg)) : null;
   const reactionDelta = med(reactionOn) !== null && med(reactionOff) !== null ? round(med(reactionOn) - med(reactionOff)) : null;
+  const dialogDelta = med(dialogOn) !== null && med(dialogOff) !== null ? round(med(dialogOn) - med(dialogOff)) : null;
   const p = {
     'P-01': {
       title: 'CPU-Auslastung (Summe App-Prozesse inkl. WebView2)',
       on: { avgPercentOneCoreMedian: med(onCpuAvg), p95PercentOneCoreMedian: med(onCpuP95), budgetAvg: 2.0, budgetP95: 5.0 },
       off: { avgPercentOneCoreMedian: med(offCpuAvg), budgetAvg: 0.5 },
       checks: [check(med(onCpuAvg), 2.0), check(med(onCpuP95), 5.0), check(med(offCpuAvg), 0.5)],
+      roleBreakdownOn: {
+        tauriHost: med(roleCpu(on, 'tauri-host')),
+        webview2Browser: med(roleCpu(on, 'webview2-browser')),
+        webview2GpuProcess: med(roleCpu(on, 'webview2-gpu-process')),
+        webview2Renderer: med(roleCpu(on, 'webview2-renderer')),
+        webview2Utility: med(roleCpu(on, 'webview2-utility')),
+      },
+      roleBreakdownOff: {
+        tauriHost: med(roleCpu(off, 'tauri-host')),
+        webview2Browser: med(roleCpu(off, 'webview2-browser')),
+        webview2GpuProcess: med(roleCpu(off, 'webview2-gpu-process')),
+        webview2Renderer: med(roleCpu(off, 'webview2-renderer')),
+        webview2Utility: med(roleCpu(off, 'webview2-utility')),
+      },
+      wmiCrossCheckOnMeanPercentOneCoreMedian: med(pick(on, (r) => r.summary.cpuPercentOneCoreWmiCrossCheck?.mean)),
+      wmiCrossCheckOffMeanPercentOneCoreMedian: med(pick(off, (r) => r.summary.cpuPercentOneCoreWmiCrossCheck?.mean)),
     },
     'P-02': {
       title: 'Arbeitsspeicher (Working Set)',
       on: { avgMBMedian: med(onRamAvg), maxMBMedian: med(onRamMax), budgetAvgMB: 450, budgetMaxMB: 450, growthVsOffBudgetMB: 20, growthVsOffMB: ramGrowth },
       off: { avgMBMedian: med(offRamAvg), maxMBMedian: med(offRamMax), budgetAvgMB: 450, budgetMaxMB: 450 },
       checks: [check(med(onRamAvg), 450), check(med(offRamAvg), 450), check(ramGrowth, 20)],
-      soak60min: { status: 'offen', note: '1-h-Soak nicht durchgeführt; kein Wachstum > 5 MB/h nicht bewertet.' },
+      soak60min: soak ? {
+        status: 'gemessen',
+        requestedMinutes: soak.requestedMinutes,
+        elapsedMs: soak.elapsedMs,
+        samples: soak.samples,
+        workingSetStartMB: soak.workingSetStartMB,
+        workingSetEndMB: soak.workingSetEndMB,
+        workingSetMinMB: soak.workingSetMinMB,
+        workingSetMaxMB: soak.workingSetMaxMB,
+        firstWindowAvgMB: soak.firstWindowAvgMB,
+        lastWindowAvgMB: soak.lastWindowAvgMB,
+        growthMB: soak.growthMB,
+        growthPerHourMB: soak.growthPerHourMB,
+        budgets: { growthPerHourMB: 5 },
+        checks: [check(soak.growthPerHourMB, 5)],
+        release: soak.release,
+      } : { status: 'offen', note: '1-h-Soak nicht durchgeführt; Wachstum ≤ 5 MB/h nicht bewertet.' },
     },
     'P-03': {
       title: 'GPU-Speicher (dediziert)',
@@ -659,6 +968,15 @@ function buildSummary() {
       on: { avgPercentMedian: med(onGpuUtilAvg), p95PercentMedian: med(onGpuUtilP95), budgetAvgPercent: 5.0, budgetP95Percent: 15.0 },
       off: { avgPercentMedian: med(offGpuUtilAvg), budgetAvgPercent: 1.0 },
       checks: [check(med(onGpuUtilAvg), 5.0), check(med(onGpuUtilP95), 15.0), check(med(offGpuUtilAvg), 1.0)],
+      sharedMemoryOnAvgMBMedian: med(pick(on, (r) => r.summary.gpuSharedMB?.mean)),
+      sharedMemoryOffAvgMBMedian: med(pick(off, (r) => r.summary.gpuSharedMB?.mean)),
+      engineBreakdownOn: (() => {
+        const names = new Set();
+        for (const r of on) for (const k of Object.keys(r.summary.gpuEngines || {})) names.add(k);
+        const out = {};
+        for (const name of Array.from(names).sort()) out[name] = med(pick(on, (r) => r.summary.gpuEngines?.[name]?.utilizationPercent?.mean));
+        return out;
+      })(),
     },
     'P-05': {
       title: 'Bildrate Sternenhimmel (WebView2, rAF)',
@@ -669,49 +987,79 @@ function buildSummary() {
       note: 'Gemessen in der WebView2 des Release-Builds über 5 s nach dem 60-s-Messfenster.',
     },
     'P-06': {
-      title: 'Reaktion der Oberfläche (Theme-Wechsel Base ↔ Orange)',
+      title: 'Reaktion der Oberfläche (Theme-Wechsel und Dialoginteraktion)',
       onMedianMs: med(reactionOn),
       offMedianMs: med(reactionOff),
       deltaMs: reactionDelta,
+      dialogOnMedianMs: med(dialogOn),
+      dialogOffMedianMs: med(dialogOff),
+      dialogDeltaMs: dialogDelta,
+      accentReaction: { status: 'not_available', note: 'Kein eigenständiger Akzentwechsel-Steuerdialog in der P04-05-Oberfläche; offen.' },
       budgetDeltaMs: 10,
-      checks: [check(reactionDelta, 10)],
+      checks: [check(reactionDelta, 10), check(dialogDelta, 10)],
       status: 'teilweise_gemessen',
-      note: 'Theme-Wechsel bis zum nächsten gerenderten Frame; die frühere Prototypen-Benchmark-Suite (Dialog, Akzent) ist nicht Teil der App und bleibt offen.',
+      note: 'Theme-Wechsel (Base ↔ Orange) und Dialog öffnen/schließen (Showcase-Route) jeweils bis zum nächsten gerenderten Frame; Akzentwechsel ist nicht als Steuerdialog vorhanden und bleibt offen.',
     },
     'P-07': {
-      title: 'Reduzierte Bewegung',
-      status: reduced.length && reducedStateOk && check(med(reducedCpu), 0.5).pass !== false ? 'gemessen' : 'teilweise_nachgewiesen',
+      title: 'Reduzierte Bewegung (native Systempräferenz ohne Emulation)',
+      status: reduced.length && reducedStateOk && check(med(reducedCpu), 0.5).pass === true ? 'gemessen' : 'teilweise_nachgewiesen',
       hostPrefersReducedMotionReduce: report.environment.hostPrefersReducedMotionReduce ?? null,
-      webviewEmulation: 'prefers-reduced-motion: reduce über CDP in der WebView2 (Windows-Systemeinstellung nicht verändert)',
-      reducedRuns: reduced.length,
+      nativeReducedMotionRuns: reduced.length,
+      emulation: 'keine CDP-Emulation im Reduced-Lauf; Systempräferenz des Hosts unverändert übernommen',
       reducedCpuAvgPercentOneCoreMedian: med(reducedCpu),
       offCpuAvgPercentOneCoreMedian: med(offCpuAvg),
       appMotionOff: 'gemessen (Modus „Animationen aus“); Browser-Nachweis prefers-reduced-motion: reduce in starrynight-checks.json (ANIM-11, ANIM-12)',
       checks: [
-        { value: reducedStateOk, limit: true, pass: reduced.length ? reducedStateOk : null, note: reduced.length ? 'Motion aus, 0 Sternschnuppen, vier Twinkle-Ebenen mit animation-name none' : 'nicht durchgeführt (QUICK)' },
+        { value: reducedStateOk, limit: true, pass: reduced.length ? reducedStateOk : null, note: reduced.length ? 'native prefers-reduced-motion=true ohne Emulation, Motion aus, 0 Sternschnuppen, vier Twinkle-Ebenen animation-name none' : 'nicht durchgeführt (QUICK)' },
         check(med(reducedCpu), 0.5),
       ],
-      note: 'Reduced-Motion-Lauf in WebView2 mit emuliertem reduce; die Windows-Systemeinstellung selbst wurde nicht verändert. Der Host-Präferenzwert vor der Emulation ist dokumentiert.',
+      note: 'Reduced-Motion-Lauf ohne CDP-Emulation bei unveränderter Windows-Systemeinstellung; der Host-Präferenzwert ist vor dem Lauf ausgelesen und dokumentiert.',
     },
     'P-08': {
-      title: 'Ausgeblendet oder minimiert (60 s)',
+      title: 'Ausgeblendet oder minimiert (60 s) und nach Wiederherstellung',
       minimizedRuns: hidden.length,
+      trayHiddenRuns: trayRuns.length,
+      restoreRuns: restore.length,
       cpuAvgPercentOneCoreMedian: med(hiddenCpu),
       gpuAvgPercentMedian: med(hiddenGpuUtil),
+      trayCpuAvgPercentOneCoreMedian: med(trayCpu),
+      trayGpuAvgPercentMedian: med(trayGpuUtil),
+      restoreCpuAvgPercentOneCoreMedian: med(restoreCpu),
       checks: [
-        { value: hiddenStateOk, limit: true, pass: hidden.length ? hiddenStateOk : null, note: hidden.length ? 'document.hidden=true, Twinkle pausiert, vier Sternschnuppen pausiert' : 'nicht durchgeführt (QUICK)' },
+        { value: hiddenStateOk, limit: true, pass: hidden.length ? hiddenStateOk : null, note: hidden.length ? 'nativeWindowHidden=true, skyPaused=true, Twinkle pausiert, vier Sternschnuppen pausiert (document.hidden bleibt false)' : 'nicht durchgeführt (QUICK)' },
+        { value: trayStateOk, limit: true, pass: trayRuns.length ? trayStateOk : null, note: trayRuns.length ? 'Tray-Verbergen: nativeWindowHidden=true, skyPaused=true, Twinkle/Meteore pausiert' : 'nicht durchgeführt' },
+        { value: restoreStateOk, limit: true, pass: restore.length ? restoreStateOk : null, note: restore.length ? 'Minimiert pausiert, nach Wiederherstellung nativeWindowHidden=false, skyPaused=false, Twinkle/Meteore running' : 'nicht durchgeführt (QUICK)' },
         check(med(hiddenCpu), 0.5),
         check(med(hiddenGpuUtil), 1.0),
       ],
       stateChecks: hidden.map((r) => ({
         run: r.run,
-        hiddenDuringWindow: r.stateBefore?.hidden,
+        nativeWindowHiddenDuringWindow: r.stateBefore?.nativeWindowHidden,
+        webviewHiddenDuringWindow: r.stateBefore?.webviewHidden,
+        documentHiddenDuringWindow: r.stateBefore?.hidden,
         skyPausedDuringWindow: r.stateBefore?.skyPaused,
         meteorStateDuringWindow: r.stateBefore?.meteorState,
         twinklePlayStateDuringWindow: r.stateBefore?.twinklePlayState,
         meteorPlayStatesDuringWindow: r.stateBefore?.meteorsPlaying,
       })),
-      note: hidden.length ? 'Minimierung über die Fensteraktion; Pause über document.hidden/PlayState in WebView2 geprüft.' : 'Nicht durchgeführt (QUICK-Betrieb).',
+      trayStateChecks: trayRuns.map((r) => ({
+        nativeWindowHiddenDuringWindow: r.stateBefore?.nativeWindowHidden,
+        skyPausedDuringWindow: r.stateBefore?.skyPaused,
+        twinklePlayStateDuringWindow: r.stateBefore?.twinklePlayState,
+        meteorPlayStatesDuringWindow: r.stateBefore?.meteorsPlaying,
+      })),
+      restoreStateChecks: restore.map((r) => ({
+        minimizedNativeWindowHidden: r.states?.minimizedBeforeRestore?.nativeWindowHidden,
+        minimizedSkyPaused: r.states?.minimizedBeforeRestore?.skyPaused,
+        restoredNativeWindowHidden: r.states?.restored?.nativeWindowHidden,
+        restoredSkyPaused: r.states?.restored?.skyPaused,
+        restoredTwinklePlayState: r.states?.restored?.twinklePlayState,
+        restoredMeteorPlayStates: r.states?.restored?.meteorsPlaying,
+        restoreMs: r.action?.restoreMs ?? null,
+        cpuAvgPercentOneCore: r.summary.cpuPercentOneCore?.mean ?? null,
+        restoreFps: r.fps ? { fpsAvg: r.fps.fpsAvg, frameMsP95: r.fps.frameMsP95, framesOver50Percent: r.fps.framesOver50Percent } : null,
+      })),
+      note: hidden.length ? 'Minimierung und Tray-Verbergen über die nativen Fensterfunktionen; Pause und Wiederaufnahme über den nativen Fensterzustand (Tauri-Ereignis) und PlayState in WebView2 geprüft.' : 'Nicht durchgeführt (QUICK-Betrieb).',
     },
   };
   const evaluated = Object.values(p).flatMap((x) => x.checks || []).filter((c) => c.pass !== null);
@@ -726,11 +1074,12 @@ function buildSummary() {
     checksPassed: evaluated.filter((c) => c.pass).length,
     checksFailed: evaluated.filter((c) => c.pass === false).length,
     openNativeProofs: [
-      '1-h-Soak (P-02)',
-      'native Windows-Systempräferenz prefers-reduced-motion (P-07)',
-      'Dialog-/Akzent-Teil der früheren Benchmark-Suite (P-06)',
+      ...(soak ? [] : ['1-h-Soak (P-02)']),
+      ...(reduced.length && reducedStateOk ? [] : ['native Windows-Systempräferenz prefers-reduced-motion (P-07)']),
+      'Akzentwechsel-Steuerdialog (P-06); Theme- und Dialogreaktion sind gemessen',
       ...(gpuAvailable ? [] : ['GPU-Messung: keine GPU-Indikatoren für den Prozessbaum verfügbar']),
     ],
+    soak: soak ? { status: soak.requestedMinutes >= 60 ? '1h_durchgeführt' : `teilweise_${soak.requestedMinutes}min`, growthPerHourMB: soak.growthPerHourMB } : null,
   };
 }
 

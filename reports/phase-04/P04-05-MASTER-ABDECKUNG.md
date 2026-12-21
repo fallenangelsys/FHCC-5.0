@@ -68,3 +68,26 @@ Animationsänderungen vorgenommen.
 - [P04-05-Prüfbericht](P04-05-PRUEFBERICHT.md),
   [P04-05-ZUSTANDSMATRIX.md](P04-05-ZUSTANDSMATRIX.md),
   [P04-05-TESTMATRIX.md](P04-05-TESTMATRIX.md).
+
+## 5. Nachtrag Nachbesserung 01 (20.12.2026)
+
+- **Design-Master unverändert:** SHA-256
+  `44ee7baa41b8e5fb59b234344b49be9996b6c0f4d1a91bea61d3572f9fec202d`,
+  348.905 Bytes; `ANIM-STATIC-01` und `starrynight:check` (31/31) erneut
+  bestanden.
+- **Einzige Produktoptimierung:** `will-change: auto` für Twinkle-Ebenen und
+  Sternschnuppen ausschließlich im pausierten/ausgeschalteten Zustand
+  (`.sky[data-sky-paused=true]`). Im aktiven Zustand bleiben Master-CSS,
+  Keyframes, Formel, Ebenen, Effektverteilung, Farben und Geschwindigkeiten
+  unverändert; keine pauschalen GPU-Layer, keine Designvereinfachung.
+- **Visuelle Nachweise erneut:** 11/11 App-Master-Vergleiche (0 abweichende
+  Pixel, Galaxy max. Kanaldifferenz 1), 273/273 Kontrastmessungen, 35
+  Screenshots, deterministische Wiederholung byte-identisch. Zusätzlich
+  tatsächliche Sichtprüfung aller sieben Theme-Screenshots, Animation
+  aus/reduziert, vier Größen, Dialog-Screenshot sowie Master-/App-Vergleich,
+  getrennt dokumentiert im [Nachbesserungsbericht](P04-05-NACHLESSERUNG-01.md).
+- **Native Fensterzustandserkennung:** behebt den Minimierungsbefund ohne
+  visuelle Änderung (Zustandsmatrix Abschnitt 1a, Bridge-Grenzen Abschnitt 3).
+- **Leistungsbudgets:** nicht abgeschwächt. P-01/P-04 bleiben für eine sichtbare
+  60-fps-Animation auf dem WebView2-Host außerhalb der Grenzwerte; konkrete
+  Alternativen liegen im Nachbesserungsbericht zur Owner-Entscheidung vor.

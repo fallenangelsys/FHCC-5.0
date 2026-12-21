@@ -1,6 +1,6 @@
 {
   "schema": "fhcc5.p04-05.screenshot-repro/v1",
-  "generatedAt": "2026-12-20T20:43:54.790Z",
+  "generatedAt": "2026-12-20T23:22:25.943Z",
   "deterministic": {
     "mode": "deterministic-visual-test",
     "seed": 20261219,

@@ -5,6 +5,12 @@ Stand: 20.12.2026 · Phase 04 · Branch `feat/phase-04-p04-05-starrynight-animat
 Dieses Dokument trennt, was die P04-05-Nachweise tatsächlich belegen, von dem,
 was sie nicht belegen. Es ersetzt keine spätere vollständige App-Abnahme.
 
+> **Hinweis Nachbesserung 01 (20.12.2026):** Die Abschnitte 1 und 2 geben den
+> ursprünglichen Prüfstand vor dem Nachbesserungsauftrag wieder. Der aktuelle
+> Stand einschließlich nativer Fensterzustandserkennung, erweiterter Messmethodik,
+> durchgeführtem Soak und neuem Build-Hash steht in Abschnitt 3 sowie im
+> [Nachbesserungsbericht](P04-05-NACHLESSERUNG-01.md).
+
 ## 1. Browserprüfung `starrynight:check`
 
 - **Verfahren:** Chrome Headless über CDP, lokaler HTTP-Server auf
@@ -93,3 +99,61 @@ was sie nicht belegen. Es ersetzt keine spätere vollständige App-Abnahme.
      überschritten bzw. nicht erfüllt (11 von 21 Prüfungen bestanden). Es
      wurden keine eigenmächtigen visuellen Änderungen zur Budgeteinhaltung
      vorgenommen (A-08); die Entscheidung liegt beim Owner.
+
+## 3. Nachbesserung 01 – nativer Vertrag und aktualisierte Grenzen
+
+### 3.1 Native Fensterzustands-Brücke (SN-REV01/02)
+
+- **Erweiterung:** `apps/desktop/src-tauri/src/lib.rs` ergänzt den read-only
+  Command `window_get_state` (keine Parameter, kein allgemeiner Befehl) und das
+  Ereignis `fhcc://window-state` mit dem Payload
+  `{ minimized, visible, focused, hidden }` (`hidden = minimized || !visible`).
+  Die Tauri-Capability `apps/desktop/src-tauri/capabilities/default.json` bleibt
+  unverändert (`core:default`; `core:event` enthält `listen`/`unlisten` bereits).
+  Es gibt keine neue Dateisystem-, Prozess-, Netzwerk- oder
+  Befehlsausführungsrechte.
+- **Zentrale Koordination:** Alle Fensterereignisse (`Resized`, `Moved`,
+  `Focused`, `CloseRequested`) und Fensteraktionen (`show`, `hide`, `minimize`,
+  `toggle_maximize`, `toggle_fullscreen`) laufen über `publish_window_activity`.
+  `AppState.last_window_activity` enthält den zuletzt veröffentlichten Zustand;
+  identische Folgezustände werden nicht doppelt gesendet. Fokusverlust allein
+  setzt `hidden=false`; erst Minimierung oder Unsichtbarkeit pausieren.
+- **Frontend:** `apps/desktop/src/api/desktop.ts` validiert Abfrage und Ereignis
+  per Zod-Schema; `StarryNight.tsx` abonniert genau einen Listener, fragt den
+  Initialzustand ab und gibt den Listener bei Cleanup/Unmount frei. Ohne
+  Tauri-Brücke (Browserprüfung) bleibt die WebView-Sichtbarkeit wirksam.
+- **Controller:** `setNativeWindowHidden` ist idempotent und kombiniert den
+  nativen Zustand mit `document.hidden`; `skyPaused = nativeHidden ||
+  document.hidden || !motion`. Es gibt kein Polling und keine mehrfachen
+  Listener.
+- **Belegt durch:** Rust-Unit-Tests (Zustandsableitung, Serialisierung),
+  Vitest-Tests (Initialzustand, Fokusverlust, schnelle Wechsel, StrictMode,
+  Cleanup), native Messläufe `hidden`, `restore` und `tray` in
+  `animation-budget.json` (native `hidden=true` bei weiterhin
+  `document.hidden=false`).
+
+### 3.2 Aktualisierte Nachweisgrenzen
+
+- **Native Leistung:** Die Messung nutzt den finalen Release-Build (SHA-256
+  siehe `animation-budget.json`/Nachbesserungsbericht), 3 × 60 s an, 3 × 60 s
+  aus, 10 s Aufwärmen, native Reduced-Motion ohne CDP-Emulation,
+  60 s minimiert, 60 s nach Wiederherstellung, kurzer Tray-Verbergen-Lauf und
+  vollständigen 1-h-Soak. CPU: Win32_Process-Zeitdeltas mit
+  lokalisierungsunabhängiger WMI-Gegenprüfung; Rollenaufschlüsselung
+  (Tauri-Host, WebView2-Browser/GPU/Renderer/Utility); GPU: dedizierter und
+  gemeinsamer Speicher sowie Engine-Aufschlüsselung (3D, Copy, Compute …).
+- **Belegt nicht / weiter offen:** Akzentwechsel-Steuerdialog (in der
+  P04-05-Oberfläche nicht vorhanden), echte Windows-DPI-Skalierung 125 %/150 %
+  (T-02), manuelle Tray-Sichtprüfung über das Tray-Menü (T-01), Screenreader
+  (ACC-10), vollständiger UI-Pixelvergleich (nur Himmel-Ebene), SEC-10 sowie
+  die Grenzen des Hosts (WebView2-Frame-Grundlast).
+- **Host-Systempräferenz:** Der Host hat unverändert systemweit
+  `prefers-reduced-motion: reduce`; die Windows-Systemeinstellung wurde nicht
+  verändert. Der native Reduced-Motion-Lauf nutzt diese Präferenz **ohne**
+  CDP-Emulation; die A/B-Läufe emulieren in der WebView2 `no-preference`.
+- **Budgetgrenzen:** Trotz nachgewiesener Optimierung (`will-change: auto` im
+  pausierten/ausgeschalteten Zustand) bleiben die P-01- und P-04-Grenzwerte für
+  eine sichtbare 60-fps-Animation auf diesem WebView2-Host nicht erreichbar;
+  Ursachenmatrix und konkrete Alternativen stehen im
+  [Nachbesserungsbericht](P04-05-NACHLESSERUNG-01.md). Keine visuelle
+  Vereinfachung, keine Budgetabschwächung.

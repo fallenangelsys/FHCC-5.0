@@ -5,6 +5,15 @@ Branch `feat/phase-04-p04-05-starrynight-animationen` · **Draft-PR zur
 unabhängigen Kontrolle; keine Selbstabnahme, kein Merge, F4-Abnahme ausstehend,
 P04-06+ gesperrt**
 
+> **Nachtrag Nachbesserung 01 (21.12.2026):** Dieser Bericht dokumentiert den
+> ursprünglichen Prüfstand vor dem Nachbesserungsauftrag und bleibt als
+> historischer Nachweis erhalten. Der aktuelle Stand nach Variante B
+> (native Fensterzustandserkennung, erweiterte Messmethodik, finale Messung
+> inklusive 1-h-Soak, Sichtprüfung, Regression) steht im
+> [Nachbesserungsbericht P04-05-NACHLESSERUNG-01.md](P04-05-NACHLESSERUNG-01.md).
+> Die dort ausgewiesenen Budgetüberschreitungen P-01/P-04 bleiben offen; die
+> frühere P-08-Ursache (`document.hidden=false` bei Minimierung) ist behoben.
+
 ## 1. Grundlage, Umfang und Ergebnisüberblick
 
 Der Owner hat P04-05 – StarryNight und Animationen am 20.12.2026 ausdrücklich
@@ -357,3 +366,27 @@ A-08.
   `reports/screenshots/starrynight/`.
 - **Draft-PR #25:** <https://github.com/fallenangelsys/FHCC-5.0/pull/25>.
   **Nicht gemergt; F4 nicht abnahmefähig; P04-06+ gesperrt.**
+
+## 12. Nachtrag Nachbesserung 01 (21.12.2026)
+
+- **Auftrag/Owner:** Variante B; Design-Master unverändert; keine visuelle
+  Vereinfachung, keine Budgetabschwächung, kein Merge, keine Selbstabnahme.
+- **Umsetzung:** native Fensterzustandserkennung in
+  `apps/desktop/src-tauri/src/lib.rs` (`window_get_state`, Ereignis
+  `fhcc://window-state`, Dedupe, keine neue Capability/Permission) und
+  Controller-/Frontend-Anbindung; gezielte Optimierung `will-change:auto` im
+  pausierten/ausgeschalteten Zustand; erweiterte Messskripte.
+- **Ergebnis:** P-08 funktional behoben und nativ belegt (Minimierung, Tray,
+  Wiederherstellung); native Reduced-Motion-Messung ohne Emulation; 1-h-Soak
+  durchgeführt; P-01/P-04 bleiben wegen der WebView2-Frame-/Compositing-
+  Grundlast außerhalb der Grenzwerte (Ursachenmatrix und Alternativen im
+  Nachbesserungsbericht). Alle automatisierten Prüfungen erneut ausgeführt;
+  Tests erweitert, nicht abgeschwächt; historische ANIM-IDs unverändert.
+- **Aktuelle Rohdaten/Nachweise:** [`animation-budget.json`](animation-budget.json),
+  [`P04-05-vorher-animation-budget.json`](P04-05-vorher-animation-budget.json),
+  [`starrynight-checks.json`](starrynight-checks.json),
+  [`P04-05-kontrastmessungen.json`](P04-05-kontrastmessungen.json),
+  [`P04-05-screenshot-repro.json`](P04-05-screenshot-repro.json),
+  [`P04-05-NACHLESSERUNG-01.md`](P04-05-NACHLESSERUNG-01.md),
+  [`P04-05-DATEIMANIFEST.json`](P04-05-DATEIMANIFEST.json) und
+  [`P04-05-GIT-DIFF.patch`](P04-05-GIT-DIFF.patch).

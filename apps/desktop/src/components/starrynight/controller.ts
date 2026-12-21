@@ -29,6 +29,7 @@ export interface StarryNightControllerOptions {
   canvas: HTMLCanvasElement;
   scheme: ThemeScheme;
   motion: boolean;
+  nativeHidden?: boolean;
   doc?: Document;
   win?: Window;
   random?: RandomSource;
@@ -52,7 +53,8 @@ export class StarryNightController {
 
   private scheme: ThemeScheme;
   private motion: boolean;
-  private hidden = false;
+  private docHidden = false;
+  private nativeHidden = false;
   private started = false;
   private disposed = false;
 
@@ -86,17 +88,22 @@ export class StarryNightController {
     this.random = options.random ?? (typeof testSeed === 'number' && Number.isFinite(testSeed)
       ? createMulberry32(testSeed)
       : () => Math.random());
+    this.nativeHidden = Boolean(options.nativeHidden);
     this.resizeDelayMs = options.resizeDelayMs ?? RESIZE_DEBOUNCE_MS;
+  }
+
+  private get hidden(): boolean {
+    return this.docHidden || this.nativeHidden;
   }
 
   /** Startet Beobachtung und zeichnet den aktuellen Zustand. Idempotent. */
   start(): void {
     if (this.started || this.disposed) return;
     this.started = true;
-    this.hidden = Boolean(this.doc.hidden);
+    this.docHidden = Boolean(this.doc.hidden);
     this.attachResizeHandling();
     this.visibilityHandler = () => {
-      this.hidden = Boolean(this.doc.hidden);
+      this.docHidden = Boolean(this.doc.hidden);
       this.syncAnimationState();
     };
     this.doc.addEventListener('visibilitychange', this.visibilityHandler);
@@ -117,6 +124,19 @@ export class StarryNightController {
   setMotion(motion: boolean): void {
     if (this.disposed) return;
     this.motion = motion;
+    this.syncAnimationState();
+  }
+
+  /**
+   * Nativer Fensterzustand aus der zentralen Tauri-Brücke (minimiert oder
+   * verborgen). Fokusverlust allein wird hier nicht als verborgen gemeldet.
+   * Schnelle Wechsel wirken synchron und idempotent.
+   */
+  setNativeWindowHidden(hidden: boolean): void {
+    if (this.disposed) return;
+    const next = Boolean(hidden);
+    if (this.nativeHidden === next) return;
+    this.nativeHidden = next;
     this.syncAnimationState();
   }
 
@@ -376,6 +396,8 @@ export class StarryNightController {
 
   private syncAnimationState(): void {
     if (this.disposed) return;
+    this.root.dataset.nativeWindowHidden = String(this.nativeHidden);
+    this.root.dataset.webviewHidden = String(this.docHidden);
     this.root.dataset.skyPaused = String(this.hidden || !this.motion);
     if (!this.motion) {
       this.stopMeteors();

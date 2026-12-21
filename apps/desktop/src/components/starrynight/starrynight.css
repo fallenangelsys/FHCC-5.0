@@ -91,4 +91,10 @@ html[data-motion="off"] .shootingstar {
 
 .sky[data-sky-paused="true"] .starrynight-twinkle {
   animation-play-state: paused !important;
+  /* Messnachweis: im pausierten/ausgeschalteten Zustand unnötige GPU-Layer vermeiden. */
+  will-change: auto;
+}
+.sky[data-sky-paused="true"] .shootingstar {
+  animation-play-state: paused !important;
+  will-change: auto;
 }

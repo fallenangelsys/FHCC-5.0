@@ -7,6 +7,7 @@
  * doppelten Hintergründe.
  */
 import { useEffect, useRef } from 'react';
+import { useApi } from '../../state/context.js';
 import { useTheme } from '../../state/ThemeProvider.js';
 import { StarryNightController } from './controller.js';
 
@@ -15,6 +16,7 @@ export function StarryNight() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const controllerRef = useRef<StarryNightController | null>(null);
   const theme = useTheme();
+  const api = useApi();
 
   useEffect(() => {
     const root = rootRef.current;
@@ -30,7 +32,33 @@ export function StarryNight() {
     });
     controllerRef.current = controller;
     controller.start();
+    let disposed = false;
+    let unlisten: (() => void) | null = null;
+    let eventSeen = false;
+    const applyActivity = (activity: { hidden: boolean }) => {
+      if (disposed) return;
+      controller.setNativeWindowHidden(activity.hidden);
+    };
+    // Initialzustand und Folgeereignisse kommen aus derselben nativen Quelle.
+    // Ein bereits eingetroffenes Ereignis hat Vorrang vor der Startantwort.
+    api.subscribeWindowActivity((activity) => {
+      eventSeen = true;
+      applyActivity(activity);
+    }).then((stop) => {
+      if (disposed) stop();
+      else unlisten = stop;
+    }).catch(() => {
+      // Ohne Tauri-Brücke (z. B. Browserprüfung) bleibt die WebView-Sichtbarkeit.
+    });
+    api.getWindowActivity().then((activity) => {
+      if (!eventSeen) applyActivity(activity);
+    }).catch(() => {
+      // Startzustand wird dann über WebView-Sichtbarkeit abgedeckt.
+    });
     return () => {
+      disposed = true;
+      if (unlisten) unlisten();
+      unlisten = null;
       controller.destroy();
       if (controllerRef.current === controller) controllerRef.current = null;
     };
@@ -61,6 +89,8 @@ export function StarryNight() {
       data-sky-paused="false"
       data-meteor-state="off"
       data-canvas-state="pending"
+      data-native-window-hidden="false"
+      data-webview-hidden="false"
     >
       <canvas className="starrynight-stars" ref={canvasRef} />
     </div>

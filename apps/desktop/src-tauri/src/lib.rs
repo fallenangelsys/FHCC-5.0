@@ -15,12 +15,14 @@ use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::webview::PageLoadEvent;
 use tauri::{
-    AppHandle, LogicalSize, Manager, PhysicalPosition, PhysicalSize, State, WebviewWindow, WebviewWindowBuilder, WindowEvent,
+    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, State, WebviewWindow, WebviewWindowBuilder, WindowEvent,
 };
 use window_state::{inner_size_for_outer, normalize_bounds, MonitorRect, WindowBounds, WindowStateStore};
 
 const WINDOW_LABEL: &str = "main";
 const SAVE_THROTTLE: Duration = Duration::from_millis(300);
+/// Ereignisname der einzigen nativen Fensterzustandsquelle (SN-REV01/02).
+pub const WINDOW_STATE_EVENT: &str = "fhcc://window-state";
 
 /// Test-only switches for the practical Windows verification harness. They are
 /// parsed strictly and only influence window size/zoom, the start route and
@@ -131,11 +133,33 @@ pub struct AppInfo {
     pub platform: &'static str,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WindowActivity {
+    pub minimized: bool,
+    pub visible: bool,
+    pub focused: bool,
+    pub hidden: bool,
+}
+
+/// Leitet den effektiven Hintergrundzustand ausschließlich aus dem nativen
+/// Fensterzustand ab. Fokusverlust allein ist keine Minimierung und pausiert
+/// dekorative Animationen nicht.
+pub fn window_activity_from(minimized: bool, visible: bool, focused: bool) -> WindowActivity {
+    WindowActivity {
+        minimized,
+        visible,
+        focused,
+        hidden: minimized || !visible,
+    }
+}
+
 pub struct AppState {
     engine: EngineClient,
     window_state: WindowStateStore,
     harness: TestHarness,
     last_save: Mutex<Option<Instant>>,
+    last_window_activity: Mutex<Option<WindowActivity>>,
 }
 
 fn monitor_rects(window: &WebviewWindow) -> (Vec<MonitorRect>, MonitorRect) {
@@ -202,11 +226,39 @@ fn persist_window_state(window: &WebviewWindow, app: &AppHandle, force: bool) {
     }
 }
 
+fn compute_window_activity(window: &WebviewWindow) -> WindowActivity {
+    let minimized = window.is_minimized().unwrap_or(false);
+    // Bei einem Abfragefehler wird konservativ von nicht sichtbar ausgegangen,
+    // damit Hintergrundanimationen sicher pausiert bleiben.
+    let visible = window.is_visible().unwrap_or(false);
+    let focused = window.is_focused().unwrap_or(false);
+    window_activity_from(minimized, visible, focused)
+}
+
+/// Zentrale, entprellte Veröffentlichung: identische Folgezustände werden nicht
+/// erneut gesendet. Alle Fensterereignisse und -aktionen laufen hierüber.
+fn publish_window_activity(window: &WebviewWindow) {
+    let activity = compute_window_activity(window);
+    let app = window.app_handle();
+    let state = app.state::<AppState>();
+    let mut last = match state.last_window_activity.lock() {
+        Ok(guard) => guard,
+        Err(_) => return,
+    };
+    if *last == Some(activity) {
+        return;
+    }
+    *last = Some(activity);
+    drop(last);
+    let _ = app.emit(WINDOW_STATE_EVENT, activity);
+}
+
 fn show_main_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window(WINDOW_LABEL) {
         let _ = window.unminimize();
         let _ = window.show();
         let _ = window.set_focus();
+        publish_window_activity(&window);
     }
 }
 
@@ -214,6 +266,7 @@ fn hide_main_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window(WINDOW_LABEL) {
         persist_window_state(&window, app, true);
         let _ = window.hide();
+        publish_window_activity(&window);
     }
 }
 
@@ -266,6 +319,7 @@ fn setup_app(app: &mut tauri::App, harness: TestHarness) -> Result<(), Box<dyn s
         window_state: WindowStateStore::new(ui_data_dir.join("window-state.json")),
         harness: harness.clone(),
         last_save: Mutex::new(None),
+        last_window_activity: Mutex::new(None),
     });
 
     let window_config = app
@@ -387,8 +441,15 @@ fn window_error(_: tauri::Error) -> CmdError {
 }
 
 #[tauri::command]
+fn window_get_state(window: WebviewWindow) -> WindowActivity {
+    compute_window_activity(&window)
+}
+
+#[tauri::command]
 fn window_minimize(window: WebviewWindow) -> Result<(), CmdError> {
-    window.minimize().map_err(window_error)
+    window.minimize().map_err(window_error)?;
+    publish_window_activity(&window);
+    Ok(())
 }
 
 #[tauri::command]
@@ -396,9 +457,10 @@ fn window_toggle_maximize(window: WebviewWindow) -> Result<bool, CmdError> {
     let maximized = window.is_maximized().unwrap_or(false);
     if maximized {
         window.unmaximize().map_err(window_error)?;
-    } else {
-        window.maximize().map_err(window_error)?;
-    }
+            } else {
+            window.maximize().map_err(window_error)?;
+        }
+    publish_window_activity(&window);
     Ok(!maximized)
 }
 
@@ -406,6 +468,7 @@ fn window_toggle_maximize(window: WebviewWindow) -> Result<bool, CmdError> {
 fn window_toggle_fullscreen(window: WebviewWindow) -> Result<bool, CmdError> {
     let fullscreen = window.is_fullscreen().unwrap_or(false);
     window.set_fullscreen(!fullscreen).map_err(window_error)?;
+    publish_window_activity(&window);
     Ok(!fullscreen)
 }
 
@@ -472,6 +535,7 @@ pub fn run() {
             engine_save_config,
             engine_test_event,
             engine_stop_test,
+            window_get_state,
             window_minimize,
             window_toggle_maximize,
             window_toggle_fullscreen,
@@ -496,9 +560,12 @@ pub fn run() {
                     api.prevent_close();
                     hide_main_window(app);
                 }
-                WindowEvent::Moved(_) | WindowEvent::Resized(_) => {
+                WindowEvent::Moved(_) | WindowEvent::Resized(_) | WindowEvent::Focused(_) => {
                     if let Some(webview) = app.get_webview_window(WINDOW_LABEL) {
-                        persist_window_state(&webview, app, false);
+                        if matches!(event, WindowEvent::Moved(_) | WindowEvent::Resized(_)) {
+                            persist_window_state(&webview, app, false);
+                        }
+                        publish_window_activity(&webview);
                     }
                 }
                 _ => {}
@@ -570,6 +637,26 @@ mod tests {
         for route in ["", "/../etc", "/modules/", "/modules/Boost", "/modules/../x", "/admin", "/modules/a b", "//evil"] {
             assert!(!is_valid_test_route(route), "{route}");
         }
+    }
+
+    #[test]
+    fn window_activity_distinguishes_minimized_hidden_and_focus_loss() {
+        let visible = window_activity_from(false, true, true);
+        assert!(!visible.hidden && visible.visible && visible.focused);
+        let unfocused = window_activity_from(false, true, false);
+        assert!(!unfocused.hidden && unfocused.visible && !unfocused.focused);
+        let minimized = window_activity_from(true, true, false);
+        assert!(minimized.hidden && minimized.minimized);
+        let hidden_to_tray = window_activity_from(false, false, false);
+        assert!(hidden_to_tray.hidden && !hidden_to_tray.visible);
+        let restored = window_activity_from(false, true, true);
+        assert_eq!(restored, visible);
+    }
+
+    #[test]
+    fn window_activity_serializes_to_camel_case_contract() {
+        let payload = serde_json::to_value(window_activity_from(true, true, false)).unwrap();
+        assert_eq!(payload, json!({"minimized": true, "visible": true, "focused": false, "hidden": true}));
     }
 
     #[test]

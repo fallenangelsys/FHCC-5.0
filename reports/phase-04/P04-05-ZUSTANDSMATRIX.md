@@ -6,6 +6,25 @@ Stand: 20.12.2026 · Quellen: `apps/desktop/src/components/starrynight/*`,
 native Messung in [`animation-budget.json`](animation-budget.json). Die Spalte
 „Nachweis“ nennt, wo der Zustand tatsächlich geprüft oder gemessen ist.
 
+> **Nachtrag Nachbesserung 01 (20.12.2026):** Die Zeilen zu `prefers-reduced-motion`,
+> minimalem Fenster und nativer Leistung beschreiben den ursprünglichen Stand.
+> Aktuell gelten die ergänzten Zeilen in Abschnitt 1a: native Fensterzustände
+> (`nativeWindowHidden`, `webviewHidden`), kombinierte Pause, Wiederherstellung,
+> Tray-Verbergen und Reduced-Motion ohne Emulation. Details im
+> [Nachbesserungsbericht](P04-05-NACHLESSERUNG-01.md).
+
+## 1a. Nachtrag native Fensterzustände und Optimierung
+
+| Zustand/Variante | Verhalten | Nachweis |
+| --- | --- | --- |
+| Nativ minimiert (WebView2 meldet `document.hidden=false`) | Tauri-Ereignis `fhcc://window-state` liefert `minimized=true, hidden=true`; Controller setzt `data-native-window-hidden=true`, `data-sky-paused=true`, Twinkle `paused`, vier Sternschnuppen `paused` | Native Läufe `hidden` in `animation-budget.json`; Rust-/Vitest-Tests; `P-08` |
+| Nativ in Tray verborgen | `hide_main_window` veröffentlicht `visible=false, hidden=true`; identische Pause, kein Polling | Nativer Lauf `tray` in `animation-budget.json` |
+| Wiederhergestellt | `show_main_window`/`unminimize` veröffentlicht `hidden=false`; bestehende Twinkle-Ebenen und vier Sternschnuppen laufen wieder (`running`), keine Duplikate | Nativer Lauf `restore` in `animation-budget.json`; `P-08` |
+| Fokusverlust | `Focused(false)` allein setzt `hidden=false`; keine Pause | Rust-Unit-Test; Vitest `SN-REV01/02` |
+| Initialzustand / schnelle Wechsel | `window_get_state` liefert Startzustand; Ereignisse sind dedupliziert und idempotent; ein bereits eingetroffenes Ereignis hat Vorrang | Rust-Unit-Tests; Vitest `SN-REV01/02` |
+| Pausiert/aus: `will-change` | `.sky[data-sky-paused=true] .starrynight-twinkle` und `.shootingstar` setzen `will-change:auto`; im aktiven Zustand bleibt das Master-CSS unverändert | `ANIM-STATIC-01..06` (Master unverändert), `starrynight:check` 31/31, native Messung; Diagnose: Ruhelast 0,44 % statt 1,33 % CPU |
+| Reduced Motion nativ | Host-Präferenz `reduce` ohne CDP-Emulation; Motion aus, 0 Sternschnuppen, Twinkle `animation-name:none` | Nativer Lauf `reduced` in `animation-budget.json`; `P-07` |
+
 ## 1. Zustände des Hintergrunds
 
 | Zustand/Variante | Verhalten | Nachweis |

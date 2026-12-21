@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-20T23:03:03.842Z",
+  "hostReducedMotion": true,
+  "note": "Diagnostische Isolation mit geschlossener CDP-Verbindung während der Messung; erzwungene Inline-Styles nur zur Diagnose, keine Produktänderung.",
+  "results": [
+    {
+      "name": "perglow-layer1",
+      "state": {
+        "name": "perglow-layer1",
+        "tw": [
+          "none:auto",
+          "none:auto",
+          "none:auto",
+          "none:auto"
+        ],
+        "gl": [
+          "twinkle1",
+          "twinkle1"
+        ],
+        "anims": 8
+      },
+      "cpuMean": 7.06,
+      "cpuP95": 17.29,
+      "cpuMin": 1.455,
+      "cpuMax": 17.293,
+      "gpuMean": 1.74,
+      "gpuP95": 3.13,
+      "cpuSamples": [
+        2.816,
+        7.108,
+        5.788,
+        5.805,
+        1.455,
+        4.377,
+        17.293,
+        5.783,
+        13.131
+      ]
+    },
+    {
+      "name": "perglow-all",
+      "state": {
+        "name": "perglow-all",
+        "tw": [
+          "none:auto",
+          "none:auto",
+          "none:auto",
+          "none:auto"
+        ],
+        "gl": [
+          "twinkle1",
+          "twinkle1"
+        ],
+        "anims": 44
+      },
+      "cpuMean": 12.12,
+      "cpuP95": 17.28,
+      "cpuMin": 2.847,
+      "cpuMax": 17.28,
+      "gpuMean": 5.32,
+      "gpuP95": 6.83,
+      "cpuSamples": [
+        11.545,
+        14.143,
+        15.67,
+        8.663,
+        14.422,
+        2.847,
+        11.617,
+        17.28,
+        12.93
+      ]
+    },
+    {
+      "name": "control-twinkle",
+      "state": {
+        "name": "control-twinkle",
+        "tw": [
+          "twinkle1:auto",
+          "twinkle2:auto",
+          "twinkle3:auto",
+          "twinkle4:auto"
+        ],
+        "gl": [
+          "none",
+          "none"
+        ],
+        "anims": 4
+      },
+      "cpuMean": 8.61,
+      "cpuP95": 13.02,
+      "cpuMin": 2.846,
+      "cpuMax": 13.021,
+      "gpuMean": 5.66,
+      "gpuP95": 7.59,
+      "cpuSamples": [
+        7.154,
+        11.347,
+        5.757,
+        13.004,
+        10.049,
+        2.846,
+        13.021,
+        7.195,
+        7.142
+      ]
+    }
+  ]
+}

@@ -61,3 +61,28 @@ Branch `feat/phase-04-p04-05-starrynight-animationen`
 | Kontrast | `VIS-02/A-11` | 273/273 bestanden; spätere App-Positionen offen |
 | Leistung | `P-01..P-08` | nativer Lauf in `animation-budget.json`; offene Nachweise ausgewiesen |
 | Gesamtsuite | `npm run verify` | lokaler Lauf vor Commit; CI mit Draft-PR ausstehend |
+
+## 4. Nachtrag Nachbesserung 01 (21.12.2026)
+
+Die Tabellen in Abschnitt 1–3 halten den ursprünglichen Prüfstand fest. Nach
+Variante B wurden alle einschlägigen Prüfungen erneut ausgeführt; die
+Unit-Suite umfasst jetzt **118 Tests in 12 Dateien** (vorher 117), davon
+**14 StarryNight-Tests** (vorher 12; neu `SN-REV02` und `SN-REV01/02`). Die
+Rust-Suite umfasst **22 Tests** (neu zwei Fensterzustands-Tests). Es wurden
+keine bestehenden Tests entfernt, abgeschwächt oder umdefiniert; historische
+IDs (`ANIM-STATIC-01..06`, `ANIM-01..24`, `ANIM-ERR-01`, `VIS-APP-MASTER`,
+`VIS-02/A-11`, `P-01..P-08`) bleiben unverändert. `ANIM-14` bleibt die
+historische Browser-Simulation; die native Minimierung wird zusätzlich über
+`animation-budget.json` (P-08, Läufe `hidden`, `tray`, `restore`) belegt.
+
+| Bereich | Neue/aktualisierte Nachweise |
+| --- | --- |
+| Native Fensterzustände | Rust-Tests `window_activity_*`; Vitest `SN-REV02` (Controller: nativer Zustand, Idempotenz, schnelle Wechsel) und `SN-REV01/02` (Komponente: ein Listener unter StrictMode, Initialzustand, Fokusverlust, Cleanup); native P-08-Läufe |
+| Frontend-Bridge | `desktop.test.ts`: Zod-Validierung von `getWindowActivity`; Mock-API erweitert |
+| Messmethodik | `measure-animation-budget.mjs`/`measure-animation-window.ps1`: Rollen, WMI-CPU-Gegenprüfung, GPU-Engines, ded./shared GPU-Speicher, Umgebung/Hintergrundlast, native Reduced Motion, Restore/Tray, Dialogreaktion, 1-h-Soak |
+| StarryNight | `npm run starrynight:check`: 31/31; 35 Screenshots; 11 Master-Vergleiche (0 abweichende Pixel); 273 Kontraste; Wiederholung byte-identisch |
+| Regression | `npm run verify`, `npm run typecheck`, `npm run test:unit` (118/118), `npm run test:process` (5/5), `npm run test:rust` (22/22), `npm run theme:check`, `npm run components:check`, `npm run verify:phase03`, `npm run build:app` |
+
+Vollständige Ergebnisse, Rohdatenreferenzen, Sichtprüfung und die
+Prüftabelle SN-REV01–12/P-01–08 stehen im
+[Nachbesserungsbericht](P04-05-NACHLESSERUNG-01.md).
